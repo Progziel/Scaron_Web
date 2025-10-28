@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:universal_html/html.dart' as html;
 import '../initializer.dart';
+
 class AppNavigation {
   static final navigatorKey = GlobalKey<NavigatorState>();
   static final _appContext = navigatorKey.currentState!.context;
   static void buildSidePanel() {
     isNotALastRoute.value = _appContext.canPop();
   }
+
   static void pushNamed(
     String routeName, {
     dynamic extra,
@@ -20,6 +22,7 @@ class AppNavigation {
         queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
+
   static Future<T?> pushNamedWithResult<T>(
     String routeName, {
     dynamic extra,
@@ -38,6 +41,7 @@ class AppNavigation {
       return val;
     });
   }
+
   static void clearStackAndNavigateTo(
     String routeName, {
     dynamic extra,
@@ -53,6 +57,7 @@ class AppNavigation {
       pathParameters: pathParameters ?? {},
     );
   }
+
   static void popUntil(
     String routeName, {
     dynamic extra,
@@ -65,6 +70,7 @@ class AppNavigation {
         queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
+
   static void pushReplacementNamed(
     String routeName, {
     dynamic extra,
@@ -77,16 +83,19 @@ class AppNavigation {
         queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
+
   static void pop<T>([T? result]) {
     _appContext.pop(result);
     buildSidePanel();
   }
+
   static String getCurrentPathFromBrowser() {
     final location = html.window.location.href;
     final hashedPath = location.split('#');
     final path = hashedPath.length > 1 ? hashedPath[1] : location;
     return path;
   }
+
   static int getSidePanelIndexFromRoute() {
     final currentPath = getCurrentPathFromBrowser();
     if (currentPath.startsWith('/dashboard')) return 0;
@@ -100,19 +109,3 @@ class AppNavigation {
     return 0;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

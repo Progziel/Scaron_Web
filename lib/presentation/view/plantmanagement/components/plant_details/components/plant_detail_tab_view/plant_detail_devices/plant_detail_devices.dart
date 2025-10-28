@@ -6,8 +6,8 @@ import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart'
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'components/plant_detail_devices_tab_bar.dart';
-import 'components/plant_detail_devices_tab_view/plant_detail_devices_tab_view.dart';
+import 'components/plant_tab_devi.dart';
+import 'components/plant_detail_devices_tab_view/plant_tab_devi.dart';
 
 class PlantDetailDevices extends StatefulWidget {
   const PlantDetailDevices({super.key});

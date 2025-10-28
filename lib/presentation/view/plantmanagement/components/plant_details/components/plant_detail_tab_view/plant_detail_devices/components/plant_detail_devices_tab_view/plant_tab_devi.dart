@@ -15,6 +15,7 @@ class PlantDetailDevicesTabView extends StatelessWidget {
         PlantDetailDevicesInverterTabView(),
         PlantDetailDevicesBatteryTabView(),
         PlantDetailDevicesDataloggerTabView(),
+        //sds
       ],
     );
   }
