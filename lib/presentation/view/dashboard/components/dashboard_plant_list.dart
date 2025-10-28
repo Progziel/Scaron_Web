@@ -26,7 +26,7 @@ class DashboardPlantList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PlantCubit, PlantListState>(
+    return BlocBuilder<PlantListCubit, PlantListState>(
       builder: (context, state) {
         if (state.isLoading) {
           return Center(child: CircularProgressIndicator());
@@ -213,7 +213,7 @@ class DashboardPlantList extends StatelessWidget {
                                     Navigator.pop(context);
                                     // Call delete plant API
                                     if (plant.autoID != null && plant.customerEmail != null) {
-                                      context.read<PlantCubit>().deletePlant(
+                                      context.read<PlantListCubit>().deletePlant(
                                         autoId: plant.autoID!,
                                         memberId: plant.customerEmail!,
                                       );

@@ -1,8 +1,7 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/presentation/logic/auth/TFA_code/two_fac_code_cubit.dart';
-import 'package:elios_app/presentation/logic/auth/otp_code/otp_code_cubit.dart';
-import 'package:elios_app/presentation/logic/auth/otp_code/otp_code_state.dart';
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';

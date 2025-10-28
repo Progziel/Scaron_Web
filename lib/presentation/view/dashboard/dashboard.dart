@@ -24,8 +24,8 @@ class Dashboard extends StatelessWidget {
         BlocProvider<DashboardCubit>(
           create: (context) => DashboardCubit(),
         ),
-        BlocProvider<PlantCubit>(
-          create: (context) => PlantCubit(),
+        BlocProvider<PlantListCubit>(
+          create: (context) => PlantListCubit(),
         ),
       ],
       child: Builder(builder: (context) {

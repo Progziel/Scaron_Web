@@ -8,11 +8,8 @@ import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';
 import 'package:elios_app/data/models/dashboard/dashboard_count_model.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/alerts_model/alert_model.dart';
+
 class PlantRepository {
-
-
-  
-
   // Updated Plant Repository Method
   Future<Either<String, Paginate<PlantApiModel>>> getPlants({
     int page = 1,
@@ -47,12 +44,8 @@ class PlantRepository {
   Future<Either<String, DashboardCountModel>> getDashboardCount({
     required String userId,
   }) async {
-    // final queryParams = {
-    //   'userId': userId,
-    // };
-
     final response = await networkRepository.get(
-      url: AppUrls.getDashboardCount, 
+      url: AppUrls.getDashboardCount,
     );
 
     if (!response.failed && response.data['status'] == 'success') {
@@ -60,45 +53,48 @@ class PlantRepository {
       final counts = DashboardCountModel.fromJson(data);
       return right(counts);
     }
-    return left(response.data['message'] ?? response.message ?? 'Failed to fetch dashboard counts');
+    return left(response.data['message'] ??
+        response.message ??
+        'Failed to fetch dashboard counts');
   }
 
 // Updated getPlantAlerts in PlantRepository to support pagination like getPlants
-Future<Either<String, Paginate<AlertModel>>> getPlantAlerts({
-  int page = 1,
-  int pageSize = 10,
-  Map<String, dynamic>? extraQuery,
-  required String userId,
-}) async {
-  final queryParams = {
-    'page': page.toString(),
-    'pageSize': pageSize.toString(),
-    'userId': userId,
-    if (extraQuery != null) ...extraQuery,
-  };
+  Future<Either<String, Paginate<AlertModel>>> getPlantAlerts({
+    int page = 1,
+    int pageSize = 10,
+    Map<String, dynamic>? extraQuery,
+    required String userId,
+  }) async {
+    final queryParams = {
+      'page': page.toString(),
+      'pageSize': pageSize.toString(),
+      'userId': userId,
+      if (extraQuery != null) ...extraQuery,
+    };
 
-  final response = await networkRepository.get(
-    url: AppUrls.getPlantsAlerts,
-    extraQuery: queryParams,
-  );
-
-  if (!response.failed) {
-    final paginateData = Paginate<AlertModel>.fromJson(
-      'infoerror', // Key where alert array is located in response data['data']
-      response.data['data'], // Pass data from response
-      AlertModel.fromJson,
+    final response = await networkRepository.get(
+      url: AppUrls.getPlantsAlerts,
+      extraQuery: queryParams,
     );
 
-    // Set totalCount from total_error_num if available
-    if (response.data['data'] is Map<String, dynamic>) {
-      final dataMap = response.data['data'] as Map<String, dynamic>;
-      paginateData.totalCount = dataMap['total_error_num'] ?? paginateData.totalCount;
-    }
+    if (!response.failed) {
+      final paginateData = Paginate<AlertModel>.fromJson(
+        'infoerror', // Key where alert array is located in response data['data']
+        response.data['data'], // Pass data from response
+        AlertModel.fromJson,
+      );
 
-    return right(paginateData);
+      // Set totalCount from total_error_num if available
+      if (response.data['data'] is Map<String, dynamic>) {
+        final dataMap = response.data['data'] as Map<String, dynamic>;
+        paginateData.totalCount =
+            dataMap['total_error_num'] ?? paginateData.totalCount;
+      }
+
+      return right(paginateData);
+    }
+    return left(response.message);
   }
-  return left(response.message);
-}
 
   Future<Either<String, PlantUserListModel>> getPlantUserList({
     required String role,
@@ -200,20 +196,21 @@ Future<Either<String, Paginate<AlertModel>>> getPlantAlerts({
   //   }
   //   return left(response.data['message'] ?? 'Failed to fetch device details');
   // }
-  
+
 // Add this method to your PlantRepository class:
-Future<Either<String, bool>> deletePlant({
-  required String autoId,
-  required String memberId,
-}) async {
-  final response = await networkRepository.delete(
-    url: "${AppUrls.deletePlant}?AutoId=$autoId&CustomerEmail=$memberId",
-  );
+  Future<Either<String, bool>> deletePlant({
+    required String autoId,
+    required String memberId,
+  }) async {
+    final response = await networkRepository.delete(
+      url: "${AppUrls.deletePlant}?AutoId=$autoId&CustomerEmail=$memberId",
+    );
 
-  if (!response.failed && response.data['status'] == 'success') {
-    return right(true);
+    if (!response.failed && response.data['status'] == 'success') {
+      return right(true);
+    }
+    return left(response.data['message'] ??
+        response.message ??
+        'Failed to delete plant');
   }
-  return left(response.data['message'] ?? response.message ?? 'Failed to delete plant');
-}
-
 }
