@@ -18,6 +18,7 @@ class LocalStorageService {
 
   String? getString(String key) {
     return storage.read(key);
+    
   }
 
   void remove(String key) {
