@@ -1,9 +1,9 @@
 import 'package:elios_app/presentation/logic/add_device/add_device_state.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/data/repositories/add_device/add_device_repo.dart';
-import 'package:elios_app/presentation/logic/plant_cubit.dart';
 import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';  
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
