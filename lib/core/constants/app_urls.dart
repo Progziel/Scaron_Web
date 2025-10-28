@@ -1,0 +1,45 @@
+class AppUrls {
+  AppUrls._();
+  static const refreshToken = '/refreshToken';
+  static const login = '/login';
+  static const register = '/register';
+  static const resetPassword = '/reset-password';
+  static const forgotPassword = '/forgot-password';
+  static const verifyOtp = '/verify-otp';
+  static const deleteAccount = '/auth/delete-account';
+  static const getUserDetailById = '/getUserById';
+    static const deletePlant = '/deletePlant';
+    static const String deleteUser = '/deleteUserById';
+     static const deleteDevice = '/deleteDevice';
+  static const updateNotificationPreference ="/updateNotificationPreference";
+  static const updateUser = '/update_user';
+  static const addDevice = '/addDevice';
+  static const notificationList = '/notificationList';
+   static const getPlantsAlerts = '/getPlantsAlerts';
+   static const getNotificationPreference = "/getNotificationPreference";
+  static const getDeviceListOfPlant = '/getDeviceListOfPlant';
+  static const getDeviceByGoodsID = '/getDeviceBySn';
+  static const getDeviceDetails = '/getDeviceDetails';
+  static const String getPlantFlowDiagram = '/getPlantFlowDiagram';
+  static const userListRole = '/user_list?role=';
+  static const addPlant = '/createPlant';
+    static const getDashboardCount = '/getDashboardCount';
+  static const updatePlant = '/updatePlant';
+  static const getPlantById = '/getPlantById';
+  static const plantList = "/getAllPlants";
+  static const checkDevice = "/checkDevice";
+  static const activityLog = "/activityLog";
+  static const uploadImage = '/upload_files';
+  static const deviceList = '/getAllDeviceList';
+  static const allUserList = '/getAllUsers';
+
+//firmware
+    static const uploadFirmWare = '/uploadFirmware';
+
+  //third party
+  static const signatureUrl = '/OpenAPI/v1/Openapi/getSign';
+  static const plantOverViewGraphUrl = '/OpenAPI/v1/Openapi/getV1000Line';
+  static const deviceGraphUrl = '/OpenAPI/v1/Openapi/getHybridLine';
+  static const batteryGraphUrl = '/boot/want/ots/search/';
+  static const getAlertPlantUrl = '/OpenAPI/v1/Openapi/getLogInfo';
+}

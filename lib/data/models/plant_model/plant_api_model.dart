@@ -1,0 +1,115 @@
+import 'dart:io';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import '../paginate/paginate.dart';
+
+class PlantViewModel {
+  ScrollController scrollController;
+  bool isScrolling;
+  bool isLoading;
+  Paginate<PlantApiModel> plants;
+
+    PlantViewModel({
+    this.isScrolling = false,
+    this.isLoading = false,
+    ScrollController? scrollController,
+    Paginate<PlantApiModel>? plants,
+  })  : plants = Paginate<PlantApiModel>.empty(),
+        scrollController = ScrollController();
+}
+
+
+class PlantApiModel {
+    String? id;
+    String? plantProfile;
+    String? name;
+    int? todayYield;
+    int? totalYield;
+    int? capacity;
+    String? address;
+    int? currentPower;
+    String? status;
+    String? autoID;
+    String? customerEmail;
+    File? imageFile;
+
+    PlantApiModel({
+        this.id,
+        this.plantProfile,
+        this.name,
+        this.todayYield,
+        this.totalYield,
+        this.capacity,
+        this.address,
+        this.currentPower,
+        this.status,
+        this.autoID,
+        this.customerEmail,
+        this.imageFile,
+    });
+
+    factory PlantApiModel.fromJson(Map<String, dynamic> json) => PlantApiModel(
+        id: json["id"],
+        plantProfile: json["plantProfile"],
+        name: json["name"],
+        todayYield: json["todayYield"],
+        totalYield: json["totalYield"],
+        capacity: json["capacity"],
+        address: json["address"],
+        currentPower: json["currentPower"],
+        status: json["status"],
+        autoID: json["AutoID"],
+        customerEmail: json["CustomerEmail"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "plantProfile": plantProfile,
+        "name": name,
+        "todayYield": todayYield,
+        "totalYield": totalYield,
+        "capacity": capacity,
+        "address": address,
+        "currentPower": currentPower,
+        "status": status,
+    };
+
+    Future<Map<String, dynamic>> toUpdateJson() async {
+      MultipartFile? profileImageFile;
+      if (imageFile != null) {
+        profileImageFile = await MultipartFile.fromFile(
+          imageFile!.path,
+          filename: imageFile!.path.split('/').last,
+        );
+      }
+      return {
+        "plantProfile": profileImageFile,
+        "name": name,
+         "id": id,
+        "todayYield": todayYield,
+        "totalYield": totalYield,
+        "capacity": capacity,
+        "address": address,
+        "currentPower": currentPower,
+        "status": status,
+      };
+    }
+
+    @override
+    String toString() => status ?? "";
+}
+class PlantOverviewArgs {
+  final String autoId;
+  final String email;
+  final String plantName;
+  final String sign;
+  final String plantId;
+
+  PlantOverviewArgs({
+    required this.autoId,
+    required this.email,
+    required this.plantName,
+    required this.sign,
+    required this.plantId,
+  });
+}

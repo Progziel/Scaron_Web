@@ -1,0 +1,196 @@
+import 'package:flutter/material.dart';
+import 'dart:developer' as developer;
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
+import 'package:elios_app/presentation/logic/reporting/device_repository.dart/device_repo.dart';
+import 'package:elios_app/data/models/device_model/device_list_model.dart';
+import 'package:elios_app/initializer.dart';
+
+
+class DeviceListCubit extends Cubit<DeviceListState> {
+  final DeviceRepository deviceRepository = DeviceRepository();
+  final ScrollController scrollController = ScrollController();
+  int currentPage = 1;
+  int totalPages = 1;
+  bool hasReachedMax = false;
+  String searchQuery = '';
+  DeviceListStatus selectedStatus = DeviceListStatus.total;
+  String selectedDeviceType = 'ALL'; // New state for device type
+
+  DeviceListCubit() : super(DeviceListState.initial()) {
+    if (localStorage.getBearerToken().isNotEmpty) {
+      fetchDevices(showLoading: true);
+      setupScrollListener();
+    }
+  }
+
+  void setupScrollListener() {
+    scrollController.addListener(() {
+      if (scrollController.hasClients) {
+        if (scrollController.position.pixels >=
+            scrollController.position.maxScrollExtent - 200) {
+          if (!hasReachedMax && !state.isLoading && !isClosed) {
+            fetchDevices(showLoading: false);
+          }
+        }
+      }
+    });
+  }
+
+// Add this method to your DeviceListCubit class:
+Future<void> deleteDevice(String sn) async {
+  if (isClosed) return;
+
+  developer.log('Deleting device with SN: $sn', name: 'DeviceListCubit');
+
+  // Show loading state
+  emit(state.copyWith(isDeleting: true));
+
+  final response = await deviceRepository.deleteDevice(sn: sn);
+
+  if (isClosed) return;
+
+  response.fold(
+    (error) {
+      developer.log('Error deleting device: $error', name: 'DeviceListCubit');
+      emit(state.copyWith(
+        isDeleting: false,
+        errorMessage: error,
+      ));
+    },
+    (success) {
+      developer.log('Device deleted successfully', name: 'DeviceListCubit');
+      
+      // Reset pagination and refresh list
+      currentPage = 1;
+      hasReachedMax = false;
+      
+      emit(state.copyWith(
+        isDeleting: false,
+        errorMessage: null,
+      ));
+      
+      // Refresh the device list
+      refresh();
+    },
+  );
+}
+  Future<void> fetchDevices({bool showLoading = true}) async {
+    if (showLoading) {
+      if (!isClosed) {
+        emit(state.copyWith(isLoading: true));
+      }
+    }
+
+    // Map status to API filter with UPPERCASE format
+    String? statusFilter;
+    switch (selectedStatus) {
+      case DeviceListStatus.online:
+        statusFilter = 'ONLINE';
+        break;
+      case DeviceListStatus.offline:
+        statusFilter = 'OFFLINE';
+        break;
+      case DeviceListStatus.faults:
+        statusFilter = 'FAULT';
+        break;
+      default:
+        statusFilter = null; // Don't send status param for 'total' (ALL)
+    }
+
+    final extraQuery = {
+      if (searchQuery.isNotEmpty) 'search': searchQuery,
+    };
+    String? typeFilter = selectedDeviceType == 'ALL' ? null : selectedDeviceType;
+
+    final response = await deviceRepository.getDeviceListByType(
+      status: statusFilter,
+      page: currentPage,
+      extraQuery: extraQuery,
+      userId: localStorage.getUser()?.id ?? '',
+      type: typeFilter,
+    );
+
+    response.fold(
+      (error) {
+        developer.log('Error fetching devices: $error', name: 'DeviceListCubit');
+        if (!isClosed) {
+          emit(state.copyWith(
+            isLoading: false,
+            errorMessage: error,
+          ));
+        }
+      },
+      (result) {
+        final (totalPagesResult, devicesResult) = result;
+        totalPages = totalPagesResult;
+        
+        // Merge only unique devices based on their autoId
+        final existingIds = <String>{};
+        for (final device in state.devices) {
+          if (device.autoId != null) {
+            existingIds.add(device.autoId!);
+          }
+        }
+        final newUniqueDevices = <Device>[];
+        for (final device in devicesResult) {
+          if (device.autoId != null && !existingIds.contains(device.autoId!)) {
+            newUniqueDevices.add(device);
+          }
+        }
+        final mergedDevices = [...state.devices, ...newUniqueDevices];
+        hasReachedMax = currentPage >= totalPages;
+        if (!hasReachedMax) {
+          currentPage++;
+        }
+
+        if (!isClosed) {
+          emit(state.copyWith(
+            devices: mergedDevices,
+            isLoading: false,
+            errorMessage: null,
+            hasReachedMax: hasReachedMax,
+          ));
+        }
+      },
+    );
+  }
+
+  void filterByStatus(DeviceListStatus status) {
+    if (isClosed) return;
+    selectedStatus = status;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(
+      devices: [],
+      selectedStatus: status,
+    ));
+    fetchDevices(showLoading: true);
+  }
+
+  void search(String query) {
+    if (isClosed) return;
+    searchQuery = query;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(devices: []));
+    fetchDevices(showLoading: true);
+  }
+
+  void refresh() {
+    if (isClosed) return;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(devices: []));
+    fetchDevices(showLoading: true);
+  }
+
+  void filterByDeviceType(String deviceType) {
+    if (isClosed) return;
+    selectedDeviceType = deviceType;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(devices: []));
+    fetchDevices(showLoading: true);
+  }
+}

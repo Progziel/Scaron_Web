@@ -1,0 +1,132 @@
+import 'package:dartz/dartz.dart';
+import 'package:elios_app/core/constants/app_urls.dart';
+import 'package:elios_app/initializer.dart';
+import 'package:elios_app/data/models/device_model/device_list_model.dart';
+import 'package:elios_app/data/models/device_model/device_view_model.dart';
+  
+class DeviceRepository {
+  DeviceRepository();
+
+  // get device list of dashboard
+  Future<Either<String, (int, List<Device>)>> getDeviceListByType({
+    String? status, // 'ONLINE', 'OFFLINE', 'FAULT', null for no filter
+    int page = 1,
+    Map<String, dynamic>? extraQuery,
+    required String userId,
+    String? type, // Updated to accept device type
+  }) async {
+    final queryParams = {
+      'page': page.toString(),
+      'pageSize': 10,
+      'userId': userId,
+      if (type != null) 'deviceType': type, // Pass type only if not null
+      if (status != null) 'status': status,
+      if (extraQuery != null) ...extraQuery,
+    };
+
+    final response = await networkRepository.get(
+      url: AppUrls.deviceList,
+      extraQuery: queryParams,
+    );
+
+    if (!response.failed) {
+      final dataMap = response.data["data"] as Map<String, dynamic>;
+      final devicesList = dataMap["devices"] as List<dynamic>? ?? [];
+      final devices = devicesList
+          .map((json) => Device.fromJson(json as Map<String, dynamic>))
+          .toList();
+      final totalPages = (dataMap["totalPages"] as num?)?.toInt() ?? 0;
+      return right((totalPages, devices));
+    }
+    return left(response.message);
+  }
+
+  // get device list of plant (unchanged)
+  Future<Either<String, List<DeviceViewModel>>> getDeviceListOfPlant({
+    required String plantId,
+    required String email,
+    required String type,
+  }) async {
+    final response = await networkRepository.get(
+      url: AppUrls.getDeviceListOfPlant,
+      extraQuery: {"AutoID": plantId, "email": email, "type": type},
+    );
+
+    if (!response.failed) {
+      final Map<String, dynamic> responseBody = response.data;
+      final List<dynamic> dataList = responseBody['data'] ?? [];
+      final List<DeviceViewModel> devices = dataList
+          .map((json) => DeviceViewModel.fromJson(json as Map<String, dynamic>))
+          .toList();
+      return right(devices);
+    }
+    return left(response.message);
+  }
+
+// Add this method to your DeviceRepository class:
+Future<Either<String, bool>> deleteDevice({
+  required String sn,
+}) async {
+  final response = await networkRepository.delete(
+    url: "${AppUrls.deleteDevice}?sn=$sn",
+  );
+
+  if (!response.failed && response.data['status'] == 'success') {
+    return right(true);
+  }
+  return left(response.data['message'] ?? response.message ?? 'Failed to delete device');
+}
+
+  // // Get device detail by GoodsID
+  // Future<Either<String, DeviceDetailModel>> getDeviceDetailByGoodsId({
+  //   required String goodsId,
+  // }) async {
+  //   final response = await networkRepository.get(
+  //     url: AppUrls.getDeviceByGoodsID,
+  //     extraQuery: {"sn": goodsId},
+  //   );
+
+  //   if (!response.failed) {
+  //     final dataJson = response.data["data"] as Map<String, dynamic>? ?? response.data;
+  //     final deviceDetailModel = DeviceDetailModel.fromJson(dataJson);
+  //     return right(deviceDetailModel);
+  //   }
+  //   return left(response.message);
+  // }
+
+  // // Get device log info (errors/logs)
+  // Future<Either<String, List<AlertModel>>> getDeviceLogInfo({
+  //   required String goodsId,
+  //   required String memberId,
+  //   required String selectType,
+  //   required String sign,
+  //   String? sDate,
+  //   String? eDate,
+  // }) async {
+  //   final data = {
+  //     "GoodsID": goodsId,
+  //     "MemberID": memberId,
+  //     "selectType": selectType,
+  //     "Sign": sign,
+  //     if (sDate != null) "SDate": sDate,
+  //     if (eDate != null) "EDate": eDate,
+  //   };
+
+  //   final response = await networkRepository.post(
+  //     url: AppUrls.getAlertPlantUrl,
+  //     data: data,
+  //     useFormUrlEncoded: true,
+  //     baseUrl: thirdPartyBaseUrl,
+  //   );
+
+  //   if (!response.failed) {
+  //     final Map<String, dynamic> responseBody = response.data;
+  //     final List<dynamic> dataList = responseBody['infoerror'] ?? [];
+  //     final List<AlertModel> logs = dataList
+  //         .map((json) => AlertModel.fromJson(json as Map<String, dynamic>))
+  //         .toList();
+  //     return right(logs);
+  //   }
+  //   return left(response.message);
+  // }
+}

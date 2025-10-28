@@ -1,0 +1,224 @@
+import 'package:elios_app/data/models/user_model/user_model.dart';
+import 'package:elios_app/presentation/logic/reporting/reportingcubit.dart';
+import 'package:elios_app/presentation/view/dashboard/components/dashboard_activity_screen.dart';
+import 'package:elios_app/presentation/view/devicemanagement/components/inverter_configuration_form.dart';
+import 'package:elios_app/presentation/view/devicemanagement/generator_info_screen.dart';
+import 'package:elios_app/presentation/view/plantmanagement/components/plant_details/plant_details_screen.dart';
+import 'package:elios_app/presentation/view/devicemanagement/assign_device_plant.dart'
+    show AssignDevicePlantPage;
+import 'package:elios_app/presentation/view/devicemanagement/device_managemenet_data.dart';
+import 'package:elios_app/presentation/view/plantmanagement/add_plant_screen.dart';
+import 'package:elios_app/presentation/view/plantmanagement/add_user_plant.dart';
+import 'package:elios_app/presentation/view/plantmanagement/plant_managment_screeen.dart';
+import 'package:elios_app/presentation/view/reportings/components/exports_screen.dart';
+import 'package:elios_app/presentation/view/user_management/editprofile.dart';
+import 'package:elios_app/presentation/view/settings/components/settings_security/components/change_password.dart';
+import 'package:elios_app/presentation/view/settings/components/settings_security/components/settings_two_fa_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:elios_app/initializer.dart';
+import 'package:elios_app/navigation/app_navigation.dart';
+import 'package:elios_app/presentation/view/auth/forget_password/forget_password.dart';
+import 'package:elios_app/presentation/view/auth/new_password/new_password.dart';
+import '../presentation/view/alerts/alerts_screen.dart';
+import '../presentation/view/alerts/components/alerts_detail/alerts_detail_screen.dart';
+import '../presentation/view/app_orchestrator/app_orchestrator.dart';
+import '../presentation/view/auth/login/login_view.dart';
+import '../presentation/view/auth/verify_otp/verify_otp.dart';
+import '../presentation/view/dashboard/dashboard.dart';
+import '../presentation/view/home/home_page.dart';
+import '../presentation/view/devicemanagement/device_management_screen.dart';
+import '../presentation/view/reportings/reporting_screen.dart';
+import '../presentation/view/settings/settings_screen.dart';
+import '../presentation/view/activity_logs/activity_logs_screen.dart';
+import '../presentation/view/user_management/user_management.dart';
+import 'route_name.dart';
+import 'transition_route.dart' as troute;
+
+class AppRouter {
+  static final router = GoRouter(
+    navigatorKey: AppNavigation.navigatorKey,
+    routes: [
+      troute.TransitionRoute.fadeTransitionRoute(
+        path: '/',
+        redirect: (context, state) {
+          final token = localStorage.getString("token");
+          if (token != null && token.isNotEmpty) return '/dashboard';
+          return '/login';
+        },
+        name: RouteName.appOrchestrator,
+        pageBuilder: (context, state) => const AppOrchestrator(),
+      ),
+      troute.TransitionRoute.fadeTransitionRoute(
+        path: '/login',
+        shouldRedirect: false,
+        name: RouteName.login,
+        pageBuilder: (context, state) => const LoginView(),
+      ),
+      troute.TransitionRoute.fadeTransitionRoute(
+        path: '/forget-password',
+        shouldRedirect: false,
+        name: RouteName.forgetPassword,
+        pageBuilder: (context, state) => const ForgetPassword(),
+        routes: [
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/:email',
+            shouldRedirect: false,
+            name: RouteName.verifyOtp,
+            pageBuilder: (context, state) {
+              final email = state.pathParameters['email']!;
+              return VerifyOtp(email: email);
+            },
+          ),
+        ],
+      ),
+      troute.TransitionRoute.fadeTransitionRoute(
+        path: '/new-password',
+        shouldRedirect: false,
+        name: RouteName.newPassword,
+        pageBuilder: (context, state) => const NewPassword(),
+      ),
+      ShellRoute(
+        builder: (context, state, child) {
+          return HomePage(child: child);
+        },
+        routes: [
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/remotesetting',
+            shouldRedirect: false,
+            name: RouteName.remotesetting,
+            pageBuilder: (context, state) => const InverterConfigurationForm(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/dashboard',
+            name: RouteName.dashboard,
+            pageBuilder: (context, state) {
+              return const Dashboard();
+            },
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/exportScreen',
+            name: RouteName.exportScreen,
+            pageBuilder: (context, state) => ExportsScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/users',
+            name: RouteName.users,
+            pageBuilder: (context, state) {
+              final userRole = state.extra != null && state.extra is Map
+                  ? (state.extra as Map)["role"] as UserRole
+                  : UserRole.endUser;
+              return UserManagement(userRole: userRole);
+            },
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/assigndeviceplant',
+            name: RouteName.assigndeviceplant,
+            pageBuilder: (context, state) => AssignDevicePlantPage(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/devicecontentdata',
+            name: RouteName.devicecontentdata,
+            pageBuilder: (context, state) => DeviceDcontentPage(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/settingsTwoFaScreen',
+            name: RouteName.settingsTwoFaScreen,
+            pageBuilder: (context, state) => SettingsTwoFaScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/changePassword',
+            name: RouteName.changePassword,
+            pageBuilder: (context, state) => ChangePassword(),
+          ),
+          //  troute.TransitionRoute.fadeTransitionRoute(
+          //   path: '/deviceconfiguration',
+          //   name: RouteName.deviceconfiguration,
+          //   pageBuilder: (context, state) => DeviceConfigurationPage(deviceType: 'battery',deviceSN:"3233223", plant: '2sds',
+
+          //   ),
+          // ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/alerts',
+            name: RouteName.alerts,
+            pageBuilder: (context, state) => const AlertsScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/alert-detail',
+            name: RouteName.alertDetail,
+            pageBuilder: (context, state) => const AlertsDetailScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/addplant',
+            name: RouteName.addplant,
+            pageBuilder: (context, state) => const AddPlantScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/user_edit_profile',
+            name: RouteName.usereditprofile,
+            pageBuilder: (context, state) => const EditprofileScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/plantDetail',
+            name: RouteName.plantDetail,
+            pageBuilder: (context, state) => const PlantDetailsScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/adduserpage',
+            name: RouteName.adduserpage,
+            pageBuilder: (context, state) => const AddUserPage(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/devicemanagement',
+            name: RouteName.devicemanagement,
+            pageBuilder: (context, state) => const DevicemanagementScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/reportings',
+            name: RouteName.reporting,
+            pageBuilder: (context, state) => BlocProvider(
+              create: (_) => ReportingCubit(), // cubit will auto load reports
+              child: const ReportingScreen(),
+            ),
+          ),
+
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/generator-info',
+            name: RouteName.generatorinfo,
+            pageBuilder: (context, state) => const GeneratorinfoScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/plantManagement',
+            name: RouteName.plantManagement,
+            pageBuilder: (context, state) => const PlantmanagmentScreeen(),
+          ),
+
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/dashboardactivity-logs',
+            name: RouteName.dashboardactivityLogs,
+            pageBuilder: (context, state) => const DashboardActivityScreen(),
+          ),
+
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/activity-logs',
+            name: RouteName.activityLogs,
+            pageBuilder: (context, state) => const ActivityLogs(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/settings',
+            name: RouteName.settings,
+            pageBuilder: (context, state) => const SettingsScreen(),
+          ),
+        ],
+      ),
+    ],
+    errorBuilder: (context, state) {
+      return const Scaffold(
+        body: Center(
+          child: Text('Page Not Found'),
+        ),
+      );
+    },
+  );
+}

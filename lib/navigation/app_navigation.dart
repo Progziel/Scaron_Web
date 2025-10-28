@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:universal_html/html.dart' as html;
+import '../initializer.dart';
+class AppNavigation {
+  static final navigatorKey = GlobalKey<NavigatorState>();
+  static final _appContext = navigatorKey.currentState!.context;
+  static void buildSidePanel() {
+    isNotALastRoute.value = _appContext.canPop();
+  }
+  static void pushNamed(
+    String routeName, {
+    dynamic extra,
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+  }) {
+    _appContext.pushNamed(routeName,
+        extra: extra,
+        pathParameters: pathParameters ?? {},
+        queryParameters: queryParameters ?? {});
+    buildSidePanel();
+  }
+  static Future<T?> pushNamedWithResult<T>(
+    String routeName, {
+    dynamic extra,
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+  }) async {
+    return _appContext
+        .pushNamed<T>(
+      routeName,
+      extra: extra,
+      pathParameters: pathParameters ?? {},
+      queryParameters: queryParameters ?? {},
+    )
+        .then((val) {
+      buildSidePanel();
+      return val;
+    });
+  }
+  static void clearStackAndNavigateTo(
+    String routeName, {
+    dynamic extra,
+    Map<String, String>? pathParameters,
+  }) {
+    // Navigate to the route and clear the stack by resetting to the root
+    while (_appContext.canPop()) {
+      _appContext.pop();
+    }
+    _appContext.goNamed(
+      routeName,
+      extra: extra,
+      pathParameters: pathParameters ?? {},
+    );
+  }
+  static void popUntil(
+    String routeName, {
+    dynamic extra,
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+  }) {
+    _appContext.goNamed(routeName,
+        extra: extra,
+        pathParameters: pathParameters ?? {},
+        queryParameters: queryParameters ?? {});
+    buildSidePanel();
+  }
+  static void pushReplacementNamed(
+    String routeName, {
+    dynamic extra,
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+  }) {
+    _appContext.replaceNamed(routeName,
+        extra: extra,
+        pathParameters: pathParameters ?? {},
+        queryParameters: queryParameters ?? {});
+    buildSidePanel();
+  }
+  static void pop<T>([T? result]) {
+    _appContext.pop(result);
+    buildSidePanel();
+  }
+  static String getCurrentPathFromBrowser() {
+    final location = html.window.location.href;
+    final hashedPath = location.split('#');
+    final path = hashedPath.length > 1 ? hashedPath[1] : location;
+    return path;
+  }
+  static int getSidePanelIndexFromRoute() {
+    final currentPath = getCurrentPathFromBrowser();
+    if (currentPath.startsWith('/dashboard')) return 0;
+    if (currentPath.startsWith('/users')) return 1;
+    if (currentPath.startsWith('/listing')) return 2;
+    if (currentPath.startsWith('/categories')) return 3;
+    if (currentPath.startsWith('/alerts')) return 4;
+    if (currentPath.startsWith('/reportings')) return 5;
+    if (currentPath.startsWith('/activity-logs')) return 6;
+    if (currentPath.startsWith('/settings')) return 7;
+    return 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

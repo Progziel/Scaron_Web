@@ -1,0 +1,247 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
+import 'package:elios_app/data/models/plant_model/plant_api_model.dart';
+import 'package:elios_app/data/models/plant_model/plant_status.dart';
+import 'package:elios_app/data/models/paginate/paginate.dart';
+import 'package:elios_app/presentation/logic/plant_state.dart';
+import 'package:elios_app/initializer.dart';
+import 'package:elios_app/core/utils/app_logger_util.dart';
+
+class PlantCubit extends Cubit<PlantListState> {
+  final plantRepository = sl<PlantRepository>();
+  final ScrollController scrollController = ScrollController();
+  int currentPage = 1;
+  int totalPages = 1;
+  bool hasReachedMax = false;
+  String searchQuery = '';
+  PlantStatus selectedStatus = PlantStatus.all;
+
+  PlantCubit() : super(PlantListState.initial()) {
+    fetchPlants(showLoading: true);
+    fetchDashboardCounts(); // Add this call to fetch dynamic stats on init
+    setupScrollListener();
+  }
+
+  void setupScrollListener() {
+    scrollController.addListener(() {
+      if (scrollController.hasClients) {
+        if (scrollController.position.pixels >=
+            scrollController.position.maxScrollExtent - 200) {
+          if (!hasReachedMax && !state.isLoading && !isClosed) {
+            fetchPlants(showLoading: false);
+          }
+        }
+      }
+    });
+  }
+
+// Add this method to your PlantListCubit class:
+Future<void> deletePlant({
+  required String autoId,
+  required String memberId,
+}) async {
+  if (isClosed) return;
+
+  // Show loading state (optional)
+  emit(state.copyWith(isDeleting: true));
+
+  final response = await plantRepository.deletePlant(
+    autoId: autoId,
+    memberId: memberId,
+  );
+
+  if (isClosed) return;
+
+  response.fold(
+    (error) {
+      AppLogger.error('Error deleting plant: $error');
+      emit(state.copyWith(
+        isDeleting: false,
+        errorMessage: error,
+      ));
+    },
+    (success) {
+      AppLogger.info('Plant deleted successfully');
+      
+      // Reset pagination and refresh list
+      currentPage = 1;
+      hasReachedMax = false;
+      
+      emit(state.copyWith(
+        isDeleting: false,
+        errorMessage: null,
+      ));
+      
+      // Refresh the plant list
+      refresh();
+    },
+  );
+}
+  Future<void> fetchPlants({bool showLoading = true}) async {
+    if (showLoading) {
+      if (!isClosed) {
+        emit(state.copyWith(isLoading: true));
+      }
+    }
+
+    // Map status to API filter with UPPERCASE format
+    String? statusFilter;
+    switch (selectedStatus) {
+      case PlantStatus.online:
+        statusFilter = 'ONLINE';
+        break;
+      case PlantStatus.offline:
+        statusFilter = 'OFFLINE';
+        break;
+      case PlantStatus.faults:
+        statusFilter = 'FAULT';
+        break;
+      default:
+        statusFilter = null; // Don't send status param for 'all'
+    }
+
+    final extraQuery = {
+      if (searchQuery.isNotEmpty) 'search': searchQuery,
+      if (statusFilter != null) 'status': statusFilter,
+      if (state.plantFilters != null) ...state.plantFilters!,
+    };
+
+    final response = await plantRepository.getPlants(
+      page: currentPage,
+      extraQuery: extraQuery,
+      userId: localStorage.getUser()?.id ?? '',
+    );
+
+    response.fold(
+      (error) {
+        AppLogger.info('Error fetching plants: $error');
+        if (!isClosed) {
+          emit(state.copyWith(
+            isLoading: false,
+            errorMessage: error,
+          ));
+        }
+      },
+      (paginateData) {
+        totalPages = paginateData.totalPages;
+        
+        // Merge pagination data if loading more pages
+        Paginate<PlantApiModel> mergedPaginate;
+        
+        if (currentPage == 1) {
+          // First page - use data as is
+          mergedPaginate = paginateData;
+        } else {
+          // Get existing plants
+          final existingPlants = state.plants;
+          final newPlants = paginateData.getPageData(paginateData.currentPage);
+          
+          // Merge only unique plants based on their id
+          final existingIds = existingPlants.map((p) => p.id).toSet();
+          final newUniquePlants = newPlants.where((p) => !existingIds.contains(p.id)).toList();
+          final allPlants = [...existingPlants, ...newUniquePlants];
+          
+          // Create updated paginate with merged data
+          mergedPaginate = paginateData.copyWith(
+            data: {1: allPlants}, // Store all plants in page 1 for cached list
+            totalCount: paginateData.totalCount,
+          );
+        }
+
+        hasReachedMax = currentPage >= totalPages;
+        if (!hasReachedMax) {
+          currentPage++;
+        }
+
+        if (!isClosed) {
+          emit(state.copyWith(
+            plantsPaginate: mergedPaginate,
+            isLoading: false,
+            errorMessage: null,
+            hasReachedMax: hasReachedMax,
+          ));
+        }
+      },
+    );
+  }
+
+  // Add this new method to fetch dashboard counts
+  Future<void> fetchDashboardCounts() async {
+    if (isClosed) return;
+    final response = await plantRepository.getDashboardCount(
+      userId: localStorage.getUser()?.id ?? '',
+    );
+
+    response.fold(
+      (error) {
+        AppLogger.info('Error fetching dashboard counts: $error');
+        emit(state.copyWith(
+          errorMessage: error,
+        ));
+      },
+      (data) {
+        emit(state.copyWith(
+          dashboardCounts: data,
+          errorMessage: null,
+        ));
+      },
+    );
+  }
+ void applyPlantFilters(Map<String, dynamic> filters) {
+    if (isClosed) return;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(
+      plantsPaginate: Paginate<PlantApiModel>.empty(),
+      plantFilters: filters..removeWhere((key, value) => value == null), 
+    ));
+    fetchPlants(showLoading: true);
+  }
+  void filterByStatus(PlantStatus status) {
+    if (isClosed) return;
+    selectedStatus = status;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(
+      plantsPaginate: Paginate<PlantApiModel>.empty(),
+      selectedStatus: status,
+    ));
+    fetchPlants(showLoading: true);
+  }
+
+  void search(String query) {
+    if (isClosed) return;
+    searchQuery = query;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(
+      plantsPaginate: Paginate<PlantApiModel>.empty(),
+       plantFilters: null,
+    ));
+    fetchPlants(showLoading: true);
+  }
+  void resetPlantFilters() {
+    if (isClosed) return;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(
+      plantsPaginate: Paginate<PlantApiModel>.empty(),
+      plantFilters: null, // Clear filters
+    ));
+    fetchPlants(showLoading: true);
+  }
+  void refresh() {
+    if (isClosed) return;
+    currentPage = 1;
+    hasReachedMax = false;
+    emit(state.copyWith(
+      plantsPaginate: Paginate<PlantApiModel>.empty(),
+       plantFilters: null,
+    ));
+    fetchPlants(showLoading: true);
+    fetchDashboardCounts(); // Add this to refresh stats too
+  }
+
+
+}
