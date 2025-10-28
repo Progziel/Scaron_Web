@@ -3,7 +3,7 @@ import 'package:elios_app/presentation/logic/reporting/reportingcubit.dart';
 import 'package:elios_app/presentation/view/dashboard/components/dashboard_activity_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/inverter_configuration_form.dart';
 import 'package:elios_app/presentation/view/devicemanagement/generator_info_screen.dart';
-import 'package:elios_app/presentation/view/plantmanagement/components/plant_details/plant_details_screen.dart';
+import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_details_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/assign_device_plant.dart'
     show AssignDevicePlantPage;
 import 'package:elios_app/presentation/view/devicemanagement/device_managemenet_data.dart';
