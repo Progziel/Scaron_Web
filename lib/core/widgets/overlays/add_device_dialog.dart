@@ -3,15 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/presentation/logic/add_device/add_device_cubit.dart';
 import 'package:elios_app/presentation/logic/add_device/add_device_state.dart';
-import 'package:elios_app/presentation/logic/plant_cubit.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_button.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_widget_text_field.dart';
-import 'package:elios_app/presentation/logic/plant_state.dart';
+
 import 'package:flutter/services.dart';
+
+import '../../../presentation/logic/plant_management/plant_cubit.dart';
+import '../../../presentation/logic/plant_management/plant_state.dart';
 
 class AddDeviceDialog extends StatelessWidget {
   const AddDeviceDialog({super.key});

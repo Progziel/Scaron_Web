@@ -1136,8 +1136,6 @@ static const notificationPreferences = "Notification Preferences";
   static const acVoltage = 'AC Voltage';
   static const generatorData = 'Generator Data';
 
-  static const plantSuccess = 'Plant added successfully';
-  static const deviceSuccess = 'Device added successfully';
   static const enterPlantCapacity = 'Enter Plant Capacity';
   static const plantCapacity      = 'Plant Capacity';
 
