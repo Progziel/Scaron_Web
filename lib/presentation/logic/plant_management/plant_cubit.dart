@@ -4,7 +4,7 @@ import 'package:elios_app/data/repositories/plant_repository.dart/plant_reposito
 import 'package:elios_app/data/models/plant_model/plant_api_model.dart';
 import 'package:elios_app/data/models/plant_model/plant_status.dart';
 import 'package:elios_app/data/models/paginate/paginate.dart';
-import 'package:elios_app/presentation/logic/plant_state.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_state.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
 

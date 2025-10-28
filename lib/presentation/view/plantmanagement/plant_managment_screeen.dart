@@ -1,8 +1,8 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/value_box.dart';
-import 'package:elios_app/presentation/logic/plant_cubit.dart';
-import 'package:elios_app/presentation/logic/plant_state.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_cubit.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_state.dart';
 import 'package:elios_app/presentation/view/plantmanagement/enance_plant_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

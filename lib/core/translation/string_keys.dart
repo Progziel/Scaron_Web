@@ -1110,4 +1110,46 @@ static const notificationPreferences = "Notification Preferences";
   static const firmWareVersion = 'Firmware Version';
   static const enterFirmWareVersion = 'Enter Firmware Version';
     static const uploadYourFile = 'Upload Your File';
+      static const powerOutput = 'Power Output';
+  static const selectedCurrency2 = 'CNY';
+  static const selectedCurrency3 = 'EUR';
+  static const moreInfo = 'More Info';
+
+  static const uploadPlantImage = 'Upload Plant Image';
+
+  static const onGrid = 'OnGrid';
+  static const notifyInput = 'Notify to plant owner';
+
+  static const inputNotes = 'Input Notes';
+
+  static const selectInstaller = 'Select Installer';
+
+  static const selectPlantOwner = 'Select Plant Owner';
+  static const viewPlant = 'View Plant';
+
+  static const generatorLogs = 'Generator Logs';
+  static const acVoltage = 'AC Voltage';
+  static const generatorData = 'Generator Data';
+
+  static const plantSuccess = 'Plant added successfully';
+  static const deviceSuccess = 'Device added successfully';
+  static const enterPlantCapacity = 'Enter Plant Capacity';
+  static const plantCapacity      = 'Plant Capacity';
+
+  static const voltageOutput = 'Voltage Output';
+
+  static const startWhenSoc = 'Start When SOC Below';
+  static const installationDateHint = 'MM/DD/YYYY';
+
+  static const assignUnderRole = 'Assigned Under Role';
+  static const assignUnderName = 'Assigned Under Name';
+    static const traffic = 'Traffic';
+  static const timezone = 'Time Zone';
+  static const timezoneSubtitle = '(UTC-04:00) New York';
+  static const timezoneItem1 = '(UTC-04:00) New York';
+  static const timezoneItem2 = '(UTC-04:00) Ashgabat';
+  static const inputEarning = 'Input Earning per kwh';
+  static const fixedTraffic = 'Fixed Traffic';
+  static const peakValley = 'Peak-Valley Traffic';
+  static const inputYourLocation = 'Input your location';
 }

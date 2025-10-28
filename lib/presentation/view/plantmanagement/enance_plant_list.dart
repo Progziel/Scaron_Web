@@ -10,13 +10,13 @@ import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart'
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
-import 'package:elios_app/presentation/logic/plant_state.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_state.dart';
 import 'package:elios_app/data/models/plant_model/plant_status.dart';
 
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_status_chip.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
 import 'package:flutter/material.dart';
-import 'package:elios_app/presentation/logic/plant_cubit.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_cubit.dart';
 import 'package:elios_app/core/widgets/shimmer/table_shimmer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/widgets/listing_table/listing_cell.dart';

@@ -139,6 +139,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
             ),
             const SizedBox(height: 5),
             TextFormField(
+              
               onTapOutside: (event) =>
                   FocusManager.instance.primaryFocus?.unfocus(),
               maxLines: widget.isPasswordField ? 1 : widget.maxLines,

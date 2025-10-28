@@ -2,7 +2,7 @@ import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/value_box.dart';
 import 'package:elios_app/presentation/logic/dashboard/dashboard_cubit.dart' show DashboardCubit;
-import 'package:elios_app/presentation/logic/plant_cubit.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_cubit.dart';
 import 'package:elios_app/presentation/view/dashboard/components/dashboard_activity_screen.dart';
 import 'package:elios_app/presentation/view/dashboard/components/dashboard_plant_list.dart';
 import 'package:elios_app/presentation/view/dashboard/components/dashboard_user_overview_section.dart';
