@@ -44,7 +44,7 @@ class _PlantListState extends State<PlantList> {
   }
 
   List<dynamic> get filteredPlants {
-    final cubit = context.read<PlantCubit>();
+    final cubit = context.read<PlantListCubit>();   
     List<dynamic> filtered = cubit.state.plants;
     
     // The API already handles status filtering, so we just return the plants
@@ -54,9 +54,9 @@ class _PlantListState extends State<PlantList> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PlantCubit, PlantListState>(
+    return BlocBuilder<PlantListCubit, PlantListState>(
       builder: (context, state) {
-        final cubit = context.read<PlantCubit>();
+        final cubit = context.read<PlantListCubit>();
         return Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(

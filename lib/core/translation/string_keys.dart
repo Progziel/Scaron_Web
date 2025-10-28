@@ -505,6 +505,11 @@
 // }
 class StringKeys {
   static const appName = 'appName';
+    static const selectDeviceType = 'selectDeviceType';
+    static const addSN = 'addSN';
+    static const deviceSuccess = 'deviceSuccess';
+  
+    static const plantSuccess = 'plantSuccess';
   static const notificationText =
       'Choose the types of notifications you want to receive about system activity, device performance, and user actions';
   static const fullName = 'Full name';

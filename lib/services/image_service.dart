@@ -28,7 +28,7 @@ class AppImageService {
 
       // final selectedFile = File(file.path!);
       // if (await selectedFile.length() > maxFileSize) {
-      //   if (context.mounted) {
+      //   if (context.mounted) { 
       //     showCustomSnackbar(
       //         context: context,
       //         message: "File is too large. Max allowed size is 1.5MB.");

@@ -116,7 +116,7 @@ Future<void> showCustomSnackbar({
     backgroundColor: bgColor,
     duration: duration,
     behavior: SnackBarBehavior.floating,
-    margin: const EdgeInsets.only(left: 300, right: 300, bottom: 20),
+    margin: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
     action: actionLabel != null
         ? SnackBarAction(
@@ -325,6 +325,7 @@ Widget userCell(String name, String avatarPath) {
       ),
     ],
   );
+
 }
 
 TextStyle get columnStyle => AppStyles.body(fontWeight: FontWeight.w600);

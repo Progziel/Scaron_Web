@@ -15,10 +15,10 @@ class PlantmanagmentScreeen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<PlantCubit>(
-      create: (context) => PlantCubit(),
+    return BlocProvider<PlantListCubit>(
+      create: (context) => PlantListCubit(),
       child: Builder(builder: (context) {
-        return BlocBuilder<PlantCubit, PlantListState>(
+        return BlocBuilder<PlantListCubit, PlantListState>(
           builder: (context, state) {
             return EliosResponsiveness(
               mobile: SingleChildScrollView(

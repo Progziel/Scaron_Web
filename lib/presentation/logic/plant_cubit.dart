@@ -8,7 +8,7 @@ import 'package:elios_app/presentation/logic/plant_state.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
 
-class PlantCubit extends Cubit<PlantListState> {
+class PlantListCubit extends Cubit<PlantListState> {
   final plantRepository = sl<PlantRepository>();
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;
@@ -17,7 +17,7 @@ class PlantCubit extends Cubit<PlantListState> {
   String searchQuery = '';
   PlantStatus selectedStatus = PlantStatus.all;
 
-  PlantCubit() : super(PlantListState.initial()) {
+  PlantListCubit() : super(PlantListState.initial()) {
     fetchPlants(showLoading: true);
     fetchDashboardCounts(); // Add this call to fetch dynamic stats on init
     setupScrollListener();
