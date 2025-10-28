@@ -1,5 +1,5 @@
-import 'package:elios_app/presentation/view/settings/components/devicefirmware/devicefrimwareupdate.dart';
-import 'package:elios_app/presentation/view/settings/components/notificationpreferences/notificationpreferences.dart';
+import 'package:elios_app/presentation/view/settings/components/device_firm_ware/device_frim_ware_update.dart';
+import 'package:elios_app/presentation/view/settings/components/notification_preferences/notification_preferences.dart';
 import 'package:elios_app/presentation/view/settings/components/settings_security/settings_security.dart';
 import 'package:flutter/material.dart';
 import 'profile_settings/profile_settings.dart';

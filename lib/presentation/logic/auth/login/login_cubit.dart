@@ -61,8 +61,8 @@ void onLogin(BuildContext context) {
               );
 
               AppNavigation.pushReplacementNamed(
-                RouteName.verifyOtp,
-                extra: {'isRegistered': true, 'email': email},
+                RouteName.twoFacOtp,
+               pathParameters: {'email': email},
               );
             } else {
               showCustomSnackbar(

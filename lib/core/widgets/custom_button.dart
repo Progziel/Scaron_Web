@@ -68,7 +68,7 @@ class CustomButton extends StatelessWidget {
               (backgroundColor != null
                   ? Colors.white
                   : borderColor ?? Colors.black),
-          fontSize: 16,
+          fontSize: 18,
           fontWeight: FontWeight.w500,
         ),
       );

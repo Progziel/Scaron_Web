@@ -37,6 +37,7 @@ class AppColors {
   static const faults =  Color(0xFFE53935);
 //text
  static const themeTextDark = Color(0xff6E6E73);
+static const themeTextDark2 = Color(0xff4A4A68);
  static const textPrimary = Color(0xFFFAA61A);
  static const textBlack = Colors.black;
  static const textWhite = Colors.white;

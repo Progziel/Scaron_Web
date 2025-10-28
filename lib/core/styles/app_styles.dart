@@ -1,6 +1,5 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 
 class AppStyles {
@@ -11,7 +10,7 @@ class AppStyles {
     double height = 1.2,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
       height: height,
@@ -25,7 +24,7 @@ class AppStyles {
     double height = 1.2,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
       height: height,
@@ -39,7 +38,7 @@ class AppStyles {
     double height = 1.2,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
       height: height,
@@ -53,7 +52,7 @@ class AppStyles {
     double? height,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       color: color,
       fontWeight: fontWeight,
       height: height,
@@ -68,7 +67,7 @@ class AppStyles {
     TextDecoration decoration = TextDecoration.underline,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       color: color,
       fontWeight: fontWeight,
       decoration: decoration,
@@ -82,7 +81,7 @@ class AppStyles {
     TextDecoration decoration = TextDecoration.underline,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       color: color,
       fontWeight: fontWeight,
       decoration: decoration,
@@ -96,7 +95,7 @@ class AppStyles {
     double? height,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       color: color,
       fontWeight: fontWeight,
       height: height,
@@ -110,7 +109,7 @@ class AppStyles {
     double? height,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       color: color,
       fontWeight: fontWeight,
       height: height,
@@ -124,7 +123,7 @@ class AppStyles {
     double? height,
   }) {
     return TextStyle(
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       color: color,
       fontWeight: fontWeight,
       height: height,

@@ -36,6 +36,10 @@ class AppUrls {
 //firmware
     static const uploadFirmWare = '/uploadFirmware';
 
+//session
+    static const getActiveSession = '/get-active-sessions';
+    static const logOutAllSession = '/logout-all-devices';
+
   //third party
   static const signatureUrl = '/OpenAPI/v1/Openapi/getSign';
   static const plantOverViewGraphUrl = '/OpenAPI/v1/Openapi/getV1000Line';

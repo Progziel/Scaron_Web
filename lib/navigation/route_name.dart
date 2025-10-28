@@ -5,6 +5,7 @@ class RouteName {
   static const forgetPassword = 'forget-password';
   static const newPassword = 'new-password';
   static const verifyOtp = 'verify-otp';
+    static const twoFacOtp = 'two-fac-otp';
   static const dashboard = 'dashboard';
   static const users = 'users';
   static const products = 'products';

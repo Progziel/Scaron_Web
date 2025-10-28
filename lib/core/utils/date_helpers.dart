@@ -11,7 +11,19 @@ class DateHelpers {
   static DateTime parseDate(String date, {String format = 'yyyy-MM-dd'}) {
     return DateFormat(format).parse(date);
   }
+ static String formatTime(String dateString) {
 
+      DateTime utcTime = DateTime.parse(dateString);
+      DateTime localTime = utcTime.toLocal();
+      return DateFormat('hh:mm a').format(localTime); 
+    
+  } 
+ static String formatDateString (String dateString) {
+   
+        DateTime date = DateTime.parse(dateString);
+        return DateFormat('MM-dd-yyyy').format(date);
+     
+  }
   static Future<DateTime?> showDateDialog({
     required BuildContext context,
     DateTime? initialDate,

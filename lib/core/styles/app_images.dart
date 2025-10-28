@@ -113,4 +113,11 @@ class AppImages {
   static const bin = "$baseDir/bin.png";
   static const filterEdit = "$baseDir/filter_edit.png";
   static const arrowRight = "$baseDir/arrow_right.png";
+
+
+  static const placeHolder  = '$baseDir/placeHolder.png';
+  static const avatar       = '$baseDir/avatar.png';
+  static const support      = '$baseDir/support.png';
+  static const uploadImage  = '$baseDir/uploadImage.png';
+
 }

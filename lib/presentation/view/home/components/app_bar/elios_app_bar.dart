@@ -17,13 +17,13 @@ class EliosAppBar extends StatelessWidget {
   static late OverlayEntry _currentNotificationDialog;
   @override
   Widget build(BuildContext context) {
-    final notificationCubit = context.read<NotificationCubit>();
+  
     final sidePanelCubit = context.read<SidePanelCubit>();
     _currentNotificationDialog = OverlayEntry(builder: (_) {
       return NotificationOverlay(
         overlayEntry: _currentNotificationDialog,
         sidePanelCubit: sidePanelCubit,
-        notificationCubit: notificationCubit,
+       
       );
     });
     // ** OPENING NOTIFICATION OVERLAY ** //

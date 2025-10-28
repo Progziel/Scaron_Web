@@ -25,6 +25,7 @@ import '../presentation/view/alerts/alerts_screen.dart';
 import '../presentation/view/alerts/components/alerts_detail/alerts_detail_screen.dart';
 import '../presentation/view/app_orchestrator/app_orchestrator.dart';
 import '../presentation/view/auth/login/login_view.dart';
+import '../presentation/view/auth/verify_otp/two_fac_otp.dart';
 import '../presentation/view/auth/verify_otp/verify_otp.dart';
 import '../presentation/view/dashboard/dashboard.dart';
 import '../presentation/view/home/home_page.dart';
@@ -55,6 +56,17 @@ class AppRouter {
         shouldRedirect: false,
         name: RouteName.login,
         pageBuilder: (context, state) => const LoginView(),
+        routes: [
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/:email',
+            shouldRedirect: false,
+            name: RouteName.twoFacOtp,
+            pageBuilder: (context, state) {
+              final email = state.pathParameters['email']!;
+              return TFAOtp(email: email);
+            },
+          ),
+        ],
       ),
       troute.TransitionRoute.fadeTransitionRoute(
         path: '/forget-password',
