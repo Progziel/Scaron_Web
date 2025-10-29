@@ -1,4 +1,5 @@
 import 'package:elios_app/core/utils/extension.dart';
+import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/energy_flow_component.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/operating_data_component.dart';
@@ -12,7 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class PlantDetailOverview extends StatelessWidget {
-  const PlantDetailOverview({super.key});
+  final String plantId;
+  const PlantDetailOverview({super.key, required this.plantId});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,8 @@ class PlantDetailOverview extends StatelessWidget {
               ),
             ),
             SizedBox(
-                height: context.height * 0.4, child: EnergyFlowComponent()),
+                height: context.height * 0.4, child: EnergyFlowComponent(plantId: plantId,)),
+            
             SizedBox(height: context.height * 0.6, child: PlantInformation()),
             // SizedBox(
             //     height: context.height * 0.4, child: ToFromGridAndGenerator()),
@@ -61,8 +64,9 @@ class PlantDetailOverview extends StatelessWidget {
                 Expanded(
                   child: SizedBox(
                       height: context.height * 0.6,
-                      child: EnergyFlowComponent()),
+                      child: EnergyFlowComponent(plantId: plantId,)),
                 ),
+                SpaceW20(),
                 Expanded(
                   child: Column(
                     children: [

@@ -1,0 +1,1 @@
+enum FilterType { plant, user, logs }

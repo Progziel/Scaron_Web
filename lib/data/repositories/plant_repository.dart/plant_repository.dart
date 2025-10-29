@@ -9,6 +9,9 @@ import 'package:elios_app/data/models/dashboard/dashboard_count_model.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/alerts_model/alert_model.dart';
 
+import '../../../core/widgets/spider_view/energymodel.dart';
+import '../../models/plant_model/device_flow_detail.dart';
+
 class PlantRepository {
   // Updated Plant Repository Method
   Future<Either<String, Paginate<PlantApiModel>>> getPlants({
@@ -149,53 +152,53 @@ class PlantRepository {
     return left(response.message);
   }
 
-  // Future<Either<String, EnergyNode>> getDeviceList({
-  //   required String plantId,
-  // }) async {
-  //   final response = await networkRepository.get(
-  //     url: AppUrls.getPlantFlowDiagram,
-  //     extraQuery: {
-  //       'plantId':plantId
-  //     }, // Made dynamic
-  //   );
+  Future<Either<String, EnergyNode>> getDeviceList({
+    required String plantId,
+  }) async {
+    final response = await networkRepository.get(
+      url: AppUrls.getPlantFlowDiagram,
+      extraQuery: {
+        'plantId':plantId
+      }, // Made dynamic
+    );
 
-  //   if (!response.failed) {
-  //     final data = response.data["data"];
+    if (!response.failed) {
+      final data = response.data["data"];
 
-  //     if (data is List && data.isEmpty) {
-  //       return right(
-  //         EnergyNode(id: plantId, deviceType: 'PLANT', children: []),
-  //       );
-  //     }
+      if (data is List && data.isEmpty) {
+        return right(
+          EnergyNode(id: plantId, deviceType: 'PLANT', children: []),
+        );
+      }
 
-  //     // Check if data is null
-  //     if (data == null) {
-  //       return left('No device data available');
-  //     }
+      // Check if data is null
+      if (data == null) {
+        return left('No device data available');
+      }
 
-  //     // Parse normal response
-  //     final deviceData = data as Map<String, dynamic>;
-  //     final rootNode = EnergyNode.fromJson(deviceData);
-  //     return right(rootNode);
-  //   }
-  //   return left(response.message);
-  // }
+      // Parse normal response
+      final deviceData = data as Map<String, dynamic>;
+      final rootNode = EnergyNode.fromJson(deviceData);
+      return right(rootNode);
+    }
+    return left(response.message);
+  }
 
-  // Future<Either<String, DeviceFlowDetailModel>> getDeviceDetails({
-  //   required String sn,
-  // }) async {
-  //   final response = await networkRepository.get(
-  //     url: AppUrls.getDeviceDetails,
-  //     extraQuery: {"sn": sn},
-  //   );
+  Future<Either<String, DeviceFlowDetailModel>> getDeviceDetails({
+    required String sn,
+  }) async {
+    final response = await networkRepository.get(
+      url: AppUrls.getDeviceDetails,
+      extraQuery: {"sn": sn},
+    );
 
-  //   if (!response.failed && response.data['status'] == 'success') {
-  //     final data = response.data['data'] as Map<String, dynamic>;
-  //     final details = DeviceFlowDetailModel.fromJson(data);
-  //     return right(details);
-  //   }
-  //   return left(response.data['message'] ?? 'Failed to fetch device details');
-  // }
+    if (!response.failed && response.data['status'] == 'success') {
+      final data = response.data['data'] as Map<String, dynamic>;
+      final details = DeviceFlowDetailModel.fromJson(data);
+      return right(details);
+    }
+    return left(response.data['message'] ?? 'Failed to fetch device details');
+  }
 
 // Add this method to your PlantRepository class:
   Future<Either<String, bool>> deletePlant({

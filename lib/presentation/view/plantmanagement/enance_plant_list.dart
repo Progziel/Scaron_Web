@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/utils.dart';
@@ -24,7 +25,10 @@ import '../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../core/widgets/listing_table/listing_table.dart';
+import '../../../core/widgets/filter_widget.dart';
+import '../../../core/widgets/image_shell_component.dart';
 import '../../../core/widgets/overlays/crud_pop_up_menu.dart';
+import '../../../data/enums/filter_enums.dart';
 import '../../../data/models/plant_model/plant_api_model.dart';
 import '../../../data/repositories/third_party_repository/plant_over_view_respository.dart/plant_over_view_respository.dart';
 
@@ -73,12 +77,8 @@ class _PlantListState extends State<PlantList> {
               Row(
                 children: [
                   Text(
-                   StringKeys.faultsText,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xff4A4A68),
-                    ),
+                   StringKeys.plantList,
+                    style: AppStyles.subHeading(color: AppColors.themeTextDark2)
                   ),
                   Spacer(),
                   Expanded(
@@ -96,6 +96,8 @@ class _PlantListState extends State<PlantList> {
                   // ),
                   const SizedBox(width: 12),
                   CustomButton(
+                    height: 45,
+                    width: 200,
                     title:StringKeys.addPlanttext,
                     backgroundColor: AppColors.primary,
                     borderRadius: 10,
@@ -104,9 +106,20 @@ class _PlantListState extends State<PlantList> {
                     },
                   ),
                   const SizedBox(width: 12),
-                  UserFilter(
-                    userRole: UserRole.admin, // Default role, can be adjusted
-                    isDashboardFilter: true,
+                   ImageShellComponent(
+                    onTap: () {
+                      showFilterDialog(
+                        context: context,
+                        filterType: FilterType.plant,
+                        onApply: (filters) {
+                          cubit.applyPlantFilters(filters);
+                        },
+                        onReset: () {
+                          cubit.resetPlantFilters();
+                        },
+                      );
+                    },
+                    image: AppImages.filter,
                   ),
                 ],
               ),
@@ -241,16 +254,16 @@ class _PlantListState extends State<PlantList> {
                       ListingCell(
                           child: CrudPopUpMenu(
                         onView: () async{
-                              final repo = SignatureRepository();
-                  final signResult = await repo.signatureLogin(
-                    email: 'progziel01',
-                  );
-                  String signToPass = '';
-                  if (signResult.isRight()) {
-                    signToPass = signResult.getOrElse(
-                      () => throw UnimplementedError(),
-                    );
-                  }
+                  //             final repo = SignatureRepository();
+                  // final signResult = await repo.signatureLogin(
+                  //   email: 'progziel01',
+                  // );
+                  // String signToPass = '';
+                  // if (signResult.isRight()) {
+                  //   signToPass = signResult.getOrElse(
+                  //     () => throw UnimplementedError(),
+                  //   );
+                  // }
                  AppNavigation.pushNamed(
     RouteName.plantDetail,
     pathParameters: {'plantId': plant.id ?? ''},   // <-- URL param
@@ -259,7 +272,7 @@ class _PlantListState extends State<PlantList> {
       autoId: plant.autoID ?? '',
       email: plant.customerEmail ?? '',
       plantName: plant.name ?? '',
-      sign: signToPass,
+      sign: '43656afe813682cdb2b3569928181521',
     ),
   );
                           // AppNavigation.pushNamed(RouteName.plantDetail);
