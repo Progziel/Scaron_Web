@@ -241,16 +241,16 @@ class _PlantListState extends State<PlantList> {
                       ListingCell(
                           child: CrudPopUpMenu(
                         onView: () async{
-                  //             final repo = SignatureRepository();
-                  // final signResult = await repo.signatureLogin(
-                  //   email: 'progziel01',
-                  // );
-                  // String signToPass = '';
-                  // if (signResult.isRight()) {
-                  //   signToPass = signResult.getOrElse(
-                  //     () => throw UnimplementedError(),
-                  //   );
-                  // }
+                              final repo = SignatureRepository();
+                  final signResult = await repo.signatureLogin(
+                    email: 'progziel01',
+                  );
+                  String signToPass = '';
+                  if (signResult.isRight()) {
+                    signToPass = signResult.getOrElse(
+                      () => throw UnimplementedError(),
+                    );
+                  }
                  AppNavigation.pushNamed(
     RouteName.plantDetail,
     pathParameters: {'plantId': plant.id ?? ''},   // <-- URL param
@@ -259,7 +259,7 @@ class _PlantListState extends State<PlantList> {
       autoId: plant.autoID ?? '',
       email: plant.customerEmail ?? '',
       plantName: plant.name ?? '',
-      sign: '43656afe813682cdb2b3569928181521',
+      sign: signToPass,
     ),
   );
                           // AppNavigation.pushNamed(RouteName.plantDetail);

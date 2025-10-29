@@ -1162,4 +1162,13 @@ static const notificationPreferences = "Notification Preferences";
   static const plantOwnerRequired = 'Please select a plant owner';
   static const plantImage = 'Plant Image';
   static const installationImages = 'Installation Images';
+  static const basicInfo = 'Basic Information';
+  static const plantAddress = 'Plant Address';
+  static const plantInfo = 'Plant Info';
+  static const installationImagesNote = 'Installation Images & note';
+  static const installerNumber = 'Installer Number';
+  static const installerDate = 'Installer Date';
+  static const customerPhone = 'Customer Phone Number';
+  static const installerEmail = 'Installer Email';
+
 }

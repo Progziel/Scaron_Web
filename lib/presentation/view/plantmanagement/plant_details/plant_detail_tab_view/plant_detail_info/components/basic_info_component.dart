@@ -1,5 +1,8 @@
+import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../../../core/styles/app_styles.dart';
 import '../../../../../../../core/styles/theme/app_color.dart';
 
 class BasicInfoComponent extends StatelessWidget {
@@ -44,18 +47,14 @@ class BasicInfoComponent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Basic Information Header
-            const Text(
-              'Basic Information',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
+             Text(
+             StringKeys.basicInfo,
+              style: AppStyles.subHeading(color: AppColors.themeTextDark2),
             ),
             const SizedBox(height: 24),
 
             // Plant Address Section
-            _buildLocationDetail('Plant Address', plantAddress),
+            _buildLocationDetail(StringKeys.plantAddress, plantAddress),
             const SizedBox(height: 16),
 
             // Location Details Row
@@ -63,28 +62,24 @@ class BasicInfoComponent extends StatelessWidget {
               children: [
                 Expanded(
                   child:
-                      _buildLocationDetail('Longitude', longitude.toString()),
+                      _buildLocationDetail(StringKeys.longitude, longitude.toString()),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
-                  child: _buildLocationDetail('Latitude', latitude.toString()),
+                  child: _buildLocationDetail(StringKeys.latitude, latitude.toString()),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
-                  child: _buildLocationDetail('Region', region),
+                  child: _buildLocationDetail(StringKeys.region, region),
                 ),
               ],
             ),
             const SizedBox(height: 20),
 
             // Location Section
-            const Text(
-              'Location:',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: Colors.black87,
-              ),
+             Text(
+              '${StringKeys.location}:',
+              style: AppStyles.body()
             ),
             const SizedBox(height: 12),
 
@@ -131,24 +126,14 @@ class BasicInfoComponent extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-            // Time Zone
-            Text(
-              'Time zone: $timeZone',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey[600],
-              ),
-            ),
+              _buildContactInfo(StringKeys.timeZone, timeZone),
+           
             const SizedBox(height: 24),
 
             // Link Account Section
-            const Text(
-              'Link Account',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
+             Text(
+              StringKeys.linkAccount,
+              style: AppStyles.subHeading(color: AppColors.themeTextDark2)
             ),
             const SizedBox(height: 20),
 
@@ -159,12 +144,12 @@ class BasicInfoComponent extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildContactInfo('Owner', ownerEmail),
+                      _buildContactInfo(StringKeys.ownerEmail, ownerEmail),
                       const SizedBox(height: 16),
                       _buildContactInfo(
-                          'Installer phone number', installerPhone),
+                          StringKeys.installerNumber, installerPhone),
                       const SizedBox(height: 16),
-                      _buildContactInfo('Installer date', installerDate),
+                      _buildContactInfo(StringKeys.installerDate, installerDate),
                     ],
                   ),
                 ),
@@ -172,10 +157,10 @@ class BasicInfoComponent extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      _buildContactInfo('Customer phone number', customerPhone),
+                      _buildContactInfo(StringKeys.customerPhone, customerPhone),
                       const SizedBox(height: 16),
                       _buildContactInfo(
-                          'Installer email address', installerEmail),
+                         StringKeys.installerEmail, installerEmail),
                     ],
                   ),
                 ),
@@ -186,100 +171,34 @@ class BasicInfoComponent extends StatelessWidget {
             if (installationImages != null &&
                 installationImages!.isNotEmpty) ...[
               const SizedBox(height: 32),
-              const Text(
-                'Installation Images & note',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black87,
-                ),
+               Text(
+                StringKeys.installationImagesNote,
+                style: AppStyles.subHeading(color: AppColors.themeTextDark2)
               ),
-              const SizedBox(height: 16),
+           
 
-              // Lorem ipsum text
-              Text(
-                'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey[600],
-                  height: 1.4,
-                ),
-              ),
               const SizedBox(height: 16),
 
               // Installation Images Row
-              Row(
-                children: [
-                  for (int i = 0;
-                      i < installationImages!.length.clamp(0, 3);
-                      i++)
-                    // Expanded(
-                    //   child: Padding(
-                    //     padding: EdgeInsets.only(
-                    //       right: i < installationImages!.length - 1 ? 8 : 0,
-                    //     ),
-                    //     child: Container(
-                    //       height: 80,
-                    //       decoration: BoxDecoration(
-                    //         borderRadius: BorderRadius.circular(8),
-                    //         border: Border.all(color: Colors.grey[300]!),
-                    //       ),
-                    //       child: ClipRRect(
-                    //         borderRadius: BorderRadius.circular(8),
-                    //         child: Image.asset(
-                    //           installationImages![i],
-                    //           fit: BoxFit.cover,
-                    //           errorBuilder: (context, error, stackTrace) {
-                    //             return Container(
-                    //               color: Colors.grey[100],
-                    //               child: Icon(
-                    //                 Icons.image_outlined,
-                    //                 color: Colors.grey[400],
-                    //               ),
-                    //             );
-                    //           },
-                    //         ),
-                    //       ),
-                    //     ),
-                    //   ),
-                    // ),
-                    Container(
-                      width: 60,
-                      height: 60,
-                      margin: EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        image: const DecorationImage(
-                          image: NetworkImage(
-                              'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=150&h=150&fit=crop'),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 12),
-
-              // View Images Button
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  onPressed: () {
-                    // Handle view images action
-                  },
-                  style: TextButton.styleFrom(
-                    foregroundColor: Colors.orange,
-                    padding: const EdgeInsets.symmetric(horizontal: 0),
-                  ),
-                  child: const Text(
-                    'View Images',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ),
+              SizedBox(
+            
+                height: 200,
+                child: ListView.builder(
+                  shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                itemCount: installationImages?.length,
+                itemBuilder: (context,index){
+                return  Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: CustomCircularImage(
+                      radius: 10,
+                       isBorder: false,height: 200,width: 200,path:  installationImages?[index],),
+                );
+                
+                }),
+              )
+        
+              
             ],
           ],
         ),
@@ -293,20 +212,12 @@ class BasicInfoComponent extends StatelessWidget {
       children: [
         Text(
           '$label:',
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[600],
-            fontWeight: FontWeight.w400,
-          ),
+          style: AppStyles.body(color: AppColors.themeTextDark2)
         ),
         const SizedBox(height: 4),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 14,
-            color: Colors.black87,
-            fontWeight: FontWeight.w500,
-          ),
+          style: AppStyles.body()
         ),
       ],
     );
@@ -318,20 +229,12 @@ class BasicInfoComponent extends StatelessWidget {
       children: [
         Text(
           '$label:',
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[600],
-            fontWeight: FontWeight.w400,
-          ),
+          style: AppStyles.body(color: AppColors.themeTextDark2)
         ),
         const SizedBox(height: 4),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 14,
-            color: Colors.black87,
-            fontWeight: FontWeight.w500,
-          ),
+          style: AppStyles.body()
         ),
       ],
     );
