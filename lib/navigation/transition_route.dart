@@ -17,7 +17,7 @@ class TransitionRoute {
       name: name,
       pageBuilder: (context, state) => CustomTransitionPage<void>(
         key: state.pageKey,
-        transitionDuration: const Duration(milliseconds: 300),
+        transitionDuration: const Duration(milliseconds: 150),
         child: MaxWidthBox(
           maxWidth: 1920,
           child: ResponsiveScaledBox(
@@ -32,6 +32,7 @@ class TransitionRoute {
         ),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
+            
               opacity: CurveTween(curve: Curves.easeIn).animate(animation),
               child: child);
         },

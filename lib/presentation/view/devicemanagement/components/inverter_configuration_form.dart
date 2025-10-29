@@ -9,7 +9,6 @@ import 'package:elios_app/presentation/view/devicemanagement/components/inverter
     show InverterBatterySettingForm;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'inverter_network_settingform.dart';
 
 class InverterConfigurationForm extends StatelessWidget {

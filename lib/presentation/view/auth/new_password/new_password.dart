@@ -3,8 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/presentation/view/auth/auth_layout.dart';
 import 'package:elios_app/presentation/view/auth/auth_text_field.dart';
 import '../../../../core/translation/string_keys.dart';
-import '../../../../core/utils/validation_util.dart';
-import '../../../logic/auth/auth_cubit.dart';
+
 
 import '../../../logic/auth/reset_password/reset_password_cubit.dart';
 import '../../../logic/auth/reset_password/reset_password_state.dart';

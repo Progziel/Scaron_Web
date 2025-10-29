@@ -8,7 +8,6 @@ import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart'
     show UserFilter;
 import 'package:elios_app/data/models/user_model/user_model.dart';
-import 'package:elios_app/data/repositories/third_party_repository/signature/signature_repo.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_state.dart';
@@ -26,7 +25,6 @@ import '../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../core/widgets/listing_table/listing_table.dart';
 import '../../../core/widgets/overlays/crud_pop_up_menu.dart';
 import '../../../data/models/plant_model/plant_api_model.dart';
-import '../../../data/repositories/third_party_repository/plant_over_view_respository.dart/plant_over_view_respository.dart';
 
 
 class PlantList extends StatefulWidget {

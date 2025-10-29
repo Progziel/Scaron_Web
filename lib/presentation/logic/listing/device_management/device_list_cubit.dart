@@ -20,6 +20,8 @@ class DeviceListCubit extends Cubit<DeviceListState> {
   DeviceListCubit() : super(DeviceListState.initial()) {
     if (localStorage.getBearerToken().isNotEmpty) {
       fetchDevices(showLoading: true);
+      fetchDeviceOverview();
+      fetchDeviceChart();
       setupScrollListener();
     }
   }
@@ -192,5 +194,81 @@ Future<void> deleteDevice(String sn) async {
     hasReachedMax = false;
     emit(state.copyWith(devices: []));
     fetchDevices(showLoading: true);
+  }
+
+  // Fetch device overview data
+  Future<void> fetchDeviceOverview() async {
+    if (isClosed) return;
+    
+    emit(state.copyWith(isLoadingOverview: true));
+
+    final response = await deviceRepository.getDeviceOverview();
+
+    if (isClosed) return;
+
+    response.fold(
+      (error) {
+        developer.log('Error fetching device overview: $error', name: 'DeviceListCubit');
+        if (!isClosed) {
+          emit(state.copyWith(
+            isLoadingOverview: false,
+            errorMessage: error,
+          ));
+        }
+      },
+      (overview) {
+        developer.log('Device overview fetched successfully', name: 'DeviceListCubit');
+        if (!isClosed) {
+          emit(state.copyWith(
+            isLoadingOverview: false,
+            deviceOverview: overview,
+            errorMessage: null,
+          ));
+        }
+      },
+    );
+  }
+
+  // Refresh device overview
+  void refreshOverview() {
+    fetchDeviceOverview();
+  }
+
+  // Fetch device chart data
+  Future<void> fetchDeviceChart() async {
+    if (isClosed) return;
+    
+    emit(state.copyWith(isLoadingChart: true));
+
+    final response = await deviceRepository.getDeviceMonthlyChart();
+
+    if (isClosed) return;
+
+    response.fold(
+      (error) {
+        developer.log('Error fetching device chart: $error', name: 'DeviceListCubit');
+        if (!isClosed) {
+          emit(state.copyWith(
+            isLoadingChart: false,
+            errorMessage: error,
+          ));
+        }
+      },
+      (chartData) {
+        developer.log('Device chart fetched successfully', name: 'DeviceListCubit');
+        if (!isClosed) {
+          emit(state.copyWith(
+            isLoadingChart: false,
+            deviceChart: chartData,
+            errorMessage: null,
+          ));
+        }
+      },
+    );
+  }
+
+  // Refresh device chart
+  void refreshChart() {
+    fetchDeviceChart();
   }
 }

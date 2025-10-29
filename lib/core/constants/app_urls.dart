@@ -29,9 +29,13 @@ class AppUrls {
   static const plantList = "/getAllPlants";
   static const checkDevice = "/checkDevice";
   static const activityLog = "/activityLog";
+  static const activityAnalytics = "/analytics/activity-over-time";
+  static const statesActivity = "/analytics/activity-by-log-type";
   static const uploadImage = '/upload_files';
   static const deviceList = '/getAllDeviceList';
   static const allUserList = '/getAllUsers';
+  static const deviceOverview = '/analytics/device-overview';
+  static const deviceMonthlyGraph = '/analytics/device-monthly-graph';
 
 //firmware
     static const uploadFirmWare = '/uploadFirmware';

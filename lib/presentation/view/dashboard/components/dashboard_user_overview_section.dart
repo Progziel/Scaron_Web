@@ -8,6 +8,8 @@ import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/widgets/elios_png_asset.dart';
 import '../../../../navigation/route_name.dart';
 import '../../../logic/home/side_panel/side_panel_cubit.dart';
+import '../../../logic/dashboard/dashboard_cubit.dart';
+import '../../../logic/dashboard/dashboard_state.dart'; 
 
 class DashboardUserOverviewSection extends StatefulWidget {
   const DashboardUserOverviewSection({super.key});
@@ -19,152 +21,217 @@ class DashboardUserOverviewSection extends StatefulWidget {
 class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSection> {
   @override
   Widget build(BuildContext context) {
-    final cardData = [
-      {
-        'image': AppImages.subAdmin,
-        'label': StringKeys.subAdmin, 
-        'count': 5,
-      },
-      {
-        'image': AppImages.distributors,
-        'label': StringKeys.distributors, 
-        'count': 96,
-      },
-      {
-        'image': AppImages.installers,
-        'label': StringKeys.installers, 
-        'count': 26,
-      },
-      {
-        'image': AppImages.endUsers,
-        'label': StringKeys.endUsers, 
-        'count': 82,
-      },
-    ];
+    return BlocBuilder<DashboardCubit, DashboardState>(
+      builder: (context, state) {
+        // Show loading state
+        if (state.isLoadingCount) {
+          return Card(
+            color: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+              child: Center(
+                child: Column(
+                  children: [
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Loading user data...',
+                      style: TextStyle(color: Colors.grey[600]),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
 
-    return Card(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        child: EliosResponsiveness(
-          mobile: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+        // Show error state
+        if (state.errorMessage != null) {
+          return Card(
+            color: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+              child: Center(
+                child: Column(
+                  children: [
+                    Icon(Icons.error_outline, color: Colors.red[400], size: 48),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Error: ${state.errorMessage}',
+                      style: TextStyle(color: Colors.red[600]),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () {
+                        context.read<DashboardCubit>().refreshDashboardCount();
+                      },
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+
+        // Show data or fallback
+        final dashboardCount = state.dashboardCount;
+        final cardData = [
+          {
+            'image': AppImages.subAdmin,
+            'label': StringKeys.subAdmin, 
+            'count': dashboardCount?.subAdminCount ?? 0,
+          },
+          {
+            'image': AppImages.distributors,
+            'label': StringKeys.distributors, 
+            'count': dashboardCount?.distributorCount ?? 0,
+          },
+          {
+            'image': AppImages.installers,
+            'label': StringKeys.installers, 
+            'count': dashboardCount?.installerCount ?? 0,
+          },
+          {
+            'image': AppImages.endUsers,
+            'label': StringKeys.endUsers, 
+            'count': dashboardCount?.customerCount ?? 0,
+          },
+        ];
+
+        // Calculate total for progress bar
+        final totalUsers = cardData.fold<int>(0, (sum, item) => sum + (item['count'] as int));
+
+        return Card(
+          color: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+            child: EliosResponsiveness(
+              mobile: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    StringKeys.userRoleOverview, 
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                      color: Color(0xff4A4A68),
-                    ),
-                  ),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: () {
-                      context.read<SidePanelCubit>().setSelectedChildIndex(
-                            1,
-                            0,
-                            RouteName.users,
-                            arguments: {
-                              'role': UserRole.admin,
-                            },
-                            toggle: true,
-                          );
-                    },
-                    child: Row(
-                      children: [
-                        Text(
-                          StringKeys.viewAll, 
-                          style: const TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.bold,
-                          ),
+                  Row(
+                    children: [
+                      Text(
+                        StringKeys.userRoleOverview, 
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                          color: Color(0xff4A4A68),
                         ),
-                        EliosPngAsset(image: AppImages.arrowTo),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Column(
-                children: cardData.map((item) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: _UserRoleCard(
-                      image: item['image'] as String,
-                      label: item['label'] as String,
-                      count: item['count'] as int,
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
-          ),
-          desktop: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    StringKeys.userRoleOverview, 
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                      color: Color(0xff4A4A68),
-                    ),
-                  ),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: () {
-                      context.read<SidePanelCubit>().setSelectedChildIndex(
-                            1,
-                            0,
-                            RouteName.users,
-                            arguments: {
-                              'role': UserRole.admin,
-                            },
-                            toggle: true,
-                          );
-                    },
-                    child: Row(
-                      children: [
-                        Text(
-                          StringKeys.viewAll, 
-                          style: const TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        EliosPngAsset(image: AppImages.arrowTo),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 40),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: cardData.map((item) {
-                  return Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                      child: _UserRoleCard(
-                        image: item['image'] as String,
-                        label: item['label'] as String,
-                        count: item['count'] as int,
                       ),
-                    ),
-                  );
-                }).toList(),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: () {
+                          context.read<SidePanelCubit>().setSelectedChildIndex(
+                                1,
+                                0,
+                                RouteName.users,
+                                arguments: {
+                                  'role': UserRole.admin,
+                                },
+                                toggle: true,
+                              );
+                        },
+                        child: Row(
+                          children: [
+                            Text(
+                              StringKeys.viewAll, 
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            EliosPngAsset(image: AppImages.arrowTo),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Column(
+                    children: cardData.map((item) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: _UserRoleCard(
+                          image: item['image'] as String,
+                          label: item['label'] as String,
+                          count: item['count'] as int,
+                          totalUsers: totalUsers,
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ],
               ),
-            ],
+              desktop: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        StringKeys.userRoleOverview, 
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                          color: Color(0xff4A4A68),
+                        ),
+                      ),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: () {
+                          context.read<SidePanelCubit>().setSelectedChildIndex(
+                                1,
+                                0,
+                                RouteName.users,
+                                arguments: {
+                                  'role': UserRole.admin,
+                                },
+                                toggle: true,
+                              );
+                        },
+                        child: Row(
+                          children: [
+                            Text(
+                              StringKeys.viewAll, 
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            EliosPngAsset(image: AppImages.arrowTo),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 40),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: cardData.map((item) {
+                      return Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                          child: _UserRoleCard(
+                            image: item['image'] as String,
+                            label: item['label'] as String,
+                            count: item['count'] as int,
+                            totalUsers: totalUsers,
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -173,11 +240,13 @@ class _UserRoleCard extends StatelessWidget {
   final String image;
   final String label;
   final int count;
+  final int totalUsers;
 
   const _UserRoleCard({
     required this.image,
     required this.label,
     required this.count,
+    required this.totalUsers,
   });
 
   @override
@@ -222,7 +291,7 @@ class _UserRoleCard extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(3),
             child: LinearProgressIndicator(
-              value: 0.6, // arbitrary value; customize per your data
+              value: totalUsers > 0 ? count / totalUsers : 0.0, // Calculate percentage based on actual data
               backgroundColor: const Color(0xFFF5F5F5),
               valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
             ),

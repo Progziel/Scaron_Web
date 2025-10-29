@@ -36,23 +36,24 @@ class Dashboard extends StatelessWidget {
                 child: Column(
                   spacing: 10,
                   children: [
+                    // Main KPI Cards
                     ValueBox(
                       image: AppImages.totalPlant,
                       title: StringKeys.totalPlantstext,
-                      value: "429",
+                      value: state.dashboardCount?.totalPlant.toString() ?? "0",
                     ),
                     ValueBox(
-                        image: AppImages.totalGen,
-                        title: StringKeys.totalGenerationtext,
-                        value: "2.4 GWh"),
+                        image: AppImages.totalUsers,
+                        title: StringKeys.totalUser,
+                        value: state.dashboardCount?.userCount.toString() ?? "0"),
                     ValueBox(
                         image: AppImages.totalRevenue,
                         title: "Total Revenue",
-                        value: "\$145,457"),
+                        value: "\$145,457"), // This field is not in API response
                     ValueBox(
                         image: AppImages.totalCapacity,
                         title: "Total Capacity",
-                        value: "8.5MWh"),
+                        value: "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
                     SizedBox(
                         height: context.height * 0.6,
                         child: DashboardActivityScreen()),
@@ -70,6 +71,7 @@ class Dashboard extends StatelessWidget {
               desktop: SingleChildScrollView(
                 child: Column(
                   children: [
+                    // Main KPI Cards
                     Row(
                       spacing: 10,
                       children: [
@@ -77,25 +79,25 @@ class Dashboard extends StatelessWidget {
                           child: ValueBox(
                               image: AppImages.totalPlant,
                               title: "Total Plant",
-                              value: "429"),
+                              value: state.dashboardCount?.totalPlant.toString() ?? "0"),
                         ),
                         Expanded(
                           child: ValueBox(
                               image: AppImages.totalGen,
-                              title: "Total Generation",
-                              value: "2.4 GWh"),
+                             title: StringKeys.totalUser,
+                              value: state.dashboardCount?.userCount.toString() ?? "0"),
                         ),
                         Expanded(
                           child: ValueBox(
                               image: AppImages.totalRevenue,
                               title: "Total Revenue",
-                              value: "\$145,457"),
+                              value: "\$145,457"), // This field is not in API response
                         ),
                         Expanded(
                           child: ValueBox(
                               image: AppImages.totalCapacity,
                               title: "Total Capacity",
-                              value: "8.5MWh"),
+                              value: "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
                         ),
                       ],
                     ),

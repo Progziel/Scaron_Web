@@ -84,7 +84,7 @@ class _UserListState extends State<UserList> {
                 backgroundColor: AppColors.primary,
                 borderRadius: 10,
                 onTap: () async {
-                  AppNavigation.pushReplacementNamed(RouteName.addplant);
+                  AppNavigation.pushReplacementNamed(RouteName.adduserpage);
                 },
               ),
             ],

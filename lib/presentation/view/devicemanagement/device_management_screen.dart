@@ -120,10 +120,10 @@ class DetailRow extends StatelessWidget {
 }
 
 class ChartData {
-  ChartData(this.month, this.online, this.offline, this.faults, this.total);
+  ChartData(this.month, this.inverters, this.batteries, this.faults, this.total);
   final String month;
-  final double online;
-  final double offline;
-  final double faults;
-  final double total;
+  final int inverters;
+  final int batteries;
+  final int faults;
+  final int total;
 }

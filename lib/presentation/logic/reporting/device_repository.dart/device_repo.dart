@@ -3,10 +3,28 @@ import 'package:elios_app/core/constants/app_urls.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/device_model/device_list_model.dart';
 import 'package:elios_app/data/models/device_model/device_view_model.dart';
-  
+import 'package:elios_app/data/models/device_model/device_overview_model.dart';
+import 'package:elios_app/data/models/device_model/device_chart_model.dart';
+import 'package:elios_app/presentation/logic/listing/device_management/device_detail_model.dart';
 class DeviceRepository {
   DeviceRepository();
 
+  // Get device detail by GoodsID
+  Future<Either<String, DeviceDetailModel>> getDeviceDetailByGoodsId({
+    required String goodsId,
+  }) async {
+    final response = await networkRepository.get(
+      url: AppUrls.getDeviceByGoodsID,
+      extraQuery: {"sn": goodsId},
+    );
+
+    if (!response.failed) {
+      final dataJson = response.data["data"] as Map<String, dynamic>? ?? response.data;
+      final deviceDetailModel = DeviceDetailModel.fromJson(dataJson);
+      return right(deviceDetailModel);
+    }
+    return left(response.message);
+  }
   // get device list of dashboard
   Future<Either<String, (int, List<Device>)>> getDeviceListByType({
     String? status, // 'ONLINE', 'OFFLINE', 'FAULT', null for no filter
@@ -76,6 +94,36 @@ Future<Either<String, bool>> deleteDevice({
   }
   return left(response.data['message'] ?? response.message ?? 'Failed to delete device');
 }
+
+  // Get device overview data
+  Future<Either<String, DeviceOverviewModel>> getDeviceOverview() async {
+    final response = await networkRepository.get(
+      url: AppUrls.deviceOverview,
+    );
+
+    if (!response.failed && response.data['status'] == 'success') {
+      final overview = DeviceOverviewModel.fromJson(response.data['data']);
+      return right(overview);
+    }
+    return left(response.data['message'] ?? 
+        response.message ?? 
+        'Failed to fetch device overview');
+  }
+
+  // Get device monthly chart data
+  Future<Either<String, DeviceChartModel>> getDeviceMonthlyChart() async {
+    final response = await networkRepository.get(
+      url: AppUrls.deviceMonthlyGraph,
+    );
+
+    if (!response.failed && response.data['status'] == 'success') {
+      final chartData = DeviceChartModel.fromJson(response.data['data']);
+      return right(chartData);
+    }
+    return left(response.data['message'] ?? 
+        response.message ?? 
+        'Failed to fetch device chart data');
+  }
 
   // // Get device detail by GoodsID
   // Future<Either<String, DeviceDetailModel>> getDeviceDetailByGoodsId({

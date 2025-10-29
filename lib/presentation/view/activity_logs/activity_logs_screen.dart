@@ -1,67 +1,86 @@
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/presentation/logic/activity_log_cubit/activity_cubit.dart';
 import 'package:elios_app/presentation/logic/activity_log_cubit/activity_state.dart';
+import 'package:elios_app/presentation/logic/activity_analytics/activity_analytics_cubit.dart';
+import 'package:elios_app/presentation/logic/states_activity/states_activity_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import '../../../core/widgets/elios_responsiveness.dart';
+import '../../../initializer.dart';
 import 'components/activity_overtime.dart';
 import 'components/states_activity.dart';
 import 'components/activity_log_table.dart';
+import 'package:elios_app/presentation/view/dashboard/components/dashboard_activity_screen.dart';
 
 class ActivityLogs extends StatelessWidget {
   const ActivityLogs({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ActivityLogCubit, ActivityLogState>(
-      builder: (context, state) {
-        return EliosResponsiveness(
-          mobile: SingleChildScrollView(
-            child: Column(
-              children: [
-                SizedBox(
-                  height: context.height * 0.6,
-                  child: ActivityOverTimeChart(),
-                ),
-                const Gap(10),
-                SizedBox(
-                  height: context.height * 0.6,
-                  child: StatesActivityChart(),
-                ),
-                const Gap(10),
-                SizedBox(
-                  height: context.height * 0.8,
-                  child: ActivityLogTable(),
-                ),
-              ],
-            ),
-          ),
-          desktop: Column(
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ActivityLogCubit>(
+          create: (context) => sl<ActivityLogCubit>(),
+        ),
+        BlocProvider<ActivityAnalyticsCubit>(
+          create: (context) => sl<ActivityAnalyticsCubit>(),
+        ),
+        BlocProvider<StatesActivityCubit>(
+          create: (context) => sl<StatesActivityCubit>(),
+        ),
+      ],
+      child: BlocBuilder<ActivityLogCubit, ActivityLogState>(
+        builder: (context, state) {
+          return EliosResponsiveness(
+            mobile: SingleChildScrollView(
+              child: Column(
                 children: [
-                  Expanded(
-                    flex: 2,
+                  SizedBox(
+                    height: context.height * 0.4,
                     child: ActivityOverTimeChart(),
                   ),
-                  const Gap(16),
-                  Expanded(
+                  const Gap(10),
+                  SizedBox(
+                    height: context.height * 0.4,
                     child: StatesActivityChart(),
+                  ),
+                  const Gap(10),
+                  Container(
+                    height: context.height * 0.6,
+                    child: ActivityLogTable(),
                   ),
                 ],
               ),
-              const Gap(16),
-              // Use SizedBox with fixed height instead of Expanded
-              SizedBox(
-                height: 500, // Fixed height to prevent constraint issues
-                child: ActivityLogTable(),
-              ),
-            ],
-          ),
-        );
-      },
+            ),
+            desktop: Column(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: SizedBox(
+                        height: 300,
+                        child: ActivityOverTimeChart(),
+                      ),
+                    ),
+                    const Gap(16),
+                    Expanded(
+                      child: SizedBox(
+                        height: 300,
+                        child: StatesActivityChart(),
+                      ),
+                    ),
+                  ],
+                ),
+                const Gap(16),
+                Expanded(child: DashboardActivityScreen()),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

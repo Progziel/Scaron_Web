@@ -981,6 +981,7 @@ class StringKeys {
   static const statesActivityText = 'States Activity';
   static const totalUserActions = 'Total User Actions';
   static const devicesAdded = 'Devices Added';
+    static const totalUser = 'Total Users';
   static const configChanges = 'Config Changes';
   static const firmwareUpdated = 'Firmware Updated';
   static const targetDevice = 'Target (Device/User)';

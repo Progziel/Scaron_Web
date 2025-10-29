@@ -1,5 +1,7 @@
 
 import 'package:elios_app/data/models/device_model/device_list_model.dart';
+import 'package:elios_app/data/models/device_model/device_overview_model.dart';
+import 'package:elios_app/data/models/device_model/device_chart_model.dart';
 
 enum DeviceListStatus { total, online, offline, faults }
 
@@ -12,6 +14,10 @@ class DeviceListState {
   final bool hasReachedMax;
   final DeviceListStatus selectedStatus;
   final String searchQuery;
+  final DeviceOverviewModel? deviceOverview;
+  final bool isLoadingOverview;
+  final DeviceChartModel? deviceChart;
+  final bool isLoadingChart;
 
   const DeviceListState({
     this.isLoading = false,
@@ -22,6 +28,10 @@ class DeviceListState {
     this.hasReachedMax = false,
     this.selectedStatus = DeviceListStatus.total,
     this.searchQuery = '',
+    this.deviceOverview,
+    this.isLoadingOverview = false,
+    this.deviceChart,
+    this.isLoadingChart = false,
   });
 
   factory DeviceListState.initial() => const DeviceListState();
@@ -35,6 +45,10 @@ class DeviceListState {
     bool? hasReachedMax,
     DeviceListStatus? selectedStatus,
     String? searchQuery,
+    DeviceOverviewModel? deviceOverview,
+    bool? isLoadingOverview,
+    DeviceChartModel? deviceChart,
+    bool? isLoadingChart,
     bool clearError = false,
   }) {
     return DeviceListState(
@@ -46,6 +60,10 @@ class DeviceListState {
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
       selectedStatus: selectedStatus ?? this.selectedStatus,
       searchQuery: searchQuery ?? this.searchQuery,
+      deviceOverview: deviceOverview ?? this.deviceOverview,
+      isLoadingOverview: isLoadingOverview ?? this.isLoadingOverview,
+      deviceChart: deviceChart ?? this.deviceChart,
+      isLoadingChart: isLoadingChart ?? this.isLoadingChart,
     );
   }
 

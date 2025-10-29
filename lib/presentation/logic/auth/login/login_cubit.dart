@@ -8,7 +8,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../data/repositories/auth_repository/auth_repository.dart';
 
-
 class LoginCubit extends Cubit<LoginState> {
   final authRepository = AuthRepository();
   String email = "";
@@ -28,55 +27,52 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
   }
 
-void onLogin(BuildContext context) {
-  emit(state.copyWith(isLoading: true));
+  void onLogin(BuildContext context) {
+    emit(state.copyWith(isLoading: true));
 
-  authRepository
-      .login(email: email, password: password)
-      .then(
-        (response) => response.fold(
-          (error) {
-            emit(state.copyWith(isLoading: false));
-            showCustomSnackbar(
-              context: context,
-              message: error,
-              type: SnackbarType.error,
-            );
-
-            if (error == "Email not verified. A new OTP has been sent to your email. Please verify your email.") {
-              AppNavigation.pushNamed(
-                RouteName.verifyOtp,
-                extra: {'isRegistered': true, 'email': email},
-              );
-            }
-          },
-          (loginStatus) {
-            emit(state.copyWith(isLoading: false));
-
-            if (loginStatus == LoginStatus.requiresOtp) {
+    authRepository.login(email: email, password: password).then(
+          (response) => response.fold(
+            (error) {
+              emit(state.copyWith(isLoading: false));
               showCustomSnackbar(
                 context: context,
-                message: "OTP sent to your email. Please verify.",
-                type: SnackbarType.info,
+                message: error,
+                type: SnackbarType.error,
               );
 
-              AppNavigation.pushReplacementNamed(
-                RouteName.twoFacOtp,
-               pathParameters: {'email': email},
-              );
-            } else {
-              showCustomSnackbar(
-                context: context,
-                message: StringKeys.loginSuccess,
-                type: SnackbarType.success,
-              );
+              if (error ==
+                  "Email not verified. A new OTP has been sent to your email. Please verify your email.") {
+                AppNavigation.pushNamed(
+                  RouteName.verifyOtp,
+                  extra: {'isRegistered': true, 'email': email},
+                );
+              }
+            },
+            (loginStatus) {
+              emit(state.copyWith(isLoading: false));
 
-              AppNavigation.pushReplacementNamed(RouteName.dashboard);
-            }
-          },
-        ),
-      );
-}
+              if (loginStatus == LoginStatus.requiresOtp) {
+                showCustomSnackbar(
+                  context: context,
+                  message: "OTP sent to your email. Please verify.",
+                  type: SnackbarType.info,
+                );
 
+                AppNavigation.pushReplacementNamed(
+                  RouteName.twoFacOtp,
+                  pathParameters: {'email': email},
+                );
+              } else {
+                showCustomSnackbar(
+                  context: context,
+                  message: StringKeys.loginSuccess,
+                  type: SnackbarType.success,
+                );
 
+                AppNavigation.pushReplacementNamed(RouteName.dashboard);
+              }
+            },
+          ),
+        );
+  }
 }

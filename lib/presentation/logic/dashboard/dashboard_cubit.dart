@@ -1,16 +1,20 @@
 import 'package:elios_app/presentation/logic/dashboard/dashboard_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/styles/app_images.dart'; // For avatar placeholder
+import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
+import 'package:elios_app/initializer.dart';
 import 'dart:async';
 import 'dart:math';
 
 class DashboardCubit extends Cubit<DashboardState> {
   Timer? _timer;
   final Random _random = Random();
+  final PlantRepository _plantRepository = PlantRepository();
 
   DashboardCubit() : super(DashboardState.empty()) {
     _loadInitialActivityLogs();
     _recentloadInitialPlants();
+    _fetchDashboardCount();
     _startTimer();
   }
 
@@ -100,6 +104,36 @@ class DashboardCubit extends Cubit<DashboardState> {
       },
     ];
     emit(state.copyWith(isLoading: false, plants: initialPlants));
+  }
+
+  Future<void> _fetchDashboardCount() async {
+    emit(state.copyWith(isLoadingCount: true, errorMessage: null));
+    
+    try {
+      final userId = localStorage.getUser()?.id ?? '';
+      final result = await _plantRepository.getDashboardCount(userId: userId);
+      
+      result.fold(
+        (error) => emit(state.copyWith(
+          isLoadingCount: false,
+          errorMessage: error,
+        )),
+        (dashboardCount) => emit(state.copyWith(
+          isLoadingCount: false,
+          dashboardCount: dashboardCount,
+          errorMessage: null,
+        )),
+      );
+    } catch (e) {
+      emit(state.copyWith(
+        isLoadingCount: false,
+        errorMessage: 'Failed to fetch dashboard data: $e',
+      ));
+    }
+  }
+
+  Future<void> refreshDashboardCount() async {
+    await _fetchDashboardCount();
   }
 
   void _startTimer() {

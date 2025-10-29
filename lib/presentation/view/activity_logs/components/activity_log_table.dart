@@ -4,10 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/widgets/elios_dropdown.dart';
 import '../../../../core/widgets/elios_search_field.dart';
-import '../../../../core/widgets/listing_table/listing_cell.dart';
-import '../../../../core/widgets/listing_table/listing_column.dart';
-import '../../../../core/widgets/listing_table/listing_row.dart';
-import '../../../../core/widgets/listing_table/listing_table.dart';
 import '../../../../core/widgets/overlays/elios_date_picker.dart';
 import '../../../logic/activity_log_cubit/activity_cubit.dart';
 import '../../../logic/activity_log_cubit/activity_state.dart';
@@ -179,52 +175,45 @@ class ActivityLogTable extends StatelessWidget {
               ),
 
               // Scrollable Table
-              Flexible(
+              Expanded(
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minWidth: 600, // Minimum width for the table
-                    ),
-                    child: ListingTable(
-                  columns: [
-                    ListingColumn(
-                      title: const Text(StringKeys.sntext, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                      fixedWidth: 60,
-                    ),
-                    ListingColumn(
-                      title: const Text("User", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                      fixedWidth: 150,
-                    ),
-                    ListingColumn(
-                      title: const Text("Activity", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                      fixedWidth: 200,
-                    ),
-                    ListingColumn(
-                      title: const Text("Time", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                      fixedWidth: 180,
-                    ),
-                  ],
-                  rows: logs.asMap().entries.map((entry) {
-                    final index = entry.key;
-                    final log = entry.value;
-                    return ListingRow(
-                      cells: [
-                        ListingCell(child: Text("${index + 1}", style: const TextStyle(fontSize: 12))),
-                        ListingCell(child: Text(log.fullName ?? 'Unknown', style: const TextStyle(fontSize: 12))),
-                        ListingCell(child: Text(log.action ?? 'Unknown', style: const TextStyle(fontSize: 12))),
-                        ListingCell(
-                          child: Text(
-                            log.createdAt != null
-                                ? DateFormat('MMM dd, yyyy HH:mm').format(log.createdAt!)
-                                : 'Unknown',
-                            style: const TextStyle(fontSize: 12),
+                  child: DataTable(
+                    columnSpacing: 20,
+                    horizontalMargin: 12,
+                    columns: const [
+                      DataColumn(
+                        label: Text(StringKeys.sntext, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                      ),
+                      DataColumn(
+                        label: Text("User", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                      ),
+                      DataColumn(
+                        label: Text("Activity", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                      ),
+                      DataColumn(
+                        label: Text("Time", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                      ),
+                    ],
+                    rows: logs.asMap().entries.map((entry) {
+                      final index = entry.key;
+                      final log = entry.value;
+                      return DataRow(
+                        cells: [
+                          DataCell(Text("${index + 1}", style: const TextStyle(fontSize: 12))),
+                          DataCell(Text(log.fullName ?? 'Unknown', style: const TextStyle(fontSize: 12))),
+                          DataCell(Text(log.action ?? 'Unknown', style: const TextStyle(fontSize: 12))),
+                          DataCell(
+                            Text(
+                              log.createdAt != null
+                                  ? DateFormat('MMM dd, yyyy HH:mm').format(log.createdAt!)
+                                  : 'Unknown',
+                              style: const TextStyle(fontSize: 12),
+                            ),
                           ),
-                        ),
-                      ],
-                    );
-                  }).toList(),
-                    ),
+                        ],
+                      );
+                    }).toList(),
                   ),
                 ),
               ),

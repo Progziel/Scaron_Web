@@ -37,7 +37,7 @@ class _DeviceListState extends State<DeviceList> {
   DevicelistStatus selectedStatus = DevicelistStatus.total;
   TextEditingController searchController = TextEditingController();
 
-  @override
+  @override 
   void dispose() {
     searchController.dispose();
     super.dispose();
