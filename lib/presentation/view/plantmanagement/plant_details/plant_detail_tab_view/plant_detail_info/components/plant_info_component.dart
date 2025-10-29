@@ -1,4 +1,7 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:flutter/material.dart';
 
 class PlantInfoComponent extends StatelessWidget {
@@ -9,6 +12,7 @@ class PlantInfoComponent extends StatelessWidget {
   final String capacityPerBlock;
   final String tariffType;
   final String tariffRate;
+  final String plantImage;
 
   const PlantInfoComponent({
     super.key,
@@ -19,6 +23,7 @@ class PlantInfoComponent extends StatelessWidget {
     required this.capacityPerBlock,
     required this.tariffType,
     required this.tariffRate,
+    required this.plantImage,
   });
 
   @override
@@ -35,13 +40,9 @@ class PlantInfoComponent extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Plant Info',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black87,
-                  ),
+                 Text(
+                  StringKeys.plantInfo,
+                  style: AppStyles.subHeading(color: AppColors.themeTextDark2),
                 ),
                 Icon(
                   Icons.more_vert,
@@ -53,36 +54,23 @@ class PlantInfoComponent extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey[300]!),
-                  ),
-                  child: Icon(
-                    Icons.image_outlined,
-                    size: 40,
-                    color: Colors.grey[400],
-                  ),
-                ),
+                CustomCircularImage(isBorder: false,radius: 10,height: 250,width: 300,path: plantImage,),
                 const SizedBox(width: 24),
 
                 // Plant Details
                 Expanded(
                   child: Column(
                     children: [
-                      _buildInfoRow('Plant Name:', plantName, Colors.orange),
+                      _buildInfoRow('${StringKeys.plantName}:', plantName, Colors.orange),
                       const SizedBox(height: 16),
-                      _buildInfoRow('Datalogger:', datalogger, Colors.orange),
-                      const SizedBox(height: 16),
-                      _buildInfoRow('Grid connection date:', gridConnectionDate,
+                      // _buildInfoRow('Datalogger:', datalogger, Colors.orange),
+                      // const SizedBox(height: 16),
+                      _buildInfoRow('${StringKeys.gridConnectionDate}:', gridConnectionDate,
                           Colors.orange),
                       const SizedBox(height: 16),
-                      _buildInfoRow('Plant Type:', plantType, Colors.orange),
+                      _buildInfoRow('${StringKeys.plantType}:', plantType, Colors.orange),
                       const SizedBox(height: 16),
-                      _buildInfoRow('Capacity per Block:', capacityPerBlock,
+                      _buildInfoRow('${StringKeys.capacity}:', capacityPerBlock,
                           Colors.orange),
                     ],
                   ),
@@ -91,9 +79,9 @@ class PlantInfoComponent extends StatelessWidget {
                 Column(
                   children: [
                     _buildTariffCard(
-                        'Tariff Type', tariffType, Icons.energy_savings_leaf),
+                        StringKeys.tariffType, tariffType, Icons.energy_savings_leaf),
                     const SizedBox(height: 16),
-                    _buildTariffCard('Tariff', tariffRate, Icons.attach_money),
+                    _buildTariffCard(StringKeys.tariff, tariffRate, Icons.attach_money),
                   ],
                 ),
               ],
@@ -112,22 +100,14 @@ class PlantInfoComponent extends StatelessWidget {
           flex: 2,
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w400,
-            ),
+            style:AppStyles.body(color: AppColors.themeTextDark2)
           ),
         ),
         Expanded(
           flex: 3,
           child: Text(
             value,
-            style: TextStyle(
-              fontSize: 14,
-              color: valueColor,
-              fontWeight: FontWeight.w500,
-            ),
+            style:AppStyles.body(color: AppColors.textPrimary)
           ),
         ),
       ],
@@ -160,21 +140,13 @@ class PlantInfoComponent extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             title,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w500,
-            ),
+            style: AppStyles.body2(),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 14,
-              color: Colors.black87,
-              fontWeight: FontWeight.w600,
-            ),
+            style: AppStyles.body(color: AppColors.themeTextDark2),
             textAlign: TextAlign.center,
           ),
         ],

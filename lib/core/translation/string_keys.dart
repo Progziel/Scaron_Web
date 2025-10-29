@@ -757,6 +757,7 @@ class StringKeys {
 //dashboard
 
   static const recentPlatnList = "Recent Plant List";
+  static const plantList = "Plant List";
 // plant managemenet
   static const currentpowerText = "Plant";
   static const plantstatus = "Plant Status";
@@ -1163,4 +1164,31 @@ static const notificationPreferences = "Notification Preferences";
   static const plantOwnerRequired = 'Please select a plant owner';
   static const plantImage = 'Plant Image';
   static const installationImages = 'Installation Images';
+  static const basicInfo = 'Basic Information';
+  static const plantAddress = 'Plant Address';
+  static const plantInfo = 'Plant Info';
+  static const installationImagesNote = 'Installation Images & note';
+  static const installerNumber = 'Installer Number';
+  static const installerDate = 'Installer Date';
+  static const customerPhone = 'Customer Phone Number';
+  static const installerEmail = 'Installer Email';
+    static const noDevicesFound = "No devices found";
+     static const enterPlantLocation = 'Enter Plant Location';
+       static const power = 'Power';
+  static const powerP = 'Power(P)';
+  static const currentC = 'Current(C)';
+
+  static const retry = 'Retry';
+  static const applyFilter = 'Apply Filter';
+  static const endDateError = 'End date cannot be earlier than the start date';
+  static const plantCapacityRange = 'Plant Capacity Range';
+  static const unknownDevice = 'Unknown Device';
+    static const role = "Role";
+ static const startDate = "Start Date";
+  static const selectStartDate = "Select Start Date";
+  static const selectRole = "Select Role";
+
+  static const endDate = "End Date";
+  static const selectEndDate = "Select End Date";
+
 }

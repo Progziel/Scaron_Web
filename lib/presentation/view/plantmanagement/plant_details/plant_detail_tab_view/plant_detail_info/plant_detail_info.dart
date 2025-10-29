@@ -23,13 +23,14 @@ class PlantDetailInfo extends StatelessWidget {
           child: Column(
             children: [
               PlantInfoComponent(
+                plantImage: state?.plantProfile ?? '',
                 plantName: state?.name ?? '',
-                datalogger: 'A124228060503ZE6',
+                datalogger: '',
                 gridConnectionDate: DateHelpers.formatDateString(state?.gridConnectionDate ?? ''),
                 plantType: state?.plantType ?? '',
-                capacityPerBlock: '580W',
-                tariffType: 'Fixed',
-                tariffRate: '19 \$/Kwh',
+                capacityPerBlock: state?.capacity?.toStringAsFixed(3) ?? '',
+                tariffType: state?.currency ?? '',
+                tariffRate: '${state?.tariff ??0.0}/Kwh',
               ),
               BasicInfoComponent(
                 longitude: state?.longitude ?? 0.0,
@@ -41,7 +42,7 @@ class PlantDetailInfo extends StatelessWidget {
                 installerEmail: state?.installer?.email ?? '',
                 installerPhone:state?.installer?.phoneNumber ?? '',
                 installationImages:state?.plantImage ?? [],
-                ownerEmail: StringKeys.ownerEmail,
+                ownerEmail: state?.customer?.email ?? '',
                 mapAssetPath: AppImages.mapimage,
                 customerPhone:state?.customer?.phoneNumber ?? '',
               ),

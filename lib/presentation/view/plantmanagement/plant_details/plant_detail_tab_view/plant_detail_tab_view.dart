@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/widgets/elios_responsiveness.dart';
 import '../../../../logic/plant_management/plant_detail/plant_detail_cubit.dart';
+import '../../../../logic/plant_management/plant_flow_diagram/plant_flow_cubit.dart';
 import 'plant_detail_alerts/plant_detail_alerts.dart';
 import 'plant_detail_devices/plant_detail_devices.dart';
 import 'plant_detail_info/plant_detail_info.dart';
@@ -27,7 +28,8 @@ class PlantDetailTabView extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_)=> PlantDetailCubit(id: plantName))
+        BlocProvider(create: (_)=> PlantDetailCubit(id: plantName)),
+        BlocProvider(create: (_)=> PlantFlowCubit())
       ],
       child: TabBarView(
           physics: const NeverScrollableScrollPhysics(),
@@ -36,9 +38,9 @@ class PlantDetailTabView extends StatelessWidget {
             EliosResponsiveness(
               mobile: SizedBox(
                 height: context.height * 0.8,
-                child: PlantDetailOverview(),
+                child: PlantDetailOverview(plantId: plantId,),
               ),
-              desktop: PlantDetailOverview(),
+              desktop: PlantDetailOverview(plantId: plantId,),
             ),
             EliosResponsiveness(
               mobile: SizedBox(

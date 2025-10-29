@@ -19,7 +19,12 @@ import 'package:elios_app/presentation/logic/users_management/user_state.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:elios_app/core/translation/string_keys.dart'; // Import StringKeys
+import 'package:elios_app/core/translation/string_keys.dart';
+
+import '../../../../core/styles/app_images.dart';
+import '../../../../core/widgets/filter_widget.dart';
+import '../../../../core/widgets/image_shell_component.dart';
+import '../../../../data/enums/filter_enums.dart'; // Import StringKeys
 
 enum UserStatus { total, online, offline, faults }
 
@@ -49,7 +54,6 @@ class _UserListState extends State<UserList> {
     searchController.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -73,13 +77,15 @@ class _UserListState extends State<UserList> {
                 // onChanged: (value) => setState(() {}),
               ),
             ),
-            const SizedBox(width: 12),
-            SubAdminOverlay(
-              onSubAdminsChanged: onSubAdminsChanged,
-            ),
+            // const SizedBox(width: 12),
+            // SubAdminOverlay(
+            //   onSubAdminsChanged: onSubAdminsChanged,
+            // ),
             const SizedBox(width: 12),
             if (widget.userRole != UserRole.endUser) ...[
               CustomButton(
+                height: 45,
+                width: 200,
                 title: StringKeys.addUserText, 
                 backgroundColor: AppColors.primary,
                 borderRadius: 10,
@@ -89,7 +95,27 @@ class _UserListState extends State<UserList> {
               ),
             ],
             const SizedBox(width: 12),
-            UserFilter(userRole: widget.userRole), // Pass userRole
+            
+       
+            ImageShellComponent(
+        onTap:(){
+showFilterDialog(
+  context: context,
+  filterType: FilterType.user,          
+  onApply: (filters) {
+    // cubit.applyPlantFilters(filters);
+    
+  },
+  onReset: () {
+    //  cubit.resetPlantFilters();
+   
+  },
+);
+        },
+   
+        image: AppImages.filter,
+      ),
+      
           ],
         ),
         const SizedBox(height: 12),

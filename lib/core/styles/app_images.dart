@@ -120,4 +120,11 @@ class AppImages {
   static const support      = 'assets/images/support.png';
   static const uploadImage  = 'assets/images/uploadImage.png';
 
+
+  static const info          = '$baseDir/info.png';
+  static const plantIcon     = '$baseDir/plantIcon.png';
+  static const batteryIcon   = '$baseDir/batteryIcon.png';
+  static const inverterIcon  = '$baseDir/inverterIcon.png';
+     static const noDeviceImg = '$baseDir/nodata.png';
+ 
 }

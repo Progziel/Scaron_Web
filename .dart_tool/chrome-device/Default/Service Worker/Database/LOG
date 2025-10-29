@@ -1,3 +1,9 @@
+<<<<<<< HEAD
 2025/10/29-14:02:50.797 1ac0 Reusing MANIFEST C:\Users\Progziel\AppData\Local\Temp\flutter_tools.5e7c74dd\flutter_tools_chrome_device.70cf453f\Default\Service Worker\Database/MANIFEST-000001
 2025/10/29-14:02:50.798 1ac0 Recovering log #3
 2025/10/29-14:02:50.798 1ac0 Reusing old log C:\Users\Progziel\AppData\Local\Temp\flutter_tools.5e7c74dd\flutter_tools_chrome_device.70cf453f\Default\Service Worker\Database/000003.log 
+=======
+2025/10/29-15:33:58.246 1ba8 Reusing MANIFEST C:\Users\Progziel\AppData\Local\Temp\flutter_tools.e61b96e3\flutter_tools_chrome_device.655a6573\Default\Service Worker\Database/MANIFEST-000001
+2025/10/29-15:33:58.249 1ba8 Recovering log #3
+2025/10/29-15:33:58.249 1ba8 Reusing old log C:\Users\Progziel\AppData\Local\Temp\flutter_tools.e61b96e3\flutter_tools_chrome_device.655a6573\Default\Service Worker\Database/000003.log 
+>>>>>>> 7cef841916db14ffee42d2657f09c0381c075e84
