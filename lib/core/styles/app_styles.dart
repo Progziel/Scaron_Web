@@ -46,7 +46,7 @@ class AppStyles {
     );
   }
   static TextStyle body({
-    double fontSize = 16,
+    double fontSize = 18,
     Color color = AppColors.themeTextDark,
     FontWeight fontWeight = FontWeight.normal,
     double? height,

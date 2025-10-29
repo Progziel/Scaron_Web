@@ -12,6 +12,7 @@ class CustomButton extends StatelessWidget {
   final Color? textColor;
   final bool isLoading;
   final Widget? trailing;
+  final bool? isPrimaryLoader;
 
   const CustomButton({
     super.key,
@@ -25,6 +26,7 @@ class CustomButton extends StatelessWidget {
     this.width,
     this.height,
     this.textColor,
+    this.isPrimaryLoader = false,
   });
 
   @override
@@ -33,7 +35,7 @@ class CustomButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: width,
-        height: height,
+        height: height ?? 60,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         decoration: BoxDecoration(
           color: backgroundColor ?? Colors.transparent,
@@ -45,7 +47,7 @@ class CustomButton extends StatelessWidget {
         ),
         child: Center(
             child: isLoading
-                ? const AppIndicator()
+                ?  AppIndicator( isPrimary: isPrimaryLoader  ,)
                 : trailing != null
                     ? Row(
                         mainAxisSize: MainAxisSize.min,

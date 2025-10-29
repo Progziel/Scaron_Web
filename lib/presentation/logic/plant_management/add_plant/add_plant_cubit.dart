@@ -1,3 +1,6 @@
+import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/navigation/app_navigation.dart';
+import 'package:elios_app/navigation/route_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
@@ -116,7 +119,8 @@ void updateGridConnectionType(String? value) {
   // ────── API CALL ──────
   Future<void> createPlant(BuildContext ctx, GlobalKey<FormState> formKey) async {
     if (!formKey.currentState!.validate()) {
-      _showSnack(ctx, 'Please fill all required fields', SnackbarType.error);
+
+      showCustomSnackbar(context: ctx, message: StringKeys.allFieldsRequired,type:  SnackbarType.error);
       return;
     }
 
@@ -125,7 +129,8 @@ void updateGridConnectionType(String? value) {
     final profile = uploadCubit.state.singleImageUrl;
 
     if (images.isEmpty && profile == null) {
-      _showSnack(ctx, 'At least one image is required', SnackbarType.error);
+       showCustomSnackbar(context: ctx, message: StringKeys.imageRequired,type:  SnackbarType.error);
+ 
       return;
     }
 
@@ -141,15 +146,18 @@ void updateGridConnectionType(String? value) {
     result.fold(
       (err) {
         emit(state.copyWith(isLoading: false));
-        _showSnack(ctx, err, SnackbarType.error);
+        
+         showCustomSnackbar(context: ctx, message: err,type:  SnackbarType.error);
       },
       (resp) {
         emit(AddPlantState.initial());
         formKey.currentState?.reset();
         _clearAll();
         uploadCubit.clearAllImages();
-        _showSnack(ctx, 'Plant created successfully!', SnackbarType.success);
-        Navigator.of(ctx).pop(); // close wizard
+         showCustomSnackbar(context: ctx, message: StringKeys.addPlantSuccess,type:  SnackbarType.success);
+         AppNavigation.popUntil(RouteName.dashboard);
+    
+ 
       },
     );
   }
@@ -164,7 +172,5 @@ void updateGridConnectionType(String? value) {
     notesController.clear();
   }
 
-  void _showSnack(BuildContext ctx, String msg, SnackbarType type) {
-    ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(msg)));
-  }
+  
 }

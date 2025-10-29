@@ -13,6 +13,7 @@ class BasicInfoComponent extends StatelessWidget {
   final String installerEmail;
   final String installerDate;
   final String mapAssetPath;
+  final String plantAddress;
   final List<String>? installationImages;
 
   const BasicInfoComponent({
@@ -27,6 +28,7 @@ class BasicInfoComponent extends StatelessWidget {
     required this.installerEmail,
     required this.installerDate,
     required this.mapAssetPath,
+    required this.plantAddress,
     this.installationImages,
   });
 
@@ -53,14 +55,7 @@ class BasicInfoComponent extends StatelessWidget {
             const SizedBox(height: 24),
 
             // Plant Address Section
-            const Text(
-              'Plant Address:',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: Colors.black87,
-              ),
-            ),
+            _buildLocationDetail('Plant Address', plantAddress),
             const SizedBox(height: 16),
 
             // Location Details Row
@@ -162,6 +157,7 @@ class BasicInfoComponent extends StatelessWidget {
               children: [
                 Expanded(
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildContactInfo('Owner', ownerEmail),
                       const SizedBox(height: 16),

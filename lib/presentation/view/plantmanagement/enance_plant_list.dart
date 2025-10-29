@@ -8,6 +8,7 @@ import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart'
     show UserFilter;
 import 'package:elios_app/data/models/user_model/user_model.dart';
+import 'package:elios_app/data/repositories/third_party_repository/signature/signature_repo.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_state.dart';
@@ -24,6 +25,8 @@ import '../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../core/widgets/listing_table/listing_table.dart';
 import '../../../core/widgets/overlays/crud_pop_up_menu.dart';
+import '../../../data/models/plant_model/plant_api_model.dart';
+import '../../../data/repositories/third_party_repository/plant_over_view_respository.dart/plant_over_view_respository.dart';
 
 
 class PlantList extends StatefulWidget {
@@ -237,11 +240,32 @@ class _PlantListState extends State<PlantList> {
                           child: Text("N/A", style: cellStyle)), // Created date not available in API model
                       ListingCell(
                           child: CrudPopUpMenu(
-                        onView: () {
-                          AppNavigation.pushNamed(RouteName.plantDetail);
+                        onView: () async{
+                  //             final repo = SignatureRepository();
+                  // final signResult = await repo.signatureLogin(
+                  //   email: 'progziel01',
+                  // );
+                  // String signToPass = '';
+                  // if (signResult.isRight()) {
+                  //   signToPass = signResult.getOrElse(
+                  //     () => throw UnimplementedError(),
+                  //   );
+                  // }
+                 AppNavigation.pushNamed(
+    RouteName.plantDetail,
+    pathParameters: {'plantId': plant.id ?? ''},   // <-- URL param
+    extra: PlantOverviewArgs(
+      plantId: plant.id ?? '',
+      autoId: plant.autoID ?? '',
+      email: plant.customerEmail ?? '',
+      plantName: plant.name ?? '',
+      sign: '43656afe813682cdb2b3569928181521',
+    ),
+  );
+                          // AppNavigation.pushNamed(RouteName.plantDetail);
                         },
                         onEdit: () {
-                          AppNavigation.pushNamed(RouteName.addplant);
+                          AppNavigation.pushNamed(RouteName.updatePlant,pathParameters: {'id':plant.name});
                         },
                         onDelete: () {
                           showDialog(
@@ -255,7 +279,7 @@ class _PlantListState extends State<PlantList> {
                                      StringKeys.deletePlatntsubtitleText,
                                   onTap: () {
                                     Navigator.pop(context);
-                                    // Call delete plant API
+                           
                                     if (plant.autoID != null && plant.customerEmail != null) {
                                       cubit.deletePlant(
                                         autoId: plant.autoID!,

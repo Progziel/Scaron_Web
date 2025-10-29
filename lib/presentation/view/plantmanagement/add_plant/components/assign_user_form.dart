@@ -1,16 +1,15 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
-import 'package:elios_app/navigation/app_navigation.dart';
-import 'package:elios_app/navigation/route_name.dart';
+
 import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plant_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/widgets/elios_assets.dart';
-import '../../../../logic/plant_management/add_plant/add_plant_state.dart';
 
 class AssignUserForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
@@ -76,29 +75,28 @@ class AssignUserForm extends StatelessWidget {
                     _buildField(
                       StringKeys.plantOwner,
                       Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Expanded(
-                            child: EliosDropdown<String>(
-                              width: 250,
-                              items: state.userList.map((u) => u.id!).toList(),
-                              selectedItem: state.plantModel.customerId,
-                              onItemSelected: (id) {
-                                final user = state.userList.firstWhere((u) => u.id == id);
-                                cubit.updateSelectedUser(id, user.email ?? '');
-                              },
-                              getLabel: (id) {
-                                final user = state.userList.firstWhere(
-                                  (u) => u.id == id,
-                                  orElse: () => state.userList.first,
-                                );
-                                return user.fullName ?? '';
-                              },
-                              labelText: StringKeys.plantOwner,
-                              validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
-                            ),
+                          EliosDropdown<String>(
+                            width: 400,
+                            
+                            items: state.userList.map((u) => u.id!).toList(),
+                            selectedItem: state.plantModel.customerId,
+                            onItemSelected: (id) {
+                              final user = state.userList.firstWhere((u) => u.id == id);
+                              cubit.updateSelectedUser(id, user.email ?? '');
+                            },
+                            getLabel: (id) {
+                              final user = state.userList.firstWhere(
+                                (u) => u.id == id,
+                                orElse: () => state.userList.first,
+                              );
+                              return user.fullName ?? '';
+                            },
+                            labelText: StringKeys.plantOwner,
+                            validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                           ),
-                          const SizedBox(width: 10),
+                           SpaceW10(),
                           GestureDetector(
                             onTap: () {
                               // AppNavigation.pushNamed(RouteName.addUser),
@@ -155,10 +153,7 @@ class AssignUserForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black87),
-        ),
+        
         const SizedBox(height: 8),
         field,
       ],

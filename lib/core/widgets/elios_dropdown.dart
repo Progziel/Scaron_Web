@@ -344,7 +344,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
                   widget.labelText,
-                  style: AppStyles.body2(),
+                  style: AppStyles.body(),
                 ),
               ),
             if (widget.labelText.isNotEmpty) const SizedBox(height: 5),
@@ -364,7 +364,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                             value: value, // Will be null initially
                             buttonStyleData: ButtonStyleData(
                               width: widget.width ?? double.infinity,
-                              height: widget.height ?? 48,
+                              height: widget.height ?? 55,
                               padding: const EdgeInsets.symmetric(
                                 vertical: 12,
                                 horizontal: 16,
@@ -396,7 +396,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                               maxHeight: widget.maxHeight ?? 200,
                               width: widget.width ??
                                   context.width *
-                                      (context.isSmallerThanDesktop ? 0.87 : 0.47),
+                                      (context.isSmallerThanDesktop ? 0.87 : 0.25),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
                                 color: Colors.white,
@@ -422,7 +422,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                             hint: Text(
                               widget.hintText ?? "Select",
                               style: TextStyle(
-                                  color: Colors.grey[400], fontSize: 14),
+                                  color: Colors.grey[400], fontSize: 16),
                             ),
                             items: widget.items.map((item) {
                               return DropdownMenuItem<T>(
@@ -430,7 +430,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                                 child: Text(
                                   widget.getLabel(item),
                                   style: const TextStyle(
-                                    fontSize: 14,
+                                    fontSize: 16,
                                     color: Colors.black87,
                                   ),
                                 ),
@@ -450,7 +450,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                                           : widget.hintText ?? "Select",
                                     ),
                                     style: const TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 16,
                                       color: Colors.black87,
                                     ),
                                     controller: TextEditingController(

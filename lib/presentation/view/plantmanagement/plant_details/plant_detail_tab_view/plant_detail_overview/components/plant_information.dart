@@ -2,81 +2,96 @@ import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_detail/plant_detail_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../../core/styles/theme/app_color.dart';
+import '../../../../../../logic/plant_management/plant_detail/plant_detail_state.dart';
 
 class PlantInformation extends StatelessWidget {
   const PlantInformation({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return EliosContainerLayout(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return BlocBuilder<PlantDetailCubit,PlantDetailState >(
+      builder: (context,state) {
+        final cubit = context.read<PlantDetailCubit>();
+        final state = cubit.state;
+        return EliosContainerLayout(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(StringKeys.plantInormationText,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xff4A4A68),
-                  )),
-              const Spacer(),
-              Icon(
-                Icons.more_vert_rounded,
-                color: AppColors.primary,
+              Row(
+                children: [
+                  Text(StringKeys.plantInormationText,
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xff4A4A68),
+                      )),
+                  const Spacer(),
+                  Icon(
+                    Icons.more_vert_rounded,
+                    color: AppColors.primary,
+                  ),
+                ],
+              ),
+              const Divider(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 20),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // EliosPngAsset(image: AppImages.plantBody),
+                    CustomCircularImage(
+                    height: 300,
+                    width: 250,
+                    radius: 10,
+                    isBorder: false,path: state.plantInfo?.plantProfile ?? '',),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          _infoCard(
+                            child: _infoRow(
+                              leftIcon: AppImages.plantOwner,
+                              leftTitle:  StringKeys.plantOwner,
+                              leftValue: state.plantInfo?.customer?.fullName ?? '',
+                              rightIcon: AppImages.plantType,
+                              rightTitle:  StringKeys.plantType,
+                              rightValue: state.plantInfo?.plantType ?? '',
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          _infoCard(
+                            child: _infoRow(
+                              leftIcon: AppImages.plantName,
+                              leftTitle:  StringKeys.plantNameText,
+                              leftValue: state.plantInfo?.name ?? '',
+                              rightIcon: AppImages.plantCapacity,
+                              rightTitle:  StringKeys.capacity,
+                              rightValue: state.plantInfo?.capacity?.toStringAsFixed(2) ?? '',
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          _infoCard(
+                            child: _singleInfoRow(
+                              icon: AppImages.plantLocation,
+                              title: StringKeys.location,
+                              value: state.plantInfo?.address ?? '',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-          const Divider(),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 20),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                EliosPngAsset(image: AppImages.plantBody),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    children: [
-                      _infoCard(
-                        child: _infoRow(
-                          leftIcon: AppImages.plantOwner,
-                          leftTitle:  StringKeys.plantOwner,
-                          leftValue: StringKeys.deviceuserText,
-                          rightIcon: AppImages.plantType,
-                          rightTitle:  StringKeys.plantType,
-                          rightValue: StringKeys.residentialPlant,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      _infoCard(
-                        child: _infoRow(
-                          leftIcon: AppImages.plantName,
-                          leftTitle:  StringKeys.plantNameText,
-                          leftValue: StringKeys.deviceuserText,
-                          rightIcon: AppImages.plantCapacity,
-                          rightTitle:  StringKeys.capacity,
-                          rightValue: "6 kW",
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      _infoCard(
-                        child: _singleInfoRow(
-                          icon: AppImages.plantLocation,
-                          title: StringKeys.location,
-                          value: StringKeys.plantlocation,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        );
+      }
     );
   }
 

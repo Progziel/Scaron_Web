@@ -115,9 +115,9 @@ class AppImages {
   static const arrowRight = "$baseDir/arrow_right.png";
 
 
-  static const placeHolder  = '$baseDir/placeHolder.png';
-  static const avatar       = '$baseDir/avatar.png';
-  static const support      = '$baseDir/support.png';
-  static const uploadImage  = '$baseDir/uploadImage.png';
+  static const placeHolder  = 'assets/images/placeHolder.png';
+  static const avatar       = 'assets/images/avatar.png';
+  static const support      = 'assets/images/support.png';
+  static const uploadImage  = 'assets/images/uploadImage.png';
 
 }

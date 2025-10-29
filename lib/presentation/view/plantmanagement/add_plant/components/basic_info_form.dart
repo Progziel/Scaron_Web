@@ -9,6 +9,7 @@ import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plan
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/utils/common_util.dart';
 import '../../../../../data/app_data/currency_list.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
 import '../../../../logic/plant_management/add_plant/add_plant_state.dart';
@@ -58,7 +59,20 @@ class BasicInfoForm extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // const _SectionHeader(title: StringKeys.plantNameText),
+                   Row(
+                      children: [
+                        Container(width: 4, height: 24, color: Colors.orange),
+                        const SizedBox(width: 8),
+                         Text(
+                          StringKeys.basicInfoText,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.orange,
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 24),
         
                     // ────── Row / Column helper ──────
@@ -95,6 +109,7 @@ class BasicInfoForm extends StatelessWidget {
                           if (!Validators.isValidNumber(v!)) return 'Invalid number';
                           return null;
                         },
+                        inputFormatters: CommonUtil.decimalNumberFormatter,
                       ),
                       TextFieldWidget(
                         controller: cubit.regionController,
@@ -118,6 +133,7 @@ class BasicInfoForm extends StatelessWidget {
                           if (!Validators.isValidNumber(v!)) return 'Invalid number';
                           return null;
                         },
+                        inputFormatters: CommonUtil.decimalNumberFormatter,
                       ),
                       const SizedBox(), // placeholder – you had a SettingsTextField that is not used
                     ]),
@@ -216,15 +232,4 @@ class BasicInfoForm extends StatelessWidget {
   }
 }
 
-class _SectionHeader extends StatelessWidget {
-  final String title;
-  const _SectionHeader({required this.title});
 
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      title,
-      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-    );
-  }
-}

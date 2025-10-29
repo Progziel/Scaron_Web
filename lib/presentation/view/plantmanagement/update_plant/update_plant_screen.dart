@@ -1,0 +1,153 @@
+import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/utils.dart';
+import 'package:elios_app/core/widgets/app_indicator.dart';
+import 'package:elios_app/presentation/logic/plant_management/update_plant/update_plant_cubit.dart';
+import 'package:elios_app/presentation/view/plantmanagement/components/stab_tab_indicator.dart';
+import 'package:elios_app/presentation/view/plantmanagement/components/step_connector.dart';
+import 'package:elios_app/presentation/view/plantmanagement/update_plant/more_info.dart' show UpdateMoreInfoTabScreen;
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../logic/plant_management/update_plant/update_plant_state.dart';
+import '../../../logic/upload_images/upload_images_cubit.dart';
+import 'basic_info.dart';
+
+class UpdatePlantScreen extends StatefulWidget {
+  final String plantId;
+
+  const UpdatePlantScreen({super.key, required this.plantId});
+
+  @override
+  State<UpdatePlantScreen> createState() => _UpdatePlantScreenState();
+}
+
+class _UpdatePlantScreenState extends State<UpdatePlantScreen>
+    with TickerProviderStateMixin {
+  late final TabController _tabController;
+  final _formKeys = List.generate(2, (_) => GlobalKey<FormState>());
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  void _nextTab(UpdatePlantCubit cubit, UpdatePlantState state) {
+    final current = _tabController.index;
+
+    if (!_formKeys[current].currentState!.validate()) {
+      showCustomSnackbar(
+        context: context,
+        message: StringKeys.allFieldsRequired,
+        type: SnackbarType.error,
+      );
+      return;
+    }
+
+    if (_tabController.index < 1) {
+      _tabController.animateTo(_tabController.index + 1);
+    }
+  }
+
+  void _previousTab() {
+    if (_tabController.index > 0) {
+      _tabController.animateTo(_tabController.index - 1);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => UploadImageCubit()),
+        BlocProvider(
+          create: (_) => UpdatePlantCubit(id: widget.plantId)..fetchDataAndLists(),
+        ),
+      ],
+      child: BlocBuilder<UpdatePlantCubit, UpdatePlantState>(
+        builder: (context, state) {
+          final cubit = context.read<UpdatePlantCubit>();
+
+          if (state.isDataLoading ) {
+            return const Scaffold(
+              body: Center(child: AppIndicator()),
+            );
+          }
+
+          return Scaffold(
+            backgroundColor: Colors.grey[50],
+            body: Column(
+              children: [
+                // Stepper: 2 Steps
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.1),
+                            spreadRadius: 2,
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          StepTabIndicator(
+                            tabController: _tabController,
+                            index: 0,
+                            number: StringKeys.number1,
+                            title: StringKeys.basicInfoText,
+                            subtitle: StringKeys.plantinfosectionText,
+                          ),
+                          StepConnector(tabController: _tabController, index: 0),
+                          StepTabIndicator(
+                            tabController: _tabController,
+                            index: 1,
+                            number: StringKeys.number2,
+                            title: StringKeys.moreInfoText,
+                            subtitle: StringKeys.installerDetailsText,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Tabs: Only 2
+                Expanded(
+                  child: TabBarView(
+                    controller: _tabController,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: [
+                      UpdateBasicInfoTabScreen(
+                        formKey: _formKeys[0],
+                        nextTab: () => _nextTab(cubit, state),
+                      ),
+                      UpdateMoreInfoTabScreen(
+                        formKey: _formKeys[1],
+                        previousTab: _previousTab,
+                        onCreate: () => cubit.updatePlant(context, _formKeys[1]), 
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

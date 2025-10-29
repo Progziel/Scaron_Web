@@ -14,6 +14,7 @@ class RouteName {
   static const adduserpage = 'adduserpage';
   static const assigndeviceplant = 'assigndeviceplant';
   static const addplant = 'addplant';
+  static const updatePlant = 'updatePlant';
   static const devicecontentdata = 'devicecontentdata';
   static const adddevice = 'adddevice';
     static const remotesetting = 'remotesetting';

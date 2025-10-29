@@ -1,7 +1,12 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:elios_app/core/utils/date_helpers.dart';
 
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../logic/plant_management/plant_detail/plant_detail_cubit.dart';
+import '../../../../../logic/plant_management/plant_detail/plant_detail_state.dart';
 import 'components/basic_info_component.dart';
 import 'components/plant_info_component.dart';
 
@@ -10,38 +15,40 @@ class PlantDetailInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          PlantInfoComponent(
-            plantName: 'James Anderson',
-            datalogger: 'A124228060503ZE6',
-            gridConnectionDate: '2025-02-05',
-            plantType: 'Residential Plant',
-            capacityPerBlock: '580W',
-            tariffType: 'Fixed',
-            tariffRate: '19 \$/Kwh',
-          ),
-          BasicInfoComponent(
-            longitude: 1131,
-            latitude: 21,
-            region: "New York",
-            timeZone: "America/New_York",
-            installerDate: "1999-01-01",
-            installerEmail: "email@gmail.com",
-            installerPhone: "1293829",
-            installationImages: [
-              AppImages.plantName,
-              AppImages.plantName,
-              AppImages.plantName,
-              AppImages.plantName,
+    return BlocBuilder<PlantDetailCubit, PlantDetailState>(
+      builder: (context,state) {
+        final cubit = context.read<PlantDetailCubit>();
+        final state = cubit.state.plantInfo;
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              PlantInfoComponent(
+                plantName: state?.name ?? '',
+                datalogger: 'A124228060503ZE6',
+                gridConnectionDate: DateHelpers.formatDateString(state?.gridConnectionDate ?? ''),
+                plantType: state?.plantType ?? '',
+                capacityPerBlock: '580W',
+                tariffType: 'Fixed',
+                tariffRate: '19 \$/Kwh',
+              ),
+              BasicInfoComponent(
+                longitude: state?.longitude ?? 0.0,
+                latitude: state?.latitude ?? 0.0,
+                plantAddress: state?.address ??' ',
+                region: state?.region ?? '',
+                timeZone: state?.timeZone ?? '',
+                installerDate: DateHelpers.formatDateString(state?.installationDate ?? ''),
+                installerEmail: state?.installer?.email ?? '',
+                installerPhone:state?.installer?.phoneNumber ?? '',
+                installationImages:state?.plantImage ?? [],
+                ownerEmail: StringKeys.ownerEmail,
+                mapAssetPath: AppImages.mapimage,
+                customerPhone:state?.customer?.phoneNumber ?? '',
+              ),
             ],
-            ownerEmail: StringKeys.ownerEmail,
-            mapAssetPath: AppImages.mapimage,
-            customerPhone:StringKeys.phonenumText,
           ),
-        ],
-      ),
+        );
+      }
     );
   }
 }

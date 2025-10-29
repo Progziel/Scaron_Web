@@ -5,7 +5,18 @@ import 'package:flutter/material.dart';
 import 'plant_detail_tab_view/plant_detail_tab_view.dart';
 
 class PlantDetailsScreen extends StatefulWidget {
-  const PlantDetailsScreen({super.key});
+    final String plantName;
+  final String autoId;
+  final String email;
+  final String sign;
+  final String plantId;
+  const PlantDetailsScreen({super.key,
+    required this.plantName,
+    required this.autoId,
+    required this.email,
+    required this.sign,
+    required this.plantId,
+  });
 
   @override
   State<PlantDetailsScreen> createState() => _PlantDetailsScreenState();
@@ -27,13 +38,28 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen>
       mobile: Column(
         children: [
           PlantDetailTabBar(tabController: tabController),
-          Expanded(child: PlantDetailTabView(tabController: tabController)),
+          Expanded(child: PlantDetailTabView(
+          
+          tabController: tabController,
+          plantName: widget.plantName, 
+          autoId:widget.autoId,
+           email: widget.email,
+           sign: widget.sign,
+           plantId: widget.plantId,
+           )),
         ],
       ),
       desktop: Column(
         children: [
           PlantDetailTabBar(tabController: tabController),
-          Expanded(child: PlantDetailTabView(tabController: tabController)),
+          Expanded(child: PlantDetailTabView(
+          tabController: tabController,
+            plantName: widget.plantName, 
+          autoId:widget.autoId,
+           email: widget.email,
+           sign: widget.sign,
+           plantId: widget.plantId,
+          )),
         ],
       ),
     );

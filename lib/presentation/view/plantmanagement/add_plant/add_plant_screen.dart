@@ -1,4 +1,5 @@
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plant_cubit.dart';
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/basic_info.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/stab_tab_indicator.dart';
@@ -40,17 +41,15 @@ class _AddPlantScreenState extends State<AddPlantScreen>
   final current = _tabController.index;
 
   if (!_formKeys[current].currentState!.validate()) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Please fill all required fields')),
-    );
+    showCustomSnackbar(context: context, message: StringKeys.allFieldsRequired,type: SnackbarType.error);
+    
     return;
   }
 
   // Page 1: Assign User - extra check
   if (current == 1 && (state.plantModel.customerId?.isEmpty ?? true)) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Please select a plant owner')),
-    );
+        showCustomSnackbar(context: context, message: StringKeys.plantOwnerRequired,type: SnackbarType.error);
+    
     return;
   }
 

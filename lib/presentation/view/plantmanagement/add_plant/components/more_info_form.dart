@@ -1,5 +1,6 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/date_field_widget.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
@@ -12,6 +13,7 @@ import 'package:elios_app/presentation/logic/upload_images/upload_images_cubit.d
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/styles/app_styles.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
 import '../../../../logic/upload_images/upload_images_state.dart';
 
@@ -64,7 +66,20 @@ class MoreInfoForm extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const _SectionHeader(title: StringKeys.gridConnectionType),
+                     Row(
+                      children: [
+                        Container(width: 4, height: 24, color: Colors.orange),
+                        const SizedBox(width: 8),
+                        const Text(
+                          StringKeys.moreInfo,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.orange,
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 24),
         
                     _rowOrColumn(rowLayout, [
@@ -98,16 +113,23 @@ class MoreInfoForm extends StatelessWidget {
                     ]),
                     const SizedBox(height: 16),
         
-                    EliosDateField(
-                      onChanged: cubit.updateGridConnectionDate,
-                      labelText: StringKeys.gridConnectionDate,
-                      hintText: StringKeys.selectDate,
-                      firstDate: DateTime.now(),
-                      // validator: (d) => d == null ? 'Required' : null,
+                    SizedBox(
+                      width: 780,
+          
+                      child: EliosDateField(
+                        
+                        onChanged: cubit.updateGridConnectionDate,
+                        labelText: StringKeys.gridConnectionDate,
+                        hintText: StringKeys.selectDate,
+                        firstDate: DateTime.now(),
+                        // validator: (d) => d == null ? 'Required' : null,
+                      ),
                     ),
                     const SizedBox(height: 16),
-        
+                    Text(StringKeys.plantImage,style: AppStyles.body(),),
+                    SpaceH10(),
                     UploadSingleImageWidget(
+                      
                       onTap: () => context.read<UploadImageCubit>().showImagePicker(
                         context: context,
                         uploadType: UploadType.single,
@@ -122,7 +144,7 @@ class MoreInfoForm extends StatelessWidget {
                         onRemovePressed:  context.read<UploadImageCubit>().removeMedia,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                  SpaceH10(),
         
                     TextFieldWidget(
                       controller: cubit.notesController,
@@ -136,10 +158,7 @@ class MoreInfoForm extends StatelessWidget {
         
                     Row(
                       children: [
-                        const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8),
-                          child: Text(StringKeys.notifyPlantOwner),
-                        ),
+                         Text(StringKeys.notifyPlantOwner,style: AppStyles.body(),),
                         const Spacer(),
                         SwitchWidget(
                           value: state.plantModel.notifyCustomer ?? false,
@@ -147,9 +166,9 @@ class MoreInfoForm extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const Text(
+                     Text(
                       StringKeys.sendInstallationNotification,
-                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    style: AppStyles.body2(),
                     ),
                     const SizedBox(height: 32),
         
@@ -170,7 +189,9 @@ class MoreInfoForm extends StatelessWidget {
                           width: 160,
                           height: 50,
                           title: StringKeys.create,
+                          isLoading: state.isLoading,
                           backgroundColor: AppColors.primary,
+                          isPrimaryLoader: false,
                           borderRadius: 10,
                           onTap: onCreate,
                         ),

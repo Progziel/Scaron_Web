@@ -152,6 +152,7 @@ class ProfileSettings extends StatelessWidget {
                             title: StringKeys.update,
                             backgroundColor: AppColors.primary,
                              isLoading: state.isUpdateLoading,
+                             isPrimaryLoader: false,
                               onTap: () => cubit.onUpdateUser(context),
                           ),
                         ],

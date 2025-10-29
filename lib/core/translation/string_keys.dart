@@ -1155,4 +1155,11 @@ static const notificationPreferences = "Notification Preferences";
   static const fixedTraffic = 'Fixed Traffic';
   static const peakValley = 'Peak-Valley Traffic';
   static const inputYourLocation = 'Input your location';
+  static const addPlantSuccess = 'Plant created successfully!';
+
+  static const allFieldsRequired = 'Please fill all required fields';
+  static const imageRequired = 'At least one image is required';
+  static const plantOwnerRequired = 'Please select a plant owner';
+  static const plantImage = 'Plant Image';
+  static const installationImages = 'Installation Images';
 }
