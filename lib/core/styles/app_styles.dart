@@ -88,6 +88,20 @@ class AppStyles {
       fontFamily: "PlusJakartaSans",
     );
   }
+  static TextStyle body1({
+    double fontSize = 16,
+    Color color = AppColors.darkGrey,
+    FontWeight fontWeight = FontWeight.normal,
+    double? height,
+  }) {
+    return TextStyle(
+      fontSize: fontSize,
+      color: color,
+      fontWeight: fontWeight,
+      height: height,
+      fontFamily: "PlusJakartaSans",
+    );
+  }
     static TextStyle body2({
     double fontSize = 14,
     Color color = AppColors.darkGrey,

@@ -1,8 +1,10 @@
 import 'package:elios_app/core/utils/extension.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_graph/plant_graph_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/widgets/elios_responsiveness.dart';
 import '../../../../logic/plant_management/plant_detail/plant_detail_cubit.dart';
+import '../../../../logic/plant_management/plant_device/plant_device_cubit.dart';
 import '../../../../logic/plant_management/plant_flow_diagram/plant_flow_cubit.dart';
 import 'plant_detail_alerts/plant_detail_alerts.dart';
 import 'plant_detail_devices/plant_detail_devices.dart';
@@ -28,8 +30,10 @@ class PlantDetailTabView extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_)=> PlantDetailCubit(id: plantName)),
-        BlocProvider(create: (_)=> PlantFlowCubit())
+        BlocProvider(create: (_)=> PlantDetailCubit(id: plantName,plantId: plantId)),
+        BlocProvider(create: (_)=> PlantFlowCubit()),
+        BlocProvider(create: (_)=> PlantGraphCubit(memberId: email, autoGroupId: autoId, )),
+        BlocProvider(create: (_)=> PlantDeviceCubit(email: email, autoId: autoId, ))
       ],
       child: TabBarView(
           physics: const NeverScrollableScrollPhysics(),
@@ -38,9 +42,9 @@ class PlantDetailTabView extends StatelessWidget {
             EliosResponsiveness(
               mobile: SizedBox(
                 height: context.height * 0.8,
-                child: PlantDetailOverview(plantId: plantId,),
+                child: PlantDetailOverview(plantId: plantId,email:email ,autoId: autoId,),
               ),
-              desktop: PlantDetailOverview(plantId: plantId,),
+              desktop: PlantDetailOverview(plantId: plantId,email:email ,autoId: autoId,),
             ),
             EliosResponsiveness(
               mobile: SizedBox(
@@ -52,16 +56,16 @@ class PlantDetailTabView extends StatelessWidget {
             EliosResponsiveness(
               mobile: SizedBox(
                 height: context.height * 0.8,
-                child: PlantDetailDevices(),
+                child: PlantDetailDevices(autoId: autoId, email: email,),
               ),
-              desktop: PlantDetailDevices(),
+              desktop: PlantDetailDevices(autoId: autoId, email: email,),
             ),
             EliosResponsiveness(
               mobile: SizedBox(
                 height: context.height * 0.8,
-                child: PlantDetailAlerts(),
+                child: PlantDetailAlerts(autoId: autoId, email: email,),
               ),
-              desktop: PlantDetailAlerts(),
+              desktop: PlantDetailAlerts(autoId: autoId, email: email,),
             ),
           ]),
     );

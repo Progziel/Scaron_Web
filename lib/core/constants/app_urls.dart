@@ -33,6 +33,7 @@ class AppUrls {
   static const activityAnalytics = "/analytics/activity-over-time";
   static const statesActivity = "/analytics/activity-by-log-type";
   static const uploadImage = '/upload_files';
+  static const getPlantOverView = '/plantOverview';
 
   // Remote Settings
   static const getRegisterMap = '/modbus/register-map';
@@ -56,8 +57,8 @@ class AppUrls {
 
   //third party
   static const signatureUrl = '/OpenAPI/v1/Openapi/getSign';
-  static const plantOverViewGraphUrl = '/OpenAPI/v1/Openapi/getV1000Line';
+  static const plantOverViewGraphUrl = '/api/redirection/getV1000Line';
   static const deviceGraphUrl = '/OpenAPI/v1/Openapi/getHybridLine';
   static const batteryGraphUrl = '/boot/want/ots/search/';
-  static const getAlertPlantUrl = '/OpenAPI/v1/Openapi/getLogInfo';
+  static const getAlertPlantUrl = '/api/redirection/getLogInfo';
 }

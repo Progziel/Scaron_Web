@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
+import 'package:elios_app/initializer.dart';
 import 'package:elios_app/presentation/logic/users_management/user_management_state.dart'
     show UserManagementState;
 import 'package:elios_app/presentation/view/user_management/components/customuserlist.dart';
@@ -14,8 +15,8 @@ import 'package:gap/gap.dart';
 import 'package:elios_app/presentation/logic/dashboard/dashboard_cubit.dart';
 
 class UserManagement extends StatefulWidget {
-  const UserManagement({super.key, required this.userRole});
-  final UserRole userRole;
+  const UserManagement({super.key, });
+
 
   @override
   State<UserManagement> createState() => _UserManagementState();
@@ -77,7 +78,7 @@ class _UserManagementState extends State<UserManagement> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          if (widget.userRole == UserRole.admin) ...[
+          if (localStorage.getUser()?.role != UserRole.endUser) ...[
             SizedBox(
               height: 300,
               child: UserOverviewSection(),
@@ -96,7 +97,7 @@ class _UserManagementState extends State<UserManagement> {
           ],
           SizedBox(
             height: context.height * 0.8,
-            child: UserList(userRole: widget.userRole),
+            child: UserList(),
           ),
         ],
       ),
@@ -106,7 +107,7 @@ class _UserManagementState extends State<UserManagement> {
   Widget _buildDesktop() {
     return Column(
       children: [
-        if (widget.userRole == UserRole.admin)
+        if (localStorage.getUser()?.role != UserRole.endUser)
           Row(
             spacing: 10,
             children: [
@@ -132,7 +133,7 @@ class _UserManagementState extends State<UserManagement> {
         Gap(20),
         SizedBox(
           height: context.height * 0.7,
-          child: UserList(userRole: widget.userRole),
+          child: UserList(),
         ),
       ],
     );

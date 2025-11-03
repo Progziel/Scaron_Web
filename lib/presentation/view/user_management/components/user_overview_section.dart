@@ -6,6 +6,7 @@ import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import '../../../../core/styles/app_images.dart';
 import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/widgets/elios_png_asset.dart';
+import '../../../../initializer.dart';
 import '../../../../navigation/route_name.dart';
 import '../../../logic/home/side_panel/side_panel_cubit.dart';
 import '../../../logic/dashboard/dashboard_cubit.dart';
@@ -24,7 +25,23 @@ class _UserOverviewSectionState extends State<UserOverviewSection> {
     return BlocBuilder<DashboardCubit, DashboardState>(
       builder: (context, state) {
         final dashboardCount = state.dashboardCount;
-        final cardData = [
+  
+  final userRole = localStorage.getUser()?.role;
+
+  // return userRole == UserRole.admin
+  //     ? [
+        
+  //     ]
+  //     : userRole == UserRole.subAdmin
+  //         ? subAdminRoles
+  //         : userRole == UserRole.distributor
+  //             ? distributerRoles
+  //             : userRole == UserRole.installer
+  //                 ? installerRoles
+  //                 : customerRoles;
+
+        final cardData = userRole == UserRole.admin 
+        ? [
           {
             'image': AppImages.subAdmin,
             'label': StringKeys.subAdmin,
@@ -45,7 +62,44 @@ class _UserOverviewSectionState extends State<UserOverviewSection> {
             'label': StringKeys.endUsers,
             'count': dashboardCount?.customerCount ?? 0,
           },
-        ];
+        ]: userRole == UserRole.subAdmin ? [
+    {
+            'image': AppImages.distributors,
+            'label': StringKeys.distributors,
+            'count': dashboardCount?.distributorCount ?? 0,
+          },
+          {
+            'image': AppImages.installers,
+            'label': StringKeys.installers,
+            'count': dashboardCount?.installerCount ?? 0,
+          },
+          {
+            'image': AppImages.endUsers,
+            'label': StringKeys.endUsers,
+            'count': dashboardCount?.customerCount ?? 0,
+          },
+        ] :  userRole == UserRole.distributor
+        ?[
+            {
+            'image': AppImages.installers,
+            'label': StringKeys.installers,
+            'count': dashboardCount?.installerCount ?? 0,
+          },
+          {
+            'image': AppImages.endUsers,
+            'label': StringKeys.endUsers,
+            'count': dashboardCount?.customerCount ?? 0,
+          },
+        ]
+        :userRole == UserRole.installer 
+        ?[
+           {
+            'image': AppImages.endUsers,
+            'label': StringKeys.endUsers,
+            'count': dashboardCount?.customerCount ?? 0,
+          },
+        ] :[]
+        ;
         final totalUsers = cardData.fold<int>(0, (sum, item) => sum + (item['count'] as int));
 
         return Card(

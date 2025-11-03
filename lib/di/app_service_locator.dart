@@ -11,6 +11,7 @@ import '../data/repositories/user_repository/user_repository.dart';
 import '../initializer.dart';
 import '../presentation/logic/activity_log_cubit/activity_cubit.dart';
 import '../presentation/logic/activity_analytics/activity_analytics_cubit.dart';
+import '../presentation/logic/reporting/device_repository.dart/device_repo.dart';
 import '../presentation/logic/states_activity/states_activity_cubit.dart';
 import '../presentation/logic/alerts/dashboard_alert_cubit.dart';
 import '../data/repositories/user_repository/other_user_repository.dart';
@@ -34,6 +35,7 @@ class AppServiceLocator {
     sl.registerSingleton<ImagePickRepository>(ImagePickRepository());
     sl.registerSingleton<OtherUserRepository>(OtherUserRepository());
     sl.registerSingleton<ReportingRepository>(ReportingRepository());
+    sl.registerSingleton<DeviceRepository>(DeviceRepository());
   }
 
   static Future<void> dispose() async {

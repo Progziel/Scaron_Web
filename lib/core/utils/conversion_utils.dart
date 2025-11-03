@@ -44,5 +44,17 @@ class ConversionUtils {
   // Fallback
   return number.toStringAsFixed(2);
 }
+ static String formatPower(num? value) {
+    if (value == null) return "-";
 
+    if (value >= 1e9) {
+      return "${(value / 1e9).toStringAsFixed(2)} GW";
+    } else if (value >= 1e6) {
+      return "${(value / 1e6).toStringAsFixed(2)} MW";
+    } else if (value >= 1e3) {
+      return "${(value / 1e3).toStringAsFixed(2)} kW";
+    } else {
+      return "${value.toStringAsFixed(2)} W";
+    }
+  }
 }

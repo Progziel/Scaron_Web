@@ -10,12 +10,14 @@ import 'plant_detail_state.dart';
 class PlantDetailCubit extends Cubit<PlantDetailState> {
   final plantRepository = sl<PlantRepository>();
   String id;
-  PlantDetailCubit({required this.id}) : super(PlantDetailState.initial()) {
+  String plantId;
+  PlantDetailCubit({required this.id, required this.plantId}) : super(PlantDetailState.initial()) {
     _initialize();
   }
 
   void _initialize() {
      fetchPlantById();
+     fetchPlantOvervIew();
   }
 
   Future<void> fetchPlantById({bool showLoading = true}) async {
@@ -36,6 +38,30 @@ class PlantDetailCubit extends Cubit<PlantDetailState> {
           state.copyWith(
             isLoading: false,
             plantInfo: result,
+            errorMessage: null,
+          ),
+        );
+      },
+    );
+  }
+ Future<void> fetchPlantOvervIew({bool showLoading = true}) async {
+    if (showLoading) {
+      emit(state.copyWith(isLoading: true));
+    }
+    final response = await plantRepository.getPlantOverView(
+      plantId: plantId,
+    );
+    response.fold(
+      (error) {
+        AppLogger.info('Error fetching plants overView: $error');
+        emit(state.copyWith(isLoading: false, errorMessage: error));
+      },
+      (result) {
+        AppLogger.info('Plant overView fetched: ${result.toJson()}');
+        emit(
+          state.copyWith(
+            isLoading: false,
+            plantOverView: result,
             errorMessage: null,
           ),
         );

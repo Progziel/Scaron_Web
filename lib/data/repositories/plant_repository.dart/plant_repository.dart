@@ -12,6 +12,7 @@ import 'package:elios_app/data/models/alerts_model/alert_model.dart';
 
 import '../../../core/widgets/spider_view/energymodel.dart';
 import '../../models/plant_model/device_flow_detail.dart';
+import '../../models/plant_model/plant_over_view_model.dart';
 
 class PlantRepository {
   // Updated Plant Repository Method
@@ -268,4 +269,26 @@ class PlantRepository {
         response.message ??
         'Failed to delete plant');
   }
+
+
+Future<Either<String, PlantOverViewModel>> getPlantOverView({
+    required String plantId,
+  }) async {
+    final response = await networkRepository.get(
+      url: AppUrls.getPlantOverView,
+      extraQuery: {
+        'plantId': plantId
+      }
+    );
+
+    if (!response.failed && response.data['status'] == 'success') {
+      final data = response.data['data'] as Map<String, dynamic>;
+      final results = PlantOverViewModel.fromJson(data);
+      return right(results);
+    }
+    return left(response.data['message'] ??
+        response.message ??
+        'Failed to fetch plant overview');
+  }
+
 }

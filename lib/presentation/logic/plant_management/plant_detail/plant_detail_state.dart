@@ -1,3 +1,5 @@
+import 'package:elios_app/data/models/plant_model/plant_over_view_model.dart';
+
 import '../../../../data/models/plant_model/plant_management_model.dart';
 
 class PlantDetailState {
@@ -5,6 +7,7 @@ class PlantDetailState {
   final bool isUpdateLoading;
   final String? errorMessage;
   final PlantManagementModel? plantInfo;
+  final PlantOverViewModel? plantOverView;
   final bool isExpanded;
 
   PlantDetailState({
@@ -12,6 +15,7 @@ class PlantDetailState {
     this.isUpdateLoading = false,
     this.errorMessage,
     this.plantInfo,
+    this.plantOverView,
     this.isExpanded = false,
   });
 
@@ -24,6 +28,7 @@ class PlantDetailState {
     bool? isUpdateLoading,
     String? errorMessage,
     PlantManagementModel? plantInfo,
+    PlantOverViewModel? plantOverView,
     bool? isExpanded,
   }) {
     return PlantDetailState(
@@ -31,6 +36,7 @@ class PlantDetailState {
       isUpdateLoading: isUpdateLoading ?? this.isUpdateLoading,
       errorMessage: errorMessage ?? this.errorMessage,
       plantInfo: plantInfo ?? this.plantInfo,
+      plantOverView: plantOverView ?? this.plantOverView,
       isExpanded: isExpanded ?? this.isExpanded,
     );
   }

@@ -1,4 +1,5 @@
 import 'package:elios_app/data/models/user_model/user_model.dart';
+import 'package:elios_app/initializer.dart';
 
 import '../../../../../../core/styles/app_images.dart';
 import '../../../../../../navigation/route_name.dart';
@@ -26,20 +27,30 @@ class SidePanelItemList {
       image: AppImages.dashboard,
       routeName: RouteName.dashboard,
     ),
-    SidePanelItem(
-      title: 'User Management',
-      image: AppImages.users,
-      // Parent should expand; no direct route
-      children: [
-        SidePanelItem(
-          title: 'All Users',
-          routeName: RouteName.users,
-          arguments: {
-            'role': UserRole.admin,
-          },
-        ),
-      ],
-    ),
+    if (localStorage.getUser()?.role != UserRole.endUser)
+      SidePanelItem(
+        title: 'User Management',
+        image: AppImages.users,
+        routeName: RouteName.users,
+      ),
+  //   if(localStorage.getUser()?.role != UserRole.endUser)
+  //  SidePanelItem(
+  //     title: 'User Management',
+  //     image: AppImages.users,
+  //     routeName: RouteName.users,
+  //     // Parent should expand; no direct route
+  //     // children: [
+  //     //   SidePanelItem(
+  //     //     title: 'All Users',
+  //     //     routeName: RouteName.users,
+  //     //     arguments: {
+  //     //       'role': UserRole.admin,
+  //     //     },
+  //     //   ),
+  //     // ],
+  //   ),
+    
+   
     SidePanelItem(
       title: 'Plant Management',
       image: AppImages.plant,

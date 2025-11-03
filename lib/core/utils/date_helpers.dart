@@ -11,6 +11,10 @@ class DateHelpers {
   static DateTime parseDate(String date, {String format = 'yyyy-MM-dd'}) {
     return DateFormat(format).parse(date);
   }
+   static String formatDateICU(DateTime date, {String format = 'EEEE d/M'}) {
+    return DateFormat(format).format(date);
+  }
+
  static String formatTime(String dateString) {
 
       DateTime utcTime = DateTime.parse(dateString);

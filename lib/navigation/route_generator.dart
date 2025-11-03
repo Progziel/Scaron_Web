@@ -126,10 +126,10 @@ class AppRouter {
             path: '/users',
             name: RouteName.users,
             pageBuilder: (context, state) {
-              final userRole = state.extra != null && state.extra is Map
-                  ? (state.extra as Map)["role"] as UserRole
-                  : UserRole.endUser;
-              return UserManagement(userRole: userRole);
+              // final userRole = state.extra != null && state.extra is Map
+              //     ? (state.extra as Map)["role"] as UserRole
+              //     : UserRole.endUser;
+              return UserManagement();
             },
           ),
           troute.TransitionRoute.fadeTransitionRoute(

@@ -28,9 +28,9 @@ import '../../../../core/widgets/elios_dropdown.dart';
 enum UserStatus { total, online, offline, faults }
 
 class UserList extends StatefulWidget {
-  final UserRole userRole;
 
-  const UserList({super.key, required this.userRole});
+
+  const UserList({super.key, });
 
   @override
   State<UserList> createState() => _UserListState();
@@ -135,7 +135,7 @@ class _UserListState extends State<UserList> {
             //   onSubAdminsChanged: onSubAdminsChanged,
             // ),
             const SizedBox(width: 12),
-            if (widget.userRole != UserRole.endUser) ...[
+            if (localStorage.getUser()?.role != UserRole.endUser) ...[
               CustomButton(
                 height: 45,
                 width: 200,

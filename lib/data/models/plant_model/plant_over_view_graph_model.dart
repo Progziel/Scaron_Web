@@ -1,3 +1,4 @@
+// plant_over_view_graph_model.dart
 class PlantOverviewGraphModel {
   final String? type;
   final List<PlantOverviewGraphDate>? date;
@@ -5,18 +6,22 @@ class PlantOverviewGraphModel {
   PlantOverviewGraphModel({this.type, this.date});
 
   factory PlantOverviewGraphModel.fromJson(Map<String, dynamic> json) {
-    return PlantOverviewGraphModel(
-      type: json['type'] as String?,
-      date: (json['date'] as List<dynamic>?)
-          ?.map((e) => PlantOverviewGraphDate.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
-  }
+    print("Parsing JSON: $json"); // SEE WHAT'S COMING
 
-  Map<String, dynamic> toJson() => {
-        'type': type,
-        'date': date?.map((e) => e.toJson()).toList(),
-      };
+    final type = json['type'] as String?;
+    final dateList = (json['date'] as List<dynamic>?)
+        ?.map((e) {
+          final item = e as Map<String, dynamic>;
+          final date = PlantOverviewGraphDate.fromJson(item);
+          print("  → Date: ${date.inDate}, Value: ${date.pac}");
+          return date;
+        })
+        .toList();
+
+    final model = PlantOverviewGraphModel(type: type, date: dateList);
+    print("Created Model → Type: $type, Points: ${dateList?.length ?? 0}");
+    return model;
+  }
 }
 
 class PlantOverviewGraphDate {
@@ -26,14 +31,9 @@ class PlantOverviewGraphDate {
   PlantOverviewGraphDate({this.inDate, this.pac});
 
   factory PlantOverviewGraphDate.fromJson(Map<String, dynamic> json) {
-    return PlantOverviewGraphDate(
-      inDate: json['inDate'] as String?,
-      pac: json['pac'] as num?,
-    );
-  }
+    final inDate = json['inDate'] as String? ?? json['inTime'] as String?;
+    final pac = json['pac'] ?? json['Production'] ?? json['grid'] ?? json['load'] ?? 0;
 
-  Map<String, dynamic> toJson() => {
-        'inDate': inDate,
-        'pac': pac,
-      };
+    return PlantOverviewGraphDate(inDate: inDate, pac: pac);
+  }
 }

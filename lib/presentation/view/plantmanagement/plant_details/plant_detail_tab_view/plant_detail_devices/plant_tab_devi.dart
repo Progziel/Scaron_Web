@@ -19,8 +19,8 @@ class PlantDetailDevicesTabBar extends StatelessWidget {
       child: Column(
         children: [
           _buildVerticalTab(0, StringKeys.inverterText),
-          _buildVerticalTab(1, StringKeys.distributorsText),
-          _buildVerticalTab(2, StringKeys.batteryText),
+
+          _buildVerticalTab(1, StringKeys.batteryText),
         ],
       ),
     );

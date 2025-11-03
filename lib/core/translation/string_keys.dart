@@ -812,6 +812,7 @@ class StringKeys {
 
   static const String plantType = 'Plant Type';
   static const String capacity = 'Capacity';
+  static const String actions = 'Actions';
   static const String region = 'Region';
   static const String location = 'Location';
   static const String latitude = 'Latitude';
@@ -919,6 +920,7 @@ class StringKeys {
   static const String installers = 'Installers';
   static const String endUsers = 'End users';
   static const String viewAll = 'View All';
+  static const String viewDetail = 'View Detail';
 
   // plant details
   static const deviceIdText = 'Device ID';
@@ -956,7 +958,7 @@ class StringKeys {
   static const String roles = 'Roles';
   static const String assignUnder = 'Assign Under';
   static const String status = 'Status';
-  static const String actions = 'Actions';
+
   //Activity Logs
   static const userLogs = 'user Logs';
   static const userRole = 'User Role';
@@ -1193,4 +1195,16 @@ static const notificationPreferences = "Notification Preferences";
 
   static const String emailHintText = 'Enter your email';
   static const String phoneNumberHintText = '+1 123 456 789';
+    static const day = "Day";
+     static const monthly = "Monthly";
+       static const annual = "Annual";
+       static const pvText = "PV";
+         static const gridText = "Grid";
+     
+  static const load = "Load";
+static const generation = "Generation";
+static const id = "Id";
+static const time = "Time";
+static const errorCode = "Error Code";
+static const modelName = "Model Name";
 }
