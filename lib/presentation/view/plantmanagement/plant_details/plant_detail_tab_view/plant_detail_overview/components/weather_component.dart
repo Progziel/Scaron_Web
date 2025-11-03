@@ -5,70 +5,72 @@ import '../../../../../../../core/widgets/elios_container_layout.dart';
 import '../../../../../../../core/widgets/elios_png_asset.dart';
 
 class WeatherComponent extends StatelessWidget {
-  const WeatherComponent({super.key});
+  final bool useExpanded;
+  
+  const WeatherComponent({super.key, this.useExpanded = true});
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: EliosContainerLayout(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                   StringKeys.weathertodtext,
-                    style: TextStyle(
-                      color: Color(0xff4A4A68),
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                    ),
+    final content = EliosContainerLayout(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 7),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                 StringKeys.weathertodtext,
+                  style: TextStyle(
+                    color: Color(0xff4A4A68),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
                   ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      const Icon(Icons.calendar_today,
-                          size: 16, color: Colors.orange),
-                      const SizedBox(width: 6),
-                      Text(
-                       StringKeys.tuesdayText,
-                        style: TextStyle(
-                          color: Color(0xffADADB4),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                        ),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    const Icon(Icons.calendar_today,
+                        size: 16, color: Colors.orange),
+                    const SizedBox(width: 6),
+                    Text(
+                     StringKeys.tuesdayText,
+                      style: TextStyle(
+                        color: Color(0xffADADB4),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    "17°C",
-                    style: TextStyle(
-                      color: Color(0xff4A4A68),
-                      fontSize: 34,
-                      fontWeight: FontWeight.bold,
                     ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  "17°C",
+                  style: TextStyle(
+                    color: Color(0xff4A4A68),
+                    fontSize: 34,
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(height: 4),
-                  const Text(
-                   StringKeys.midRainText,
-                    style: TextStyle(
-                      color: Color(0xffADADB4),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                 StringKeys.midRainText,
+                  style: TextStyle(
+                    color: Color(0xffADADB4),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
                   ),
-                ],
-              ),
-              EliosPngAsset(image: AppImages.weather),
-            ],
-          ),
+                ),
+              ],
+            ),
+            EliosPngAsset(image: AppImages.weather),
+          ],
         ),
       ),
     );
+    
+    return useExpanded ? Expanded(child: content) : content;
   }
 }

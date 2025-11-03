@@ -21,6 +21,7 @@ class AppUrls {
   static const getDeviceByGoodsID = '/getDeviceBySn';
   static const getDeviceDetails = '/getDeviceDetails';
   static const String getPlantFlowDiagram = '/getPlantFlowDiagram';
+  static const String getDeviceFlowDiagram = '/getDeviceFlowDiagram';
   static const userListRole = '/user_list?role=';
   static const addPlant = '/createPlant';
   static const getDashboardCount = '/getDashboardCount';

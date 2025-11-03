@@ -2,6 +2,7 @@ import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:elios_app/presentation/logic/reporting/reportingcubit.dart';
 import 'package:elios_app/presentation/view/dashboard/components/dashboard_activity_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/inverter_configuration_form.dart';
+import 'package:elios_app/presentation/view/devicemanagement/device_detail_overview_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/generator_info_screen.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_details_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/assign_device_plant.dart'
@@ -232,6 +233,19 @@ class AppRouter {
             path: '/devicemanagement',
             name: RouteName.devicemanagement,
             pageBuilder: (context, state) => const DevicemanagementScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/deviceOverview',
+            name: RouteName.deviceOverview,
+            pageBuilder: (context, state) {
+              final params = state.extra as Map<String, dynamic>;
+              final goodsId = params['goodsId']?.toString() ?? '';
+              final email = params['email']?.toString() ?? '';
+              return DeviceDetailOverviewScreen(
+                goodsId: goodsId,
+                email: email,
+              );
+            },
           ),
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/reportings',

@@ -7,10 +7,10 @@ import 'package:elios_app/presentation/logic/device_detail/device_detail_state.d
 
 class DeviceDetailCubit extends Cubit<DeviceDetailState> {
   final DeviceRepository deviceRepository = sl<DeviceRepository>();
-  final String sign;
+
   final String goodsId;
   final String email;
-  DeviceDetailCubit({required this.sign, required this.goodsId, required this.email}) : super(DeviceDetailState.empty());
+  DeviceDetailCubit({ required this.goodsId, required this.email}) : super(DeviceDetailState.empty());
 
   // Get device detail by GoodsID
   Future<void> getDeviceDetailByGoodsId(String goodsId) async {
@@ -33,6 +33,24 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
           deviceDetail: deviceDetail,
           errorMessage: null,
         ));
+        // Fetch flow diagram after getting device detail
+        getDeviceFlowDiagram(goodsId);
+      },
+    );
+  }
+
+  // Get device flow diagram
+  Future<void> getDeviceFlowDiagram(String sn) async {
+    developer.log('Fetching device flow for SN: $sn', name: 'DeviceDetailCubit');
+    final response = await deviceRepository.getDeviceFlowDiagram(sn: sn);
+    response.fold(
+      (error) {
+        developer.log('Error fetching device flow: $error', name: 'DeviceDetailCubit');
+        // Don't set error state, just log it
+      },
+      (deviceFlow) {
+        developer.log('Fetched device flow: ${deviceFlow.deviceType}', name: 'DeviceDetailCubit');
+        emit(state.copyWith(deviceFlow: deviceFlow));
       },
     );
   }

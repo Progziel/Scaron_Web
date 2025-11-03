@@ -28,6 +28,7 @@ class RouteName {
   static const settings = 'settings';
   static const categoryManagement = 'category-management';
   static const alertDetail = 'alert-detail';
+    static const deviceOverview = 'deviceOverview';
   static const usereditprofile = 'user_edit_profile';
   static const changePassword = 'change-password';
   static const settingsTwoFaScreen = 'settings-two-fa-screen';

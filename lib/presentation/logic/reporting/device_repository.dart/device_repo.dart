@@ -5,6 +5,7 @@ import 'package:elios_app/data/models/device_model/device_list_model.dart';
 import 'package:elios_app/data/models/device_model/device_view_model.dart';
 import 'package:elios_app/data/models/device_model/device_overview_model.dart';
 import 'package:elios_app/data/models/device_model/device_chart_model.dart';
+import 'package:elios_app/data/models/device_model/device_flow_model.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_detail_model.dart';
 class DeviceRepository {
   DeviceRepository();
@@ -24,6 +25,22 @@ class DeviceRepository {
       return right(deviceDetailModel);
     }
     return left(response.message);
+  }
+
+  // Get device flow diagram
+  Future<Either<String, DeviceFlowModel>> getDeviceFlowDiagram({
+    required String sn,
+  }) async {
+    final response = await networkRepository.get(
+      url: AppUrls.getDeviceFlowDiagram,
+      extraQuery: {"sn": sn},
+    );
+
+    if (!response.failed && response.data['status'] == 'success') {
+      final flowData = DeviceFlowModel.fromJson(response.data['data']);
+      return right(flowData);
+    }
+    return left(response.data['message'] ?? response.message ?? 'Failed to fetch flow diagram');
   }
   // get device list of dashboard
   Future<Either<String, (int, List<Device>)>> getDeviceListByType({

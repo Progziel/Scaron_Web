@@ -5,7 +5,6 @@ import 'package:elios_app/core/utils/extension.dart';
 import '../../../core/styles/theme/app_color.dart';
 import '../../logic/home/side_panel/side_panel_cubit.dart';
 import '../../logic/notifications/notification_cubit.dart';
-
 import 'components/side_panel/side_panel.dart';
 
 class HomePage extends StatelessWidget {

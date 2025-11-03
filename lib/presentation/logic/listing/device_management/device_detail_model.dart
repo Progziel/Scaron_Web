@@ -22,6 +22,7 @@ class DeviceDetailModel {
   String? todayYield;
   String? totalYield;
   String? generationTime;
+  DeviceOverviewData? deviceOverview;
 
   DeviceDetailModel({
     this.deviceName,
@@ -46,6 +47,7 @@ class DeviceDetailModel {
     this.todayYield,
     this.totalYield,
     this.generationTime,
+    this.deviceOverview,
   });
 
   factory DeviceDetailModel.fromJson(Map<String, dynamic> json) => DeviceDetailModel(
@@ -71,6 +73,9 @@ class DeviceDetailModel {
     todayYield: json["todayYield"]?.toString(),
     totalYield: json["totalYield"]?.toString(),
     generationTime: json["generationTime"]?.toString(),
+    deviceOverview: json["deviceOverview"] != null 
+        ? DeviceOverviewData.fromJson(json["deviceOverview"]) 
+        : null,
   );
 
   // Helper method to safely convert any type to double
@@ -105,6 +110,7 @@ class DeviceDetailModel {
     "todayYield": todayYield,
     "totalYield": totalYield,
     "generationTime": generationTime,
+    "deviceOverview": deviceOverview?.toJson(),
   };
 
   DeviceDetailModel copyWith({
@@ -130,6 +136,7 @@ class DeviceDetailModel {
     String? todayYield,
     String? totalYield,
     String? generationTime,
+    DeviceOverviewData? deviceOverview,
   }) {
     return DeviceDetailModel(
       deviceName: deviceName ?? this.deviceName,
@@ -154,6 +161,7 @@ class DeviceDetailModel {
       todayYield: todayYield ?? this.todayYield,
       totalYield: totalYield ?? this.totalYield,
       generationTime: generationTime ?? this.generationTime,
+      deviceOverview: deviceOverview ?? this.deviceOverview,
     );
   }
 
@@ -180,4 +188,132 @@ class DeviceDetailModel {
       sn.hashCode ^
       plantId.hashCode;
   }
+}
+
+class DeviceOverviewData {
+  String? deviceId;
+  String? deviceName;
+  String? serialNumber;
+  String? deviceType;
+  int? status;
+  double? currentPower;
+  double? todayGeneration;
+  double? totalGeneration;
+  double? totalHours;
+  String? lastUpdate;
+  PlantInfo? plant;
+  WeatherInfo? weather;
+
+  DeviceOverviewData({
+    this.deviceId,
+    this.deviceName,
+    this.serialNumber,
+    this.deviceType,
+    this.status,
+    this.currentPower,
+    this.todayGeneration,
+    this.totalGeneration,
+    this.totalHours,
+    this.lastUpdate,
+    this.plant,
+    this.weather,
+  });
+
+  factory DeviceOverviewData.fromJson(Map<String, dynamic> json) => DeviceOverviewData(
+    deviceId: json["deviceId"]?.toString(),
+    deviceName: json["deviceName"]?.toString(),
+    serialNumber: json["serialNumber"]?.toString(),
+    deviceType: json["deviceType"]?.toString(),
+    status: (json["status"] as num?)?.toInt(),
+    currentPower: (json["currentPower"] as num?)?.toDouble(),
+    todayGeneration: (json["todayGeneration"] as num?)?.toDouble(),
+    totalGeneration: (json["totalGeneration"] as num?)?.toDouble(),
+    totalHours: (json["totalHours"] as num?)?.toDouble(),
+    lastUpdate: json["lastUpdate"]?.toString(),
+    plant: json["plant"] != null ? PlantInfo.fromJson(json["plant"]) : null,
+    weather: json["weather"] != null ? WeatherInfo.fromJson(json["weather"]) : null,
+  );
+
+  Map<String, dynamic> toJson() => {
+    "deviceId": deviceId,
+    "deviceName": deviceName,
+    "serialNumber": serialNumber,
+    "deviceType": deviceType,
+    "status": status,
+    "currentPower": currentPower,
+    "todayGeneration": todayGeneration,
+    "totalGeneration": totalGeneration,
+    "totalHours": totalHours,
+    "lastUpdate": lastUpdate,
+    "plant": plant?.toJson(),
+    "weather": weather?.toJson(),
+  };
+}
+
+class PlantInfo {
+  String? id;
+  String? name;
+  String? autoId;
+
+  PlantInfo({this.id, this.name, this.autoId});
+
+  factory PlantInfo.fromJson(Map<String, dynamic> json) => PlantInfo(
+    id: json["id"]?.toString(),
+    name: json["name"]?.toString(),
+    autoId: json["autoId"]?.toString(),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "name": name,
+    "autoId": autoId,
+  };
+}
+
+class WeatherInfo {
+  double? temperature;
+  int? weatherCode;
+  String? weatherDescription;
+  int? humidity;
+  double? windSpeed;
+  int? windDirection;
+  double? precipitation;
+  int? cloudCover;
+  int? uvIndex;
+
+  WeatherInfo({
+    this.temperature,
+    this.weatherCode,
+    this.weatherDescription,
+    this.humidity,
+    this.windSpeed,
+    this.windDirection,
+    this.precipitation,
+    this.cloudCover,
+    this.uvIndex,
+  });
+
+  factory WeatherInfo.fromJson(Map<String, dynamic> json) => WeatherInfo(
+    temperature: (json["temperature"] as num?)?.toDouble(),
+    weatherCode: (json["weatherCode"] as num?)?.toInt(),
+    weatherDescription: json["weatherDescription"]?.toString(),
+    humidity: (json["humidity"] as num?)?.toInt(),
+    windSpeed: (json["windSpeed"] as num?)?.toDouble(),
+    windDirection: (json["windDirection"] as num?)?.toInt(),
+    precipitation: (json["precipitation"] as num?)?.toDouble(),
+    cloudCover: (json["cloudCover"] as num?)?.toInt(),
+    uvIndex: (json["uvIndex"] as num?)?.toInt(),
+  );
+
+  Map<String, dynamic> toJson() => {
+    "temperature": temperature,
+    "weatherCode": weatherCode,
+    "weatherDescription": weatherDescription,
+    "humidity": humidity,
+    "windSpeed": windSpeed,
+    "windDirection": windDirection,
+    "precipitation": precipitation,
+    "cloudCover": cloudCover,
+    "uvIndex": uvIndex,
+  };
 }
