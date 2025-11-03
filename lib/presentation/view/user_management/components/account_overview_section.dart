@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
 class AccountOverviewSection extends StatelessWidget {
-  const AccountOverviewSection({super.key});
+  const AccountOverviewSection({super.key, required this.active, required this.inactive});
+
+  final int active;
+  final int inactive;
 
   @override
   Widget build(BuildContext context) {
-    final int activeUsers = 50;
-    final int inactiveUsers = 5;
+    final int activeUsers = active;
+    final int inactiveUsers = inactive;
     final int totalUsers = activeUsers + inactiveUsers;
 
     return Card(
@@ -62,7 +65,7 @@ class AccountOverviewSection extends StatelessWidget {
                     axes: <RadialAxis>[
                       RadialAxis(
                         minimum: 0,
-                        maximum: 100,
+                        maximum: (totalUsers == 0 ? 1 : totalUsers).toDouble(),
                         startAngle: 180,
                         endAngle: 0,
                         showLabels: false,

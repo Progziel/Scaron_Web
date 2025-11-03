@@ -109,9 +109,37 @@ class _AlertsTableState extends State<AlertsTable> {
 
               // Table
               Expanded(
-                child: ListingTable(
-                  headerColor: const Color(0xffFAFAFA),
-                  columns: [
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: filteredAlerts.isEmpty && state.isLoading
+                          ? const Center(child: CircularProgressIndicator())
+                          : filteredAlerts.isEmpty
+                              ? Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.notifications_none_outlined,
+                                        size: 64,
+                                        color: Colors.grey[400],
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        "No alerts found",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.grey[600],
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              : ListingTable(
+                                  scrollController: context.read<DashboardAlertCubit>().scrollController,
+                                  headerColor: const Color(0xffFAFAFA),
+                                  columns: [
                     ListingColumn(
                         title: Text(StringKeys.timeStampText, style: headingStyle)),
                     ListingColumn(title: Text(StringKeys.sntext, style: headingStyle)),
@@ -189,6 +217,49 @@ class _AlertsTableState extends State<AlertsTable> {
                       ],
                     );
                   }).toList(),
+                                ),
+                    ),
+                    // Pagination loading indicator
+                    if (state.isLoading && filteredAlerts.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.primary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              'Loading more alerts...',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    // Show "No more alerts" when reached max
+                    if (state.hasReachedMax && filteredAlerts.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          'All alerts loaded',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],

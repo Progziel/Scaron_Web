@@ -2,6 +2,7 @@
 import 'package:elios_app/data/models/plant_model/plant_api_model.dart';
 import 'package:elios_app/data/models/plant_model/plant_status.dart';
 import 'package:elios_app/data/models/dashboard/dashboard_count_model.dart';
+import 'package:elios_app/data/models/analytics/analytics_count_model.dart';
 import 'package:elios_app/data/models/paginate/paginate.dart';
 
 class PlantListState {
@@ -12,7 +13,9 @@ class PlantListState {
   final bool isDeleting;
   final bool hasReachedMax;
   final String? errorMessage;
-  final DashboardCountModel? dashboardCounts; 
+  final DashboardCountModel? dashboardCounts;
+  final AnalyticsCountModel? analyticsCount;
+  final bool isLoadingAnalytics;
   final Map<String, dynamic>? plantFilters;
 
   const PlantListState({
@@ -24,13 +27,17 @@ class PlantListState {
     this.hasReachedMax = false,
     this.errorMessage,
     this.dashboardCounts,
+    this.analyticsCount,
+    this.isLoadingAnalytics = false,
     this.plantFilters,
   });
 
   factory PlantListState.initial() {
     return PlantListState(
       plantsPaginate: Paginate<PlantApiModel>.empty(),
-      dashboardCounts: null, 
+      dashboardCounts: null,
+      analyticsCount: null,
+      isLoadingAnalytics: false,
       plantFilters: null,
     );
   }
@@ -55,6 +62,8 @@ class PlantListState {
     bool? hasReachedMax,
     String? errorMessage,
     DashboardCountModel? dashboardCounts,
+    AnalyticsCountModel? analyticsCount,
+    bool? isLoadingAnalytics,
     Map<String, dynamic>? plantFilters,
     bool clearError = false,
   }) {
@@ -67,6 +76,8 @@ class PlantListState {
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       dashboardCounts: dashboardCounts ?? this.dashboardCounts,
+      analyticsCount: analyticsCount ?? this.analyticsCount,
+      isLoadingAnalytics: isLoadingAnalytics ?? this.isLoadingAnalytics,
       plantFilters: plantFilters ?? this.plantFilters,
     );
   }

@@ -1,5 +1,4 @@
 import 'package:elios_app/data/models/user_model/user_model.dart';
-import 'package:elios_app/presentation/view/settings/components/notification_preferences/notification_preferences.dart' show NotificationPreferences;
 
 class SettingsState {
   UserModel user;

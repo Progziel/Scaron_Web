@@ -1,16 +1,13 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../core/styles/app_styles.dart';
 import '../../../../../core/translation/string_keys.dart';
 import '../../../../../core/widgets/text_field_widget.dart';
 import '../../../../logic/settings/device_firm_ware/device_firm_ware_cubit.dart';
 import '../../../../logic/settings/device_firm_ware/device_firm_ware_state.dart';
-
 import '../../../../../core/widgets/elios_dropdown.dart';
 import 'components/device_file_container.dart';
 

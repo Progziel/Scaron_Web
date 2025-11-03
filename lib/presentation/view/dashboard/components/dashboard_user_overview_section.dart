@@ -9,7 +9,9 @@ import '../../../../core/widgets/elios_png_asset.dart';
 import '../../../../navigation/route_name.dart';
 import '../../../logic/home/side_panel/side_panel_cubit.dart';
 import '../../../logic/dashboard/dashboard_cubit.dart';
-import '../../../logic/dashboard/dashboard_state.dart'; 
+import '../../../logic/dashboard/dashboard_state.dart';
+import '../../../../core/widgets/shimmer/table_shimmer.dart';
+import 'package:shimmer/shimmer.dart'; 
 
 class DashboardUserOverviewSection extends StatefulWidget {
   const DashboardUserOverviewSection({super.key});
@@ -30,17 +32,50 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              child: Center(
-                child: Column(
-                  children: [
-                    const CircularProgressIndicator(),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Loading user data...',
-                      style: TextStyle(color: Colors.grey[600]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Header shimmer
+                  Row(
+                    children: [
+                      Container(
+                        width: 180,
+                        height: 20,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[300],
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                      const Spacer(),
+                      Container(
+                        width: 80,
+                        height: 20,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[300],
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  // Cards shimmer
+                  Shimmer.fromColors(
+                    baseColor: Colors.grey[300]!,
+                    highlightColor: Colors.grey[100]!,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: List.generate(
+                        4,
+                        (index) => Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                            child: UserRoleCardShimmer(),
+                          ),
+                        ),
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           );

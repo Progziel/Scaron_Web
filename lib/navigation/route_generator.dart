@@ -6,13 +6,13 @@ import 'package:elios_app/presentation/view/devicemanagement/generator_info_scre
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_details_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/assign_device_plant.dart'
     show AssignDevicePlantPage;
+import 'package:elios_app/presentation/view/user_management/components/user_edit_tab_view.dart';
 import 'package:elios_app/presentation/view/devicemanagement/device_managemenet_data.dart';
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/add_plant_screen.dart';
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/add_user.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_managment_screeen.dart';
 import 'package:elios_app/presentation/view/plantmanagement/update_plant/update_plant_screen.dart';
 import 'package:elios_app/presentation/view/reportings/components/exports_screen.dart';
-import 'package:elios_app/presentation/view/user_management/editprofile.dart';
 import 'package:elios_app/presentation/view/settings/components/settings_security/components/change_password.dart';
 import 'package:elios_app/presentation/view/settings/components/settings_security/components/settings_two_fa_screen.dart';
 import 'package:flutter/material.dart';
@@ -36,8 +36,14 @@ import '../presentation/view/reportings/reporting_screen.dart';
 import '../presentation/view/settings/settings_screen.dart';
 import '../presentation/view/activity_logs/activity_logs_screen.dart';
 import '../presentation/view/user_management/user_management.dart';
+import '../presentation/view/user_management/user_overview/user_overview_screen.dart';
 import 'route_name.dart';
 import 'transition_route.dart' as troute;
+import 'package:elios_app/presentation/logic/edit_user_management/edit_user_cubit.dart';
+import '../presentation/view/user_management/edit_account_page_web.dart';
+import '../presentation/view/user_management/access_permission_page_web.dart';
+import '../presentation/view/user_management/security_page_web.dart';
+import '../presentation/logic/upload_images/upload_images_cubit.dart';
 
 class AppRouter {
   static final router = GoRouter(
@@ -85,7 +91,6 @@ class AppRouter {
               return VerifyOtp(email: email);
             },
           ),
-           
         ],
       ),
       troute.TransitionRoute.fadeTransitionRoute(
@@ -125,6 +130,16 @@ class AppRouter {
                   ? (state.extra as Map)["role"] as UserRole
                   : UserRole.endUser;
               return UserManagement(userRole: userRole);
+            },
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/user-overview',
+            name: RouteName.userOverview,
+            pageBuilder: (context, state) {
+              final userId = state.extra is String
+                  ? state.extra as String
+                  : (state.extra is Map ? (state.extra as Map)["userId"] as String : '');
+              return UserOverviewScreen(userId: userId);
             },
           ),
           troute.TransitionRoute.fadeTransitionRoute(
@@ -169,34 +184,49 @@ class AppRouter {
             name: RouteName.addplant,
             pageBuilder: (context, state) => const AddPlantScreen(),
           ),
-          
-          troute.TransitionRoute.fadeTransitionRoute(
-            path: '/user_edit_profile',
-            name: RouteName.usereditprofile,
-            pageBuilder: (context, state) => const EditprofileScreen(),
-          ),
-          troute.TransitionRoute.fadeTransitionRoute(
-            path: '/plantDetail/:plantId',
-            name: RouteName.plantDetail,
-            pageBuilder: (context, state) {
-              final plantId = state.pathParameters['plantId']!;
 
-    // 2. Get the extra object you passed with pushNamed
-    final args = state.extra as PlantOverviewArgs;
-    return  PlantDetailsScreen(
-        plantId: plantId,
-        plantName: args.plantName,
-        autoId: args.autoId,
-        email: args.email,
-        sign: args.sign,
-      );
-            }
-            
-          ),
+       
+          troute.TransitionRoute.fadeTransitionRoute(
+              path: '/plantDetail/:plantId',
+              name: RouteName.plantDetail,
+              pageBuilder: (context, state) {
+                final plantId = state.pathParameters['plantId']!;
+
+                // 2. Get the extra object you passed with pushNamed
+                final args = state.extra as PlantOverviewArgs;
+                return PlantDetailsScreen(
+                  plantId: plantId,
+                  plantName: args.plantName,
+                  autoId: args.autoId,
+                  email: args.email,
+                  sign: args.sign,
+                );
+              }),
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/adduserpage',
             name: RouteName.adduserpage,
             pageBuilder: (context, state) => const AddUserPage(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/userEditTabView',
+            name: RouteName.userEditTabView,
+            pageBuilder: (context, state) {
+              final userId = state.extra is String
+                  ? state.extra as String
+                  : (state.extra is Map ? (state.extra as Map)['userId'] as String : '');
+              return DefaultTabController(
+                length: 3,
+                child: MultiBlocProvider(
+                  providers: [
+                    BlocProvider(create: (_) => UpdateUserCubit(userId: userId)),
+                    BlocProvider(create: (_) => UploadImageCubit()),
+                  ],
+                  child: UserEditTabView(
+                    userId: userId,
+                  ),
+                ),
+              );
+            },
           ),
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/devicemanagement',
@@ -221,18 +251,18 @@ class AppRouter {
             path: '/plantManagement',
             name: RouteName.plantManagement,
             pageBuilder: (context, state) => const PlantmanagmentScreeen(),
-              routes: [
-          
-           troute.TransitionRoute.fadeTransitionRoute(
-            path: '/:id',
-            name: RouteName.updatePlant,
-            pageBuilder: (context, state) {
-              final plantId = state.pathParameters['id']!;
-              return UpdatePlantScreen( plantId: plantId,);
-            },
-          ),
-        ],
-
+            routes: [
+              troute.TransitionRoute.fadeTransitionRoute(
+                path: '/:id',
+                name: RouteName.updatePlant,
+                pageBuilder: (context, state) {
+                  final plantId = state.pathParameters['id']!;
+                  return UpdatePlantScreen(
+                    plantId: plantId,
+                  );
+                },
+              ),
+            ],
           ),
 
           troute.TransitionRoute.fadeTransitionRoute(
@@ -250,6 +280,36 @@ class AppRouter {
             path: '/settings',
             name: RouteName.settings,
             pageBuilder: (context, state) => const SettingsScreen(),
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/editAccountPageWeb',
+            name: RouteName.editAccountPageWeb,
+            pageBuilder: (context, state) {
+              final userId = state.extra is String
+                ? state.extra as String
+                : (state.extra is Map ? (state.extra as Map)['userId'] as String : '');
+              return EditAccountPageWeb(userId: userId);
+            },
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/accessPermissionPageWeb',
+            name: RouteName.accessPermissionPageWeb,
+            pageBuilder: (context, state) {
+              final userId = state.extra is String
+                ? state.extra as String
+                : (state.extra is Map ? (state.extra as Map)['userId'] as String : '');
+              return AccessPermissionPageWeb(userId: userId);
+            },
+          ),
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/securityPageWeb',
+            name: RouteName.securityPageWeb,
+            pageBuilder: (context, state) {
+              final userId = state.extra is String
+                ? state.extra as String
+                : (state.extra is Map ? (state.extra as Map)['userId'] as String : '');
+              return SecurityPageWeb(userId: userId);
+            },
           ),
         ],
       ),

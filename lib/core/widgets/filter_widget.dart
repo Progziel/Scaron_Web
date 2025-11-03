@@ -5,7 +5,6 @@ import '../../data/app_data/user_roles.dart';
 import '../../data/enums/filter_enums.dart';
 import '../../data/models/user_model/user_model.dart';
 import '../../initializer.dart';
-import '../../navigation/app_navigation.dart';
 import '../styles/app_styles.dart';
 import '../styles/theme/app_color.dart';
 import '../translation/string_keys.dart';

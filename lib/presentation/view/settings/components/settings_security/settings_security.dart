@@ -4,11 +4,8 @@ import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/presentation/logic/settings/security/security_cubit.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-
 import '../../../../../core/styles/app_styles.dart';
 import '../../../../../core/utils/app_logger_util.dart';
 import '../../../../../core/utils/date_helpers.dart';

@@ -9,7 +9,6 @@ final currencyList = <String>[
   'AUD',
   'HKD',
   'SGD',
-  
- 
+  '元'
 
 ];

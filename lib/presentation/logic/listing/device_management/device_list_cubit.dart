@@ -271,4 +271,10 @@ Future<void> deleteDevice(String sn) async {
   void refreshChart() {
     fetchDeviceChart();
   }
+
+  @override
+  Future<void> close() {
+    scrollController.dispose();
+    return super.close();
+  }
 }

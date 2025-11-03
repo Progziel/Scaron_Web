@@ -2,7 +2,6 @@
 import 'package:elios_app/presentation/logic/listing/device_management_cubit.dart'
     show DeviceManagementCubit;
 import 'package:elios_app/presentation/logic/listing/device_management_state.dart';
-
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

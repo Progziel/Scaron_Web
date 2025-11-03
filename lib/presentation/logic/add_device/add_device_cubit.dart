@@ -6,9 +6,7 @@ import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/data/repositories/add_device/add_device_repo.dart';
 import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';  
 import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/navigation/app_navigation.dart';
-import 'package:elios_app/core/utils/utils.dart'; 
-import 'package:elios_app/navigation/route_name.dart';
+import 'package:elios_app/core/utils/utils.dart';
 
 class AddDeviceCubit extends Cubit<AddDeviceState> {
   final AddDeviceRepo addDeviceRepo = AddDeviceRepo();
@@ -74,11 +72,14 @@ class AddDeviceCubit extends Cubit<AddDeviceState> {
           message: StringKeys.deviceSuccess,
           type: SnackbarType.success,
         );
-        emit(state.copyWith(isLoading: false));
+        emit(state.copyWith(
+          isLoading: false,
+          errorMessage: null, // Clear any previous error
+        ));
         AppLogger.success('Device added successfully: ${success.sn}');
         
-        // Navigate to device management list after successful addition
-        AppNavigation.pushReplacementNamed(RouteName.devicemanagement);
+        // Note: Navigation is handled by the dialog if needed
+        // This allows the dialog to refresh the device list before navigating
         // showDialog(
         //   context: context,
         //   barrierDismissible: false,

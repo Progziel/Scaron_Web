@@ -1,16 +1,17 @@
 import 'dart:async';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
-import 'package:elios_app/presentation/logic/users_management/user_state.dart'
-    show UserState;
+import 'package:elios_app/presentation/logic/users_management/user_management_state.dart'
+    show UserManagementState;
 import 'package:elios_app/presentation/view/user_management/components/customuserlist.dart';
 import 'package:elios_app/presentation/view/user_management/components/user_overview_section.dart';
 import 'package:elios_app/presentation/view/user_management/components/account_overview_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
-import 'package:elios_app/presentation/logic/users_management/user_cubit.dart';
+import 'package:elios_app/presentation/logic/users_management/user_management_cubit.dart';
 import 'package:gap/gap.dart';
+import 'package:elios_app/presentation/logic/dashboard/dashboard_cubit.dart';
 
 class UserManagement extends StatefulWidget {
   const UserManagement({super.key, required this.userRole});
@@ -52,9 +53,16 @@ class _UserManagementState extends State<UserManagement> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => UserCubit(),
-      child: BlocBuilder<UserCubit, UserState>(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<UserManagementCubit>(
+          create: (context) => UserManagementCubit(),
+        ),
+        BlocProvider<DashboardCubit>(
+          create: (context) => DashboardCubit(),
+        ),
+      ],
+      child: BlocBuilder<UserManagementCubit, UserManagementState>(
         builder: (context, state) {
           return EliosResponsiveness(
             mobile: _buildMobile(),
@@ -70,12 +78,19 @@ class _UserManagementState extends State<UserManagement> {
       child: Column(
         children: [
           if (widget.userRole == UserRole.admin) ...[
-            UserOverviewSection(),
-            Gap(10),
             SizedBox(
-              width: context.width,
-              height: context.height * 0.35,
-              child: AccountOverviewSection(),
+              height: 300,
+              child: UserOverviewSection(),
+            ),
+            Gap(10),
+            BlocBuilder<UserManagementCubit, UserManagementState>(
+              builder: (context, state) {
+                return SizedBox(
+                  width: context.width,
+                  height: 300,
+                  child: AccountOverviewSection(active: state.activeUserCount, inactive: state.inactiveUserCount),
+                );
+              },
             ),
             Gap(20),
           ],
@@ -95,8 +110,23 @@ class _UserManagementState extends State<UserManagement> {
           Row(
             spacing: 10,
             children: [
-              Expanded(flex: 2, child: UserOverviewSection()),
-              Expanded(child: AccountOverviewSection()),
+              Expanded(
+                flex: 2,
+                child: SizedBox(
+                  height: 300,
+                  child: UserOverviewSection(),
+                ),
+              ),
+              Expanded(
+                child: BlocBuilder<UserManagementCubit, UserManagementState>(
+                  builder: (context, state) {
+                    return SizedBox(
+                      height: 300,
+                      child: AccountOverviewSection(active: state.activeUserCount, inactive: state.inactiveUserCount),
+                    );
+                  },
+                ),
+              ),
             ],
           ),
         Gap(20),

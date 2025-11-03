@@ -3,7 +3,6 @@ import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/styles/app_styles.dart';
-
 import '../../../../../core/translation/string_keys.dart';
 import '../../../../../core/widgets/switch_widget.dart';
 import '../../../../../data/models/notification/notification_pref_model.dart';

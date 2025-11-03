@@ -24,7 +24,7 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
+    return MultiBlocProvider( 
       providers: [
         BlocProvider<DeviceListCubit>(
           create: (context) => DeviceListCubit(),

@@ -9,7 +9,6 @@ import 'package:elios_app/presentation/view/plantmanagement/add_plant/more_info.
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/assign_user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../logic/plant_management/add_plant/add_plant_state.dart';
 import '../../../logic/upload_images/upload_images_cubit.dart';
 
@@ -38,125 +37,183 @@ class _AddPlantScreenState extends State<AddPlantScreen>
   }
 
   void _nextTab(AddPlantCubit cubit, AddPlantState state) {
-  final current = _tabController.index;
+    final current = _tabController.index;
 
-  if (!_formKeys[current].currentState!.validate()) {
-    showCustomSnackbar(context: context, message: StringKeys.allFieldsRequired,type: SnackbarType.error);
+    if (!_formKeys[current].currentState!.validate()) {
+      showCustomSnackbar(
+          context: context,
+          message: StringKeys.allFieldsRequired,
+          type: SnackbarType.error);
+
+      return;
+    }
+
+    // Page 1: Assign User - extra check
+    if (current == 1 && (state.plantModel.customerId?.isEmpty ?? true)) {
+      showCustomSnackbar(
+          context: context,
+          message: StringKeys.plantOwnerRequired,
+          type: SnackbarType.error);
+
+      return;
+    }
+
+    if (_tabController.index < 2) {
+      _tabController.animateTo(_tabController.index + 1);
+    }
+  }
+
+  void _previousTab() {
+    if (_tabController.index > 0) {
+      _tabController.animateTo(_tabController.index - 1);
+    }
+  }
+
+  void _onTabTap(AddPlantCubit cubit, AddPlantState state, int targetIndex) {
+    final currentIndex = _tabController.index;
     
-    return;
-  }
-
-  // Page 1: Assign User - extra check
-  if (current == 1 && (state.plantModel.customerId?.isEmpty ?? true)) {
-        showCustomSnackbar(context: context, message: StringKeys.plantOwnerRequired,type: SnackbarType.error);
+    // If clicking on the same tab, do nothing
+    if (targetIndex == currentIndex) {
+      return;
+    }
     
-    return;
+    // If going backward, allow it without validation
+    if (targetIndex < currentIndex) {
+      _tabController.animateTo(targetIndex);
+      return;
+    }
+    
+    // If going forward, validate all intermediate tabs
+    if (targetIndex > currentIndex) {
+      // Validate all tabs from current to target-1
+      for (int i = currentIndex; i < targetIndex; i++) {
+        // Validate form
+        if (!_formKeys[i].currentState!.validate()) {
+          showCustomSnackbar(
+            context: context,
+            message: StringKeys.allFieldsRequired,
+            type: SnackbarType.error,
+          );
+          return;
+        }
+        
+        // Tab 1 (Assign User) - extra check for customerId
+        if (i == 1 && (state.plantModel.customerId?.isEmpty ?? true)) {
+          showCustomSnackbar(
+            context: context,
+            message: StringKeys.plantOwnerRequired,
+            type: SnackbarType.error,
+          );
+          return;
+        }
+      }
+      
+      // If all validations pass, move to target tab
+      _tabController.animateTo(targetIndex);
+    }
   }
 
-  if (_tabController.index < 2) {
-    _tabController.animateTo(_tabController.index + 1);
-  }
-}
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => UploadImageCubit(),
+        ),
+        BlocProvider(create: (context) => AddPlantCubit())
+      ],
+      child: BlocBuilder<AddPlantCubit, AddPlantState>(
+        builder: (context, state) {
+          // Now `context` here is INSIDE the BlocProvider
+          final cubit = context.read<AddPlantCubit>();
 
-void _previousTab() {
-  if (_tabController.index > 0) {
-    _tabController.animateTo(_tabController.index - 1);
-  }
-}
-@override
-Widget build(BuildContext context) {
-  return MultiBlocProvider(
-    providers: [
-      BlocProvider(create: (context) => UploadImageCubit(),),
-      BlocProvider(create: (context) =>  AddPlantCubit())
-    ],
-  
-    child: BlocBuilder<AddPlantCubit, AddPlantState>(
-      builder: (context, state) {
-        // Now `context` here is INSIDE the BlocProvider
-        final cubit = context.read<AddPlantCubit>();
-
-        return Scaffold(
-          backgroundColor: Colors.grey[50],
-          body: Column(
-            children: [
-       
-              Container(
-                padding: const EdgeInsets.all(24),
-                child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.withOpacity(0.1),
-                          spreadRadius: 2,
-                          blurRadius: 8,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        StepTabIndicator(
-                          tabController: _tabController,
-                          index: 0,
-                          number: StringKeys.number1,
-                          title: StringKeys.basicInfoText,
-                          subtitle: StringKeys.plantinfosectionText,
-                        ),
-                        StepConnector(tabController: _tabController, index: 0),
-                        StepTabIndicator(
-                          tabController: _tabController,
-                          index: 1,
-                          number: StringKeys.number2,
-                          title: StringKeys.assignUserText,
-                          subtitle: StringKeys.linkAccount,
-                        ),
-                        StepConnector(tabController: _tabController, index: 1),
-                        StepTabIndicator(
-                          tabController: _tabController,
-                          index: 2,
-                          number: StringKeys.number3,
-                          title: StringKeys.moreInfoText,
-                          subtitle: StringKeys.installerDetailsText,
-                        ),
-                      ],
+          return Scaffold(
+            backgroundColor: Colors.grey[50],
+            body: Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.1),
+                            spreadRadius: 2,
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          StepTabIndicator(
+                            tabController: _tabController,
+                            index: 0,
+                            number: StringKeys.number1,
+                            title: StringKeys.basicInfoText,
+                            subtitle: StringKeys.plantinfosectionText,
+                            onTabTap: () => _onTabTap(cubit, state, 0),
+                          ),
+                          StepConnector(
+                              tabController: _tabController, index: 0),
+                          StepTabIndicator(
+                            tabController: _tabController,
+                            index: 1,
+                            number: StringKeys.number2,
+                            title: StringKeys.assignUserText,
+                            subtitle: StringKeys.linkAccount,
+                            onTabTap: () => _onTabTap(cubit, state, 1),
+                          ),
+                          StepConnector(
+                              tabController: _tabController, index: 1),
+                          StepTabIndicator(
+                            tabController: _tabController,
+                            index: 2,
+                            number: StringKeys.number3,
+                            title: StringKeys.moreInfoText,
+                            subtitle: StringKeys.installerDetailsText,
+                            onTabTap: () => _onTabTap(cubit, state, 2),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
 
-              // Tabs
-              Expanded(
-                child: TabBarView(
-                  controller: _tabController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: [
-                    BasicInfoTabScreen(
-                      formKey: _formKeys[0],
-                      nextTab: () => _nextTab(cubit, state), // Pass cubit
-                    ),
-                    AssignUserTab(
-                      formKey: _formKeys[1],
-                      nextTab: () => _nextTab(cubit, state),
-                      previousTab: _previousTab,
-                    ),
-                    MoreInfoTabScreen(
-                      formKey: _formKeys[2],
-                      previousTab: _previousTab,
-                      onCreate: () => cubit.createPlant(context, _formKeys[2]),
-                    ),
-                  ],
+                // Tabs
+                Expanded(
+                  child: TabBarView(
+                    controller: _tabController,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: [
+                      BasicInfoTabScreen(
+                        formKey: _formKeys[0],
+                        nextTab: () => _nextTab(cubit, state), // Pass cubit
+                      ),
+                      AssignUserTab(
+                        formKey: _formKeys[1],
+                        nextTab: () => _nextTab(cubit, state),
+                        previousTab: _previousTab,
+                      ),
+                      MoreInfoTabScreen(
+                        formKey: _formKeys[2],
+                        previousTab: _previousTab,
+                        onCreate: () =>
+                            cubit.createPlant(context, _formKeys[2]),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
-    ),
-  );
-}}
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

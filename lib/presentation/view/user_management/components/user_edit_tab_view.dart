@@ -1,22 +1,39 @@
 
-import 'package:elios_app/presentation/view/user_management/access_permission.dart';
-import 'package:elios_app/presentation/view/user_management/components/editaccountscreen.dart';
-import 'package:elios_app/presentation/view/user_management/components/security_screen.dart';
 import 'package:flutter/material.dart';
+import 'edit_account_tab_web.dart';
+import 'access_permission_tab_web.dart';
+import 'security_tab_web.dart';
 
-class UserTabView extends StatelessWidget {
-  const UserTabView({super.key, required this.tabController});
-  final TabController tabController;
+class UserEditTabView extends StatelessWidget {
+  final String userId;
+  const UserEditTabView({super.key, required this.userId});
 
   @override
   Widget build(BuildContext context) {
-    return TabBarView(
-      controller: tabController,
-      children: [
-        EditAccountScreen(),
-        AccessPermission(),
-         SecurityScreen(),
-      ],
+    final tabController = DefaultTabController.of(context);
+    return Expanded(
+      child: Column(
+        children: [
+          TabBar(
+            controller: tabController,
+            tabs: const [
+              Tab(text: 'Edit Account'),
+              Tab(text: 'Access & Permission'),
+              Tab(text: 'Security'),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(
+              controller: tabController,
+              children: [
+                EditAccountTabWeb(),
+                AccessPermissionTabWeb(),
+                SecurityTabWeb(userId: userId),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

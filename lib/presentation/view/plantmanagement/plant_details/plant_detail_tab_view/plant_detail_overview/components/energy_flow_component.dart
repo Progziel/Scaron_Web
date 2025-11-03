@@ -1,6 +1,5 @@
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_flow_diagram/plant_flow_cubit.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_flow_diagram/plant_flow_state.dart';

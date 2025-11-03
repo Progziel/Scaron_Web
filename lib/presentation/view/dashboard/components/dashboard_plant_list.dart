@@ -1,11 +1,10 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/status_indicator.dart';
-import 'package:elios_app/data/models/user_model/user_model.dart';
+import 'package:elios_app/data/models/plant_model/plant_api_model.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,8 +21,7 @@ import '../../../../core/widgets/listing_table/listing_table.dart';
 import '../../../../data/enums/filter_enums.dart';
 import '../../../../navigation/app_navigation.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
-import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart';
-
+ 
 class DashboardPlantList extends StatelessWidget {
   const DashboardPlantList({super.key});
 
@@ -32,10 +30,10 @@ class DashboardPlantList extends StatelessWidget {
     return BlocBuilder<PlantListCubit, PlantListState>(
       builder: (context, state) {
         final cubit = context.read<PlantListCubit>();
-        if (state.isLoading) {
-          return Center(child: AppIndicator());
-        }
         final plants = state.plants;
+        
+        // Show shimmer only when loading and no cached data
+        final bool showShimmer = state.isLoading && plants.isEmpty;
 
         return Container(
           padding: const EdgeInsets.all(16),
@@ -89,7 +87,7 @@ class DashboardPlantList extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Expanded(
-                child: state.isLoading
+                child: showShimmer
                     ? TableShimmer(
                         rowCount: 5,
                         columnCount: 9,
@@ -242,8 +240,20 @@ class DashboardPlantList extends StatelessWidget {
                                 ListingCell(
                                   child: CrudPopUpMenu(
                                     onView: () {
-                                      AppNavigation.pushNamed(
-                                          RouteName.plantDetail);
+                                    AppNavigation.pushNamed(
+                                      RouteName.plantDetail,
+                                      pathParameters: {
+                                        'plantId': plant.id ?? ''
+                                      }, // <-- URL param
+                                      extra: PlantOverviewArgs(
+                                        plantId: plant.id ?? '',
+                                        autoId: plant.autoID ?? '',
+                                        email: plant.customerEmail ?? '',
+                                        plantName: plant.name ?? '',
+                                        sign:
+                                            '43656afe813682cdb2b3569928181521',
+                                      ),
+                                    );
                                     },
                                     onEdit: () {
                                       AppNavigation.pushNamed(

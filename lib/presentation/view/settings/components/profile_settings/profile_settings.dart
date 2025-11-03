@@ -1,16 +1,11 @@
 import 'package:elios_app/presentation/logic/settings/user_profile/user_cubit.dart';
-
 import 'package:flutter/material.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/translation/string_keys.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/media_widgets/upload_profile_widget.dart';
-
 import '../../../../../core/widgets/text_field_widget.dart';
-
 import '../../../../logic/settings/user_profile/user_state.dart';
 import '../../../../logic/upload_images/upload_images_cubit.dart';
 import '../../../../logic/upload_images/upload_images_state.dart';

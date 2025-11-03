@@ -29,40 +29,13 @@ class SidePanelItemList {
     SidePanelItem(
       title: 'User Management',
       image: AppImages.users,
+      // Parent should expand; no direct route
       children: [
         SidePanelItem(
-          title: 'All User',
+          title: 'All Users',
           routeName: RouteName.users,
           arguments: {
             'role': UserRole.admin,
-          },
-        ),
-        SidePanelItem(
-          title: 'Sub Admin',
-          routeName: RouteName.users,
-          arguments: {
-            'role': UserRole.subAdmin,
-          },
-        ),
-        SidePanelItem(
-          title: 'Distibutor',
-          routeName: RouteName.users,
-          arguments: {
-            'role': UserRole.distributor,
-          },
-        ),
-        SidePanelItem(
-          title: 'Installer',
-          routeName: RouteName.users,
-          arguments: {
-            'role': UserRole.installer,
-          },
-        ),
-        SidePanelItem(
-          title: 'End User',
-          routeName: RouteName.users,
-          arguments: {
-            'role': UserRole.endUser,
           },
         ),
       ],

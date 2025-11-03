@@ -11,7 +11,7 @@ class AddDeviceRepo {
     required String deviceType,
   }) async {
     final response = await networkRepository.post(
-      url: AppUrls.addDevice, // Assume AppUrls has addDevice = '/lo/addDevice'
+      url: AppUrls.addDevice, 
       data: {
         'plantId': plantId,
         'sn': sn,

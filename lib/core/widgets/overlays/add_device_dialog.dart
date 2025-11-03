@@ -12,9 +12,12 @@ import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_widget_text_field.dart';
 import 'package:flutter/services.dart';
+import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 
 class AddDeviceDialog extends StatelessWidget {
-  const AddDeviceDialog({super.key});
+  final BuildContext? parentContext;
+  
+  const AddDeviceDialog({super.key, this.parentContext});
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +26,15 @@ class AddDeviceDialog extends StatelessWidget {
         BlocProvider(create: (context) => AddDeviceCubit()),
         BlocProvider(create: (context) => PlantListCubit()),
       ],
-      child: const _AddDeviceDialogContent(),
+      child: _AddDeviceDialogContent(parentContext: parentContext),
     );
   }
 }
 
 class _AddDeviceDialogContent extends StatefulWidget {
-  const _AddDeviceDialogContent();
+  final BuildContext? parentContext;
+  
+  const _AddDeviceDialogContent({this.parentContext});
 
   @override
   State<_AddDeviceDialogContent> createState() =>
@@ -51,11 +56,28 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AddDeviceCubit, AddDeviceState>(
-      builder: (context, addDeviceState) {
-        return BlocBuilder<PlantListCubit, PlantListState>(
-          builder: (context, plantState) {
-            final cubit = context.read<AddDeviceCubit>();
+    return BlocListener<AddDeviceCubit, AddDeviceState>(
+      listenWhen: (previous, current) => 
+        previous.isLoading && !current.isLoading && current.errorMessage == null,
+      listener: (context, state) {
+        // Device added successfully - refresh device list
+        final parentCtx = widget.parentContext;
+        if (parentCtx != null) {
+          try {
+            final deviceListCubit = parentCtx.read<DeviceListCubit>();
+            deviceListCubit.refresh();
+          } catch (e) {
+            // DeviceListCubit not available in parent context
+          }
+        }
+        // Close dialog after successful addition
+        Navigator.of(context).pop(true);
+      },
+      child: BlocBuilder<AddDeviceCubit, AddDeviceState>(
+        builder: (context, addDeviceState) {
+          return BlocBuilder<PlantListCubit, PlantListState>(
+            builder: (context, plantState) {
+              final cubit = context.read<AddDeviceCubit>();
             return Dialog(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -104,7 +126,7 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                       ),
                       const SizedBox(height: 8),
                       SizedBox(
-                        height: 50,
+                        height: 56,
                         child: EliosDropdown<String>(
                           items: deviceTypes,
                           onItemSelected: (value) {
@@ -193,13 +215,14 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
           },
         );
       },
+      ),
     );
   }
 
   Widget _buildPlantSelector(BuildContext context, PlantListState plantState) {
     if (plantState.isLoading && plantState.plants.isEmpty) {
       return Container(
-        height: 50,
+        height: 56,
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey.shade300),
           borderRadius: BorderRadius.circular(8),
@@ -212,7 +235,7 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
 
     if (plantState.plants.isEmpty) {
       return Container(
-        height: 50,
+        height: 56,
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey.shade300),
           borderRadius: BorderRadius.circular(8),
@@ -224,7 +247,7 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
     }
 
     return SizedBox(
-      height: 50,
+      height: 56,
       child: EliosDropdown<String>(
         items: plantState.plants.map((plant) => plant.id ?? '').toList(),
         onItemSelected: (value) {
@@ -281,18 +304,15 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
           state.sn,
           state.deviceType,
           state.selectedUser,
-        )
-        .then((_) {
-      // Close dialog after successful addition
-      Navigator.of(context).pop();
-    });
+        );
+    // Success is handled by BlocListener above
   }
 }
 
-void showAddDeviceDialog(BuildContext context) {
-  showDialog(
+Future<bool?> showAddDeviceDialog(BuildContext context) {
+  return showDialog<bool>(
     context: context,
     barrierDismissible: false,
-    builder: (BuildContext context) => const AddDeviceDialog(),
+    builder: (BuildContext dialogContext) => AddDeviceDialog(parentContext: context),
   );
 }

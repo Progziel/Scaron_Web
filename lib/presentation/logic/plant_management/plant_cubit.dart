@@ -20,6 +20,7 @@ class PlantListCubit extends Cubit<PlantListState> {
   PlantListCubit() : super(PlantListState.initial()) {
     fetchPlants(showLoading: true);
     fetchDashboardCounts(); // Add this call to fetch dynamic stats on init
+    fetchAnalyticsCount(); // Fetch analytics count on init
     setupScrollListener();
   }
 
@@ -188,6 +189,39 @@ Future<void> deletePlant({
       },
     );
   }
+
+  // Add method to fetch analytics count
+  Future<void> fetchAnalyticsCount() async {
+    if (isClosed) return;
+    
+    emit(state.copyWith(isLoadingAnalytics: true));
+    
+    final userId = localStorage.getUser()?.id ?? '';
+    AppLogger.info('Fetching analytics count for userId: $userId');
+    
+    final response = await plantRepository.getAnalyticsCount(
+      userId: userId,
+    );
+
+    response.fold(
+      (error) {
+        AppLogger.error('Error fetching analytics count: $error');
+        emit(state.copyWith(
+          isLoadingAnalytics: false,
+          errorMessage: error,
+        ));
+      },
+      (data) {
+        AppLogger.info('Analytics count received: currentPower=${data.currentPower}, totalGeneration=${data.totalGeneration}, todayGeneration=${data.todayGeneration}, totalKwp=${data.totalKwp}');
+        emit(state.copyWith(
+          analyticsCount: data,
+          isLoadingAnalytics: false,
+          errorMessage: null,
+        ));
+      },
+    );
+  }
+
  void applyPlantFilters(Map<String, dynamic> filters) {
     if (isClosed) return;
     currentPage = 1;
@@ -241,7 +275,12 @@ Future<void> deletePlant({
     ));
     fetchPlants(showLoading: true);
     fetchDashboardCounts(); // Add this to refresh stats too
+    fetchAnalyticsCount(); // Refresh analytics count too
   }
 
-
+  @override
+  Future<void> close() {
+    scrollController.dispose();
+    return super.close();
+  }
 }

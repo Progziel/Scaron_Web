@@ -6,14 +6,10 @@ import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
-import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart'
-    show UserFilter;
-import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_state.dart';
 import 'package:elios_app/data/models/plant_model/plant_status.dart';
-
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_status_chip.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +25,6 @@ import '../../../core/widgets/image_shell_component.dart';
 import '../../../core/widgets/overlays/crud_pop_up_menu.dart';
 import '../../../data/enums/filter_enums.dart';
 import '../../../data/models/plant_model/plant_api_model.dart';
-
 
 class PlantList extends StatefulWidget {
   const PlantList({super.key});
@@ -49,9 +44,9 @@ class _PlantListState extends State<PlantList> {
   }
 
   List<dynamic> get filteredPlants {
-    final cubit = context.read<PlantListCubit>();   
+    final cubit = context.read<PlantListCubit>();
     List<dynamic> filtered = cubit.state.plants;
-    
+
     // The API already handles status filtering, so we just return the plants
     // Search filtering is also handled by the API
     return filtered;
@@ -74,10 +69,9 @@ class _PlantListState extends State<PlantList> {
             children: [
               Row(
                 children: [
-                  Text(
-                   StringKeys.plantList,
-                    style: AppStyles.subHeading(color: AppColors.themeTextDark2)
-                  ),
+                  Text(StringKeys.plantList,
+                      style: AppStyles.subHeading(
+                          color: AppColors.themeTextDark2)),
                   Spacer(),
                   Expanded(
                     child: EliosSearchField(
@@ -96,7 +90,7 @@ class _PlantListState extends State<PlantList> {
                   CustomButton(
                     height: 45,
                     width: 200,
-                    title:StringKeys.addPlanttext,
+                    title: StringKeys.addPlanttext,
                     backgroundColor: AppColors.primary,
                     borderRadius: 10,
                     onTap: () async {
@@ -104,7 +98,7 @@ class _PlantListState extends State<PlantList> {
                     },
                   ),
                   const SizedBox(width: 12),
-                   ImageShellComponent(
+                  ImageShellComponent(
                     onTap: () {
                       showFilterDialog(
                         context: context,
@@ -145,7 +139,9 @@ class _PlantListState extends State<PlantList> {
                   const SizedBox(width: 8),
                   Plantstatuschip(
                     title: StringKeys.onlinText,
-                    count: state.plants.where((p) => p.status?.toLowerCase() == 'online').length,
+                    count: state.plants
+                        .where((p) => p.status?.toLowerCase() == 'online')
+                        .length,
                     status: PlantStatus.online,
                     color: Colors.green,
                     onTap: () {
@@ -157,7 +153,9 @@ class _PlantListState extends State<PlantList> {
                   const SizedBox(width: 8),
                   Plantstatuschip(
                     title: StringKeys.offlineText,
-                    count: state.plants.where((p) => p.status?.toLowerCase() == 'offline').length,
+                    count: state.plants
+                        .where((p) => p.status?.toLowerCase() == 'offline')
+                        .length,
                     status: PlantStatus.offline,
                     color: Colors.grey,
                     onTap: () {
@@ -169,7 +167,11 @@ class _PlantListState extends State<PlantList> {
                   const SizedBox(width: 8),
                   Plantstatuschip(
                     title: StringKeys.faultsText,
-                    count: state.plants.where((p) => p.status?.toLowerCase() == 'fault' || p.status?.toLowerCase() == 'faults').length,
+                    count: state.plants
+                        .where((p) =>
+                            p.status?.toLowerCase() == 'fault' ||
+                            p.status?.toLowerCase() == 'faults')
+                        .length,
                     status: PlantStatus.faults,
                     color: Colors.red,
                     onTap: () {
@@ -182,128 +184,208 @@ class _PlantListState extends State<PlantList> {
               ),
               const SizedBox(height: 16),
               Expanded(
-                child: state.isLoading
-                    ? TableShimmer(
-                        rowCount: 5,
-                        columnCount: 9,
-                        height: 400,
-                      )
-                    : filteredPlants.isEmpty
-                        ? Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.eco_outlined,
-                                  size: 64,
-                                  color: Colors.grey[400],
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  "No plants found",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.grey[600],
-                                    fontWeight: FontWeight.w500,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: state.isLoading && filteredPlants.isEmpty
+                          ? TableShimmer(
+                              rowCount: 5,
+                              columnCount: 9,
+                              height: 400,
+                            )
+                          : filteredPlants.isEmpty
+                              ? Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.eco_outlined,
+                                        size: 64,
+                                        color: Colors.grey[400],
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        "No plants found",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.grey[600],
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                              ],
-                            ),
-                          )
-                        : ListingTable(
-                  headerColor: Color(0xffFAFAFA),
-                  columns: [
-                    ListingColumn(title: Text(StringKeys.sntext, style: headingStyle)),
-                    ListingColumn(
-                        title: Text(StringKeys.plantstatus, style: headingStyle)),
-                    ListingColumn(
-                        title: Text(StringKeys.plantNameText, style: headingStyle)),
-                    ListingColumn(
-                        title: Text(StringKeys.plantownerText, style: headingStyle)),
-                    ListingColumn(title: Text(StringKeys.locationText, style: headingStyle)),
-                    ListingColumn(
-                        title: Text(StringKeys.deviceTotalText, style: headingStyle)),
-                    ListingColumn(title: Text(StringKeys.capacityText, style: headingStyle)),
-                    ListingColumn(
-                        title: Text(StringKeys.cratedDateText, style: headingStyle)),
-                    ListingColumn(title: Text(StringKeys.actionsText, style: headingStyle)),
-                  ],
-                  rows: filteredPlants.asMap().entries.map((entry) {
-                    int index = entry.key;
-                    var plant = entry.value;
+                                )
+                              : ListingTable(
+                                  scrollController: cubit.scrollController,
+                                  headerColor: Color(0xffFAFAFA),
+                                  columns: [
+                              ListingColumn(
+                                  title: Text(StringKeys.sntext,
+                                      style: headingStyle)),
+                              ListingColumn(
+                                  title: Text(StringKeys.plantstatus,
+                                      style: headingStyle)),
+                              ListingColumn(
+                                  title: Text(StringKeys.plantNameText,
+                                      style: headingStyle)),
+                              ListingColumn(
+                                  title: Text(StringKeys.plantownerText,
+                                      style: headingStyle)),
+                              ListingColumn(
+                                  title: Text(StringKeys.locationText,
+                                      style: headingStyle)),
+                              ListingColumn(
+                                  title: Text(StringKeys.deviceTotalText,
+                                      style: headingStyle)),
+                              ListingColumn(
+                                  title: Text(StringKeys.capacityText,
+                                      style: headingStyle)),
+                              ListingColumn(
+                                  title: Text(StringKeys.cratedDateText,
+                                      style: headingStyle)),
+                              ListingColumn(
+                                  title: Text(StringKeys.actionsText,
+                                      style: headingStyle)),
+                            ],
+                            rows: filteredPlants.asMap().entries.map((entry) {
+                              int index = entry.key;
+                              var plant = entry.value;
 
-                    return ListingRow(cells: [
-                      ListingCell(
-                          child: Text("${index + 1}", style: cellStyle)),
-                      ListingCell(
-                          child: PlantIndicator(status: plant.status ?? 'Unknown')),
-                      ListingCell(child: Text(plant.name ?? 'Unknown', style: cellStyle)),
-                      ListingCell(
-                        child: _userCell(plant.customerEmail ?? 'Unknown', AppImages.dummyUser),
-                      ),
-                      ListingCell(
-                          child: Text(plant.address ?? 'Unknown', style: cellStyle)),
-                      ListingCell(
-                          child: Text("1", style: cellStyle)), // Default device count
-                      ListingCell(
-                          child: Text("${plant.capacity ?? 0} kW", style: cellStyle)),
-                      ListingCell(
-                          child: Text("N/A", style: cellStyle)), // Created date not available in API model
-                      ListingCell(
-                          child: CrudPopUpMenu(
-                        onView: () async{
-                  //             final repo = SignatureRepository();
-                  // final signResult = await repo.signatureLogin(
-                  //   email: 'progziel01',
-                  // );
-                  // String signToPass = '';
-                  // if (signResult.isRight()) {
-                  //   signToPass = signResult.getOrElse(
-                  //     () => throw UnimplementedError(),
-                  //   );
-                  // }
-                 AppNavigation.pushNamed(
-    RouteName.plantDetail,
-    pathParameters: {'plantId': plant.id ?? ''},   // <-- URL param
-    extra: PlantOverviewArgs(
-      plantId: plant.id ?? '',
-      autoId: plant.autoID ?? '',
-      email: plant.customerEmail ?? '',
-      plantName: plant.name ?? '',
-      sign: '43656afe813682cdb2b3569928181521',
-    ),
-  );
-                          // AppNavigation.pushNamed(RouteName.plantDetail);
-                        },
-                        onEdit: () {
-                          AppNavigation.pushNamed(RouteName.updatePlant,pathParameters: {'id':plant.name});
-                        },
-                        onDelete: () {
-                          showDialog(
-                              context: context,
-                              builder: (context) {
-                                return EliosAlertDialog(
-                                  asset: AppImages.bin,
-                                  title: StringKeys.deletePlatnText,
-                                  buttonText: StringKeys.deletePlatncontext,
-                                  subTitle:
-                                     StringKeys.deletePlatntsubtitleText,
-                                  onTap: () {
-                                    Navigator.pop(context);
-                           
-                                    if (plant.autoID != null && plant.customerEmail != null) {
-                                      cubit.deletePlant(
-                                        autoId: plant.autoID!,
-                                        memberId: plant.customerEmail!,
-                                      );
-                                    }
+                              return ListingRow(cells: [
+                                ListingCell(
+                                    child:
+                                        Text("${index + 1}", style: cellStyle)),
+                                ListingCell(
+                                    child: PlantIndicator(
+                                        status: plant.status ?? 'Unknown')),
+                                ListingCell(
+                                    child: Text(plant.name ?? 'Unknown',
+                                        style: cellStyle)),
+                                ListingCell(
+                                  child: _userCell(
+                                      plant.customerEmail ?? 'Unknown',
+                                      AppImages.dummyUser),
+                                ),
+                                ListingCell(
+                                    child: Text(plant.address ?? 'Unknown',
+                                        style: cellStyle)),
+                                ListingCell(
+                                    child: Text("1",
+                                        style:
+                                            cellStyle)), // Default device count
+                                ListingCell(
+                                    child: Text("${plant.capacity ?? 0} kW",
+                                        style: cellStyle)),
+                                ListingCell(
+                                    child: Text("N/A",
+                                        style:
+                                            cellStyle)), // Created date not available in API model
+                                ListingCell(
+                                    child: CrudPopUpMenu(
+                                  onView: () async {
+                                    //             final repo = SignatureRepository();
+                                    // final signResult = await repo.signatureLogin(
+                                    //   email: 'progziel01',
+                                    // );
+                                    // String signToPass = '';
+                                    // if (signResult.isRight()) {
+                                    //   signToPass = signResult.getOrElse(
+                                    //     () => throw UnimplementedError(),
+                                    //   );
+                                    // }
+                                    AppNavigation.pushNamed(
+                                      RouteName.plantDetail,
+                                      pathParameters: {
+                                        'plantId': plant.id ?? ''
+                                      }, // <-- URL param
+                                      extra: PlantOverviewArgs(
+                                        plantId: plant.id ?? '',
+                                        autoId: plant.autoID ?? '',
+                                        email: plant.customerEmail ?? '',
+                                        plantName: plant.name ?? '',
+                                        sign:
+                                            '43656afe813682cdb2b3569928181521',
+                                      ),
+                                    );
+                                    // AppNavigation.pushNamed(RouteName.plantDetail);
                                   },
-                                );
-                              });
-                        },
-                      )),
-                    ]);
-                  }).toList(),
+                                  onEdit: () {
+                                    AppNavigation.pushNamed(
+                                        RouteName.updatePlant,
+                                        pathParameters: {'id': plant.name});
+                                  },
+                                  onDelete: () {
+                                    showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return EliosAlertDialog(
+                                            asset: AppImages.bin,
+                                            title: StringKeys.deletePlatnText,
+                                            buttonText:
+                                                StringKeys.deletePlatncontext,
+                                            subTitle: StringKeys
+                                                .deletePlatntsubtitleText,
+                                            onTap: () {
+                                              Navigator.pop(context);
+
+                                              if (plant.autoID != null &&
+                                                  plant.customerEmail != null) {
+                                                cubit.deletePlant(
+                                                  autoId: plant.autoID!,
+                                                  memberId:
+                                                      plant.customerEmail!,
+                                                );
+                                              }
+                                            },
+                                          );
+                                        });
+                                  },
+                                )),
+                              ]);
+                            }).toList(),
+                                ),
+                    ),
+                    // Pagination loading indicator
+                    if (state.isLoading && filteredPlants.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.primary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              'Loading more plants...',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    // Show "No more plants" when reached max
+                    if (state.hasReachedMax && filteredPlants.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          'All plants loaded',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],

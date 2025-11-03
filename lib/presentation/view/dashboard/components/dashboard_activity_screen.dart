@@ -12,6 +12,7 @@ import '../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../core/widgets/listing_table/listing_table.dart';
 import '../../../../navigation/route_name.dart';
+import '../../../../core/widgets/shimmer/table_shimmer.dart';
 
 class DashboardActivityScreen extends StatelessWidget {
   const DashboardActivityScreen({super.key});
@@ -20,8 +21,11 @@ class DashboardActivityScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ActivityLogCubit, ActivityLogState>(
       builder: (context, state) {
-        if (state.isLoading) {
-          return const Center(child: CircularProgressIndicator());
+        if (state.isLoading && state.logsPaginate.getCachedData().isEmpty) {
+          return const TableShimmer(
+            rowCount: 5,
+            columnCount: 5,
+          );
         }
         if (state.errorMessage != null) {
           return Center(child: Text("Error: ${state.errorMessage}"));

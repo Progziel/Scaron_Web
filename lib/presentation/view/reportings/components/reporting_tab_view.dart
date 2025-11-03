@@ -24,7 +24,7 @@ class _ReportingTabViewState extends State<ReportingTabView> {
     context.read<ReportingCubit>().refreshReports();
   }
 
-  @override
+  @override 
   Widget build(BuildContext context) {
     return BlocBuilder<ReportingCubit, ReportingState>(
       builder: (context, state) {

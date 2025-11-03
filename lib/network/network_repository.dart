@@ -95,7 +95,7 @@ class NetworkRepository {
     return networkResponse;
   }
 
-  Future<NetworkResponse> get({
+  Future<NetworkResponse>   get({
     required String url,
     String? baseUrl,
     Map<String, dynamic>? extraQuery,

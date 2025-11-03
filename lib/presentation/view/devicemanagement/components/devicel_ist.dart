@@ -3,8 +3,7 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
-import 'package:elios_app/core/widgets/overlays/add_device_dialog.dart'
-    show AddDeviceDialog;
+import 'package:elios_app/core/widgets/overlays/add_device_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart';
@@ -13,6 +12,7 @@ import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_status_chip.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
+import 'package:elios_app/presentation/view/remote_settings/remote_settings_screen.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
 import 'package:elios_app/core/widgets/shimmer/table_shimmer.dart';
@@ -22,6 +22,7 @@ import '../../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../../core/widgets/listing_table/listing_table.dart';
+
 enum DevicelistStatus { total, online, offline, faults }
 
 class DeviceList extends StatefulWidget {
@@ -92,8 +93,9 @@ class _DeviceListState extends State<DeviceList> {
                     title: StringKeys.adddeviceText,
                     backgroundColor: AppColors.primary,
                     borderRadius: 10,
-                    onTap: () async {
+                    onTap: () {
                       showAddDeviceDialog(context);
+                      // Device list will be refreshed automatically via parentContext when device is added
                     },
                   ),
                   const SizedBox(width: 12),
@@ -163,36 +165,40 @@ class _DeviceListState extends State<DeviceList> {
               ),
               const SizedBox(height: 16),
               Expanded(
-                child: state.isLoading
-                    ? TableShimmer(
-                        rowCount: 5,
-                        columnCount: 10,
-                        height: 400,
-                      )
-                    : filteredDevices.isEmpty
-                        ? Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.devices_outlined,
-                                  size: 64,
-                                  color: Colors.grey[400],
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  "No devices found",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.grey[600],
-                                    fontWeight: FontWeight.w500,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: state.isLoading && filteredDevices.isEmpty
+                          ? TableShimmer(
+                              rowCount: 5,
+                              columnCount: 10,
+                              height: 400,
+                            )
+                          : filteredDevices.isEmpty
+                              ? Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.devices_outlined,
+                                        size: 64,
+                                        color: Colors.grey[400],
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        "No devices found",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.grey[600],
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                              ],
-                            ),
-                          )
-                        : ListingTable(
-                  columns: [
+                                )
+                              : ListingTable(
+                                  scrollController: cubit.scrollController,
+                                  columns: [
                     ListingColumn(
                       title: Text(StringKeys.sntext,
                           style: const TextStyle(
@@ -294,7 +300,23 @@ class _DeviceListState extends State<DeviceList> {
                             AppNavigation.pushNamed(RouteName.plantDetail);
                           },
                           onEdit: () {
-                            showAddDeviceDialog(context);
+                            if (device.goodsId != null && device.customerEmail != null) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => RemoteSettingsScreen(
+                                    serialNumber: "2342-23820000PH",
+                                    memberId: "progziel01"
+                                  ),
+                                ),
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Device information missing'),
+                                ),
+                              );
+                            }
                           },
                           onDelete: () {
                             showDialog(
@@ -320,6 +342,49 @@ class _DeviceListState extends State<DeviceList> {
                       ),
                     ]);
                   }).toList(),
+                                ),
+                    ),
+                    // Pagination loading indicator
+                    if (state.isLoading && filteredDevices.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.primary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              'Loading more devices...',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    // Show "No more devices" when reached max
+                    if (state.hasReachedMax && filteredDevices.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          'All devices loaded',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],
@@ -353,11 +418,3 @@ class _DeviceListState extends State<DeviceList> {
   }
 }
 
-// Function to show Add Device Dialog (from previous code)
-void showAddDeviceDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (BuildContext context) => const AddDeviceDialog(),
-  );
-}

@@ -6,7 +6,6 @@ import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/plant_information.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/power_gen_overview.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/power_statistics_graph.dart';
-import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/to_from_grid_and_generator.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/weather_component.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/yield_power_component.dart';
 import 'package:flutter/material.dart';

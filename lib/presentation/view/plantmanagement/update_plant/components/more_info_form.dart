@@ -1,6 +1,5 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/date_field_widget.dart';
@@ -15,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/styles/app_styles.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
-import '../../../../../data/models/plant_model/plant_user_list_model.dart';
 import '../../../../logic/plant_management/update_plant/update_plant_state.dart';
 import '../../../../logic/upload_images/upload_images_state.dart';
 

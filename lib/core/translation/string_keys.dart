@@ -802,10 +802,10 @@ class StringKeys {
   static const cratedDateText = "Created Date";
   static const backText = "Back";
   static const currentPowerText = "Current Power";
-  static const todayyieldText = "Today Yield";
-  static const monthlyYieldText = "Monthly Yield";
+  static const todayyieldText = "Today Generation";
+  static const monthlyYieldText = "Total Generation";
   static const totalYieldText = "Today Yield";
-  static const totalYieldsText = "Today Yields";
+  static const totalYieldsText = "Total Capacity";
 
 // Forms
 // Basic info form
@@ -856,12 +856,12 @@ class StringKeys {
   static const monthlyReportText = 'Monthly Report';
   static const exportText = 'Export';
   static const timeText = 'Time';
-  static const  totalyield = 'Total Yield (KWH)';
+  static const  totalyield = 'Total Generation (kWh)';
   static const errorText = 'Error';
   static const snNumberText = 'SN Number';
   static const workingStateText = 'Working State';
   static const dcPowertext = 'DC Power PV';
-  static const totalPowertext = 'Total Power (kW)';
+  static const totalPowertext = 'Total Capacity (kW)';
 
   static const batterySocText = 'Battery SOC %';
   static const batteryStateText = 'Battery State';
@@ -944,8 +944,8 @@ class StringKeys {
 
 // Account Overview Section Labels
   static const String accountOverview = 'Account Overview';
-  static const String activeUsers = 'Active Users';
-  static const String inactiveUsers = 'Inactive Users';
+  static const String activeUsers = 'Active User';
+  static const String inactiveUsers = 'Inactive User';
   static const String users = 'Users';
 
 // User List Labels
@@ -1191,4 +1191,6 @@ static const notificationPreferences = "Notification Preferences";
   static const endDate = "End Date";
   static const selectEndDate = "Select End Date";
 
+  static const String emailHintText = 'Enter your email';
+  static const String phoneNumberHintText = '+1 123 456 789';
 }

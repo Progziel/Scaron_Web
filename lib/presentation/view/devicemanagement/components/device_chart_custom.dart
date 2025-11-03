@@ -1,5 +1,4 @@
-import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/core/widgets/elios_dropdown.dart';
+
 import 'package:elios_app/presentation/view/devicemanagement/device_management_screen.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
@@ -33,27 +32,27 @@ class DeviceChartCustom extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    StringKeys.deviceperformanceText,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  EliosDropdown<String>(
-                    width: 200,
-                    items: [StringKeys.monthlyText, StringKeys.yearlyText, StringKeys.dailyText],
-                    onItemSelected: (item) {
-                      // Handle period selection if needed
-                    },
-                    getLabel: (label) => label,
-                  ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     const Text(
+              //       StringKeys.deviceperformanceText,
+              //       style: TextStyle(
+              //         fontSize: 18,
+              //         fontWeight: FontWeight.bold,
+              //         color: Colors.black87,
+              //       ),
+              //     ),
+              //     // EliosDropdown<String>(
+              //     //   width: 200,
+              //     //   items: [StringKeys.monthlyText, StringKeys.yearlyText, StringKeys.dailyText],
+              //     //   onItemSelected: (item) {
+              //     //     // Handle period selection if needed
+              //     //   },
+              //     //   getLabel: (label) => label,
+              //     // ),
+              //   ],
+              // ),
               const Gap(20),
               if (state.isLoadingChart)
                 const SizedBox(

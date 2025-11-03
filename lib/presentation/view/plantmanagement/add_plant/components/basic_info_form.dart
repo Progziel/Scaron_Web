@@ -12,7 +12,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/utils/common_util.dart';
 import '../../../../../data/app_data/currency_list.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
-import '../../../../logic/plant_management/add_plant/add_plant_state.dart';
 
 
 class BasicInfoForm extends StatelessWidget {

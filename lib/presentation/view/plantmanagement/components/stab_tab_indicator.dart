@@ -6,6 +6,7 @@ class StepTabIndicator extends StatelessWidget {
   final String number;
   final String title;
   final String subtitle;
+  final VoidCallback? onTabTap;
 
   const StepTabIndicator({
     super.key,
@@ -14,6 +15,7 @@ class StepTabIndicator extends StatelessWidget {
     required this.number,
     required this.title,
     required this.subtitle,
+    this.onTabTap,
   });
 
   @override
@@ -25,7 +27,13 @@ class StepTabIndicator extends StatelessWidget {
         final isCompleted = tabController.index > index;
 
         return GestureDetector(
-          onTap: () => tabController.animateTo(index),
+          onTap: () {
+            if (onTabTap != null) {
+              onTabTap!();
+            } else {
+              tabController.animateTo(index);
+            }
+          },
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

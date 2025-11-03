@@ -1,9 +1,19 @@
+import 'package:elios_app/data/models/reporting/device_report_model.dart';
+
 class ReportingState {
   final bool isLoading;
   final String? error;
   final List<Map<String, dynamic>> dailyReports;
   final List<Map<String, dynamic>> monthlyReports;
   final List<Map<String, dynamic>> annualReports;
+  
+  // New fields for device reporting
+  final List<String> deviceSNList;
+  final String? selectedSN;
+  final String selectedDate;
+  final String selectedType; // 'day', 'month', 'year'
+  final List<DeviceReportModel> deviceReports;
+  final bool isLoadingDeviceReports;
 
   ReportingState({
     this.isLoading = false,
@@ -11,7 +21,18 @@ class ReportingState {
     this.dailyReports = const [],
     this.monthlyReports = const [],
     this.annualReports = const [],
-  });
+    this.deviceSNList = const [],
+    this.selectedSN,
+    String? selectedDate,
+    this.selectedType = 'day',
+    this.deviceReports = const [],
+    this.isLoadingDeviceReports = false,
+  }) : selectedDate = selectedDate ?? _getCurrentDate();
+
+  static String _getCurrentDate() {
+    final now = DateTime.now();
+    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  }
 
   factory ReportingState.empty() => ReportingState();
 
@@ -21,13 +42,25 @@ class ReportingState {
     List<Map<String, dynamic>>? dailyReports,
     List<Map<String, dynamic>>? monthlyReports,
     List<Map<String, dynamic>>? annualReports,
+    List<String>? deviceSNList,
+    String? selectedSN,
+    String? selectedDate,
+    String? selectedType,
+    List<DeviceReportModel>? deviceReports,
+    bool? isLoadingDeviceReports,
   }) {
     return ReportingState(
       isLoading: isLoading ?? this.isLoading,
-      error: error ?? this.error,
+      error: error,
       dailyReports: dailyReports ?? this.dailyReports,
       monthlyReports: monthlyReports ?? this.monthlyReports,
       annualReports: annualReports ?? this.annualReports,
+      deviceSNList: deviceSNList ?? this.deviceSNList,
+      selectedSN: selectedSN ?? this.selectedSN,
+      selectedDate: selectedDate ?? this.selectedDate,
+      selectedType: selectedType ?? this.selectedType,
+      deviceReports: deviceReports ?? this.deviceReports,
+      isLoadingDeviceReports: isLoadingDeviceReports ?? this.isLoadingDeviceReports,
     );
   }
 }

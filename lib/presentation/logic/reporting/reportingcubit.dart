@@ -1,7 +1,11 @@
+import 'package:elios_app/data/repositories/reporting_repository/reporting_repository.dart';
+import 'package:elios_app/initializer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'reportingstate.dart';
 
 class ReportingCubit extends Cubit<ReportingState> {
+  final ReportingRepository reportingRepository = sl<ReportingRepository>();
+
   ReportingCubit() : super(ReportingState.empty()) {
     _loadInitialReports();
   }
@@ -11,8 +15,102 @@ class ReportingCubit extends Cubit<ReportingState> {
     loadDailyReports();
     loadMonthlyReports();
     loadAnnualReports();
+    fetchDeviceSNList(); // Load device list on init
 
     emit(state.copyWith(isLoading: false));
+  }
+
+  /// Fetch device serial number list
+  Future<void> fetchDeviceSNList() async {
+    try {
+      final result = await reportingRepository.getDeviceSNList();
+      
+      result.fold(
+        (error) {
+          print('Error fetching SN list: $error');
+          emit(state.copyWith(error: error));
+        },
+        (snList) {
+          print('✅ Fetched ${snList.length} device serial numbers');
+          
+          // Auto-select first SN if available
+          final firstSN = snList.isNotEmpty ? snList.first : null;
+          
+          emit(state.copyWith(
+            deviceSNList: snList,
+            selectedSN: firstSN,
+          ));
+          
+          // Auto-fetch report for first device
+          if (firstSN != null) {
+            fetchDeviceReport();
+          }
+        },
+      );
+    } catch (e) {
+      print('Exception in fetchDeviceSNList: $e');
+      emit(state.copyWith(error: e.toString()));
+    }
+  }
+
+  /// Fetch device report based on current selections
+  Future<void> fetchDeviceReport() async {
+    if (state.selectedSN == null) {
+      print('⚠️ No device selected');
+      return;
+    }
+
+    emit(state.copyWith(isLoadingDeviceReports: true));
+
+    try {
+      final result = await reportingRepository.getDeviceReport(
+        sn: state.selectedSN!,
+        date: state.selectedDate,
+        type: state.selectedType,
+      );
+      
+      result.fold(
+        (error) {
+          print('❌ Error fetching device report: $error');
+          emit(state.copyWith(
+            error: error,
+            isLoadingDeviceReports: false,
+          ));
+        },
+        (reports) {
+          print('✅ Fetched ${reports.length} device report entries');
+          emit(state.copyWith(
+            deviceReports: reports,
+            isLoadingDeviceReports: false,
+            error: null,
+          ));
+        },
+      );
+    } catch (e) {
+      print('❌ Exception in fetchDeviceReport: $e');
+      emit(state.copyWith(
+        error: e.toString(),
+        isLoadingDeviceReports: false,
+      ));
+    }
+  }
+
+  /// Select a device by serial number
+  void selectDevice(String sn) {
+    emit(state.copyWith(selectedSN: sn));
+    fetchDeviceReport();
+  }
+
+  /// Change selected date
+  void selectDate(String date) {
+    emit(state.copyWith(selectedDate: date));
+    fetchDeviceReport();
+  }
+
+  /// Change report type (day/month/year)
+  void selectType(String type) {
+    emit(state.copyWith(selectedType: type));
+    fetchDeviceReport();
   }
   void loadDailyReports() {
     final data = List.generate(10, (i) {

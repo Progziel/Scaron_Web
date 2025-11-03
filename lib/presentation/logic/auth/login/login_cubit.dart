@@ -5,7 +5,6 @@ import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/auth/login/login_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../data/repositories/auth_repository/auth_repository.dart';
 
 class LoginCubit extends Cubit<LoginState> {

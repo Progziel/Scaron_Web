@@ -20,7 +20,7 @@ class ReportingTabBar extends StatelessWidget {
             tabController: tabController,
             tabs: [StringKeys.dailyReportText, StringKeys.monthlyReportText, StringKeys.annualReportText],
           ),
-          Spacer(),
+          const Spacer(),
           CustomButton(
             title: StringKeys.exportText,
             backgroundColor: AppColors.primary,

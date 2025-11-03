@@ -31,7 +31,7 @@ class AlertsSummary extends StatelessWidget {
               ),
               Spacer(),
               SizedBox(
-                height: 48,
+                height: 56,
                 child: EliosDropdown<String>(
                   width: 200,
                   items: [

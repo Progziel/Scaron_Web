@@ -8,6 +8,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/styles/app_images.dart';
 import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/widgets/elios_png_asset.dart';
+import 'package:elios_app/presentation/logic/alerts/dashboard_alert_cubit.dart';
+import 'package:elios_app/presentation/logic/alerts/dashboard_alert_state.dart';
+import '../../../../core/widgets/shimmer/table_shimmer.dart';
 
 class DashboardAlertsOverviewSection extends StatefulWidget {
   const DashboardAlertsOverviewSection({super.key});
@@ -28,165 +31,171 @@ class _DashboardAlertsOverviewSectionState
 
   @override
   Widget build(BuildContext context) {
-    final int critical = 22;
-    final int warning = 18;
-    final int resolved = 9;
-    final int total = critical + warning + resolved;
+    return BlocBuilder<DashboardAlertCubit, DashboardAlertState>(
+      builder: (context, state) {
+        // Show shimmer when loading and no cached data
+        if (state.isLoading && state.alertsPaginate.getCachedData().isEmpty) {
+          return const AlertOverviewShimmer();
+        }
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            
-            /// Header
-            Row(
+        // Use live data counts
+        final int critical = state.alerts.where((alert) =>
+          alert.status.toLowerCase() == 'critical' ||
+          alert.status.toLowerCase() == 'fault' ||
+          alert.status.toLowerCase() == 'faults'
+        ).length;
+        final int warning = state.alerts.where((alert) =>
+          alert.status.toLowerCase() == 'warning'
+        ).length;
+        final int total = state.alertsPaginate.totalCount;
+
+        return Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey.withOpacity(0.3)),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                 StringKeys.alertOverviewText,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                /// Header
+                Row(
+                  children: [
+                    Text(
+                      StringKeys.alertOverviewText,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: Color(0xff4A4A68),
+                        color: const Color(0xff4A4A68),
                         fontSize: 20,
                       ),
-                ),
-                Spacer(),
-                TextButton(
-                  onPressed: () {
-                    context.read<SidePanelCubit>().setSelectedIndex(
+                    ),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: () {
+                        context.read<SidePanelCubit>().setSelectedIndex(
                           4,
                           context,
                           RouteName.alerts,
                         );
-                  },
-                  child: Row(
-                    children: [
-                      const Text(
-                       StringKeys.viewAll,
-                        style: TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      EliosPngAsset(image: AppImages.arrowTo),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-
-            /// Content Row
-            Row(
-              children: [
-                /// Left side: alert list
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      GestureDetector(
-                        onTap: () => setState(() => touchedIndex = touchedIndex == 0 ? -1 : 0),
-                        child: _alertRow(StringKeys.ciriticalText, critical, Colors.red, Colors.red.shade50, 
-                            isSelected: touchedIndex == 0),
-                      ),
-                      const SizedBox(height: 8),
-                      GestureDetector(
-                        onTap: () => setState(() => touchedIndex = touchedIndex == 1 ? -1 : 1),
-                        child: _alertRow(StringKeys.warningText, warning, Colors.orange, Colors.orange.shade50,
-                            isSelected: touchedIndex == 1),
-                      ),
-                      const SizedBox(height: 8),
-                      GestureDetector(
-                        onTap: () => setState(() => touchedIndex = touchedIndex == 2 ? -1 : 2),
-                        child: _alertRow(StringKeys.resolvedText, resolved, Colors.green, Colors.green.shade50,
-                            isSelected: touchedIndex == 2),
-                      ),
-                    ],
-                  ),
-                ),
-
-                /// Right side: interactive donut chart
-                Expanded(
-                  child: SizedBox(
-                    height: 160,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        PieChart(
-                          PieChartData(
-                            pieTouchData: PieTouchData(
-                              touchCallback: (FlTouchEvent event, pieTouchResponse) {
-                                setState(() {
-                                  if (!event.isInterestedForInteractions ||
-                                      pieTouchResponse == null ||
-                                      pieTouchResponse.touchedSection == null) {
-                                    touchedIndex = -1;
-                                    return;
-                                  }
-                                  final touchedSectionIndex = pieTouchResponse
-                                      .touchedSection!.touchedSectionIndex;
-                                  if (touchedIndex == touchedSectionIndex) {
-                                    touchedIndex = -1; // Deselect if already selected
-                                  } else {
-                                    touchedIndex = touchedSectionIndex;
-                                  }
-                                });
-                              },
+                      },
+                      child: Row(
+                        children: [
+                          const Text(
+                            StringKeys.viewAll,
+                            style: TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.bold,
                             ),
-                            sectionsSpace: 2,
-                            centerSpaceRadius: 60,
-                            startDegreeOffset: -90,
-                            sections: showingSections(critical, warning, resolved),
                           ),
-                        ),
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
+                          EliosPngAsset(image: AppImages.arrowTo),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                /// Content Row
+                Row(
+                  children: [
+                    /// Left side: alert list
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          GestureDetector(
+                            onTap: () => setState(() => touchedIndex = touchedIndex == 0 ? -1 : 0),
+                            child: _alertRow("Critical / Fault(s)", critical, Colors.red, Colors.red.shade50,
+                                isSelected: touchedIndex == 0),
+                          ),
+                          const SizedBox(height: 8),
+                          GestureDetector(
+                            onTap: () => setState(() => touchedIndex == 1 ? -1 : 1),
+                            child: _alertRow(StringKeys.warningText, warning, Colors.orange, Colors.orange.shade50,
+                                isSelected: touchedIndex == 1),
+                          ),
+                        ],
+                      ),
+                    ),
+                    /// Right side: donut chart
+                    Expanded(
+                      child: SizedBox(
+                        height: 160,
+                        child: Stack(
+                          alignment: Alignment.center,
                           children: [
-                            Text(
-                              "$total",
-                              style: const TextStyle(
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xff1C1C1E)),
-                            ),
-                            const Text(
-                              StringKeys.totalAlerts,
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: Color(0xff9E9E9E),
+                            PieChart(
+                              PieChartData(
+                                pieTouchData: PieTouchData(
+                                  touchCallback: (FlTouchEvent event, pieTouchResponse) {
+                                    setState(() {
+                                      if (!event.isInterestedForInteractions ||
+                                          pieTouchResponse == null ||
+                                          pieTouchResponse.touchedSection == null) {
+                                        touchedIndex = -1;
+                                        return;
+                                      }
+                                      final touchedSectionIndex = pieTouchResponse
+                                          .touchedSection!.touchedSectionIndex;
+                                      if (touchedIndex == touchedSectionIndex) {
+                                        touchedIndex = -1;
+                                      } else {
+                                        touchedIndex = touchedSectionIndex;
+                                      }
+                                    });
+                                  },
+                                ),
+                                sectionsSpace: 2,
+                                centerSpaceRadius: 60,
+                                startDegreeOffset: -90,
+                                sections: _dashboardShowingSections(critical, warning),
                               ),
+                            ),
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  "$total",
+                                  style: const TextStyle(
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xff1C1C1E),
+                                  ),
+                                ),
+                                const Text(
+                                  StringKeys.totalAlerts,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: Color(0xff9E9E9E),
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 
-  List<PieChartSectionData> showingSections(int critical, int warning, int resolved) {
-    return List.generate(3, (i) {
+  List<PieChartSectionData> _dashboardShowingSections(int critical, int warning) {
+    return List.generate(2, (i) {
       final isTouched = i == touchedIndex;
       final fontSize = isTouched ? 16.0 : 14.0;
       final radius = isTouched ? 45.0 : 40.0;
       final widgetSize = isTouched ? 65.0 : 60.0;
-
       switch (i) {
         case 0:
           return PieChartSectionData(
-            color: Color(0xffFF7E7E),
+            color: const Color(0xffFF7E7E),
             value: critical.toDouble(),
             title: '',
             radius: radius,
@@ -198,14 +207,14 @@ class _DashboardAlertsOverviewSectionState
             badgeWidget: isTouched ? _Badge(
               '$critical',
               size: widgetSize,
-              borderColor: Color(0xffFF7E7E),
+              borderColor: const Color(0xffFF7E7E),
             ) : null,
             titlePositionPercentageOffset: 0.55,
             badgePositionPercentageOffset: .98,
           );
         case 1:
           return PieChartSectionData(
-            color: Color(0xffFFCD79),
+            color: const Color(0xffFFCD79),
             value: warning.toDouble(),
             title: '',
             radius: radius,
@@ -217,26 +226,7 @@ class _DashboardAlertsOverviewSectionState
             badgeWidget: isTouched ? _Badge(
               '$warning',
               size: widgetSize,
-              borderColor: Color(0xffFFCD79),
-            ) : null,
-            titlePositionPercentageOffset: 0.55,
-            badgePositionPercentageOffset: .98,
-          );
-        case 2:
-          return PieChartSectionData(
-            color: Color(0xff3DC376).withValues(alpha: 0.53),
-            value: resolved.toDouble(),
-            title: '',
-            radius: radius,
-            titleStyle: TextStyle(
-              fontSize: fontSize,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-            badgeWidget: isTouched ? _Badge(
-              '$resolved',
-              size: widgetSize,
-              borderColor: Color(0xff3DC376),
+              borderColor: const Color(0xffFFCD79),
             ) : null,
             titlePositionPercentageOffset: 0.55,
             badgePositionPercentageOffset: .98,

@@ -3,7 +3,6 @@ import 'package:elios_app/core/widgets/status_indicator.dart';
 import 'package:elios_app/presentation/view/alerts/components/alert_badge.dart';
 import 'package:elios_app/presentation/logic/alerts/dashboard_alert_cubit.dart';
 import 'package:elios_app/presentation/logic/alerts/dashboard_alert_state.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fl_chart/fl_chart.dart';

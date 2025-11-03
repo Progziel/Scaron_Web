@@ -6,6 +6,7 @@ import 'package:elios_app/data/models/plant_model/plant_api_model.dart';
 import 'package:elios_app/data/models/plant_model/plant_management_model.dart';
 import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';
 import 'package:elios_app/data/models/dashboard/dashboard_count_model.dart';
+import 'package:elios_app/data/models/analytics/analytics_count_model.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/alerts_model/alert_model.dart';
 
@@ -59,6 +60,57 @@ class PlantRepository {
     return left(response.data['message'] ??
         response.message ??
         'Failed to fetch dashboard counts');
+  }
+
+  // Add method for fetching analytics count
+  Future<Either<String, AnalyticsCountModel>> getAnalyticsCount({
+    required String userId,
+  }) async {
+    try {
+      final response = await networkRepository.get(
+        url: AppUrls.getAnalyticsCount,
+        extraQuery: {'userId': userId},
+      );
+
+      print('Analytics Count API Response: ${response.data}');
+      print('Analytics Count API Failed: ${response.failed}');
+      print('Analytics Count API Message: ${response.message}');
+      
+      if (response.data == null) {
+        print('ERROR: Response data is null');
+        return left('Response data is null');
+      }
+      
+      if (response.data is! Map) {
+        print('ERROR: Response data is not a Map: ${response.data.runtimeType}');
+        return left('Invalid response format');
+      }
+      
+      final Map<String, dynamic> responseMap = response.data as Map<String, dynamic>;
+      
+      if (!response.failed && responseMap['status'] == 'success') {
+        if (responseMap['data'] == null) {
+          print('ERROR: Response data[\'data\'] is null');
+          return left('Data field is missing in response');
+        }
+        
+        final data = responseMap['data'] as Map<String, dynamic>;
+        print('Analytics Count Data: $data');
+        
+        final analyticsCount = AnalyticsCountModel.fromJson(data);
+        print('Parsed Analytics Count: currentPower=${analyticsCount.currentPower}, totalGeneration=${analyticsCount.totalGeneration}, todayGeneration=${analyticsCount.todayGeneration}, totalKwp=${analyticsCount.totalKwp}');
+        return right(analyticsCount);
+      }
+      
+      print('Analytics Count API Failed - Status: ${responseMap['status']}');
+      return left(
+        responseMap['message']?.toString() ?? 'Failed to fetch analytics count'
+      );
+    } catch (e, stackTrace) {
+      print('ERROR in getAnalyticsCount: $e');
+      print('StackTrace: $stackTrace');
+      return left('Exception: $e');
+    }
   }
 
 // Updated getPlantAlerts in PlantRepository to support pagination like getPlants

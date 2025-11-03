@@ -3,9 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/utils/utils.dart';
-import '../../../../data/models/firm_ware_model.dart/firm_ware_model.dart';
 import '../../../../data/repositories/image_repository/file_repo.dart';
 import '../../../../data/repositories/firm_ware_repository/firm_ware_repository.dart';
 import 'device_firm_ware_state.dart';

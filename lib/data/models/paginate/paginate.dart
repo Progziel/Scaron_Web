@@ -6,8 +6,20 @@ class Paginate<T> {
   int totalPages;
   int currentPage;
   int totalCount;
+  int recordsCount;
   int pageSize;
   Map<int, List<T>> data;
+
+  // Add status counts
+  int onlineCount;
+  int offlineCount;
+  int faultCount;
+  int standbyCount;
+  // New counts
+  int distributorCount;
+  int installerCount;
+  int customerCount;
+  int subAdminCount;
 
   Paginate({
     this.totalPages = 0,
@@ -15,6 +27,15 @@ class Paginate<T> {
     this.totalCount = 0,
     this.pageSize = 10,
     Map<int, List<T>>? data,
+    this.onlineCount = 0,
+    this.offlineCount = 0,
+    this.faultCount = 0,
+    this.standbyCount = 0,
+    this.distributorCount = 0,
+    this.installerCount = 0,
+    this.customerCount = 0,
+    this.subAdminCount = 0,
+    this.recordsCount = 0,
   }) : data = data ?? {};
 
   factory Paginate.empty() => Paginate();
@@ -25,6 +46,15 @@ class Paginate<T> {
     int? totalCount,
     int? pageSize,
     Map<int, List<T>>? data,
+    int? onlineCount,
+    int? offlineCount,
+    int? faultCount,
+    int? standbyCount,
+    int? distributorCount,
+    int? installerCount,
+    int? customerCount,
+    int? subAdminCount,
+    int? recordsCount,
   }) {
     return Paginate<T>(
       totalPages: totalPages ?? this.totalPages,
@@ -32,6 +62,15 @@ class Paginate<T> {
       totalCount: totalCount ?? this.totalCount,
       pageSize: pageSize ?? this.pageSize,
       data: data ?? this.data,
+      onlineCount: onlineCount ?? this.onlineCount,
+      offlineCount: offlineCount ?? this.offlineCount,
+      faultCount: faultCount ?? this.faultCount,
+      standbyCount: standbyCount ?? this.standbyCount,
+      distributorCount: distributorCount ?? this.distributorCount,
+      installerCount: installerCount ?? this.installerCount,
+      customerCount: customerCount ?? this.customerCount,
+      recordsCount: recordsCount ?? this.recordsCount,
+      subAdminCount: subAdminCount ?? this.subAdminCount,
     );
   }
 
@@ -40,26 +79,30 @@ class Paginate<T> {
     Map<String, dynamic> json,
     T Function(Map<String, dynamic>) dataFromJson,
   ) {
-    // Add null safety checks
-    final dataSection = json['data'];
-    if (dataSection == null) {
-      return Paginate<T>();
-    }
-    
-    final rawData = dataKey != null ? dataSection[dataKey] : dataSection;
-    final currentPage = dataSection["currentPage"] != null
-        ? dataSection["currentPage"] is String
-            ? int.parse(dataSection["currentPage"])
-            : dataSection["currentPage"]
-        : 1;
-    final List<T> pageItems =
-        rawData is List ? parseList(rawData, dataFromJson).cast<T>() : const [];
+    final dataMap = json['data'] as Map<String, dynamic>? ?? json;
+    final rawData = dataKey != null
+        ? dataMap[dataKey]
+        : dataMap.values.firstWhere((v) => v is List, orElse: () => []);
+    final currentPage = dataMap["currentPage"] ?? 1;
+    final List<T> pageItems = rawData is List
+        ? parseList(rawData, dataFromJson).cast<T>()
+        : const [];
 
     return Paginate<T>(
       data: {currentPage: pageItems},
-      totalCount: dataSection["totalCount"] ?? 0,
-      totalPages: dataSection["totalPages"] ?? 0,
+      totalCount: dataMap["totalSize"] ?? dataMap["total"] ?? 0,
+      totalPages: dataMap["totalPages"] ?? 0,
       currentPage: currentPage,
+      pageSize: dataMap["pageSize"] ?? 10,
+      onlineCount: dataMap["online"] ?? 0,
+      offlineCount: dataMap["offline"] ?? 0,
+      faultCount: dataMap["fault"] ?? 0,
+      standbyCount: dataMap["standby"] ?? 0,
+      distributorCount: dataMap["distributor"] ?? 0,
+      installerCount: dataMap["installer"] ?? 0,
+      customerCount: dataMap["customer"] ?? 0,
+      subAdminCount: dataMap["subAdmin"] ?? 0,
+      recordsCount: dataMap["recordsCount"] ?? 0,
     );
   }
 
@@ -95,6 +138,14 @@ class Paginate<T> {
       totalCount: newPagination.totalCount,
       pageSize: newPagination.pageSize,
       data: mergedPageData,
+      onlineCount: newPagination.onlineCount,
+      offlineCount: newPagination.offlineCount,
+      faultCount: newPagination.faultCount,
+      standbyCount: newPagination.standbyCount,
+      distributorCount: newPagination.distributorCount,
+      installerCount: newPagination.installerCount,
+      customerCount: newPagination.customerCount,
+      subAdminCount: newPagination.subAdminCount,
     );
   }
 
@@ -116,25 +167,23 @@ class Paginate<T> {
 
     updatedData[currentPage] = updatedPageData;
 
-    return data.copyWith(
-      data: updatedData,
-      totalCount: data.totalCount + 1,
-    );
+    return data.copyWith(data: updatedData, totalCount: data.totalCount + 1);
   }
 
-  factory Paginate.removeItem({
-    required Paginate<T> data,
-    required T item,
-  }) {
-    data.data.forEach((page, items) {
-      if (items.contains(item)) {
-        items.remove(item);
+  factory Paginate.removeItem({required Paginate<T> data, required T item}) {
+    final updatedData = Map<int, List<T>>.from(data.data);
+    bool removed = false;
+    updatedData.forEach((page, items) {
+      final updatedItems = List<T>.from(items);
+      if (updatedItems.remove(item)) {
+        removed = true;
+        updatedData[page] = updatedItems;
       }
     });
-    return data.copyWith(
-      data: data.data,
-      totalCount: data.totalCount - 1,
-    );
+    if (!removed) {
+      return data;
+    }
+    return data.copyWith(data: updatedData, totalCount: data.totalCount - 1);
   }
 
   List<T> getPageData(int pageNumber) {
@@ -142,8 +191,8 @@ class Paginate<T> {
   }
 
   bool hasPageCached(int pageNumber) {
-    final data = getPageData(pageNumber);
-    return data.isNotEmpty;
+    final pageData = getPageData(pageNumber);
+    return pageData.isNotEmpty;
   }
 
   List<T> getCachedData() {
@@ -153,6 +202,8 @@ class Paginate<T> {
   @override
   String toString() {
     return 'Paginate(totalPages: $totalPages, currentPage: $currentPage, '
-        'totalCount: $totalCount, cachedPages: ${data.keys.toList()})';
+        'total: $totalCount, cachedPages: ${data.keys.toList()}, '
+        'online: $onlineCount, offline: $offlineCount, fault: $faultCount, standby: $standbyCount, '
+        'subAdmin: $subAdminCount, distributor: $distributorCount, installer: $installerCount, customer: $customerCount)';
   }
 }

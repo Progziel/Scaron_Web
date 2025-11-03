@@ -13,6 +13,8 @@ import 'package:gap/gap.dart';
 import '../../../core/styles/app_images.dart';
 import '../../logic/dashboard/dashboard_state.dart';
 import 'components/dashboard_alerts_overview_section.dart';
+import 'package:elios_app/presentation/logic/alerts/dashboard_alert_cubit.dart';
+import 'package:elios_app/core/widgets/shimmer/table_shimmer.dart';
 
 class Dashboard extends StatelessWidget {
   const Dashboard({super.key});
@@ -27,6 +29,9 @@ class Dashboard extends StatelessWidget {
         BlocProvider<PlantListCubit>(
           create: (context) => PlantListCubit(),
         ),
+        BlocProvider<DashboardAlertCubit>(
+          create: (context) => DashboardAlertCubit(),
+        ),
       ],
       child: Builder(builder: (context) {
         return BlocBuilder<DashboardCubit, DashboardState>(
@@ -37,23 +42,31 @@ class Dashboard extends StatelessWidget {
                   spacing: 10,
                   children: [
                     // Main KPI Cards
-                    ValueBox(
-                      image: AppImages.totalPlant,
-                      title: StringKeys.totalPlantstext,
-                      value: state.dashboardCount?.totalPlant.toString() ?? "0",
-                    ),
-                    ValueBox(
-                        image: AppImages.totalUsers,
-                        title: StringKeys.totalUser,
-                        value: state.dashboardCount?.userCount.toString() ?? "0"),
-                    ValueBox(
-                        image: AppImages.totalRevenue,
-                        title: "Total Revenue",
-                        value: "\$145,457"), // This field is not in API response
-                    ValueBox(
-                        image: AppImages.totalCapacity,
-                        title: "Total Capacity",
-                        value: "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
+                    state.isLoadingCount
+                        ? const ValueBoxShimmer()
+                        : ValueBox(
+                            image: AppImages.totalPlant,
+                            title: StringKeys.totalPlantstext,
+                            value: state.dashboardCount?.totalPlant.toString() ?? "0",
+                          ),
+                    state.isLoadingCount
+                        ? const ValueBoxShimmer()
+                        : ValueBox(
+                            image: AppImages.totalUsers,
+                            title: StringKeys.totalUser,
+                            value: state.dashboardCount?.userCount.toString() ?? "0"),
+                    state.isLoadingCount
+                        ? const ValueBoxShimmer()
+                        : ValueBox(
+                            image: AppImages.totalRevenue,
+                            title: "Total Revenue",
+                            value: "\$0"), // This field is not in API response
+                    state.isLoadingCount
+                        ? const ValueBoxShimmer()
+                        : ValueBox(
+                            image: AppImages.totalCapacity,
+                            title: "Total Capacity",
+                            value: "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
                     SizedBox(
                         height: context.height * 0.6,
                         child: DashboardActivityScreen()),
@@ -76,28 +89,36 @@ class Dashboard extends StatelessWidget {
                       spacing: 10,
                       children: [
                         Expanded(
-                          child: ValueBox(
-                              image: AppImages.totalPlant,
-                              title: "Total Plant",
-                              value: state.dashboardCount?.totalPlant.toString() ?? "0"),
+                          child: state.isLoadingCount
+                              ? const ValueBoxShimmer()
+                              : ValueBox(
+                                  image: AppImages.totalPlant,
+                                  title: "Total Plant",
+                                  value: state.dashboardCount?.totalPlant.toString() ?? "0"),
                         ),
                         Expanded(
-                          child: ValueBox(
-                              image: AppImages.totalGen,
-                             title: StringKeys.totalUser,
-                              value: state.dashboardCount?.userCount.toString() ?? "0"),
+                          child: state.isLoadingCount
+                              ? const ValueBoxShimmer()
+                              : ValueBox(
+                                  image: AppImages.totalGen,
+                                 title: StringKeys.totalUser,
+                                  value: state.dashboardCount?.userCount.toString() ?? "0"),
                         ),
                         Expanded(
-                          child: ValueBox(
-                              image: AppImages.totalRevenue,
-                              title: "Total Revenue",
-                              value: "\$145,457"), // This field is not in API response
+                          child: state.isLoadingCount
+                              ? const ValueBoxShimmer()
+                              : ValueBox(
+                                  image: AppImages.totalRevenue,
+                                  title: "Total Revenue",
+                                  value: "\$0"), // This field is not in API response
                         ),
                         Expanded(
-                          child: ValueBox(
-                              image: AppImages.totalCapacity,
-                              title: "Total Capacity",
-                              value: "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
+                          child: state.isLoadingCount
+                              ? const ValueBoxShimmer()
+                              : ValueBox(
+                                  image: AppImages.totalCapacity,
+                                  title: "Total Capacity",
+                                  value: "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
                         ),
                       ],
                     ),

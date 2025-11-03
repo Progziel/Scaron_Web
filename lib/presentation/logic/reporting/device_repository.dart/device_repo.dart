@@ -37,7 +37,8 @@ class DeviceRepository {
       'page': page.toString(),
       'pageSize': 10,
       'userId': userId,
-      if (type != null) 'deviceType': type, // Pass type only if not null
+      // Backend expects 'type' (e.g., INVERTER | BATTERY)
+      if (type != null) 'type': type,
       if (status != null) 'status': status,
       if (extraQuery != null) ...extraQuery,
     };

@@ -1,5 +1,5 @@
 class RouteName {
-  // Ashar
+
   static const appOrchestrator = 'app-orchestrator';
   static const login = 'login';
   static const forgetPassword = 'forget-password';
@@ -33,4 +33,10 @@ class RouteName {
   static const settingsTwoFaScreen = 'settings-two-fa-screen';
   static const exportScreen = 'exports-screen';
   static const generatorinfo = 'generator-info';
+  static const userOverview = 'user-overview';
+  static const edituserpage = 'edituserpage';
+  static const userEditTabView = 'user-edit-tab-view';
+  static const editAccountPageWeb = 'edit-account-page-web';
+  static const accessPermissionPageWeb = 'access-permission-page-web';
+  static const securityPageWeb = 'security-page-web';
 }

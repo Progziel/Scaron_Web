@@ -5,7 +5,7 @@ import 'package:elios_app/initializer.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
 
 import '../../models/user_model/user_model.dart';
-
+import '../../models/user_model/user_list_model.dart';
 class UserRepository {
   // Fetch user details by user ID
   Future<Either<String, UserModel>> getUserById({
@@ -42,34 +42,34 @@ class UserRepository {
   }
 
   // Fetch all user list with pagination
-  // Future<Either<String, (int, List<UserListModel>)>> getAllUserList({
-  //   int page = 1,
-  //   Map<String, dynamic>? extraQuery,
-  //   required String userId,
-  // }) async {
-  //   final queryParams = {
-  //     'page': page.toString(),
-  //     'pageSize': 10,
-  //     'userId': userId,
-  //     if (extraQuery != null) ...extraQuery,
-  //   };
+  Future<Either<String, (int, List<UserListModel>)>> getAllUserList({
+    int page = 1,
+    Map<String, dynamic>? extraQuery,
+    required String userId,
+  }) async {
+    final queryParams = {
+      'page': page.toString(),
+      'pageSize': 10,
+      'userId': userId,
+      if (extraQuery != null) ...extraQuery,
+    };
 
-  //   final response = await networkRepository.get(
-  //     url: AppUrls.allUserList,
-  //     extraQuery: queryParams,
-  //   );
+    final response = await networkRepository.get(
+      url: AppUrls.allUserList,
+      extraQuery: queryParams,
+    );
 
-  //   if (!response.failed) {
-  //     final dataMap = response.data["data"] as Map<String, dynamic>;
-  //     final usersList = dataMap["users"] as List<dynamic>;
-  //     final users = usersList
-  //         .map((json) => UserListModel.fromJson(json as Map<String, dynamic>))
-  //         .toList();
-  //     final totalPages = dataMap["totalPages"] as int? ?? 0;
-  //     return right((totalPages, users));
-  //   }
-  //   return left(response.message);
-  // }
+    if (!response.failed) {
+      final dataMap = response.data["data"] as Map<String, dynamic>;
+      final usersList = dataMap["users"] as List<dynamic>;
+      final users = usersList
+          .map((json) => UserListModel.fromJson(json as Map<String, dynamic>))
+          .toList();
+      final totalPages = dataMap["totalPages"] as int? ?? 0;
+      return right((totalPages, users));
+    }
+    return left(response.message);
+  }
 
   // Delete user by user ID
   Future<Either<String, void>> deleteUser({

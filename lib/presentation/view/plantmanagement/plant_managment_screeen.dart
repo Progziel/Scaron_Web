@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:gap/gap.dart';
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/widgets/shimmer/table_shimmer.dart';
 
 class PlantmanagmentScreeen extends StatelessWidget {
   const PlantmanagmentScreeen({super.key});
@@ -26,23 +27,30 @@ class PlantmanagmentScreeen extends StatelessWidget {
                   spacing: 10,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ValueBox(
+                    _buildValueBoxOrShimmer(
+                      isLoading: state.isLoadingAnalytics,
                       image: AppImages.dashboard,
-                      title:  StringKeys.currentPowerText,
-                      value: "3.48 kW",
+                      title: StringKeys.currentPowerText,
+                      value: "0 kW",
                     ),
-                    ValueBox(
-                        image: AppImages.dashboard,
-                        title: StringKeys.totalYieldText,
-                        value: "16.7kWh"),
-                    ValueBox(
-                        image: AppImages.dashboard,
-                        title:  StringKeys.monthlyYieldText,
-                        value: "936.9kWh"),
-                    ValueBox( 
-                        image: AppImages.dashboard,
-                        title:  StringKeys.totalYieldsText,
-                        value: "24.96Mkh"),
+                    _buildValueBoxOrShimmer(
+                      isLoading: state.isLoadingAnalytics,
+                      image: AppImages.dashboard,
+                      title: StringKeys.totalYieldText,
+                      value: "0 kWh",
+                    ),
+                    _buildValueBoxOrShimmer(
+                      isLoading: state.isLoadingAnalytics,
+                      image: AppImages.dashboard,
+                      title: StringKeys.monthlyYieldText,
+                      value: "0 kWh",
+                    ),
+                    _buildValueBoxOrShimmer(
+                      isLoading: state.isLoadingAnalytics,
+                      image: AppImages.dashboard,
+                      title: StringKeys.totalYieldsText,
+                      value: "0 kWp",
+                    ),
                     SizedBox(
                       height: context.height * 0.8,
                       child: PlantList(),
@@ -57,29 +65,36 @@ class PlantmanagmentScreeen extends StatelessWidget {
                     spacing: 10,
                     children: [
                       Expanded(
-                        child: ValueBox(
+                        child: _buildValueBoxOrShimmer(
+                          isLoading: state.isLoadingAnalytics,
                           image: AppImages.dashboard,
                           title: StringKeys.currentPowerText,
-                          value: "3.48 kW",
+                          value: "0 kW",
                         ),
                       ),
                       Expanded(
-                        child: ValueBox(
-                            image: AppImages.dashboard,
-                            title: StringKeys.totalYieldText,
-                            value: "16.7kWh"),
+                        child: _buildValueBoxOrShimmer(
+                          isLoading: state.isLoadingAnalytics,
+                          image: AppImages.dashboard,
+                          title: StringKeys.totalYieldText,
+                          value: "0 kWh",
+                        ),
                       ),
                       Expanded(
-                        child: ValueBox(
-                            image: AppImages.dashboard,
-                            title:StringKeys.monthlyYieldText,
-                            value: "936.9kWh"),
+                        child: _buildValueBoxOrShimmer(
+                          isLoading: state.isLoadingAnalytics,
+                          image: AppImages.dashboard,
+                          title: StringKeys.monthlyYieldText,
+                          value: "0 kWh",
+                        ),
                       ),
                       Expanded(
-                        child: ValueBox(
-                            image: AppImages.dashboard,
-                            title: StringKeys.totalYieldsText,
-                            value: "24.96Mkh"),
+                        child: _buildValueBoxOrShimmer(
+                          isLoading: state.isLoadingAnalytics,
+                          image: AppImages.dashboard,
+                          title: StringKeys.totalYieldsText,
+                          value: "0 kWp",
+                        ),
                       ),
                     ],
                   ),
@@ -94,6 +109,22 @@ class PlantmanagmentScreeen extends StatelessWidget {
           },
         );
       }),
+    );
+  }
+
+  Widget _buildValueBoxOrShimmer({
+    required bool isLoading,
+    required String image,
+    required String title,
+    required String value,
+  }) {
+    if (isLoading) {
+      return const ValueBoxShimmer();
+    }
+    return ValueBox(
+      image: image,
+      title: title,
+      value: value,
     );
   }
 }
