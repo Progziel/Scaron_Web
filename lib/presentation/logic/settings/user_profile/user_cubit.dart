@@ -1,8 +1,6 @@
-import 'package:elios_app/navigation/app_navigation.dart';
-import 'package:elios_app/navigation/route_name.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/data/repositories/user_repository/user_repository.dart';
-
 import 'package:elios_app/initializer.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/core/translation/string_keys.dart';

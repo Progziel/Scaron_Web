@@ -8,8 +8,6 @@ import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
-import 'package:elios_app/navigation/app_navigation.dart';
-import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_status_chip.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
 import 'package:elios_app/presentation/view/remote_settings/remote_settings_screen.dart';
@@ -22,6 +20,8 @@ import '../../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../../core/widgets/listing_table/listing_table.dart';
+import 'package:elios_app/navigation/app_navigation.dart';
+import 'package:elios_app/navigation/route_name.dart';
 
 enum DevicelistStatus { total, online, offline, faults }
 
@@ -294,11 +294,19 @@ class _DeviceListState extends State<DeviceList> {
                         child: CrudPopUpMenu(
                           showDeleteIcon: false,
                           showEditIcon: false,
-                          showViewIcon: false,
+                          showViewIcon: true,
                           editText: StringKeys.remoteSetting,
                           onView: () {
-                            AppNavigation.pushNamed(RouteName.plantDetail);
-                          },
+                            if (device.goodsId != null && device.customerEmail != null) {
+                              AppNavigation.pushNamed(
+                                RouteName.deviceOverview,
+                                extra: {
+                                  'goodsId': device.goodsId!,
+                                  'email': device.customerEmail!,
+                                },
+                              );
+                            }
+                           },
                           onEdit: () {
                             if (device.goodsId != null && device.customerEmail != null) {
                               Navigator.push(

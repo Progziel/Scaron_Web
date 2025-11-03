@@ -70,5 +70,6 @@ class WeatherComponent extends StatelessWidget {
         );
       }
     );
+    
   }
 }

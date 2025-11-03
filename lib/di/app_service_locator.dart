@@ -15,7 +15,7 @@ import '../presentation/logic/reporting/device_repository.dart/device_repo.dart'
 import '../presentation/logic/states_activity/states_activity_cubit.dart';
 import '../presentation/logic/alerts/dashboard_alert_cubit.dart';
 import '../data/repositories/user_repository/other_user_repository.dart';
-
+import '../presentation/logic/reporting/device_repository.dart/device_repo.dart';
 class AppServiceLocator {
   static void initializeAppSl() {
     sl.registerSingleton<ActivityLogRepository>(ActivityLogRepository());

@@ -6,6 +6,7 @@ import 'package:elios_app/core/utils/app_logger_util.dart';
 
 import '../../models/user_model/user_model.dart';
 import '../../models/user_model/user_list_model.dart';
+
 class UserRepository {
   // Fetch user details by user ID
   Future<Either<String, UserModel>> getUserById({
