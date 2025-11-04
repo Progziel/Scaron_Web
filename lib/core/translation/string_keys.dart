@@ -1123,7 +1123,7 @@ static const notificationPreferences = "Notification Preferences";
   static const enterFirmWareVersion = 'Enter Firmware Version';
     static const uploadYourFile = 'Upload Your File';
       static const powerOutput = 'Power Output';
-  static const selectedCurrency2 = 'CNY';
+  static const  selectedCurrency2 = 'CNY';
   static const selectedCurrency3 = 'EUR';
   static const moreInfo = 'More Info';
 

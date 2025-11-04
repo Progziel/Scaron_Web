@@ -43,7 +43,7 @@ class DeviceRepository {
     return left(response.data['message'] ?? response.message ?? 'Failed to fetch flow diagram');
   }
   // get device list of dashboard
-  Future<Either<String, (int, List<Device>)>> getDeviceListByType({
+  Future<Either<String, (int, int, List<Device>)>> getDeviceListByType({
     String? status, // 'ONLINE', 'OFFLINE', 'FAULT', null for no filter
     int page = 1,
     Map<String, dynamic>? extraQuery,
@@ -72,7 +72,11 @@ class DeviceRepository {
           .map((json) => Device.fromJson(json as Map<String, dynamic>))
           .toList();
       final totalPages = (dataMap["totalPages"] as num?)?.toInt() ?? 0;
-      return right((totalPages, devices));
+      final totalCount = (dataMap["totalCount"] as num?)?.toInt() ?? 
+                        (dataMap["total"] as num?)?.toInt() ?? 
+                        (dataMap["totalSize"] as num?)?.toInt() ?? 
+                        (totalPages * 10); // Fallback: estimate from totalPages
+      return right((totalPages, totalCount, devices));
     }
     return left(response.message);
   }

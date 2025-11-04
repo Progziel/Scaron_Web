@@ -6,7 +6,6 @@ import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_detail/plant_detail_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../../../core/styles/theme/app_color.dart';
 import '../../../../../../logic/plant_management/plant_detail/plant_detail_state.dart';
 
 class PlantInformation extends StatelessWidget {
@@ -30,11 +29,11 @@ class PlantInformation extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                         color: Color(0xff4A4A68),
                       )),
-                  const Spacer(),
-                  Icon(
-                    Icons.more_vert_rounded,
-                    color: AppColors.primary,
-                  ),
+                  // const Spacer(),
+                  // Icon(
+                  //   Icons.more_vert_rounded,
+                  //   color: AppColors.primary,
+                  // ),
                 ],
               ),
               const Divider(),

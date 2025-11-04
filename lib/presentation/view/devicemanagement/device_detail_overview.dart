@@ -21,8 +21,8 @@ import 'device_graph/device_graph_view.dart';
 class DeviceDetailOverview extends StatelessWidget {
   final String goodsId;
   final String email;
-  
-  const  DeviceDetailOverview({
+
+  const DeviceDetailOverview({
     super.key,
     required this.goodsId,
     required this.email,
@@ -126,4 +126,3 @@ class DeviceDetailOverview extends StatelessWidget {
     );
   }
 }
-

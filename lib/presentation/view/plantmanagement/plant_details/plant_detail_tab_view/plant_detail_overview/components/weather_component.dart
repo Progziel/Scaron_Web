@@ -1,7 +1,6 @@
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
-import 'package:elios_app/presentation/logic/plant_management/plant_alerts/plant_alert_state.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_detail/plant_detail_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

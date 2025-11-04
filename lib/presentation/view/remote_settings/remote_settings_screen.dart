@@ -27,11 +27,12 @@ class RemoteSettingsScreen extends StatelessWidget {
       child: Builder(
         builder: (context) {
           return Scaffold(
-            backgroundColor: const Color(0xFFF5F5F5), // Light grey background
+            backgroundColor: Colors.white,
             appBar: AppBar(
               title: Text('Remote Settings - $serialNumber'),
               backgroundColor: Colors.white,
               elevation: 1,
+              automaticallyImplyLeading: true,
               actions: [
                 IconButton(
                   icon: const Icon(Icons.refresh),
@@ -153,7 +154,7 @@ class RemoteSettingsScreen extends StatelessWidget {
 
   Widget _buildMobileLayout(BuildContext context, RemoteSettingsState state) {
     return Container(
-      color: const Color(0xFFF5F5F5),
+      color: Colors.white,
       child: Column(
         children: [
           Container(
@@ -187,7 +188,7 @@ class RemoteSettingsScreen extends StatelessWidget {
 
   Widget _buildDesktopLayout(BuildContext context, RemoteSettingsState state) {
     return Container(
-      color: const Color(0xFFF5F5F5),
+      color: Colors.white,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

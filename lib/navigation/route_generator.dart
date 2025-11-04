@@ -1,8 +1,7 @@
-import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:elios_app/presentation/logic/reporting/reportingcubit.dart';
 import 'package:elios_app/presentation/view/dashboard/components/dashboard_activity_screen.dart';
-import 'package:elios_app/presentation/view/devicemanagement/components/inverter_configuration_form.dart';
 import 'package:elios_app/presentation/view/devicemanagement/device_detail_overview_screen.dart';
+import 'package:elios_app/presentation/view/remote_settings/remote_settings_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/generator_info_screen.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_details_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/assign_device_plant.dart'
@@ -109,7 +108,21 @@ class AppRouter {
             path: '/remotesetting',
             shouldRedirect: false,
             name: RouteName.remotesetting,
-            pageBuilder: (context, state) => const InverterConfigurationForm(),
+            pageBuilder: (context, state) {
+              final serialNumber = state.uri.queryParameters['serialNumber'] ?? '';
+              final memberId = state.uri.queryParameters['memberId'] ?? '';
+              if (serialNumber.isEmpty || memberId.isEmpty) {
+                return Scaffold(
+                  body: Center(
+                    child: Text('Missing required parameters: serialNumber and memberId'),
+                  ),
+                );
+              }
+              return RemoteSettingsScreen(
+                serialNumber: serialNumber,
+                memberId: memberId,
+              );
+            },
           ),
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/dashboard',
@@ -241,6 +254,7 @@ class AppRouter {
               final params = state.extra as Map<String, dynamic>;
               final goodsId = params['goodsId']?.toString() ?? '';
               final email = params['email']?.toString() ?? '';
+                   
               return DeviceDetailOverviewScreen(
                 goodsId: goodsId,
                 email: email,

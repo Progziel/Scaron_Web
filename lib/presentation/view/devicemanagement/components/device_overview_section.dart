@@ -115,6 +115,7 @@ class DeviceOverviewSection extends StatelessWidget {
                       selectedDeviceType: selectedDeviceType,
                       onTap: () => onDeviceSelected(DeviceType.battery),
                     ),
+                   
                   ],
                 ),
             ],
