@@ -53,6 +53,29 @@ class ReportingCubit extends Cubit<ReportingState> {
     }
   }
 
+  /// Format date based on report type
+  /// - 'day' -> yyyy-mm-dd
+  /// - 'month' -> yyyy-mm
+  /// - 'year' -> yyyy
+  String _formatDateForType(String date, String type) {
+    try {
+      final dateTime = DateTime.parse(date);
+      
+      switch (type) {
+        case 'month':
+          return '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}';
+        case 'year':
+          return '${dateTime.year}';
+        case 'day':
+        default:
+          return '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}';
+      }
+    } catch (e) {
+      print('Error parsing date: $e');
+      return date; // Return original if parsing fails
+    }
+  }
+
   /// Fetch device report based on current selections
   Future<void> fetchDeviceReport() async {
     if (state.selectedSN == null) {
@@ -63,9 +86,14 @@ class ReportingCubit extends Cubit<ReportingState> {
     emit(state.copyWith(isLoadingDeviceReports: true));
 
     try {
+      // Format date based on report type
+      final formattedDate = _formatDateForType(state.selectedDate, state.selectedType);
+      
+      print('📅 Formatted date for type "${state.selectedType}": $formattedDate');
+      
       final result = await reportingRepository.getDeviceReport(
         sn: state.selectedSN!,
-        date: state.selectedDate,
+        date: formattedDate,
         type: state.selectedType,
       );
       
@@ -78,7 +106,26 @@ class ReportingCubit extends Cubit<ReportingState> {
           ));
         },
         (reports) {
-          print('✅ Fetched ${reports.length} device report entries');
+          print('═══════════════════════════════════════');
+          print('✅ Successfully fetched device reports');
+          print('═══════════════════════════════════════');
+          print('📊 Report Type: ${state.selectedType}');
+          print('📊 Device SN: ${state.selectedSN}');
+          print('📊 Formatted Date: ${_formatDateForType(state.selectedDate, state.selectedType)}');
+          print('📊 Total Entries: ${reports.length}');
+          print('═══════════════════════════════════════');
+          
+          // Print detailed report data
+          if (reports.isNotEmpty) {
+            print('📋 Report Entries Details:');
+            for (var i = 0; i < reports.length; i++) {
+              print('   Entry ${i + 1}: ${reports[i]}');
+            }
+          } else {
+            print('⚠️ No report entries found for the selected criteria');
+          }
+          print('═══════════════════════════════════════');
+          
           emit(state.copyWith(
             deviceReports: reports,
             isLoadingDeviceReports: false,

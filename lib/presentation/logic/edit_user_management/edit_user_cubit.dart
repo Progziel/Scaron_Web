@@ -29,6 +29,8 @@ class UpdateUserCubit extends Cubit<UpdateUserState> {
 
   UpdateUserCubit({required this.userId}) : super(UpdateUserState.initial()) {
     _initializeControllers();
+    // Automatically fetch user data when cubit is created
+    init();
   }
 
   void _initializeControllers() {
@@ -65,7 +67,11 @@ class UpdateUserCubit extends Cubit<UpdateUserState> {
         roleController.text = _mapApiRoleToUiString(userRoleToString(result.role ?? UserRole.endUser));
         underRoleController.text = _mapApiRoleToUiString(userRoleToString(result.underRole ?? UserRole.endUser));
         underNameController.text = result.underName ?? '';
-        uploadImageCubit.state.profileImageUrl = result.profileImage;
+        
+        // ✅ Properly set profile image using cubit method
+        if (result.profileImage != null && result.profileImage!.isNotEmpty) {
+          uploadImageCubit.setInitialImages(singleImageUrl: result.profileImage);
+        }
 
         // ✅ Create updated user model with ALL fields
         final updateUser = OtherUserModel.fromOtherUserModel(result);
@@ -104,24 +110,27 @@ class UpdateUserCubit extends Cubit<UpdateUserState> {
     bool? allowUserCreation,
     bool? allowPlantCreation,
   }) {
-    print('[updatePermissions] Current permissions: '
-          'Device:  [32m${state.user?.allowDeviceCreation} [0m, '
-          'User:  [32m${state.user?.allowUserCreation} [0m, '
-          'Plant:  [32m${state.user?.allowPlantCreation} [0m');
-    print('[updatePermissions] Changing: '
+    AppLogger.info('[updatePermissions] Current permissions: '
+          'Device: ${state.user?.allowDeviceCreation}, '
+          'User: ${state.user?.allowUserCreation}, '
+          'Plant: ${state.user?.allowPlantCreation}');
+    AppLogger.info('[updatePermissions] Changing: '
           '${allowDeviceCreation != null ? 'Device=$allowDeviceCreation' : ''} '
           '${allowUserCreation != null ? 'User=$allowUserCreation' : ''} '
           '${allowPlantCreation != null ? 'Plant=$allowPlantCreation' : ''}');
 
-    emit(state.copyWithPermissions(
+    final newState = state.copyWithPermissions(
       allowDeviceCreation: allowDeviceCreation,
       allowUserCreation: allowUserCreation,
       allowPlantCreation: allowPlantCreation,
-    ));
-    print('[updatePermissions] New permissions: '
-          'Device:  [35m${state.copyWithPermissions(allowDeviceCreation: allowDeviceCreation).user?.allowDeviceCreation} [0m, '
-          'User:  [35m${state.copyWithPermissions(allowUserCreation: allowUserCreation).user?.allowUserCreation} [0m, '
-          'Plant:  [35m${state.copyWithPermissions(allowPlantCreation: allowPlantCreation).user?.allowPlantCreation} [0m');
+    );
+    
+    emit(newState);
+    
+    AppLogger.success('[updatePermissions] New permissions after update: '
+          'Device: ${newState.user?.allowDeviceCreation}, '
+          'User: ${newState.user?.allowUserCreation}, '
+          'Plant: ${newState.user?.allowPlantCreation}');
   }
 
 // ✅ FIXED: Toggle TFA Method
@@ -186,6 +195,9 @@ Future<void> toggleTFA(BuildContext context, bool value) async {
       },
       (result) async {
         showCustomSnackbar(context: context, message: StringKeys.updatedSuccess, type: SnackbarType.success);
+        emit(state.copyWith(isUpdateLoading: false));
+        // Optionally refresh data after successful update
+        // fetchUserById(showLoading: false);
         AppNavigation.pop();
       },
     );

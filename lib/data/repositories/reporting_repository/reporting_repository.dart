@@ -37,7 +37,10 @@ class ReportingRepository {
   /// 
   /// Parameters:
   /// - sn: Serial number of the device
-  /// - date: Date in format '2025-09-15'
+  /// - date: Date format depends on type:
+  ///   - 'day': 'yyyy-mm-dd' (e.g., '2025-09-15')
+  ///   - 'month': 'yyyy-mm' (e.g., '2025-09')
+  ///   - 'year': 'yyyy' (e.g., '2025')
   /// - type: Report type ('day', 'month', or 'year')
   Future<Either<String, List<DeviceReportModel>>> getDeviceReport({
     required String sn,
@@ -61,19 +64,54 @@ class ReportingRepository {
         data: requestBody,
       );
 
-      print('Device Report Response: ${response.data}');
+      print('═══════════════════════════════════════');
+      print('📥 Device Report API Response');
+      print('═══════════════════════════════════════');
+      print('Full Response: ${response.data}');
+      print('Response Type: ${response.data.runtimeType}');
+      print('═══════════════════════════════════════');
 
       if (!response.failed && response.data != null) {
         final data = response.data as Map<String, dynamic>;
         
+        print('📋 Response Status: ${data['status']}');
+        print('📋 Response Message: ${data['message'] ?? 'N/A'}');
+        
         if (data['status'] == 'success' && data['data'] != null) {
-          final reportList = (data['data'] as List)
-              .map((item) => DeviceReportModel.fromJson(item as Map<String, dynamic>))
-              .toList();
+          final reportData = data['data'];
+          print('📊 Report Data Type: ${reportData.runtimeType}');
+          print('📊 Report Data: $reportData');
           
-          print('✅ Successfully parsed ${reportList.length} report entries');
-          return right(reportList);
+          if (reportData is List) {
+            print('📊 Total Entries: ${reportData.length}');
+            final reportList = reportData
+                .map((item) {
+                  print('📄 Parsing entry: $item');
+                  return DeviceReportModel.fromJson(item as Map<String, dynamic>);
+                })
+                .toList();
+            
+            print('═══════════════════════════════════════');
+            print('✅ Successfully parsed ${reportList.length} report entries');
+            print('═══════════════════════════════════════');
+            
+            // Print each report entry details
+            for (var i = 0; i < reportList.length; i++) {
+              print('📄 Report Entry ${i + 1}:');
+              print('   ${reportList[i].toString()}');
+            }
+            
+            return right(reportList);
+          } else {
+            print('⚠️ Data is not a List, it is: ${reportData.runtimeType}');
+          }
+        } else {
+          print('❌ API returned status: ${data['status']}');
+          print('❌ Error message: ${data['message'] ?? 'No message'}');
         }
+      } else {
+        print('❌ API call failed');
+        print('❌ Failed flag: ${response.failed}');
       }
 
       String errorMessage = 'Failed to fetch device report';

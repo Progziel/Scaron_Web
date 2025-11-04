@@ -13,6 +13,7 @@ import '../../../../../../../../../core/widgets/listing_table/listing_column.dar
 import '../../../../../../../../logic/plant_management/plant_device/plant_device_state.dart';
 import '../../../../../../../../../navigation/route_name.dart';
 import '../../../../../../../../../navigation/app_navigation.dart';
+
 class PlantDetailDevicesInverterTabView extends StatelessWidget {
   const PlantDetailDevicesInverterTabView({super.key});
 

@@ -1,12 +1,12 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/widgets/custom_button.dart' show CustomButton;
-import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/presentation/view/settings/components/profile_settings/components/settings_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/presentation/logic/settings/settings_cubit.dart';
 import 'package:elios_app/presentation/logic/settings/settings_state.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
+import 'package:elios_app/data/models/user_model/user_model.dart';
 
 class EditAccountScreen extends StatefulWidget {
   const EditAccountScreen({super.key});
@@ -21,37 +21,48 @@ class _EditAccountScreenState extends State<EditAccountScreen>
   Widget build(BuildContext context) {
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, state) {
+        final cubit = context.read<SettingsCubit>();
+        
+        if (state.isLoading && state.user.id == null) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        
         return Scaffold(
           body: EliosResponsiveness(
-            mobile: _buildMobileLayout(state),
-            desktop: _buildDesktopLayout(state),
+            mobile: _buildMobileLayout(state, cubit),
+            desktop: _buildDesktopLayout(state, cubit),
           ),
         );
       },
     );
   }
 
-  Widget _buildMobileLayout(SettingsState state) {
+  Widget _buildMobileLayout(SettingsState state, SettingsCubit cubit) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
-      child: _buildEditAccountTab(state),
+      child: _buildEditAccountTab(state, cubit),
     );
   }
 
-  Widget _buildDesktopLayout(SettingsState state) {
+  Widget _buildDesktopLayout(SettingsState state, SettingsCubit cubit) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
-      child: _buildEditAccountTab(state),
+      child: _buildEditAccountTab(state, cubit),
     );
   }
 
-  Widget _buildEditAccountTab(SettingsState state) {
-    // final cubit = context.read<SettingsCubit>();
-    final fullNameController =
-        TextEditingController(text: state.user.name ?? 'Umair Raza');
-    final emailController =
-        TextEditingController(text: state.user.email ?? 'adeel@elios.com');
-    final phoneController = TextEditingController(text: '+1 123 456 789');
+  Widget _buildEditAccountTab(SettingsState state, SettingsCubit cubit) {
+    // Get role values from backend
+    final userRole = state.user.role != null ? userRoleToString(state.user.role!) : null;
+    final assignedUnderRole = state.user.underRole != null ? userRoleToString(state.user.underRole!) : null;
+    final assignedUnderName = state.user.underName;
+    final status = state.user.isActive == true ? 'Active' : 'Inactive';
+    
+    // All available roles for dropdowns
+    final allRoles = UserRole.values
+        .where((role) => role != UserRole.all)
+        .map((role) => userRoleToString(role))
+        .toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,9 +104,9 @@ class _EditAccountScreenState extends State<EditAccountScreen>
         // Form Fields
         EliosResponsiveness(
           mobile: _buildMobileForm(
-              fullNameController, emailController, phoneController),
+              cubit, userRole, assignedUnderRole, assignedUnderName, status, allRoles),
           desktop: _buildDesktopForm(
-              fullNameController, emailController, phoneController),
+              cubit, userRole, assignedUnderRole, assignedUnderName, status, allRoles),
         ),
 
         const SizedBox(height: 32),
@@ -106,58 +117,62 @@ class _EditAccountScreenState extends State<EditAccountScreen>
           backgroundColor: AppColors.primary,
           textColor: AppColors.white,
           borderRadius: 10,
-          onTap: () {},
+          isLoading: state.isUpdateLoading,
+          onTap: () => cubit.onUpdateUser(context),
         ),
       ],
     );
   }
 
   Widget _buildMobileForm(
-    TextEditingController fullNameController,
-    TextEditingController emailController,
-    TextEditingController phoneController,
+    SettingsCubit cubit,
+    String? userRole,
+    String? assignedUnderRole,
+    String? assignedUnderName,
+    String status,
+    List<String> allRoles,
   ) {
     return Column(
       children: [
         SettingsTextField(
-          controller: fullNameController,
+          controller: cubit.nameController,
           label: 'Full name',
           onChanged: (p2) {},
         ),
         const SizedBox(height: 16),
         SettingsTextField(
           onChanged: (p0) {},
-          controller: emailController,
+          controller: cubit.emailController,
           label: 'Email',
           keyboardType: TextInputType.emailAddress,
+          readOnly: true,
         ),
         const SizedBox(height: 16),
         SettingsTextField(
           onChanged: (po) {},
-          controller: phoneController,
+          controller: cubit.phoneNumberController,
           label: 'Phone Number',
           keyboardType: TextInputType.phone,
         ),
         const SizedBox(height: 16),
-        _buildDropdownField(
-            'User Role', 'End User', ['End User', 'Admin', 'Manager']),
+        _buildReadOnlyTextField('User Role', cubit.roleController),
         const SizedBox(height: 16),
-        _buildDropdownField(
-            'Assign Role', 'Admin', ['Admin', 'User', 'Moderator']),
+        _buildReadOnlyTextField('Assigned Under Role', cubit.underRoleController),
         const SizedBox(height: 16),
-        _buildDropdownField('Assign User', 'Jack Daniels',
-            ['Jack Daniels', 'John Doe', 'Jane Smith']),
+        _buildReadOnlyTextField('Assigned Under Name', cubit.underNameController),
         const SizedBox(height: 16),
-        _buildDropdownField(
-            'Status', 'Active', ['Active', 'Inactive', 'Pending']),
+        _buildStatusToggle(status),
       ],
     );
   }
 
   Widget _buildDesktopForm(
-    TextEditingController fullNameController,
-    TextEditingController emailController,
-    TextEditingController phoneController,
+    SettingsCubit cubit,
+    String? userRole,
+    String? assignedUnderRole,
+    String? assignedUnderName,
+    String status,
+    List<String> allRoles,
   ) {
     return Column(
       children: [
@@ -165,7 +180,7 @@ class _EditAccountScreenState extends State<EditAccountScreen>
           children: [
             Expanded(
               child: SettingsTextField(
-                controller: fullNameController,
+                controller: cubit.nameController,
                 label: 'Full name',
                 onChanged: (p0) => {},
               ),
@@ -173,10 +188,11 @@ class _EditAccountScreenState extends State<EditAccountScreen>
             const SizedBox(width: 16),
             Expanded(
               child: SettingsTextField(
-                controller: emailController,
+                controller: cubit.emailController,
                 label: 'Email',
                 keyboardType: TextInputType.emailAddress,
                 onChanged: (p0) {},
+                readOnly: true,
               ),
             ),
           ],
@@ -186,7 +202,7 @@ class _EditAccountScreenState extends State<EditAccountScreen>
           children: [
             Expanded(
               child: SettingsTextField(
-                controller: phoneController,
+                controller: cubit.phoneNumberController,
                 label: 'Phone Number',
                 keyboardType: TextInputType.phone,
                 onChanged: (p3) {},
@@ -194,8 +210,7 @@ class _EditAccountScreenState extends State<EditAccountScreen>
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: _buildDropdownField(
-                  'User Role', 'End User', ['End User', 'Admin', 'Manager']),
+              child: _buildReadOnlyTextField('User Role', cubit.roleController),
             ),
           ],
         ),
@@ -203,13 +218,11 @@ class _EditAccountScreenState extends State<EditAccountScreen>
         Row(
           children: [
             Expanded(
-              child: _buildDropdownField(
-                  'Assign Role', 'Admin', ['Admin', 'User', 'Moderator']),
+              child: _buildReadOnlyTextField('Assigned Under Role', cubit.underRoleController),
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: _buildDropdownField('Assign User', 'Jack Daniels',
-                  ['Jack Daniels', 'John Doe', 'Jane Smith']),
+              child: _buildReadOnlyTextField('Assigned Under Name', cubit.underNameController),
             ),
           ],
         ),
@@ -217,8 +230,7 @@ class _EditAccountScreenState extends State<EditAccountScreen>
         Row(
           children: [
             Expanded(
-              child: _buildDropdownField(
-                  'Status', 'Active', ['Active', 'Inactive', 'Pending']),
+              child: _buildStatusToggle(status),
             ),
             const Expanded(child: SizedBox()), // Empty space to maintain layout
           ],
@@ -227,30 +239,69 @@ class _EditAccountScreenState extends State<EditAccountScreen>
     );
   }
 
-  Widget _buildDropdownField(
-      String label, String? selectedValue, List<String> items) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            color: Colors.black87,
-          ),
-        ),
-        const SizedBox(height: 8),
-        EliosDropdown<String>(
-          height: 50,
-          items: items,
-          selectedItem: selectedValue,
-          onItemSelected: (item) {
-            // Handle dropdown change
-          },
-          getLabel: (label) => label,
-        ),
-      ],
+  Widget _buildReadOnlyTextField(String label, TextEditingController controller) {
+    return SettingsTextField(
+      controller: controller,
+      label: label,
+      readOnly: true,
+      onChanged: (value) {},
+    );
+  }
+
+  Widget _buildStatusToggle(String status) {
+    return BlocBuilder<SettingsCubit, SettingsState>(
+      builder: (context, state) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text(
+                'Status',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black87,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 15,
+                vertical: 12,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.79),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.grey.shade300),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    state.user.isActive == true ? 'Active' : 'Inactive',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  Switch(
+                    value: state.user.isActive ?? true,
+                    onChanged: (value) {
+                      // Status toggle can be implemented if needed
+                    },
+                    activeColor: AppColors.primary,
+                    activeTrackColor: AppColors.primary.withOpacity(0.5),
+                    inactiveThumbColor: Colors.grey,
+                    inactiveTrackColor: Colors.grey[300],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

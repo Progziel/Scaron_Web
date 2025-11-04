@@ -31,7 +31,27 @@ class ReportingState {
 
   static String _getCurrentDate() {
     final now = DateTime.now();
+    // Default to full date format (for 'day' type)
     return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  }
+  
+  /// Get formatted date based on report type
+  String getFormattedDate() {
+    try {
+      final dateTime = DateTime.parse(selectedDate);
+      
+      switch (selectedType) {
+        case 'month':
+          return '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}';
+        case 'year':
+          return '${dateTime.year}';
+        case 'day':
+        default:
+          return '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}';
+      }
+    } catch (e) {
+      return selectedDate; // Return original if parsing fails
+    }
   }
 
   factory ReportingState.empty() => ReportingState();

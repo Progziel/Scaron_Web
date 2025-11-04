@@ -22,6 +22,49 @@ class _ReportingTabViewState extends State<ReportingTabView> {
   void initState() {
     super.initState();
     context.read<ReportingCubit>().refreshReports();
+    
+    // Add listener to detect tab changes
+    widget.tabController.addListener(_onTabChanged);
+    
+    // Fetch initial data for the first tab
+    _fetchDataForTab(widget.tabController.index);
+  }
+  
+  @override
+  void dispose() {
+    widget.tabController.removeListener(_onTabChanged);
+    super.dispose();
+  }
+  
+  void _onTabChanged() {
+    if (!widget.tabController.indexIsChanging) {
+      _fetchDataForTab(widget.tabController.index);
+    }
+  }
+  
+  void _fetchDataForTab(int tabIndex) {
+    final cubit = context.read<ReportingCubit>();
+    String reportType;
+    
+    switch (tabIndex) {
+      case 0:
+        reportType = 'day';
+        print('📊 Switching to Daily Reports tab');
+        break;
+      case 1:
+        reportType = 'month';
+        print('📊 Switching to Monthly Reports tab');
+        break;
+      case 2:
+        reportType = 'year';
+        print('📊 Switching to Annual Reports tab');
+        break;
+      default:
+        reportType = 'day';
+    }
+    
+    print('🔄 Setting report type to: $reportType');
+    cubit.selectType(reportType);
   }
 
   @override 

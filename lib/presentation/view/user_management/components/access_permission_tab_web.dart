@@ -19,8 +19,8 @@ class _AccessPermissionTabWebState extends State<AccessPermissionTabWeb> {
   Widget build(BuildContext context) {
     return BlocBuilder<UpdateUserCubit, UpdateUserState>(
       builder: (context, state) {
-        print('[BlocBuilder] Rebuilt! Device:  [36m${state.user?.allowDeviceCreation} [0m, User:  [36m${state.user?.allowUserCreation} [0m, Plant:  [36m${state.user?.allowPlantCreation} [0m');
         final cubit = context.read<UpdateUserCubit>();
+        // Get current permission values from state
         final allowDeviceCreation = state.user?.allowDeviceCreation ?? false;
         final allowUserCreation = state.user?.allowUserCreation ?? false;
         final allowPlantCreation = state.user?.allowPlantCreation ?? false;
