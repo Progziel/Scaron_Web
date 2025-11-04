@@ -46,15 +46,9 @@ class UpdateUserState {
     // If value is explicitly passed (true or false), use it
     // If null is passed, keep existing value
     final updatedUser = user?.copyWith(
-<<<<<<< HEAD
       allowDeviceCreation: allowDeviceCreation != null ? allowDeviceCreation : user?.allowDeviceCreation,
       allowUserCreation: allowUserCreation != null ? allowUserCreation : user?.allowUserCreation,
       allowPlantCreation: allowPlantCreation != null ? allowPlantCreation : user?.allowPlantCreation,
-=======
-   allowDeviceCreation: allowDeviceCreation ?? this.allowDeviceCreation,
-    allowUserCreation: allowUserCreation ?? this.allowUserCreation,
-    allowPlantCreation: allowPlantCreation ?? this.allowPlantCreation,
->>>>>>> 730e6a50af1b337834b274b20859e4248ed03fae
     );
 
     return UpdateUserState(

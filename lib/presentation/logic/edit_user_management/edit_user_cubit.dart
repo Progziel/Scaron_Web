@@ -110,7 +110,6 @@ class UpdateUserCubit extends Cubit<UpdateUserState> {
     bool? allowUserCreation,
     bool? allowPlantCreation,
   }) {
-<<<<<<< HEAD
     AppLogger.info('[updatePermissions] Current permissions: '
           'Device: ${state.user?.allowDeviceCreation}, '
           'User: ${state.user?.allowUserCreation}, '
@@ -119,15 +118,11 @@ class UpdateUserCubit extends Cubit<UpdateUserState> {
           '${allowDeviceCreation != null ? 'Device=$allowDeviceCreation' : ''} '
           '${allowUserCreation != null ? 'User=$allowUserCreation' : ''} '
           '${allowPlantCreation != null ? 'Plant=$allowPlantCreation' : ''}');
-=======
-   
->>>>>>> 730e6a50af1b337834b274b20859e4248ed03fae
 
     final newState = state.copyWithPermissions(
       allowDeviceCreation: allowDeviceCreation,
       allowUserCreation: allowUserCreation,
       allowPlantCreation: allowPlantCreation,
-<<<<<<< HEAD
     );
     
     emit(newState);
@@ -136,10 +131,6 @@ class UpdateUserCubit extends Cubit<UpdateUserState> {
           'Device: ${newState.user?.allowDeviceCreation}, '
           'User: ${newState.user?.allowUserCreation}, '
           'Plant: ${newState.user?.allowPlantCreation}');
-=======
-    ));
-   
->>>>>>> 730e6a50af1b337834b274b20859e4248ed03fae
   }
 
 // ✅ FIXED: Toggle TFA Method
