@@ -38,7 +38,6 @@ final confirmPasswordController = TextEditingController();
       isConfirmPasswordValid: isValid,
     ));
   }
-
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
   }
@@ -94,90 +93,19 @@ final confirmPasswordController = TextEditingController();
       },
     );
   }
-   void toggleTFA( context, bool value) async {
-    emit(state.copyWith( isLoading: true));
-      final otherUserModel = OtherUserModel(
+ 
+   void toggleTFA(BuildContext context, bool value) async {
+    emit(state.copyWith(isLoading2: true));
+    final userModel = OtherUserModel(
       id: userId,
-
       tfaEnabled: value,
+    
     );
     try {
-     await otherUserRepository.otherUserUpdate(updateModel: otherUserModel);
-      emit(state.copyWith(isLoading: false));
+      await otherUserRepository.otherUserUpdate( updateModel: userModel);
+      emit(state.copyWith(isLoading2: false));
     } catch (e) {
-      emit(state.copyWith(isLoading: false, errorMessage: 'Fapiled to update TFA: $e'));
-      showCustomSnackbar(
-        context: context,
-        message: 'Failed to update TFA: $e',
-        type: SnackbarType.error,
-      );
-    }
-  }
-  void setTfaPendingValue(bool value) {
-    emit(state.copyWith(tfaPendingValue: value));
-  }
-  Future<void> updateSecuritySettings(BuildContext context) async {
-    emit(state.copyWith(isLoading: true));
-    final otherUserModel = OtherUserModel(
-      id: userId,
-      tfaEnabled: state.tfaPendingValue,
-    );
-    bool tfaUpdated = false;
-    bool passwordUpdated = false;
-    String? error;
-    try {
-      if (state.user?.TFA_enabled != state.tfaPendingValue) {
-        final updateResult = await otherUserRepository.otherUserUpdate(updateModel: otherUserModel);
-        tfaUpdated = updateResult.isRight();
-        error = updateResult.fold((l) => l, (r) => null);
-      }
-      // Password: Only change if a new password is provided
-      if (state.newPassword.isNotEmpty && state.isPasswordValid && state.isConfirmPasswordValid) {
-        final pwResult = await otherUserRepository.otherUserChangePassword(userId: userId, newPassword: state.newPassword);
-        passwordUpdated = pwResult.isRight();
-        if (!passwordUpdated) error = pwResult.fold((l) => l, (r) => null);
-      }
-      // Refetch user for up-to-date values
-      final refetchResult = await otherUserRepository.getOtherUserById(userId: userId);
-      refetchResult.fold(
-        (fetchError) {
-          emit(state.copyWith(isLoading: false, errorMessage: fetchError));
-          showCustomSnackbar(
-            context: context,
-            message: 'Updated, but failed to refresh user: $fetchError',
-            type: SnackbarType.error,
-          );
-        },
-        (fetchedUser) {
-          emit(state.copyWith(
-            isLoading: false,
-            user: fetchedUser is OtherUserModel ? fetchedUser as UserModel : null,
-            newPassword: '',
-            confirmPassword: '',
-            tfaPendingValue: fetchedUser?.tfaEnabled ?? false,
-          ));
-          if (error != null) {
-            showCustomSnackbar(
-              context: context,
-              message: error,
-              type: SnackbarType.error,
-            );
-          } else {
-            showCustomSnackbar(
-              context: context,
-              message: (tfaUpdated ? '2FA Updated! ' : '') + (passwordUpdated ? 'Password Updated!' : ''),
-              type: SnackbarType.success,
-            );
-          }
-        },
-      );
-    } catch (e) {
-      emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
-      showCustomSnackbar(
-        context: context,
-        message: 'Failed: $e',
-        type: SnackbarType.error,
-      );
+      emit(state.copyWith(isLoading2: false, errorMessage: 'Failed to update TFA: $e'));
     }
   }
 }

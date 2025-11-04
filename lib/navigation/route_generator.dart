@@ -6,7 +6,7 @@ import 'package:elios_app/presentation/view/devicemanagement/generator_info_scre
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_details_screen.dart';
 import 'package:elios_app/presentation/view/devicemanagement/assign_device_plant.dart'
     show AssignDevicePlantPage;
-import 'package:elios_app/presentation/view/user_management/components/user_edit_tab_view.dart';
+import 'package:elios_app/presentation/view/user_management/edit_other_user/user_edit_tab_view.dart';
 import 'package:elios_app/presentation/view/devicemanagement/device_managemenet_data.dart';
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/add_plant_screen.dart';
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/add_user.dart';
