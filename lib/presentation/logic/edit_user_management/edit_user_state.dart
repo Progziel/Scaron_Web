@@ -43,9 +43,9 @@ class UpdateUserState {
     bool? allowPlantCreation,
   }) {
     final updatedUser = user?.copyWith(
-      allowDeviceCreation: allowDeviceCreation ?? user?.allowDeviceCreation,
-      allowUserCreation: allowUserCreation ?? user?.allowUserCreation,
-      allowPlantCreation: allowPlantCreation ?? user?.allowPlantCreation,
+   allowDeviceCreation: allowDeviceCreation ?? this.allowDeviceCreation,
+    allowUserCreation: allowUserCreation ?? this.allowUserCreation,
+    allowPlantCreation: allowPlantCreation ?? this.allowPlantCreation,
     );
 
     return UpdateUserState(

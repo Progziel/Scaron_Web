@@ -1070,6 +1070,7 @@ class StringKeys {
       'An email with a verification code has been sent to your registered email address. Please enter the code below to activate your account.';
 
   static const twofachint = 'You will get a code via email every time you log in';
+  static const twoFacHintOtherUser = 'User will get a code via email every time user loggged in';
   static const didntReceiveCode = 'Didn’t receive the code?';
   static const reSendOTPCode = 'Re-send OTP Code';
   static const resend = 'Re-Send';

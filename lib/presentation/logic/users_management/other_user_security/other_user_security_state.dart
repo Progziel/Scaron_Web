@@ -1,3 +1,4 @@
+import '../../../../data/models/user_model/other_user_model.dart';
 import '../../../../data/models/user_model/user_model.dart';    
 class OtherUserSecurityState {
   final String newPassword;
@@ -5,11 +6,12 @@ class OtherUserSecurityState {
   final bool isPasswordVisible;
   final bool isConfirmPasswordVisible;
   final bool isLoading;
+  final bool isLoading2;
   final String? errorMessage;
   final bool isPasswordValid;
   final bool isConfirmPasswordValid;
   final String? passwordErrorMessage;
-    final UserModel? user;
+    final OtherUserModel? user;
   final bool tfaPendingValue;
 
   OtherUserSecurityState({
@@ -18,6 +20,7 @@ class OtherUserSecurityState {
     required this.isPasswordVisible,
     required this.isConfirmPasswordVisible,
     required this.isLoading,
+    required this.isLoading2,
     this.errorMessage,
     required this.isPasswordValid,
     required this.isConfirmPasswordValid,
@@ -33,11 +36,12 @@ class OtherUserSecurityState {
       isPasswordVisible: false,
       isConfirmPasswordVisible: false,
       isLoading: false,
+      isLoading2: false,
       errorMessage: null,
       isPasswordValid: true,
       isConfirmPasswordValid: true,
       passwordErrorMessage: null,
-      user: UserModel(),
+      user: OtherUserModel(),
       tfaPendingValue: false,
     );
   }
@@ -48,11 +52,12 @@ class OtherUserSecurityState {
     bool? isPasswordVisible,
     bool? isConfirmPasswordVisible,
     bool? isLoading,
+    bool? isLoading2,
     String? errorMessage,
     bool? isPasswordValid,
     bool? isConfirmPasswordValid,
     String? passwordErrorMessage,
-         UserModel? user,
+    OtherUserModel? user,
     bool? tfaPendingValue,
   }) {
     return OtherUserSecurityState(
@@ -61,11 +66,12 @@ class OtherUserSecurityState {
       isPasswordVisible: isPasswordVisible ?? this.isPasswordVisible,
       isConfirmPasswordVisible: isConfirmPasswordVisible ?? this.isConfirmPasswordVisible,
       isLoading: isLoading ?? this.isLoading,
+      isLoading2: isLoading2 ?? this.isLoading2,
       errorMessage: errorMessage,
       isPasswordValid: isPasswordValid ?? this.isPasswordValid,
       isConfirmPasswordValid: isConfirmPasswordValid ?? this.isConfirmPasswordValid,
       passwordErrorMessage: passwordErrorMessage,
-            user: user ?? this.user,
+       user: user ?? this.user,
       tfaPendingValue: tfaPendingValue ?? this.tfaPendingValue,
     );
   }

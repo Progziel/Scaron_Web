@@ -104,24 +104,14 @@ class UpdateUserCubit extends Cubit<UpdateUserState> {
     bool? allowUserCreation,
     bool? allowPlantCreation,
   }) {
-    print('[updatePermissions] Current permissions: '
-          'Device:  [32m${state.user?.allowDeviceCreation} [0m, '
-          'User:  [32m${state.user?.allowUserCreation} [0m, '
-          'Plant:  [32m${state.user?.allowPlantCreation} [0m');
-    print('[updatePermissions] Changing: '
-          '${allowDeviceCreation != null ? 'Device=$allowDeviceCreation' : ''} '
-          '${allowUserCreation != null ? 'User=$allowUserCreation' : ''} '
-          '${allowPlantCreation != null ? 'Plant=$allowPlantCreation' : ''}');
+   
 
     emit(state.copyWithPermissions(
       allowDeviceCreation: allowDeviceCreation,
       allowUserCreation: allowUserCreation,
       allowPlantCreation: allowPlantCreation,
     ));
-    print('[updatePermissions] New permissions: '
-          'Device:  [35m${state.copyWithPermissions(allowDeviceCreation: allowDeviceCreation).user?.allowDeviceCreation} [0m, '
-          'User:  [35m${state.copyWithPermissions(allowUserCreation: allowUserCreation).user?.allowUserCreation} [0m, '
-          'Plant:  [35m${state.copyWithPermissions(allowPlantCreation: allowPlantCreation).user?.allowPlantCreation} [0m');
+   
   }
 
 // ✅ FIXED: Toggle TFA Method

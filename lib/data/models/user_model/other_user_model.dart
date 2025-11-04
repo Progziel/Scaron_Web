@@ -1,4 +1,8 @@
-import 'package:elios_app/data/models/user_model/user_model.dart';
+// lib/data/model/user_model/other_user_model.dart
+
+
+import 'user_model.dart';
+
 class OtherUserModel {
   final String? id;
   final String? name;
@@ -132,7 +136,6 @@ class OtherUserModel {
     bool? allowUserCreation,
     bool? allowPlantCreation,
   }) {
-    print('[OtherUserModel.copyWith] called with device=$allowDeviceCreation, user=$allowUserCreation, plant=$allowPlantCreation');
     return OtherUserModel(
       id: id ?? this.id,
       name: name ?? this.name,
