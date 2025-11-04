@@ -17,6 +17,20 @@ class AppStyles {
       fontFamily: "PlusJakartaSans",
     );
   }
+    static TextStyle heading2({
+    double fontSize = 24,
+    Color color = AppColors.themeTextDark,
+    FontWeight fontWeight = FontWeight.bold,
+ 
+  }) {
+    return TextStyle(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+ 
+      fontFamily: "PlusJakartaSans",
+    );
+  }
  static TextStyle subHeading({
     double fontSize = 20,
     Color color = AppColors.themeTextDark,

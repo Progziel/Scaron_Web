@@ -1,4 +1,6 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -102,127 +104,54 @@ class _UserOverviewSectionState extends State<UserOverviewSection> {
         ;
         final totalUsers = cardData.fold<int>(0, (sum, item) => sum + (item['count'] as int));
 
-        return Card(
-          color: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-            child: EliosResponsiveness(
-              mobile: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        StringKeys.userRoleOverview,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                          color: Color(0xff4A4A68),
-                        ),
+        return EliosCommonCard(
+          child: EliosResponsiveness(
+            mobile: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                   Text(
+                      StringKeys.userRoleOverview,
+                      style:AppStyles.subHeading()
+                    ),
+                const SizedBox(height: 12),
+                Column(
+                  children: cardData.map((item) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6.0),
+                      child: _UserRoleCard(
+                        image: item['image'] as String,
+                        label: item['label'] as String,
+                        count: item['count'] as int,
+                        totalUsers: totalUsers,
                       ),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: () {
-                          context.read<SidePanelCubit>().setSelectedChildIndex(
-                                1,
-                                0,
-                                RouteName.users,
-                                arguments: {
-                                  'role': UserRole.admin,
-                                },
-                                toggle: true,
-                              );
-                        },
-                        child: Row(
-                          children: [
-                            Text(
-                              StringKeys.viewAll,
-                              style: const TextStyle(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            EliosPngAsset(image: AppImages.arrowTo),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Column(
-                    children: cardData.map((item) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6.0),
-                        child: _UserRoleCard(
-                          image: item['image'] as String,
-                          label: item['label'] as String,
-                          count: item['count'] as int,
-                          totalUsers: totalUsers,
-                        ),
-                      );
-                    }).toList(),
-                  ),
-                ],
-              ),
-              desktop: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        StringKeys.userRoleOverview,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                          color: Color(0xff4A4A68),
-                        ),
-                      ),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: () {
-                          context.read<SidePanelCubit>().setSelectedChildIndex(
-                                1,
-                                0,
-                                RouteName.users,
-                                arguments: {
-                                  'role': UserRole.admin,
-                                },
-                                toggle: true,
-                              );
-                        },
-                        child: Row(
-                          children: [
-                            Text(
-                              StringKeys.viewAll,
-                              style: const TextStyle(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            EliosPngAsset(image: AppImages.arrowTo),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: cardData.map((item) => Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                            child: _UserRoleCard(
-                              image: item['image'] as String,
-                              label: item['label'] as String,
-                              count: item['count'] as int,
-                              totalUsers: totalUsers,
-                            ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+            desktop: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                      StringKeys.userRoleOverview,
+                      style:AppStyles.subHeading()
+                    ),
+                const SizedBox(height: 24),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: cardData.map((item) => Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                          child: _UserRoleCard(
+                            image: item['image'] as String,
+                            label: item['label'] as String,
+                            count: item['count'] as int,
+                            totalUsers: totalUsers,
                           ),
-                        )).toList(),
-                  ),
-                ],
-              ),
+                        ),
+                      )).toList(),
+                ),
+              ],
             ),
           ),
         );
@@ -260,10 +189,7 @@ class _UserRoleCard extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: Color(0xFF34305E),
-                ),
+                style:AppStyles.body(),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -273,11 +199,7 @@ class _UserRoleCard extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           '$count',
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 28,
-            color: Color(0xFF34305E),
-          ),
+          style: AppStyles.subHeading(color: AppColors.textBlack),
         ),
         const SizedBox(height: 4),
         SizedBox(

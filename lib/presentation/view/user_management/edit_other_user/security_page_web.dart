@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../logic/edit_user_management/edit_user_cubit.dart';
-import 'components/security_tab_web.dart';
+import '../../../logic/edit_user_management/edit_user_cubit.dart';
+import '../components/security_tab_web.dart';
 
 class SecurityPageWeb extends StatelessWidget {
   final String userId;

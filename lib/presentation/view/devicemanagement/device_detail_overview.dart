@@ -13,6 +13,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
+import '../../logic/device_detail/device_graph/battery_graph_cubit.dart';
+import '../../logic/device_detail/device_graph/device_graph_cubit.dart';
+import 'device_graph/battery_graph_view.dart' show DeviceBatteryGraphCard;
+import 'device_graph/device_graph_view.dart';
+
 class DeviceDetailOverview extends StatelessWidget {
   final String goodsId;
   final String email;
@@ -25,9 +30,13 @@ class DeviceDetailOverview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => DeviceDetailCubit(goodsId: goodsId, email: email)
-        ..getDeviceDetailByGoodsId(goodsId),
+    return MultiBlocProvider(
+      providers: [BlocProvider(create: (context) => DeviceDetailCubit(goodsId: goodsId, email: email)
+        ..getDeviceDetailByGoodsId(goodsId),),
+        BlocProvider(create: (context)=> DeviceGraphCubit(goodsId: goodsId, email: email)),
+        BlocProvider(create: (context)=> DeviceBatteryGraphCubit(sn: goodsId, ))
+        ],
+
       child: BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
         builder: (context, state) {
           if (state.isLoading) {
@@ -43,27 +52,14 @@ class DeviceDetailOverview extends StatelessWidget {
           child: Column(
             children: [
            
-           
-              // Second Row - Yield/Capacity & Weather
-              SizedBox(
-                height: 200,
-                child: Row(
-                  children: [
-                    Expanded(child: const DeviceYieldCapacityCard()),
-                    const SizedBox(width: 12),
-                    Expanded(child: const DeviceWeatherComponent(useExpanded: false)),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              // Energy Flow
+            
               SizedBox(
                 height: 400,
                 child: const 
                 SingleChildScrollView(
                   child: Column(
                     children: [
-                      DeviceEnergyFlow(),
+                      DeviceEnergyFlow(isMobile: true,),
                     ],
                   ),
                 ),
@@ -72,7 +68,7 @@ class DeviceDetailOverview extends StatelessWidget {
               const SizedBox(height: 16),
               // Device Information
               SizedBox(
-                height: context.height * 0.6,
+                height: context.height * 0.8,
                 child: DeviceInformation(goodsId: goodsId),
               ),
               const SizedBox(height: 16),
@@ -97,36 +93,29 @@ class DeviceDetailOverview extends StatelessWidget {
               // Top Row - Power Generation, Revenue, Yield/Capacity, Weather
 
               // Energy Flow & Device Information
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              Wrap(
+                spacing: 20,
+                runSpacing: 20,
                 children: [
-                  Expanded(
-                    child: SizedBox(
-                      height: 600,
-                      child: const DeviceEnergyFlow(),
-                    ),
+                  SizedBox(
+                    height: 800,
+                    width: 800,
+                    child: const DeviceEnergyFlow(isMobile: false,),
                   ),
-                  const SizedBox(width: 20),
-                  Expanded(
-                    child: SizedBox(
-                      height: 600,
-                      child: DeviceInformation(goodsId: goodsId),
-                    ),
+                 
+                  SizedBox(
+                    height: 800,
+                        width: 800,
+                    child: DeviceInformation(goodsId: goodsId),
                   ),
                 ],
               ),
               const Gap(20),
               // Operating Data
-              SizedBox(
-                height: 250,
-                child: DeviceOperatingData(goodsId: goodsId),
-              ),
-              const Gap(20),
-              // Statistics Graph
-              SizedBox(
-                height: 400,
-                child: DeviceStatisticsGraph(goodsId: goodsId),
-              ),
+                 state.deviceDetail?.deviceType == 'INVERTER'
+                      ? DeviceGraphCard()
+                      : DeviceBatteryGraphCard(sn: goodsId),
+          
               const Gap(20),
             ],
           ),

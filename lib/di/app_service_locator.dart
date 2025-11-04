@@ -6,6 +6,7 @@ import 'package:elios_app/data/repositories/reporting_repository/reporting_repos
 import '../data/repositories/auth_repository/auth_repository.dart';
 import '../data/repositories/image_repository/image_repo.dart';
 import '../data/repositories/notification_repository/notification_repository.dart';
+import '../data/repositories/third_party_repository/device_repository/device_third_repo.dart';
 import '../data/repositories/user_repository/session_repository.dart';
 import '../data/repositories/user_repository/user_repository.dart';
 import '../initializer.dart';
@@ -36,6 +37,7 @@ class AppServiceLocator {
     sl.registerSingleton<OtherUserRepository>(OtherUserRepository());
     sl.registerSingleton<ReportingRepository>(ReportingRepository());
     sl.registerSingleton<DeviceRepository>(DeviceRepository());
+    sl.registerSingleton<DeviceThirdRepository>(DeviceThirdRepository());
   }
 
   static Future<void> dispose() async {

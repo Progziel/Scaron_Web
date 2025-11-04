@@ -2,6 +2,7 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
+import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/data/models/device_model/device_flow_model.dart';
@@ -11,8 +12,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:graphite/graphite.dart';
 
+import '../../../../../core/styles/theme/app_color.dart';
+import '../../../../../core/widgets/spider_view/no_data_flow_diagram.dart';
+
 class DeviceEnergyFlow extends StatefulWidget {
-  const DeviceEnergyFlow({super.key});
+  final bool isMobile;
+  const DeviceEnergyFlow({super.key, required this.isMobile});
 
   @override
   State<DeviceEnergyFlow> createState() => _DeviceEnergyFlowState();
@@ -67,13 +72,9 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                     Text(
                       'Energy Flow',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xff4A4A68),
-                      ),
+                      style: AppStyles.subHeading2()
                     ),
                     Row(
                       children: [
@@ -94,11 +95,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                             }
                             return Text(
                               time,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xff4A4A68),
-                              ),
+                              style: AppStyles.body()
                             );
                           },
                         ),
@@ -106,30 +103,38 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                     ),
                   ],
                 ),
+                 
                 const SizedBox(height: 30),
-                Expanded(
+               widget.isMobile 
+               ? deviceFlow == null
+                      ? NoDataFlowDiagram()
+                      : _buildFlowDiagram(deviceFlow)
+               :Expanded(
+                child: SingleChildScrollView(
                   child: deviceFlow == null
-                      ? const Center(child: CircularProgressIndicator())
+                      ? NoDataFlowDiagram()
                       : _buildFlowDiagram(deviceFlow),
                 ),
+              ),
+
                 const SizedBox(height: 20),
                 // Action buttons
-                Row(
+               Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     InkWell(
                       onTap: _zoomIn,
-                      child: _buildActionButton(Icons.add, Colors.orange),
+                      child: _buildActionButton(Icons.add, AppColors.primary),
                     ),
                     const SizedBox(width: 12),
                     InkWell(
                       onTap: _resetZoom,
-                      child: _buildActionButton(Icons.settings, Colors.orange),
+                      child: _buildActionButton(Icons.center_focus_strong_outlined, AppColors.primary),
                     ),
                     const SizedBox(width: 12),
                     InkWell(
                       onTap: _zoomOut,
-                      child: _buildActionButton(Icons.remove, Colors.orange),
+                      child: _buildActionButton(Icons.remove, AppColors.primary),
                     ),
                   ],
                 ),

@@ -1,3 +1,9 @@
+import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/styles/app_styles.dart';
+import 'package:elios_app/core/utils/app_logger_util.dart';
+import 'package:elios_app/core/utils/spaces_util.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
+import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
@@ -13,6 +19,8 @@ import '../../../logic/users_management/user_overview/user_overview_state.dart';
 import 'package:elios_app/data/enums/plant_enums.dart';
 import 'package:elios_app/presentation/view/user_management/components/user_overview_kpi_box.dart';
 import 'package:elios_app/presentation/view/user_management/components/user_overview_status_chip.dart';
+
+import 'user_devices_screen.dart';
 
 enum UserOverviewTab { users, plants, devices }
 
@@ -53,38 +61,58 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
               children: [
                 const SizedBox(height: 4),
                 // KPI summary boxes (clickable)
-                Row(
-                  children: [
-                    Expanded(
-                      child: UserOverviewKpiBox(
-                        title: 'Users',
-                        value: state.users.length.toString(),
-                        color: const Color(0xFF5C6BC0),
-                        selected: section == UserOverviewTab.users,
-                        onTap: () => setState(() => section = UserOverviewTab.users),
+                EliosCommonCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        StringKeys.overView,
+                        style: AppStyles.heading2(),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: UserOverviewKpiBox(
-                        title: 'Plants',
-                        value: state.plants.totalCount.toString(),
-                        color: AppColors.primary,
-                        selected: section == UserOverviewTab.plants,
-                        onTap: () => setState(() => section = UserOverviewTab.plants),
+                      SpaceH20(),
+                      Row(
+                        spacing: 40,
+                        children: [
+                          Expanded(
+                            child: UserOverviewKpiBox(
+                              title: 'Users',
+                              value: state.users.length.toString(),
+                              color: const Color(0xFF5C6BC0),
+                              selected: section == UserOverviewTab.users,
+                              icon: AppImages.avatar,
+                              scale: 1.5,
+                              onTap: () => setState(
+                                  () => section = UserOverviewTab.users),
+                            ),
+                          ),
+                          Expanded(
+                            child: UserOverviewKpiBox(
+                              title: 'Plants',
+                              value: state.plants.totalCount.toString(),
+                              color: AppColors.primary,
+                              selected: section == UserOverviewTab.plants,
+                              icon: AppImages.plantIcon,
+                              scale: 1.5,
+                              onTap: () => setState(
+                                  () => section = UserOverviewTab.plants),
+                            ),
+                          ),
+                          Expanded(
+                            child: UserOverviewKpiBox(
+                              title: 'Devices',
+                              value: state.devices.length.toString(),
+                              color: const Color(0xFFFFB74D),
+                              selected: section == UserOverviewTab.devices,
+                              icon: AppImages.battery,
+                              scale: 1.5,
+                              onTap: () => setState(
+                                  () => section = UserOverviewTab.devices),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: UserOverviewKpiBox(
-                        title: 'Devices',
-                        value: state.devices.length.toString(),
-                        color: const Color(0xFFFFB74D),
-                        selected: section == UserOverviewTab.devices,
-                        onTap: () => setState(() => section = UserOverviewTab.devices),
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Expanded(child: _buildBody(state)),
@@ -103,7 +131,13 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
     }
     // Show based on selected section
     if (section == UserOverviewTab.users) {
-      final roleOptions = ['All', 'Sub Admin', 'Distributor', 'Installer', 'Customer'];
+      final roleOptions = [
+        'All',
+        'Sub Admin',
+        'Distributor',
+        'Installer',
+        'Customer'
+      ];
       final rows = state.users.where((u) {
         if (userRoleFilter == 'All') return true;
         final map = {
@@ -114,46 +148,68 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
         };
         return (u.role ?? '').toUpperCase() == map[userRoleFilter];
       }).toList();
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              SizedBox(
-                width: 220,
+      return EliosCommonCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Align(
+              alignment: Alignment.topRight,
+              child: SizedBox(
+                width: 300,
                 child: EliosDropdown<String>(
                   items: roleOptions,
                   selectedItem: userRoleFilter,
-                  labelText: 'Select Role',
                   getLabel: (s) => s,
-                  onItemSelected: (v) => setState(() => userRoleFilter = v ?? 'All'),
+                  onItemSelected: (v) =>
+                      setState(() => userRoleFilter = v ?? 'All'),
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Expanded(
-            child: ListingTable(
-              headerColor: const Color(0xffFAFAFA),
-              columns: [
-                ListingColumn(title: Text(StringKeys.sNo, style: headingStyle)),
-                ListingColumn(title: Text(StringKeys.userName, style: headingStyle)),
-                ListingColumn(title: Text(StringKeys.email, style: headingStyle)),
-                ListingColumn(title: Text(StringKeys.roles, style: headingStyle)),
-              ],
-              rows: rows
-                  .asMap()
-                  .entries
-                  .map((e) => ListingRow(cells: [
-                        ListingCell(child: Text('${e.key + 1}', style: cellStyle)),
-                        ListingCell(child: Text(e.value.fullName ?? '-', style: cellStyle)),
-                        ListingCell(child: Text(e.value.email ?? '-', style: cellStyle)),
-                        ListingCell(child: Text(e.value.role ?? '-', style: cellStyle)),
-                      ]))
-                  .toList(),
             ),
-          ),
-        ],
+            const SizedBox(height: 10),
+            Expanded(
+              child: ListingTable(
+                headerColor: const Color(0xffFAFAFA),
+                columns: [
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.sNo,
+                  )),
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.userName,
+                  )),
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.email,
+                  )),
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.roles,
+                  )),
+                ],
+                rows: rows
+                    .asMap()
+                    .entries
+                    .map((e) => ListingRow(cells: [
+                          ListingCell(
+                              child: TableSubTitleWidget(
+                            subTitle: '${e.key + 1}',
+                          )),
+                          ListingCell(
+                              child: TableSubTitleWidget(
+                                  subTitle: e.value.fullName ?? '-')),
+                          ListingCell(
+                              child: TableSubTitleWidget(
+                                  subTitle: e.value.email ?? '-')),
+                          ListingCell(
+                              child: TableSubTitleWidget(
+                                  subTitle: e.value.role ?? '-')),
+                        ]))
+                    .toList(),
+              ),
+            ),
+          ],
+        ),
       );
     }
     if (section == UserOverviewTab.plants) {
@@ -173,110 +229,100 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
             .where((p) => (p.status ?? '').toUpperCase() == 'FAULT')
             .toList();
       }
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 4),
-          Text('Plant Overview', style: headingStyle.copyWith(fontSize: 16)),
-          const SizedBox(height: 10),
-          Row(children: [
-            UserOverviewStatusChip(
-              label: 'Online',
-              count: state.plants.onlineCount,
-              selected: plantStatus == PlantStatus.online,
-              onTap: () => setState(() => plantStatus = PlantStatus.online),
+      return EliosCommonCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('Plant Overview', style: AppStyles.heading2()),
+              Row(
+                children: [
+                  UserOverviewStatusChip(
+                    label: 'Online',
+                    count: state.plants.onlineCount,
+                    selected: plantStatus == PlantStatus.online,
+                    onTap: () =>
+                        setState(() => plantStatus = PlantStatus.online),
+                  ),
+                  const SizedBox(width: 8),
+                  UserOverviewStatusChip(
+                    label: 'Offline',
+                    count: state.plants.offlineCount,
+                    selected: plantStatus == PlantStatus.offline,
+                    onTap: () =>
+                        setState(() => plantStatus = PlantStatus.offline),
+                  ),
+                  const SizedBox(width: 8),
+                  UserOverviewStatusChip(
+                    label: 'Faults',
+                    count: state.plants.faultCount,
+                    selected: plantStatus == PlantStatus.faults,
+                    onTap: () =>
+                        setState(() => plantStatus = PlantStatus.faults),
+                  ),
+                ],
+              )
+            ]),
+            const SizedBox(height: 12),
+            Expanded(
+              child: ListingTable(
+                headerColor: const Color(0xffFAFAFA),
+                columns: [
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.sNo,
+                  )),
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.plantName,
+                  )),
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.location,
+                  )),
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.capacity,
+                  )),
+                  ListingColumn(
+                      title: TableTitleWidget(
+                    title: StringKeys.actions,
+                  )),
+                ],
+                rows: filtered
+                    .asMap()
+                    .entries
+                    .map((e) => ListingRow(cells: [
+                          ListingCell(
+                              child: TableSubTitleWidget(
+                            subTitle: '${e.key + 1}',
+                          )),
+                          ListingCell(
+                              child: TableSubTitleWidget(
+                            subTitle: e.value.name ?? '-',
+                          )),
+                          ListingCell(
+                              child: TableSubTitleWidget(
+                            subTitle: e.value.address ?? '-',
+                          )),
+                          ListingCell(
+                              child: TableSubTitleWidget(
+                            subTitle: '${e.value.capacity ?? 0}',
+                          )),
+                          ListingCell(
+                              child: const Icon(Icons.more_vert,
+                                  color: AppColors.textBlack)),
+                        ]))
+                    .toList(),
+              ),
             ),
-            const SizedBox(width: 8),
-            UserOverviewStatusChip(
-              label: 'Offline',
-              count: state.plants.offlineCount,
-              selected: plantStatus == PlantStatus.offline,
-              onTap: () => setState(() => plantStatus = PlantStatus.offline),
-            ),
-            const SizedBox(width: 8),
-            UserOverviewStatusChip(
-              label: 'Faults',
-              count: state.plants.faultCount,
-              selected: plantStatus == PlantStatus.faults,
-              onTap: () => setState(() => plantStatus = PlantStatus.faults),
-            ),
-          ]),
-          const SizedBox(height: 12),
-          Expanded(
-            child: ListingTable(
-              headerColor: const Color(0xffFAFAFA),
-              columns: [
-                ListingColumn(title: Text(StringKeys.sNo, style: headingStyle)),
-                ListingColumn(title: Text('Plant Name', style: headingStyle)),
-                ListingColumn(title: Text('Location', style: headingStyle)),
-                ListingColumn(title: Text('Capacity', style: headingStyle)),
-                ListingColumn(
-                    title: Text(StringKeys.actions, style: headingStyle)),
-              ],
-              rows: filtered
-                  .asMap()
-                  .entries
-                  .map((e) => ListingRow(cells: [
-                        ListingCell(
-                            child: Text('${e.key + 1}', style: cellStyle)),
-                        ListingCell(
-                            child: Text(e.value.name ?? '-', style: cellStyle)),
-                        ListingCell(
-                            child:
-                                Text(e.value.address ?? '-', style: cellStyle)),
-                        ListingCell(
-                            child: Text('${e.value.capacity ?? 0}',
-                                style: cellStyle)),
-                        ListingCell(
-                            child: const Icon(Icons.more_vert,
-                                color: AppColors.textBlack)),
-                      ]))
-                  .toList(),
-            ),
-          ),
-        ],
+          ],
+        ),
       );
     }
     // Devices overview with INVERTER / BATTERY
     // Show current list count; backend doesn't return split counts yet
-    final inverterCount = state.deviceType == 'INVERTER' ? state.devices.length : 0;
-    final batteryCount = state.deviceType == 'BATTERY' ? state.devices.length : 0;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(children: [
-          UserOverviewStatusChip(label: 'Inverter', count: inverterCount, selected: state.deviceType == 'INVERTER', onTap: () => context.read<UserOverviewCubit>().changeDeviceType('INVERTER')),
-          const SizedBox(width: 8),
-          UserOverviewStatusChip(label: 'Battery', count: batteryCount, selected: state.deviceType == 'BATTERY', onTap: () => context.read<UserOverviewCubit>().changeDeviceType('BATTERY')),
-        ]),
-        const SizedBox(height: 10),
-        Expanded(
-          child: state.devices.isEmpty
-              ? Center(
-                  child: Text(
-                    'No devices found',
-                    style: headingStyle,
-                  ),
-                )
-              : ListingTable(
-                  headerColor: const Color(0xffFAFAFA),
-                  columns: [
-                    ListingColumn(title: Text(StringKeys.sNo, style: headingStyle)),
-                    ListingColumn(title: Text('Device Type', style: headingStyle)),
-                    ListingColumn(title: Text('SN', style: headingStyle)),
-                    ListingColumn(title: Text('Status', style: headingStyle)),
-                    ListingColumn(title: Text('Owner', style: headingStyle)),
-                  ],
-                  rows: state.devices.asMap().entries.map((e) => ListingRow(cells: [
-                    ListingCell(child: Text('${e.key + 1}', style: cellStyle)),
-                    ListingCell(child: Text((e.value.deviceType ?? '-').toString(), style: cellStyle)),
-                    ListingCell(child: Text((e.value.goodsId ?? e.value.sn ?? '-').toString(), style: cellStyle)),
-                    ListingCell(child: Text((e.value.status ?? '-').toString(), style: cellStyle)),
-                    ListingCell(child: Text((e.value.customerEmail ?? '-').toString(), style: cellStyle)),
-                  ])).toList(),
-                ),
-        ),
-      ],
-    );
+ 
+    return UserDevicesScreen();
   }
 }

@@ -1,11 +1,14 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_cell.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_column.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_row.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_table.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/data/models/user_model/sub_admin_model.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
@@ -21,6 +24,7 @@ import 'package:elios_app/core/translation/string_keys.dart';
 import '../../../../core/styles/app_images.dart';
 import '../../../../core/widgets/filter_widget.dart';
 import '../../../../core/widgets/image_shell_component.dart';
+import '../../../../core/widgets/table_title_widget.dart';
 import '../../../../data/enums/filter_enums.dart'; // Import StringKeys
 import '../../../../initializer.dart';
 import '../../../../core/widgets/elios_dropdown.dart';
@@ -76,257 +80,255 @@ class _UserListState extends State<UserList> {
 
     String? selectedRoleLabel;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          children: [
-            const Text(
-              'Users List',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Color(0xff4A4A68),
+    return EliosCommonCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+               Text(
+                'Users List',
+                style: AppStyles.subHeading()
               ),
-            ),
-            const Spacer(),
-            // Role dropdown (same behavior as filter widget)
-            SizedBox(
-              width: 200,
-              child: EliosDropdown<String>(
-                items: roleItems,
-                selectedItem: selectedRoleLabel ?? 'All',
-                height: 45, // match search field height
-                hintText: StringKeys.selectRole,
-                getLabel: (s) => s,
-                onItemSelected: (value) {
-                  selectedRoleLabel = value;
-                  if (value == null) return;
-                  switch (value) {
-                    case 'All':
-                      userMgmtCubit.filterByStatus(UserFilterRole.all);
-                      break;
-                    case 'Sub Admin':
-                      userMgmtCubit.filterByStatus(UserFilterRole.subAdmin);
-                      break;
-                    case 'Distributor':
-                      userMgmtCubit.filterByStatus(UserFilterRole.distributor);
-                      break;
-                    case 'Installer':
-                      userMgmtCubit.filterByStatus(UserFilterRole.installer);
-                      break;
-                    case 'Customer':
-                      userMgmtCubit.filterByStatus(UserFilterRole.endUser);
-                      break;
-                  }
-                },
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: EliosSearchField(
-                controller: searchController,
-                // onChanged: (value) => setState(() {}),
-              ),
-            ),
-            // const SizedBox(width: 12),
-            // SubAdminOverlay(
-            //   onSubAdminsChanged: onSubAdminsChanged,
-            // ),
-            const SizedBox(width: 12),
-            if (localStorage.getUser()?.role != UserRole.endUser) ...[
-              CustomButton(
-                height: 45,
+              const Spacer(),
+              // Role dropdown (same behavior as filter widget)
+              SizedBox(
                 width: 200,
-                title: StringKeys.addUserText,
-                backgroundColor: AppColors.primary,
-                borderRadius: 10,
-                onTap: () async {
-                  AppNavigation.pushReplacementNamed(RouteName.adduserpage);
+                child: EliosDropdown<String>(
+                  items: roleItems,
+                  selectedItem: selectedRoleLabel ?? 'All',
+                  height: 45, // match search field height
+                  hintText: StringKeys.selectRole,
+                  getLabel: (s) => s,
+                  onItemSelected: (value) {
+                    selectedRoleLabel = value;
+                    if (value == null) return;
+                    switch (value) {
+                      case 'All':
+                        userMgmtCubit.filterByStatus(UserFilterRole.all);
+                        break;
+                      case 'Sub Admin':
+                        userMgmtCubit.filterByStatus(UserFilterRole.subAdmin);
+                        break;
+                      case 'Distributor':
+                        userMgmtCubit.filterByStatus(UserFilterRole.distributor);
+                        break;
+                      case 'Installer':
+                        userMgmtCubit.filterByStatus(UserFilterRole.installer);
+                        break;
+                      case 'Customer':
+                        userMgmtCubit.filterByStatus(UserFilterRole.endUser);
+                        break;
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: EliosSearchField(
+                  controller: searchController,
+                  // onChanged: (value) => setState(() {}),
+                ),
+              ),
+              // const SizedBox(width: 12),
+              // SubAdminOverlay(
+              //   onSubAdminsChanged: onSubAdminsChanged,
+              // ),
+              const SizedBox(width: 12),
+              if (localStorage.getUser()?.role != UserRole.endUser) ...[
+                CustomButton(
+                  height: 45,
+                  width: 200,
+                  title: StringKeys.addUserText,
+                  backgroundColor: AppColors.primary,
+                  borderRadius: 10,
+                  onTap: () async {
+                    AppNavigation.pushReplacementNamed(RouteName.adduserpage);
+                  },
+                ),
+              ],
+              const SizedBox(width: 12),
+      
+              ImageShellComponent(
+                onTap: () {
+                  showFilterDialog(
+                    context: context,
+                    filterType: FilterType.user,
+                    onApply: (filters) {
+                      context
+                          .read<UserManagementCubit>()
+                          .applyUserFilters(filters);
+                    },
+                    onReset: () {
+                      context.read<UserManagementCubit>().resetUserFilters();
+                    },
+                  );
                 },
+                image: AppImages.filter,
               ),
             ],
-            const SizedBox(width: 12),
-
-            ImageShellComponent(
-              onTap: () {
-                showFilterDialog(
-                  context: context,
-                  filterType: FilterType.user,
-                  onApply: (filters) {
-                    context
-                        .read<UserManagementCubit>()
-                        .applyUserFilters(filters);
-                  },
-                  onReset: () {
-                    context.read<UserManagementCubit>().resetUserFilters();
-                  },
-                );
-              },
-              image: AppImages.filter,
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        const Divider(
-          height: 1,
-          color: Color.fromARGB(255, 193, 193, 193),
-        ),
-        const SizedBox(height: 16),
-        Flexible(
-          fit: FlexFit.loose,
-          child: BlocBuilder<UserManagementCubit, UserManagementState>(
-            builder: (context, state) {
-              final cubit = context.read<UserManagementCubit>();
-              final allUsers = state.users.getCachedData();
-              var filtered = allUsers.where((u) {
-                return (u.fullName ?? '')
-                        .toLowerCase()
-                        .contains(searchController.text.toLowerCase()) ||
-                    (u.email ?? '')
-                        .toLowerCase()
-                        .contains(searchController.text.toLowerCase()) ||
-                    (u.role ?? '')
-                        .toLowerCase()
-                        .contains(searchController.text.toLowerCase());
-              }).toList();
-
-              if (state.isLoading && filtered.isEmpty) {
-                return const Center(child: CircularProgressIndicator());
-              }
-
-              if (filtered.isEmpty) {
-                return Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.people_outline,
-                        size: 64,
-                        color: Colors.grey[400],
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        "No users found",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.grey[600],
-                          fontWeight: FontWeight.w500,
+          ),
+          const SizedBox(height: 12),
+          const Divider(
+            height: 1,
+            color: Color.fromARGB(255, 193, 193, 193),
+          ),
+          const SizedBox(height: 16),
+          Flexible(
+            fit: FlexFit.loose,
+            child: BlocBuilder<UserManagementCubit, UserManagementState>(
+              builder: (context, state) {
+                final cubit = context.read<UserManagementCubit>();
+                final allUsers = state.users.getCachedData();
+                var filtered = allUsers.where((u) {
+                  return (u.fullName ?? '')
+                          .toLowerCase()
+                          .contains(searchController.text.toLowerCase()) ||
+                      (u.email ?? '')
+                          .toLowerCase()
+                          .contains(searchController.text.toLowerCase()) ||
+                      (u.role ?? '')
+                          .toLowerCase()
+                          .contains(searchController.text.toLowerCase());
+                }).toList();
+      
+                if (state.isLoading && filtered.isEmpty) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+      
+                if (filtered.isEmpty) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.people_outline,
+                          size: 64,
+                          color: Colors.grey[400],
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          "No users found",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey[600],
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+      
+                return Column(
+                  children: [
+                    Expanded(
+                      child: ListingTable(
+                        scrollController: cubit.scrollController,
+                        headerColor: const Color(0xffFAFAFA),
+                        columns: [
+                    ListingColumn(
+                        title: TableTitleWidget(title:  StringKeys.sNo,)),
+                    ListingColumn(
+                        title: TableTitleWidget(title:  StringKeys.userName, )),
+                    ListingColumn(
+                        title: TableTitleWidget(title:  StringKeys.email, )),
+                    ListingColumn(
+                        title: TableTitleWidget(title:  StringKeys.roles, )),
+                    ListingColumn(
+                        title: TableTitleWidget(title:  StringKeys.assignUnder, )),
+                    ListingColumn(
+                        title: TableTitleWidget(title:  StringKeys.status, )),
+                    ListingColumn(
+                        title: TableTitleWidget(title:  StringKeys.actions, )),
+                  ],
+                  rows: filtered.asMap().entries.map((entry) {
+                    int index = entry.key;
+                    final user = entry.value;
+                    return ListingRow(cells: [
+                      ListingCell(child: TableSubTitleWidget(subTitle:  "${index + 1}",)),
+                      ListingCell(
+                          child: _userCell(
+                              user.fullName ?? '-', AppImages.dummyUser)),
+                      ListingCell(
+                          child: TableSubTitleWidget(subTitle:  user.email ?? '-',)),
+                      ListingCell(
+                          child: TableSubTitleWidget(subTitle:  user.role ?? '-',)),
+                      ListingCell(
+                          child: TableSubTitleWidget(subTitle:  user.parent?.fullName ?? 'N/A',
+                              )),
+                      ListingCell(
+                          child: PlantIndicator(
+                              status: (user.isActive ?? false)
+                                  ? 'Online'
+                                  : 'Offline')),
+                      ListingCell(
+                        child: CrudPopUpMenu(
+                          onView: () {
+                            final id = user.id ?? '';
+                            AppNavigation.pushNamed(RouteName.userOverview, extra: id);
+                          },
+                          onEdit: () {
+                            final id = user.id ?? '';
+                            AppNavigation.pushNamed(RouteName.userEditTabView, extra: id);
+                          },
+                          onDelete: () => context
+                              .read<UserManagementCubit>()
+                              .deleteUser(user.id ?? ''),
                         ),
                       ),
-                    ],
-                  ),
-                );
-              }
-
-              return Column(
-                children: [
-                  Expanded(
-                    child: ListingTable(
-                      scrollController: cubit.scrollController,
-                      headerColor: const Color(0xffFAFAFA),
-                      columns: [
-                  ListingColumn(
-                      title: Text(StringKeys.sNo, style: headingStyle)),
-                  ListingColumn(
-                      title: Text(StringKeys.userName, style: headingStyle)),
-                  ListingColumn(
-                      title: Text(StringKeys.email, style: headingStyle)),
-                  ListingColumn(
-                      title: Text(StringKeys.roles, style: headingStyle)),
-                  ListingColumn(
-                      title: Text(StringKeys.assignUnder, style: headingStyle)),
-                  ListingColumn(
-                      title: Text(StringKeys.status, style: headingStyle)),
-                  ListingColumn(
-                      title: Text(StringKeys.actions, style: headingStyle)),
-                ],
-                rows: filtered.asMap().entries.map((entry) {
-                  int index = entry.key;
-                  final user = entry.value;
-                  return ListingRow(cells: [
-                    ListingCell(child: Text("${index + 1}", style: cellStyle)),
-                    ListingCell(
-                        child: _userCell(
-                            user.fullName ?? '-', AppImages.dummyUser)),
-                    ListingCell(
-                        child: Text(user.email ?? '-', style: cellStyle)),
-                    ListingCell(
-                        child: Text(user.role ?? '-', style: cellStyle)),
-                    ListingCell(
-                        child: Text(user.parent?.fullName ?? 'N/A',
-                            style: cellStyle)),
-                    ListingCell(
-                        child: PlantIndicator(
-                            status: (user.isActive ?? false)
-                                ? 'Online'
-                                : 'Offline')),
-                    ListingCell(
-                      child: CrudPopUpMenu(
-                        onView: () {
-                          final id = user.id ?? '';
-                          AppNavigation.pushNamed(RouteName.userOverview, extra: id);
-                        },
-                        onEdit: () {
-                          final id = user.id ?? '';
-                          AppNavigation.pushNamed(RouteName.userEditTabView, extra: id);
-                        },
-                        onDelete: () => context
-                            .read<UserManagementCubit>()
-                            .deleteUser(user.id ?? ''),
+                    ]);
+                  }).toList(),
                       ),
                     ),
-                  ]);
-                }).toList(),
-                    ),
-                  ),
-                  // Pagination loading indicator
-                  if (state.isPaginationLoading && filtered.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                AppColors.primary,
+                    // Pagination loading indicator
+                    if (state.isPaginationLoading && filtered.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.primary,
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            'Loading more users...',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey[600],
+                            const SizedBox(width: 12),
+                            Text(
+                              'Loading more users...',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey[600],
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  // Show "No more users" when reached max
-                  if (state.hasReachedMax && filtered.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Text(
-                        'All users loaded',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[600],
+                          ],
                         ),
                       ),
-                    ),
-                ],
-              );
-            },
+                    // Show "No more users" when reached max
+                    if (state.hasReachedMax && filtered.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          'All users loaded',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -335,16 +337,16 @@ class _UserListState extends State<UserList> {
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        CircleAvatar(
-          radius: 16,
-          backgroundImage: AssetImage(avatarPath),
-        ),
+        CustomCircularImage(isBorder: true,path: avatarPath,),
+        // CircleAvatar(
+        //   radius: 16,
+        //   backgroundImage: AssetImage(avatarPath),
+        // ),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(
-            name,
-            style: cellStyle,
-            overflow: TextOverflow.ellipsis,
+          child: TableSubTitleWidget(
+          subTitle:   name,
+          
           ),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:flutter/material.dart';
 
 // New Widget Class for Status Indicator
@@ -37,15 +38,15 @@ class PlantIndicator extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: statusColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(25),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 6,
-            height: 6,
+            width: 10,
+            height: 10,
             decoration: BoxDecoration(
               color: dotColor,
               shape: BoxShape.circle,
@@ -54,10 +55,9 @@ class PlantIndicator extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             status,
-            style: TextStyle(
+            style: AppStyles.body1(
               color: textColor,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
+              
             ),
           ),
         ],

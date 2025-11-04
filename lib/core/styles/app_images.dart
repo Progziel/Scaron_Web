@@ -126,5 +126,8 @@ class AppImages {
   static const batteryIcon   = '$baseDir/batteryIcon.png';
   static const inverterIcon  = '$baseDir/inverterIcon.png';
      static const noDeviceImg = '$baseDir/nodata.png';
+     static const battery = '$baseDir/battery.png';
+
+
  
 }

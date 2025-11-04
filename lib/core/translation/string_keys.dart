@@ -536,6 +536,7 @@ class StringKeys {
   static const alarmCodeText = 'Alarm Code';
   static const alertInfoText = 'Alert Info';
   static const alertOverviewText = 'Alerts overviews';
+  static const overView = 'Overview';
   static const ciriticalText = 'Critical';
   static const remoteSetting = 'Remote Setting';
   static const warningText = 'Warning';
@@ -958,6 +959,8 @@ class StringKeys {
   static const String roles = 'Roles';
   static const String assignUnder = 'Assign Under';
   static const String status = 'Status';
+  static const String owner = 'Owner';
+  static const String sn = 'SN';
 
   //Activity Logs
   static const userLogs = 'user Logs';
@@ -1207,4 +1210,5 @@ static const id = "Id";
 static const time = "Time";
 static const errorCode = "Error Code";
 static const modelName = "Model Name";
+static const noChartsDataAvailable = "No chart data available";
 }

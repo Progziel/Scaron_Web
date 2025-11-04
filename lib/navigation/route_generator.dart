@@ -41,9 +41,9 @@ import '../presentation/view/user_management/user_overview/user_overview_screen.
 import 'route_name.dart';
 import 'transition_route.dart' as troute;
 import 'package:elios_app/presentation/logic/edit_user_management/edit_user_cubit.dart';
-import '../presentation/view/user_management/edit_account_page_web.dart';
-import '../presentation/view/user_management/access_permission_page_web.dart';
-import '../presentation/view/user_management/security_page_web.dart';
+import '../presentation/view/user_management/edit_other_user/edit_account_page_web.dart';
+import '../presentation/view/user_management/edit_other_user/access_permission_page_web.dart';
+import '../presentation/view/user_management/edit_other_user/security_page_web.dart';
 import '../presentation/logic/upload_images/upload_images_cubit.dart';
 
 class AppRouter {

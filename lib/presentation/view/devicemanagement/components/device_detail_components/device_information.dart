@@ -1,3 +1,4 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
@@ -39,13 +40,9 @@ class DeviceInformation extends StatelessWidget {
                         color: AppColors.primary,
                       ),
                       const SizedBox(width: 8),
-                      const Text(
+                       Text(
                         'Device Information',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xff4A4A68),
-                        ),
+                        style: AppStyles.subHeading()
                       ),
                     ],
                   ),
@@ -61,6 +58,7 @@ class DeviceInformation extends StatelessWidget {
               else
                 Expanded(
                   child: Column(
+                    spacing: 20,
                     children: [
                       Flexible(
                         child: _buildSection(
@@ -73,7 +71,7 @@ class DeviceInformation extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      
                       Flexible(
                         child: _buildSection(
                           'Plant Information',
@@ -85,7 +83,7 @@ class DeviceInformation extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 10),
+                    
                       Flexible(
                         child: _buildSection(
                           'Customer Information',
@@ -119,11 +117,7 @@ class DeviceInformation extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: Color(0xff4A4A68),
-            ),
+            style: AppStyles.subHeading2()
           ),
           const SizedBox(height: 10),
           ...children,
@@ -140,21 +134,15 @@ class DeviceInformation extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey[600],
-            ),
+            style: AppStyles.body1()
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: Color(0xff4A4A68),
-              ),
+              style:AppStyles.body1(color: AppColors.textBlack)
+             
             ),
           ),
         ],
@@ -193,7 +181,7 @@ class DeviceInformation extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(25),
         border: Border.all(color: textColor.withOpacity(0.3)),
       ),
       child: Row(
@@ -202,11 +190,7 @@ class DeviceInformation extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             status,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: textColor,
-            ),
+            style: AppStyles.body2(color: textColor)
           ),
         ],
       ),

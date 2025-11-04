@@ -29,6 +29,7 @@ class AppColors {
   static const redText = Color(0xffa82f2f);
   static const transparent = Colors.transparent;
   static const errors = Colors.red;
+  static const themeGrey = Color(0xffF5F5F5);
 
 // filters colour
   static const all = Color(0xFFFF9500);

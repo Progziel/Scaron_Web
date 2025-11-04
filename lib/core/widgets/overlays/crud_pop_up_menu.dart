@@ -1,4 +1,7 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:flutter/material.dart';
+
+import '../../styles/theme/app_color.dart';
 
 class CrudPopUpMenu extends StatelessWidget {
   final VoidCallback? onView;
@@ -31,7 +34,7 @@ class CrudPopUpMenu extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       color: Colors.white,
-      icon: Icon(Icons.more_vert_outlined, size: 18),
+      icon: Icon(Icons.more_vert_outlined, size: 25),
       onSelected: (value) {
         if (value == 0) {
           onView?.call();
@@ -51,16 +54,13 @@ class CrudPopUpMenu extends StatelessWidget {
                 child: const Icon(
                   Icons.visibility,
                   color: Color(0xff6C6C6C),
-                  size: 12,
+                  size: 18,
                 ),
               ),
               SizedBox(width: 10),
               Text(viewText,
-                  style: TextStyle(
-                    color: Color(0xff6C6C6C),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  )),
+                  style: AppStyles.body2()
+                  ),
             ],
           ),
         ),
@@ -73,16 +73,13 @@ class CrudPopUpMenu extends StatelessWidget {
                 child: Icon(
                   Icons.edit,
                   color: Color(0xff6C6C6C),
-                  size: 12,
+                  size: 18,
                 ),
               ),
               SizedBox(width: 10),
               Text(editText,
-                  style: TextStyle(
-                    color: Color(0xff6C6C6C),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  )),
+                    style: AppStyles.body2()
+                  ),
             ],
           ),
         ),
@@ -94,17 +91,15 @@ class CrudPopUpMenu extends StatelessWidget {
                 visible: showDeleteIcon,
                 child: Icon(
                   Icons.delete,
-                  color: Color(0xffFF754C),
-                  size: 12,
+                  color: AppColors.errors,
+                  size: 18,
                 ),
               ),
               SizedBox(width: 10),
               Text(deleteText,
-                  style: TextStyle(
-                    color: Color(0xffFF754C),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  )),
+                  style:    AppStyles.body2(color: AppColors.errors) 
+                
+                  ),
             ],
           ),
         ),
