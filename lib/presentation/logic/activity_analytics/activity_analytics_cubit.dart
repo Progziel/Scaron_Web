@@ -14,7 +14,7 @@ class ActivityAnalyticsCubit extends Cubit<ActivityAnalyticsState> {
     fetchActivityAnalytics(period: 'MONTHLY');
   }
 
-  Future<void> fetchActivityAnalytics({required String period}) async {
+  Future<void> fetchActivityAnalytics({required String period}) async { 
     if (!isClosed) {
       emit(state.copyWith(isLoading: true, errorMessage: null));
     }

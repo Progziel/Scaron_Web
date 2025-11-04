@@ -18,6 +18,9 @@ class DeviceListState {
   final bool isLoadingOverview;
   final DeviceChartModel? deviceChart;
   final bool isLoadingChart;
+  final int totalCount;
+  final int currentPage;
+  final int totalPages;
 
   const DeviceListState({
     this.isLoading = false,
@@ -32,6 +35,9 @@ class DeviceListState {
     this.isLoadingOverview = false,
     this.deviceChart,
     this.isLoadingChart = false,
+    this.totalCount = 0,
+    this.currentPage = 1,
+    this.totalPages = 1,
   });
 
   factory DeviceListState.initial() => const DeviceListState();
@@ -49,6 +55,9 @@ class DeviceListState {
     bool? isLoadingOverview,
     DeviceChartModel? deviceChart,
     bool? isLoadingChart,
+    int? totalCount,
+    int? currentPage,
+    int? totalPages,
     bool clearError = false,
   }) {
     return DeviceListState(
@@ -64,6 +73,9 @@ class DeviceListState {
       isLoadingOverview: isLoadingOverview ?? this.isLoadingOverview,
       deviceChart: deviceChart ?? this.deviceChart,
       isLoadingChart: isLoadingChart ?? this.isLoadingChart,
+      totalCount: totalCount ?? this.totalCount,
+      currentPage: currentPage ?? this.currentPage,
+      totalPages: totalPages ?? this.totalPages,
     );
   }
 

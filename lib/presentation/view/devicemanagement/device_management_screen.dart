@@ -20,7 +20,19 @@ class DevicemanagementScreen extends StatefulWidget {
 }
 
 class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
+  
   DeviceType selectedDeviceType = DeviceType.total;
+
+  String _mapDeviceTypeToString(DeviceType type) {
+    switch (type) {
+      case DeviceType.inverter:
+        return 'INVERTER';
+      case DeviceType.battery:
+        return 'BATTERY';
+      case DeviceType.total:
+        return 'ALL';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +57,10 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                         setState(() {
                           selectedDeviceType = type;
                         });
+                        // Filter devices by type
+                        context.read<DeviceListCubit>().filterByDeviceType(
+                          _mapDeviceTypeToString(type),
+                        );
                       },
                     ),
                     const Gap(20),
@@ -69,6 +85,10 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                         setState(() {
                           selectedDeviceType = type;
                         });
+                        // Filter devices by type
+                        context.read<DeviceListCubit>().filterByDeviceType(
+                          _mapDeviceTypeToString(type),
+                        );
                       },
                     ),
                     const Gap(24),

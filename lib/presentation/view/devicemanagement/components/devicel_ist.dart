@@ -313,8 +313,8 @@ class _DeviceListState extends State<DeviceList> {
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) => RemoteSettingsScreen(
-                                    serialNumber: "2342-23820000PH",
-                                    memberId: "progziel01"
+                                    serialNumber: device.goodsId ?? '',
+                                    memberId: device.customerEmail ?? '',
                                   ),
                                 ),
                               );

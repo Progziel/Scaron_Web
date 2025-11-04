@@ -124,10 +124,10 @@ Future<void> deleteDevice(String sn) async {
         }
       },
       (result) {
-        final (totalPagesResult, devicesResult) = result;
+        final (totalPagesResult, totalCountResult, devicesResult) = result;
         totalPages = totalPagesResult;
         
-        // Merge only unique devices based on their autoId
+        // Merge only unique devices based on their autoId (infinite scroll)
         final existingIds = <String>{};
         for (final device in state.devices) {
           if (device.autoId != null) {
@@ -152,6 +152,9 @@ Future<void> deleteDevice(String sn) async {
             isLoading: false,
             errorMessage: null,
             hasReachedMax: hasReachedMax,
+            totalCount: totalCountResult,
+            currentPage: currentPage,
+            totalPages: totalPages,
           ));
         }
       },

@@ -12,7 +12,6 @@ import 'package:elios_app/presentation/view/plantmanagement/plant_details/plant_
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-
 import '../../../../../logic/plant_management/plant_detail/plant_detail_state.dart';
 import '../../../../../logic/plant_management/plant_graph/plant_graph_cubit.dart';
 import '../../../../../logic/plant_management/plant_graph/plant_graph_state.dart';

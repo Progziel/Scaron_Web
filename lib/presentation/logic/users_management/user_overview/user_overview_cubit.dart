@@ -42,7 +42,7 @@ class UserOverviewCubit extends Cubit<UserOverviewState> {
   Future<void> _fetchDevices(String type) async {
     final res = await _deviceRepo.getDeviceListByType(userId: userId, type: type);
     res.fold((e) => AppLogger.error(e), (tuple) {
-      final (_, list) = tuple;
+      final (_, _, list) = tuple; // (totalPages, totalCount, devices)
       emit(state.copyWith(devices: list, deviceType: type));
     });
   }

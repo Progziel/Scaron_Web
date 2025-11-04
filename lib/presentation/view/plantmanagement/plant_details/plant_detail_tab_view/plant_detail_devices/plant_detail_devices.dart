@@ -1,14 +1,9 @@
-import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
-import 'package:elios_app/core/widgets/elios_search_field.dart';
-import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart';
-import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_device/plant_device_cubit.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_device/plant_device_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gap/gap.dart';
 import 'plant_tab_devi.dart';
 import 'plant_detail_devices_tab_view/plant_tab_devi.dart';
 

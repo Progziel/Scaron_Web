@@ -1,7 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:dio/dio.dart';
 import 'package:elios_app/core/constants/app_constants.dart';
-
 import '../../../../core/constants/app_urls.dart';
 import '../../../../core/utils/app_logger_util.dart';
 import '../../../../initializer.dart';

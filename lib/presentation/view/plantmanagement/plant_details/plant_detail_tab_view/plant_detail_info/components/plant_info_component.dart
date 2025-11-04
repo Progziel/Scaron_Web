@@ -37,17 +37,14 @@ class PlantInfoComponent extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Row(  
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                  Text(
                   StringKeys.plantInfo,
                   style: AppStyles.subHeading(color: AppColors.themeTextDark2),
                 ),
-                Icon(
-                  Icons.more_vert,
-                  color: Colors.grey[600],
-                ),
+                
               ],
             ),
             const SizedBox(height: 24),
