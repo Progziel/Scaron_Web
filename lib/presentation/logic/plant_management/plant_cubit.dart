@@ -196,11 +196,9 @@ Future<void> deletePlant({
     
     emit(state.copyWith(isLoadingAnalytics: true));
     
-    final userId = localStorage.getUser()?.id ?? '';
-    AppLogger.info('Fetching analytics count for userId: $userId');
     
     final response = await plantRepository.getAnalyticsCount(
-      userId: userId,
+     
     );
 
     response.fold(

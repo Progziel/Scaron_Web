@@ -1,6 +1,7 @@
 // lib/data/repositories/plant_repository.dart (Updated getPlantAlerts to accept extraQuery)
 import 'package:dartz/dartz.dart';
 import 'package:elios_app/core/constants/app_urls.dart' show AppUrls;
+import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/data/models/paginate/paginate.dart';
 import 'package:elios_app/data/models/plant_model/plant_api_model.dart';
 import 'package:elios_app/data/models/plant_model/plant_management_model.dart';
@@ -64,55 +65,47 @@ class PlantRepository {
   }
 
   // Add method for fetching analytics count
-  Future<Either<String, AnalyticsCountModel>> getAnalyticsCount({
-    required String userId,
-  }) async {
-    try {
-      final response = await networkRepository.get(
-        url: AppUrls.getAnalyticsCount,
-        extraQuery: {'userId': userId},
-      );
+  Future<Either<String, AnalyticsCountModel>> getAnalyticsCount() async {
+  final response = await networkRepository.get(
+    url: AppUrls.getAnalyticsCount,
+  );
 
-      print('Analytics Count API Response: ${response.data}');
-      print('Analytics Count API Failed: ${response.failed}');
-      print('Analytics Count API Message: ${response.message}');
-      
-      if (response.data == null) {
-        print('ERROR: Response data is null');
-        return left('Response data is null');
-      }
-      
-      if (response.data is! Map) {
-        print('ERROR: Response data is not a Map: ${response.data.runtimeType}');
-        return left('Invalid response format');
-      }
-      
-      final Map<String, dynamic> responseMap = response.data as Map<String, dynamic>;
-      
-      if (!response.failed && responseMap['status'] == 'success') {
-        if (responseMap['data'] == null) {
-          print('ERROR: Response data[\'data\'] is null');
-          return left('Data field is missing in response');
-        }
-        
-        final data = responseMap['data'] as Map<String, dynamic>;
-        print('Analytics Count Data: $data');
-        
-        final analyticsCount = AnalyticsCountModel.fromJson(data);
-        print('Parsed Analytics Count: currentPower=${analyticsCount.currentPower}, totalGeneration=${analyticsCount.totalGeneration}, todayGeneration=${analyticsCount.todayGeneration}, totalKwp=${analyticsCount.totalKwp}');
-        return right(analyticsCount);
-      }
-      
-      print('Analytics Count API Failed - Status: ${responseMap['status']}');
-      return left(
-        responseMap['message']?.toString() ?? 'Failed to fetch analytics count'
-      );
-    } catch (e, stackTrace) {
-      print('ERROR in getAnalyticsCount: $e');
-      print('StackTrace: $stackTrace');
-      return left('Exception: $e');
-    }
+  // Print the raw response for debugging
+  AppLogger.info('Analytics Response: ${response.data}');
+
+  if (response == null || response.data == null) {
+    return left('Response or response data is null');
   }
+
+  if (response.data is! Map<String, dynamic>) {
+    return left('Invalid response format: expected Map<String, dynamic>');
+  }
+
+  final responseMap = response.data as Map<String, dynamic>;
+  final status = responseMap['status']?.toString().toLowerCase();
+  final message = responseMap['message']?.toString() ?? 'Unknown error';
+
+  if (status == 'success') {
+    final data = responseMap['data'];
+
+    if (data == null) {
+      return left('Missing "data" field in response');
+    }
+
+    if (data is! Map<String, dynamic>) {
+      return left('Invalid data format: expected Map<String, dynamic>');
+    }
+
+    final analyticsCount = AnalyticsCountModel.fromJson(data);
+
+    // Print parsed model for debugging
+    AppLogger.info('Parsed AnalyticsCount: $analyticsCount');
+
+    return right(analyticsCount);
+  }
+
+  return left(message);
+}
 
 // Updated getPlantAlerts in PlantRepository to support pagination like getPlants
   Future<Either<String, Paginate<AlertModel>>> getPlantAlerts({
@@ -210,9 +203,7 @@ class PlantRepository {
   }) async {
     final response = await networkRepository.get(
       url: AppUrls.getPlantFlowDiagram,
-      extraQuery: {
-        'plantId':plantId
-      }, // Made dynamic
+      extraQuery: {'plantId': plantId}, // Made dynamic
     );
 
     if (!response.failed) {
@@ -270,16 +261,11 @@ class PlantRepository {
         'Failed to delete plant');
   }
 
-
-Future<Either<String, PlantOverViewModel>> getPlantOverView({
+  Future<Either<String, PlantOverViewModel>> getPlantOverView({
     required String plantId,
   }) async {
-    final response = await networkRepository.get(
-      url: AppUrls.getPlantOverView,
-      extraQuery: {
-        'plantId': plantId
-      }
-    );
+    final response = await networkRepository
+        .get(url: AppUrls.getPlantOverView, extraQuery: {'plantId': plantId});
 
     if (!response.failed && response.data['status'] == 'success') {
       final data = response.data['data'] as Map<String, dynamic>;
@@ -290,5 +276,4 @@ Future<Either<String, PlantOverViewModel>> getPlantOverView({
         response.message ??
         'Failed to fetch plant overview');
   }
-
 }

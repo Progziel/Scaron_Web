@@ -1,6 +1,9 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/date_helpers.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
+import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/presentation/logic/activity_log_cubit/activity_state.dart';
 import 'package:elios_app/presentation/logic/activity_log_cubit/activity_cubit.dart';
 import 'package:elios_app/presentation/logic/home/side_panel/side_panel_cubit.dart';
@@ -84,24 +87,25 @@ class DashboardActivityScreen extends StatelessWidget {
                   headerColor: const Color(0xffFAFAFA),
                   columns: [
                     ListingColumn(
-                      title: Text("S.no"),
-                      fixedWidth: 60,
+                      title: TableTitleWidget(title: StringKeys.id),
+                      fixedWidth: 40
                     ),
-                    ListingColumn(title: Text(StringKeys.userName)),
-                    ListingColumn(title: Text(StringKeys.roles)),
-                    ListingColumn(title: Text(StringKeys.actions)),
-                    ListingColumn(title: Text(StringKeys.timeStampText)),
+                    ListingColumn(title: TableTitleWidget(title:  StringKeys.userName)),
+                    ListingColumn(title: TableTitleWidget(title:  StringKeys.roles)),
+                    ListingColumn(title: TableTitleWidget(title:  StringKeys.actions)),
+                    ListingColumn(title: TableTitleWidget(title:  StringKeys.timeStampText)),
                   ],
                   rows: logs.map((log) {
                     return ListingRow(cells: [
                       ListingCell(
-                        child: Text(
-                          log.id.toString(),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 15,
-                            color: Color(0xffA3A3A3),
-                          ),
+                        child: TableSubTitleWidget(
+                         subTitle:  log.id.toString(),
+                         maxLines: 1,
+                          // style: const TextStyle(
+                          //   fontWeight: FontWeight.w500,
+                          //   fontSize: 15,
+                          //   color: Color(0xffA3A3A3),
+                          // ),
                         ),
                       ),
                       ListingCell(
@@ -109,35 +113,23 @@ class DashboardActivityScreen extends StatelessWidget {
                             _userCell(log.fullName ?? '', AppImages.dummyUser),
                       ),
                       ListingCell(
-                        child: Text(
-                          log.role ?? '',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 15,
-                            color: Color(0xffA3A3A3),
-                          ),
+                        child: TableSubTitleWidget(
+                         subTitle:  log.role ?? '',
+                         
                         ),
                       ),
                       ListingCell(
-                        child: Text(
-                          log.action ?? '',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 15,
-                            color: Color(0xffA3A3A3),
-                          ),
+                        child: TableSubTitleWidget(
+                        subTitle:   log.action ?? '',
+                          
                         ),
                       ),
                       ListingCell(
-                        child: Text(
-                          log.createdAt != null
-                              ? log.createdAt!.toIso8601String()
+                        child: TableSubTitleWidget(
+                         subTitle:  log.createdAt != null
+                              ? DateHelpers.formatDate(log.createdAt ?? DateTime.now())
                               : '',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 15,
-                            color: Color(0xffA3A3A3),
-                          ),
+                         
                         ),
                       ),
                     ]);
@@ -154,19 +146,13 @@ class DashboardActivityScreen extends StatelessWidget {
   Widget _userCell(String name, String avatarPath) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
+  
       children: [
-        CircleAvatar(
-          radius: 14,
-          backgroundImage: AssetImage(avatarPath),
-        ),
+        CustomCircularImage(isBorder: true,path: avatarPath,),
         const SizedBox(width: 8),
-        Text(
-          name,
-          style: const TextStyle(
-            fontWeight: FontWeight.w500,
-            fontSize: 15,
-            color: Color(0xffA3A3A3),
-          ),
+        TableTitleWidget(
+         title:  name,
+          
         ),
       ],
     );

@@ -29,6 +29,7 @@ class AppUrls {
   static const updatePlant = '/updatePlant';
   static const getPlantById = '/getPlantById';
   static const plantList = "/getAllPlants";
+  static const getPlantAnalytics = "/getAnalyticsCount";
   static const checkDevice = "/checkDevice";
   static const activityLog = "/activityLog";
   static const activityAnalytics = "/analytics/activity-over-time";

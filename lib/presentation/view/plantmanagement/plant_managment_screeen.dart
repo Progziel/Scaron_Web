@@ -1,6 +1,8 @@
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/value_box.dart';
+import 'package:elios_app/presentation/logic/plant_management/plant_analystics/plant_analytics_cubit.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_cubit.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_state.dart';
 import 'package:elios_app/presentation/view/plantmanagement/enance_plant_list.dart';
@@ -11,16 +13,22 @@ import 'package:gap/gap.dart';
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/widgets/shimmer/table_shimmer.dart';
 
+import '../../logic/plant_management/plant_analystics/plant_analytics_state.dart';
+
 class PlantmanagmentScreeen extends StatelessWidget {
   const PlantmanagmentScreeen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<PlantListCubit>(
-      create: (context) => PlantListCubit(),
-      child: Builder(builder: (context) {
-        return BlocBuilder<PlantListCubit, PlantListState>(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create:(context) => PlantListCubit(), ),
+        BlocProvider(create:(context) => PlantAnalyticsCubit(), )
+      ],
+    
+      child: BlocBuilder<PlantAnalyticsCubit, PlantAnalyticsState>(
           builder: (context, state) {
+            final cubit = context.read<PlantAnalyticsCubit>();
             return EliosResponsiveness(
               mobile: SingleChildScrollView(
                 child: Column(
@@ -31,25 +39,25 @@ class PlantmanagmentScreeen extends StatelessWidget {
                       isLoading: state.isLoadingAnalytics,
                       image: AppImages.dashboard,
                       title: StringKeys.currentPowerText,
-                      value: "0 kW",
+                      value: ConversionUtils.formatPower(cubit.state.analyticsCount?.currentPower),
                     ),
                     _buildValueBoxOrShimmer(
                       isLoading: state.isLoadingAnalytics,
                       image: AppImages.dashboard,
-                      title: StringKeys.totalYieldText,
-                      value: "0 kWh",
+                      title: StringKeys.todayYield,
+                       value: ConversionUtils.formatPower(cubit.state.analyticsCount?.todayGeneration),
                     ),
                     _buildValueBoxOrShimmer(
                       isLoading: state.isLoadingAnalytics,
                       image: AppImages.dashboard,
-                      title: StringKeys.monthlyYieldText,
-                      value: "0 kWh",
+                      title: StringKeys.totalYield,
+                       value: ConversionUtils.formatPower(cubit.state.analyticsCount?.totalGeneration),
                     ),
                     _buildValueBoxOrShimmer(
                       isLoading: state.isLoadingAnalytics,
                       image: AppImages.dashboard,
                       title: StringKeys.totalYieldsText,
-                      value: "0 kWp",
+                        value: ConversionUtils.formatPower(cubit.state.analyticsCount?.totalKwp),
                     ),
                     SizedBox(
                       height: context.height * 0.8,
@@ -67,37 +75,38 @@ class PlantmanagmentScreeen extends StatelessWidget {
                       Expanded(
                         child: _buildValueBoxOrShimmer(
                           isLoading: state.isLoadingAnalytics,
-                          image: AppImages.dashboard,
+                          image: AppImages.plantType,
                           title: StringKeys.currentPowerText,
-                          value: "0 kW",
+                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.currentPower),
                         ),
                       ),
                       Expanded(
                         child: _buildValueBoxOrShimmer(
                           isLoading: state.isLoadingAnalytics,
-                          image: AppImages.dashboard,
-                          title: StringKeys.totalYieldText,
-                          value: "0 kWh",
+                          image: AppImages.totalGen,
+                          title: StringKeys.todayYield,
+                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.todayGeneration),
                         ),
                       ),
                       Expanded(
                         child: _buildValueBoxOrShimmer(
                           isLoading: state.isLoadingAnalytics,
-                          image: AppImages.dashboard,
-                          title: StringKeys.monthlyYieldText,
-                          value: "0 kWh",
+                          image: AppImages.plantType,
+                          title: StringKeys.totalYield,
+                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.totalGeneration),
                         ),
                       ),
                       Expanded(
                         child: _buildValueBoxOrShimmer(
                           isLoading: state.isLoadingAnalytics,
-                          image: AppImages.dashboard,
+                          image: AppImages.totalCapacity,
                           title: StringKeys.totalYieldsText,
-                          value: "0 kWp",
+                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.totalKwp),
                         ),
                       ),
                     ],
                   ),
+                  
                   Gap(10),
                   SizedBox(
                     height: context.height * 0.7,
@@ -106,10 +115,10 @@ class PlantmanagmentScreeen extends StatelessWidget {
                 ],
               ),
             );
-          },
-        );
-      }),
-    );
+          
+        
+      }
+    ));
   }
 
   Widget _buildValueBoxOrShimmer({

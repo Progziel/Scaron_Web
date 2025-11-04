@@ -18,10 +18,13 @@ class TableTitleWidget extends StatelessWidget {
 class TableSubTitleWidget extends StatelessWidget {
   final String subTitle;
   final Color? color;
-  const TableSubTitleWidget({super.key, required this.subTitle, this.color});
+  final int? maxLines;
+  const TableSubTitleWidget({super.key, required this.subTitle, this.color, this.maxLines});
 
   @override
   Widget build(BuildContext context) {
-    return Text(subTitle, style: AppStyles.body(color: color ?? AppColors.themeTextDark,),);
+    return Text(subTitle, style: AppStyles.body(color: color ?? AppColors.themeTextDark,),
+    maxLines: maxLines,
+    );
   }
 }
