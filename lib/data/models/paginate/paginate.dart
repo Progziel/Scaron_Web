@@ -20,6 +20,9 @@ class Paginate<T> {
   int installerCount;
   int customerCount;
   int subAdminCount;
+  // ✅ ACTIVE/INACTIVE COUNTS
+  int activeCount;
+  int inactiveCount;
 
   Paginate({
     this.totalPages = 0,
@@ -36,6 +39,9 @@ class Paginate<T> {
     this.customerCount = 0,
     this.subAdminCount = 0,
     this.recordsCount = 0,
+    // ✅ ACTIVE/INACTIVE DEFAULTS
+    this.activeCount = 0,
+    this.inactiveCount = 0,
   }) : data = data ?? {};
 
   factory Paginate.empty() => Paginate();
@@ -55,6 +61,9 @@ class Paginate<T> {
     int? customerCount,
     int? subAdminCount,
     int? recordsCount,
+    // ✅ ACTIVE/INACTIVE PARAMETERS
+    int? activeCount,
+    int? inactiveCount,
   }) {
     return Paginate<T>(
       totalPages: totalPages ?? this.totalPages,
@@ -71,6 +80,8 @@ class Paginate<T> {
       customerCount: customerCount ?? this.customerCount,
       recordsCount: recordsCount ?? this.recordsCount,
       subAdminCount: subAdminCount ?? this.subAdminCount,
+      activeCount: activeCount ?? this.activeCount,
+      inactiveCount: inactiveCount ?? this.inactiveCount,
     );
   }
 
@@ -103,6 +114,9 @@ class Paginate<T> {
       customerCount: dataMap["customer"] ?? 0,
       subAdminCount: dataMap["subAdmin"] ?? 0,
       recordsCount: dataMap["recordsCount"] ?? 0,
+      // ✅ PARSE ACTIVE/INACTIVE FROM API
+      activeCount: dataMap["Active"] ?? dataMap["active"] ?? 0,
+      inactiveCount: dataMap["InActive"] ?? dataMap["inactive"] ?? 0,
     );
   }
 
@@ -146,6 +160,8 @@ class Paginate<T> {
       installerCount: newPagination.installerCount,
       customerCount: newPagination.customerCount,
       subAdminCount: newPagination.subAdminCount,
+      activeCount: newPagination.activeCount,
+      inactiveCount: newPagination.inactiveCount,
     );
   }
 
@@ -204,6 +220,7 @@ class Paginate<T> {
     return 'Paginate(totalPages: $totalPages, currentPage: $currentPage, '
         'total: $totalCount, cachedPages: ${data.keys.toList()}, '
         'online: $onlineCount, offline: $offlineCount, fault: $faultCount, standby: $standbyCount, '
-        'subAdmin: $subAdminCount, distributor: $distributorCount, installer: $installerCount, customer: $customerCount)';
+        'subAdmin: $subAdminCount, distributor: $distributorCount, installer: $installerCount, customer: $customerCount, '
+        'active: $activeCount, inactive: $inactiveCount)';
   }
 }

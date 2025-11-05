@@ -56,7 +56,7 @@ class DailyReportTable extends StatelessWidget {
                     child: EliosDropdown<String>(
                       items: state.deviceSNList,
                       selectedItem: state.selectedSN,
-                      hintText: '1 Device selected',
+                      hintText: 'Select SN', // ✅ SHOW "Select SN" BY DEFAULT
                       getLabel: (sn) => sn,
                       onItemSelected: (sn) {
                         if (sn != null) cubit.selectDevice(sn);
@@ -101,10 +101,12 @@ class DailyReportTable extends StatelessWidget {
               Expanded(
                 child: state.isLoadingDeviceReports
                     ? const Center(child: CircularProgressIndicator())
-                    : deviceReports.isEmpty
+                    : (state.selectedSN == null || deviceReports.isEmpty)
                         ? Center(
                             child: Text(
-                              StringKeys.noDataFound,
+                              state.selectedSN == null 
+                                  ? 'Please select a device SN to view reports'
+                                  : StringKeys.noDataFound,
                               style: TextStyle(
                                 fontSize: 16,
                                 color: Colors.grey[600],
@@ -112,34 +114,78 @@ class DailyReportTable extends StatelessWidget {
                               ),
                             ),
                           )
-                        : ListingTable(
-                            headerColor: const Color(0xffFAFAFA),
-                            columns: [
-                              ListingColumn(title: Text(StringKeys.timeText, style: headingStyle)),
-                              ListingColumn(title: Text(StringKeys.snNumberText, style: headingStyle)),
-                              ListingColumn(title: Text('Alarm Code', style: headingStyle)),
-                              ListingColumn(title: Text('Working State', style: headingStyle)),
-                              ListingColumn(title: Text('DC Power PV 1 (W)', style: headingStyle)),
-                              ListingColumn(title: Text('Total Power (kW)', style: headingStyle)),
-                              ListingColumn(title: Text(StringKeys.batterySocText, style: headingStyle)),
-                              ListingColumn(title: Text('Battery State', style: headingStyle)),
-                              ListingColumn(title: Text('Total Energy', style: headingStyle)),
-                              ListingColumn(title: Text('Total Cost \$', style: headingStyle)),
+                        : Column(
+                            children: [
+                              Expanded(
+                                child: ListingTable(
+                                  scrollController: cubit.scrollController,
+                                  headerColor: const Color(0xffFAFAFA),
+                                  columns: [
+                                    ListingColumn(title: Text(StringKeys.timeText, style: headingStyle)),
+                                    ListingColumn(title: Text(StringKeys.snNumberText, style: headingStyle)),
+                                    ListingColumn(title: Text('Alarm Code', style: headingStyle)),
+                                    ListingColumn(title: Text('Working State', style: headingStyle)),
+                                    ListingColumn(title: Text('DC Power PV 1 (W)', style: headingStyle)),
+                                    ListingColumn(title: Text('Total Power (kW)', style: headingStyle)),
+                                    ListingColumn(title: Text(StringKeys.batterySocText, style: headingStyle)),
+                                    ListingColumn(title: Text('Battery State', style: headingStyle)),
+                                    ListingColumn(title: Text('Total Energy', style: headingStyle)),
+                                    ListingColumn(title: Text('Total Cost \$', style: headingStyle)),
+                                  ],
+                                  rows: deviceReports.map((report) {
+                                    return ListingRow(cells: [
+                                      ListingCell(child: Text(report.inTime ?? '-', style: cellStyle)),
+                                      ListingCell(child: Text(report.sn ?? '-', style: cellStyle)),
+                                      ListingCell(child: Text('-', style: cellStyle)), // Alarm Code
+                                      ListingCell(child: Text('-', style: cellStyle)), // Working State
+                                      ListingCell(child: Text(_formatValue(report.production), style: cellStyle)),
+                                      ListingCell(child: Text(_formatValue(report.powerGrid), style: cellStyle)),
+                                      ListingCell(child: Text(_formatValue(report.soc), style: cellStyle)),
+                                      ListingCell(child: Text('-', style: cellStyle)), // Battery State
+                                      ListingCell(child: Text(_formatValue(report.consumption), style: cellStyle)),
+                                      ListingCell(child: Text('-', style: cellStyle)), // Total Cost
+                                    ]);
+                                  }).toList(),
+                                ),
+                              ),
+                              // ✅ PAGINATION LOADING INDICATOR
+                              if (state.isPaginationLoading)
+                                Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Text(
+                                        'Loading more reports...',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              // ✅ SHOW "NO MORE DATA" WHEN REACHED MAX
+                              if (state.hasReachedMax && deviceReports.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Text(
+                                    'All reports loaded (${deviceReports.length} total)',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ),
                             ],
-                            rows: deviceReports.map((report) {
-                              return ListingRow(cells: [
-                                ListingCell(child: Text(report.inTime ?? '-', style: cellStyle)),
-                                ListingCell(child: Text(report.sn ?? '-', style: cellStyle)),
-                                ListingCell(child: Text('-', style: cellStyle)), // Alarm Code
-                                ListingCell(child: Text('-', style: cellStyle)), // Working State
-                                ListingCell(child: Text(_formatValue(report.production), style: cellStyle)),
-                                ListingCell(child: Text(_formatValue(report.powerGrid), style: cellStyle)),
-                                ListingCell(child: Text(_formatValue(report.soc), style: cellStyle)),
-                                ListingCell(child: Text('-', style: cellStyle)), // Battery State
-                                ListingCell(child: Text(_formatValue(report.consumption), style: cellStyle)),
-                                ListingCell(child: Text('-', style: cellStyle)), // Total Cost
-                              ]);
-                            }).toList(),
                           ),
               ),
             ],

@@ -2,14 +2,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/app_logger_util.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../data/models/user_model/user_model.dart';
 import '../../../../data/repositories/user_repository/session_repository.dart';
 import '../../../../data/repositories/user_repository/user_repository.dart';
-
 import '../../../../initializer.dart';
 import 'security_state.dart';
 

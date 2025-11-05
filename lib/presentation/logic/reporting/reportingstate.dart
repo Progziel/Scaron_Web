@@ -14,6 +14,12 @@ class ReportingState {
   final String selectedType; // 'day', 'month', 'year'
   final List<DeviceReportModel> deviceReports;
   final bool isLoadingDeviceReports;
+  
+  // ✅ PAGINATION FIELDS
+  final int currentPage;
+  final int pageSize;
+  final bool hasReachedMax;
+  final bool isPaginationLoading;
 
   ReportingState({
     this.isLoading = false,
@@ -27,6 +33,11 @@ class ReportingState {
     this.selectedType = 'day',
     this.deviceReports = const [],
     this.isLoadingDeviceReports = false,
+    // ✅ PAGINATION DEFAULTS
+    this.currentPage = 1,
+    this.pageSize = 20, // Load 20 items per page
+    this.hasReachedMax = false,
+    this.isPaginationLoading = false,
   }) : selectedDate = selectedDate ?? _getCurrentDate();
 
   static String _getCurrentDate() {
@@ -68,6 +79,11 @@ class ReportingState {
     String? selectedType,
     List<DeviceReportModel>? deviceReports,
     bool? isLoadingDeviceReports,
+    // ✅ PAGINATION PARAMETERS
+    int? currentPage,
+    int? pageSize,
+    bool? hasReachedMax,
+    bool? isPaginationLoading,
   }) {
     return ReportingState(
       isLoading: isLoading ?? this.isLoading,
@@ -81,6 +97,10 @@ class ReportingState {
       selectedType: selectedType ?? this.selectedType,
       deviceReports: deviceReports ?? this.deviceReports,
       isLoadingDeviceReports: isLoadingDeviceReports ?? this.isLoadingDeviceReports,
+      currentPage: currentPage ?? this.currentPage,
+      pageSize: pageSize ?? this.pageSize,
+      hasReachedMax: hasReachedMax ?? this.hasReachedMax,
+      isPaginationLoading: isPaginationLoading ?? this.isPaginationLoading,
     );
   }
 }
