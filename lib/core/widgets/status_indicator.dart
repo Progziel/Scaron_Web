@@ -1,3 +1,4 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class StatusIndicator extends StatelessWidget {
@@ -38,11 +39,7 @@ class StatusIndicator extends StatelessWidget {
               Text(
                 label,
                 style: textStyle ??
-                    TextStyle(
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xff605F5F),
-                      fontSize: 18,
-                    ),
+                    AppStyles.body3()
               ),
             ],
           ),

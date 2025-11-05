@@ -66,7 +66,7 @@ class Dashboard extends StatelessWidget {
                         : ValueBox(
                             image: AppImages.totalCapacity,
                             title: "Total Capacity",
-                            value: "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
+                            value:  "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
                     SizedBox(
                         height: context.height * 0.6,
                         child: DashboardActivityScreen()),

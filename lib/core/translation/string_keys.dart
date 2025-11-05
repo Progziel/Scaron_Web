@@ -579,7 +579,7 @@ class StringKeys {
   static const registerNewDeviceText =
       "Register a new device to the platform by entering its serial number'";
   static const deviceOwnerText = "Device Owner";
-  static const capacityText = "Capicity";
+  static const capacityText = "Capacity";
   static const locationText = "Location";
 
   static const devicesupportText =
@@ -806,6 +806,8 @@ class StringKeys {
   static const todayyieldText = "Today Generation";
   static const monthlyYieldText = "Total Generation";
   static const totalYieldText = "Today Yield";
+  static const todayYield = "Today Yield";
+  static const totalYield = "Total Yield";
   static const totalYieldsText = "Total Capacity";
 
 // Forms

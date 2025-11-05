@@ -2,10 +2,12 @@ import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
+import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_state.dart';
@@ -220,32 +222,33 @@ class _PlantListState extends State<PlantList> {
                                   headerColor: Color(0xffFAFAFA),
                                   columns: [
                               ListingColumn(
-                                  title: Text(StringKeys.sntext,
-                                      style: headingStyle)),
+                                  title: TableTitleWidget(title:  StringKeys.sntext,
+                                  )),
                               ListingColumn(
-                                  title: Text(StringKeys.plantstatus,
-                                      style: headingStyle)),
+                                  title: TableTitleWidget( title: StringKeys.plantstatus,
+                                     )),
                               ListingColumn(
-                                  title: Text(StringKeys.plantNameText,
-                                      style: headingStyle)),
+                                  title: TableTitleWidget( title: StringKeys.plantNameText,
+                                     )),
                               ListingColumn(
-                                  title: Text(StringKeys.plantownerText,
-                                      style: headingStyle)),
+                                  title: TableTitleWidget( title: StringKeys.plantownerText,
+                                      )),
                               ListingColumn(
-                                  title: Text(StringKeys.locationText,
-                                      style: headingStyle)),
+                                  title: TableTitleWidget( title: StringKeys.locationText,
+                                      )),
                               ListingColumn(
-                                  title: Text(StringKeys.deviceTotalText,
-                                      style: headingStyle)),
+                                  title: TableTitleWidget( title: StringKeys.todayYield,
+                                    )),
+                                      ListingColumn(
+                                  title: TableTitleWidget( title: StringKeys.totalYield,
+                                    )),
                               ListingColumn(
-                                  title: Text(StringKeys.capacityText,
-                                      style: headingStyle)),
+                                  title: TableTitleWidget( title: StringKeys.capacityText,
+                                      )),
+                             
                               ListingColumn(
-                                  title: Text(StringKeys.cratedDateText,
-                                      style: headingStyle)),
-                              ListingColumn(
-                                  title: Text(StringKeys.actionsText,
-                                      style: headingStyle)),
+                                  title: TableTitleWidget( title: StringKeys.actionsText,
+                                     )),
                             ],
                             rows: filteredPlants.asMap().entries.map((entry) {
                               int index = entry.key;
@@ -254,32 +257,31 @@ class _PlantListState extends State<PlantList> {
                               return ListingRow(cells: [
                                 ListingCell(
                                     child:
-                                        Text("${index + 1}", style: cellStyle)),
+                                        TableSubTitleWidget(subTitle:  "${index + 1}", )),
                                 ListingCell(
                                     child: PlantIndicator(
                                         status: plant.status ?? 'Unknown')),
                                 ListingCell(
-                                    child: Text(plant.name ?? 'Unknown',
-                                        style: cellStyle)),
+                                    child: TableSubTitleWidget(subTitle:  plant.name ?? 'Unknown',
+                                       )),
                                 ListingCell(
                                   child: _userCell(
                                       plant.customerEmail ?? 'Unknown',
                                       AppImages.dummyUser),
                                 ),
                                 ListingCell(
-                                    child: Text(plant.address ?? 'Unknown',
-                                        style: cellStyle)),
+                                    child: TableSubTitleWidget(subTitle:  plant.address ?? 'Unknown',
+                                        )),
                                 ListingCell(
-                                    child: Text("1",
-                                        style:
-                                            cellStyle)), // Default device count
+                                    child: TableSubTitleWidget(subTitle: ConversionUtils.formatPower(plant.todayYield)
+                                       )), 
+                                       ListingCell(
+                                    child: TableSubTitleWidget(subTitle:  ConversionUtils.formatPower(plant.totalYield)
+                                       )),
                                 ListingCell(
-                                    child: Text("${plant.capacity ?? 0} kW",
-                                        style: cellStyle)),
-                                ListingCell(
-                                    child: Text("N/A",
-                                        style:
-                                            cellStyle)), // Created date not available in API model
+                                    child: TableSubTitleWidget(subTitle:  ConversionUtils.formatPower(plant.capacity) 
+                                       )),
+                            
                                 ListingCell(
                                     child: CrudPopUpMenu(
                                   onView: () async {

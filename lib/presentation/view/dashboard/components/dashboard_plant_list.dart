@@ -1,9 +1,12 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/status_indicator.dart';
+import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/data/models/plant_model/plant_api_model.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:flutter/material.dart';
@@ -119,40 +122,34 @@ class DashboardPlantList extends StatelessWidget {
                             headerColor: Color(0xffF5F5F5),
                             columns: [
                               ListingColumn(
-                                  title: const Text(
-                                StringKeys.sNo,
+                                  title: const TableTitleWidget(
+                             title:    StringKeys.sNo,
                               )),
                               ListingColumn(
-                                  title: const Text(
-                                StringKeys.plantstatus,
+                                  title: const TableTitleWidget(
+                               title:  StringKeys.plantstatus,
                               )),
                               ListingColumn(
-                                  title: const Text(
-                                StringKeys.plantNameText,
+                                  title: const TableTitleWidget(
+                              title:   StringKeys.plantNameText,
                               )),
                               ListingColumn(
-                                  title: const Text(
-                                StringKeys.plantownerText,
+                                  title: const TableTitleWidget(
+                               title:  StringKeys.plantownerText,
                               )),
                               ListingColumn(
-                                  title: const Text(
-                                StringKeys.location,
+                                  title: const TableTitleWidget(
+                               title:  StringKeys.location,
                               )),
+                             
                               ListingColumn(
-                                  title: const Text(
-                                StringKeys.deviceTotalText,
+                                  title: const TableTitleWidget(
+                               title:  StringKeys.capacity,
                               )),
+                             
                               ListingColumn(
-                                  title: const Text(
-                                StringKeys.capacity,
-                              )),
-                              ListingColumn(
-                                  title: const Text(
-                                StringKeys.cratedDateText,
-                              )),
-                              ListingColumn(
-                                  title: const Text(
-                                StringKeys.actions,
+                                  title: const TableTitleWidget(
+                              title:   StringKeys.actions,
                               )),
                             ],
                             rows: plants.asMap().entries.map((entry) {
@@ -167,7 +164,7 @@ class DashboardPlantList extends StatelessWidget {
                                   : Color(0xffE4E4E4);
 
                               return ListingRow(cells: [
-                                ListingCell(child: Text("${index + 1}")),
+                                ListingCell(child: TableSubTitleWidget(subTitle:  "${index + 1}")),
                                 ListingCell(
                                   alignment: Alignment.center,
                                   child: Row(
@@ -183,13 +180,9 @@ class DashboardPlantList extends StatelessWidget {
                                   ),
                                 ),
                                 ListingCell(
-                                  child: Text(
-                                    plant.name ?? 'Unknown',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 15,
-                                      color: Color(0xffA3A3A3),
-                                    ),
+                                  child: TableSubTitleWidget(
+                                  subTitle:   plant.name ?? 'Unknown',
+                                   
                                   ),
                                 ),
                                 ListingCell(
@@ -198,45 +191,19 @@ class DashboardPlantList extends StatelessWidget {
                                       AppImages.dummyUser),
                                 ),
                                 ListingCell(
-                                  child: Text(
-                                    plant.address ?? 'Unknown',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 15,
-                                      color: Color(0xffA3A3A3),
-                                    ),
+                                  child: TableSubTitleWidget(
+                                   subTitle:  plant.address ?? 'Unknown',
+                                  
                                   ),
                                 ),
+                                
                                 ListingCell(
-                                  child: Text(
-                                    "1", // Default device count
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 15,
-                                      color: Color(0xffA3A3A3),
-                                    ),
+                                  child: TableSubTitleWidget(
+                                  subTitle: ConversionUtils.formatPower(plant.capacity)  
+                                    
                                   ),
                                 ),
-                                ListingCell(
-                                  child: Text(
-                                    "${plant.capacity ?? 0} kW",
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 15,
-                                      color: Color(0xffA3A3A3),
-                                    ),
-                                  ),
-                                ),
-                                ListingCell(
-                                  child: Text(
-                                    "N/A", // Created date not available in API model
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 15,
-                                      color: Color(0xffA3A3A3),
-                                    ),
-                                  ),
-                                ),
+                               
                                 ListingCell(
                                   child: CrudPopUpMenu(
                                     onView: () {
@@ -305,18 +272,11 @@ class DashboardPlantList extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        CircleAvatar(
-          radius: 14,
-          backgroundImage: AssetImage(avatarPath),
-        ),
+       CustomCircularImage(isBorder: true,path: avatarPath,),
         const SizedBox(width: 8),
-        Text(
-          name,
-          style: TextStyle(
-            fontWeight: FontWeight.w500,
-            fontSize: 15,
-            color: Color(0xffA3A3A3),
-          ),
+        TableSubTitleWidget(
+         subTitle:  name,
+         
         ),
       ],
     );
