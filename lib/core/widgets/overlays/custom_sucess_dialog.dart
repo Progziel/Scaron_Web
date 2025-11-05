@@ -47,10 +47,7 @@ class CustomSucessDialog extends StatelessWidget {
       ),
       child: Container(
         decoration: BoxDecoration(
-        color: Colors.white,
-
-borderRadius: BorderRadius.circular(20)
-        ),
+            color: Colors.white, borderRadius: BorderRadius.circular(20)),
         width: 500,
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -69,7 +66,7 @@ borderRadius: BorderRadius.circular(20)
             const SizedBox(height: 16),
             Text(
               isPlantSuccess
-                  ?StringKeys.platnsuccesText
+                  ? StringKeys.platnsuccesText
                   : StringKeys.devicensuccesText,
               style: const TextStyle(
                 fontSize: 20,
@@ -80,7 +77,7 @@ borderRadius: BorderRadius.circular(20)
             Text(
               isPlantSuccess
                   ? StringKeys.plantsucesscontext
-                  :  StringKeys.devicesucesscontext,
+                  : StringKeys.devicesucesscontext,
               style: const TextStyle(
                 fontSize: 14,
                 color: Colors.grey,
@@ -98,7 +95,9 @@ borderRadius: BorderRadius.circular(20)
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isPlantSuccess ? StringKeys.plantDetails : StringKeys.deviceDetails,
+                    isPlantSuccess
+                        ? StringKeys.plantDetails
+                        : StringKeys.deviceDetails,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       color: Colors.orange,
@@ -149,7 +148,9 @@ borderRadius: BorderRadius.circular(20)
                   ),
                 ),
                 child: Text(
-                  isPlantSuccess ? StringKeys.viewPlantText :StringKeys.viewDeviceText,
+                  isPlantSuccess
+                      ? StringKeys.viewPlantText
+                      : StringKeys.viewDeviceText,
                   style: const TextStyle(color: Colors.white),
                 ),
               ),
@@ -182,6 +183,7 @@ borderRadius: BorderRadius.circular(20)
     );
   }
 }
+
 void showPlantSuccessDialog(
   BuildContext context, {
   required String plantName,

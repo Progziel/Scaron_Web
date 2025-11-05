@@ -7,12 +7,9 @@ import 'package:elios_app/presentation/view/devicemanagement/components/device_d
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_information.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_operating_data.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_statistics_graph.dart';
-import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_yield_capacity_card.dart';
-import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_weather_component.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-
 import '../../logic/device_detail/device_graph/battery_graph_cubit.dart';
 import '../../logic/device_detail/device_graph/device_graph_cubit.dart';
 import 'device_graph/battery_graph_view.dart' show DeviceBatteryGraphCard;
