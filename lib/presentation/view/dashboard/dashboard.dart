@@ -1,4 +1,5 @@
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/value_box.dart';
 import 'package:elios_app/presentation/logic/dashboard/dashboard_cubit.dart' show DashboardCubit;
@@ -59,14 +60,14 @@ class Dashboard extends StatelessWidget {
                         ? const ValueBoxShimmer()
                         : ValueBox(
                             image: AppImages.totalRevenue,
-                            title: "Total Revenue",
+                            title: StringKeys.totalRevenue,
                             value: "\$0"), // This field is not in API response
                     state.isLoadingCount
                         ? const ValueBoxShimmer()
                         : ValueBox(
                             image: AppImages.totalCapacity,
-                            title: "Total Capacity",
-                            value:  "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
+                            title:  StringKeys.totalCapacity,
+                            value:  ConversionUtils.formatPower(state.dashboardCount?.totalCapacity ?? 0)),
                     SizedBox(
                         height: context.height * 0.6,
                         child: DashboardActivityScreen(showViewBn: true,)),
@@ -93,7 +94,7 @@ class Dashboard extends StatelessWidget {
                               ? const ValueBoxShimmer()
                               : ValueBox(
                                   image: AppImages.totalPlant,
-                                  title: "Total Plant",
+                                  title: StringKeys.totalPlantstext,
                                   value: state.dashboardCount?.totalPlant.toString() ?? "0"),
                         ),
                         Expanded(
@@ -108,17 +109,17 @@ class Dashboard extends StatelessWidget {
                           child: state.isLoadingCount
                               ? const ValueBoxShimmer()
                               : ValueBox(
-                                  image: AppImages.totalRevenue,
-                                  title: "Total Revenue",
-                                  value: "\$0"), // This field is not in API response
+                                  image: AppImages.device,
+                                  title: StringKeys.totalDevicesText,
+                                  value: state.dashboardCount?.totalDevice.toString() ?? '0'),
                         ),
                         Expanded(
                           child: state.isLoadingCount
                               ? const ValueBoxShimmer()
                               : ValueBox(
                                   image: AppImages.totalCapacity,
-                                  title: "Total Capacity",
-                                  value: "${state.dashboardCount?.totalCapacity.toString() ?? "0"} kW"),
+                                  title: StringKeys.totalCapacity,
+                                  value: ConversionUtils.formatPower(state.dashboardCount?.totalCapacity ?? 0)),
                         ),
                       ],
                     ),

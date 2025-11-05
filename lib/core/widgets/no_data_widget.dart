@@ -20,9 +20,9 @@ final bool? showRefresh;
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(AppImages.logo,scale: 1.3,),
+                Image.asset(AppImages.logo,scale: 1.5,),
                      SpaceH10(),
-                Text(StringKeys.noDataFound, style: AppStyles.body2()),
+                Text(StringKeys.noDataFound, style: AppStyles.body()),
                 SpaceH10(),
                 if(showRefresh == true)
                 InkWell(

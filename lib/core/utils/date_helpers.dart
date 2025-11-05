@@ -22,11 +22,19 @@ class DateHelpers {
       return DateFormat('hh:mm a').format(localTime); 
     
   } 
- static String formatDateString (String dateString) {
-   
-        DateTime date = DateTime.parse(dateString);
-        return DateFormat('MM-dd-yyyy').format(date);
-     
+static String formatDateString(String? dateString) {
+    // If null or empty, return an empty string or a default label
+    if (dateString == null || dateString.isEmpty) {
+      return '';
+    }
+
+    try {
+      final date = DateTime.parse(dateString);
+      return DateFormat('MM-dd-yyyy').format(date);
+    } catch (e) {
+      // In case parsing fails (e.g., invalid format)
+      return '';
+    }
   }
   static Future<DateTime?> showDateDialog({
     required BuildContext context,

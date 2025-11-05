@@ -33,7 +33,7 @@ class TransitionRoute {
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
             
-              opacity: CurveTween(curve: Curves.easeIn).animate(animation),
+              opacity: CurveTween(curve: Curves.linear).animate(animation),
               child: child);
         },
       ),

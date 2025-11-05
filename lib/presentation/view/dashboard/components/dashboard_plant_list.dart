@@ -4,6 +4,7 @@ import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/status_indicator.dart';
 import 'package:elios_app/core/widgets/table_title_widget.dart';
@@ -102,25 +103,7 @@ class DashboardPlantList extends StatelessWidget {
                       )
                     : plants.isEmpty
                         ? Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.eco_outlined,
-                                  size: 64,
-                                  color: Colors.grey[400],
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  "No plants found",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.grey[600],
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
+                            child: NoDataWidget(showRefresh: false,)
                           )
                         : ListingTable(
                             headerColor: Color(0xffF5F5F5),

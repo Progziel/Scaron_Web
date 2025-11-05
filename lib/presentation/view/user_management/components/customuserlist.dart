@@ -109,19 +109,20 @@ class _UserListState extends State<UserList> {
                       case 'All':
                         userMgmtCubit.filterByStatus(UserFilterRole.all);
                         break;
-                      case 'Sub Admin':
+                      case 'SUB_ADMIN':
                         userMgmtCubit.filterByStatus(UserFilterRole.subAdmin);
                         break;
-                      case 'Distributor':
+                      case 'DISTRIBUTOR':
                         userMgmtCubit.filterByStatus(UserFilterRole.distributor);
                         break;
-                      case 'Installer':
+                      case 'INSTALLER':
                         userMgmtCubit.filterByStatus(UserFilterRole.installer);
                         break;
-                      case 'Customer':
+                      case 'CUSTOMER':
                         userMgmtCubit.filterByStatus(UserFilterRole.endUser);
                         break;
                     }
+                    
                   },
                 ),
               ),
@@ -265,10 +266,9 @@ class _UserListState extends State<UserList> {
                           child: TableSubTitleWidget(subTitle:  user.parent?.fullName ?? 'N/A',
                               )),
                       ListingCell(
-                          child: PlantIndicator(
-                              status: (user.isActive ?? false)
-                                  ? 'Online'
-                                  : 'Offline')),
+                          child: UserIndicator(
+                              status: user.isActive ?? false , 
+                              statusText: user.isActive ?? false ? StringKeys.active :  StringKeys.inActive,)),
                       ListingCell(
                         child: CrudPopUpMenu(
                           onView: () {

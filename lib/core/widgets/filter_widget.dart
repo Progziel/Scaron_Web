@@ -81,8 +81,8 @@ void showFilterDialog({
         };
       case FilterType.user:
         return {
-          'type': selectedRole,
-          'active': isActive,
+          'role': selectedRole,
+          'IsActive': isActive,
           'location': userLocationController.text.isEmpty
               ? null
               : userLocationController.text,

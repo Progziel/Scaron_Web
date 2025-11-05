@@ -44,35 +44,7 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                 icon: const Icon(Icons.arrow_back),
                 onPressed: () => Navigator.pop(context),
               ),
-              actions: [
-                BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
-                  builder: (context, state) {
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 16),
-                      child: Center(
-                        child: EliosButton(
-                          title: 'Remote Settings',
-                          backgroundColor: AppColors.primary,
-                          borderRadius: 20,
-                          height: 36,
-                          textSize: 14,
-                          width: 140,
-                          onTap: () {
-                            AppNavigation.pushNamed(
-                                RouteName.remotesetting,
-                                extra: {
-                                  'serialNumber': goodsId,
-                                  'memberId': email,
-                                },
-                              );
-                         
-                          },
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
+        
             ),
             body: DeviceDetailOverview(
               goodsId: goodsId,

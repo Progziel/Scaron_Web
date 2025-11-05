@@ -52,7 +52,7 @@ class EnergyFlowComponent extends StatelessWidget {
             Divider(),
             SizedBox(
               height: 450,
-              child:     SingleChildScrollView(child: SpiderView(plantId: plantId)),
+              child:     SpiderView(plantId: plantId),
             ),
           ],
         ));

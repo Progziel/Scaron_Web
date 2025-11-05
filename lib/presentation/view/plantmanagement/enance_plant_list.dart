@@ -295,7 +295,7 @@ class _PlantListState extends State<PlantList> {
                                       RouteName.plantDetail,
                                       pathParameters: {
                                         'plantId': plant.id ?? ''
-                                      }, // <-- URL param
+                                      }, 
                                       extra: PlantOverviewArgs(
                                         plantId: plant.id ?? '',
                                         autoId: plant.autoID ?? '',

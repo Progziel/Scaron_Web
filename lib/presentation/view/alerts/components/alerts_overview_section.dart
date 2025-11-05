@@ -145,7 +145,7 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
                                 ),
                                 Text(
                                   StringKeys.totalAlerts,
-                                  style: AppStyles.subHeading2(),
+                                  style: AppStyles.body(),
                                 ),
                               ],
                             ),

@@ -287,6 +287,8 @@ class StringKeys {
   static const number1 = "01";
 
   static const totalPlantstext = "Total Plant";
+  static const totalRevenue = "Total Revenue";
+  static const totalCapacity = "Total Capacity";
   static const totalGenerationtext = "Total Plant";
   static const number2 = "02";
 

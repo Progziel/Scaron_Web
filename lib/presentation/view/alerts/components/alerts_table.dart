@@ -11,6 +11,7 @@ import 'package:elios_app/core/widgets/listing_table/listing_cell.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_column.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_row.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_table.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/core/widgets/overlays/column_overlay/column_overlay.dart';
 import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart';
 import 'package:elios_app/core/widgets/overlays/reporting/components/reports_model.dart';
@@ -95,25 +96,7 @@ class _AlertsTableState extends State<AlertsTable> {
                           ? const Center(child: CircularProgressIndicator())
                           : filteredAlerts.isEmpty
                               ? Center(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.notifications_none_outlined,
-                                        size: 64,
-                                        color: Colors.grey[400],
-                                      ),
-                                      const SizedBox(height: 16),
-                                      Text(
-                                        "No alerts found",
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.grey[600],
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                  child: NoDataWidget(showRefresh: false,)
                                 )
                               : ListingTable(
                                   scrollController: context.read<DashboardAlertCubit>().scrollController,

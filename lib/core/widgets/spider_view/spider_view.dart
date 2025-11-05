@@ -1,3 +1,4 @@
+import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 
 import 'package:elios_app/core/widgets/spider_view/energymodel.dart';
@@ -154,34 +155,6 @@ class _SpiderViewState extends State<SpiderView> {
           return Center(child: AppIndicator());
         }
 
-        // if (state is PlantFlowError) {
-        //   return EliosCommonCard(
-        //     child: Center(
-        //       child: Padding(
-        //         padding: const EdgeInsets.all(16.0),
-        //         child: Column(
-        //           mainAxisAlignment: MainAxisAlignment.center,
-        //           children: [
-        //             Icon(Icons.error_outline, size: 48, color: AppColors.red),
-        //             const SizedBox(height: 16),
-        //             Text(
-        //               state.message,
-        //               style: TextStyle(color: AppColors.red),
-        //               textAlign: TextAlign.center,
-        //             ),
-        //             const SizedBox(height: 16),
-        //             NoDataWidget(onTap: (){
-        //                context.read<PlantFlowCubit>().fetchDeviceList(
-        //                       plantId: widget.plantId,
-        //                     );
-        //             },)
-
-        //           ],
-        //         ),
-        //       ),
-        //     ),
-        //   );
-        // }
 
         if (state is PlantFlowLoaded) {
           final root = state.rootNode;
@@ -194,9 +167,9 @@ class _SpiderViewState extends State<SpiderView> {
           final nodeInputs = _buildGraphiteNodes(root);
           final totalNodes = nodeInputs.length;
 
-          // Reset auto-scale flag for new data
+          
           if (!_hasAutoScaled) {
-            // Auto-scale after graph is built
+          
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (mounted) {
                 _autoScale(totalNodes, context);
@@ -204,16 +177,12 @@ class _SpiderViewState extends State<SpiderView> {
             });
           }
 
-          // Fixed height - graph box ke andar rahega
-          // final graphHeight = isSmallScreen ? 400.0 : 500.0;
+        
 
-          return Stack(
+          return Column(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Container(
-                  width: double.infinity,
-                  color: Colors.white,
+              Expanded(
+                child: SingleChildScrollView(
                   child: InteractiveViewer(
                     transformationController: _transformationController,
                     // Chota boundary margin - graph andar hi rahega
@@ -249,7 +218,7 @@ class _SpiderViewState extends State<SpiderView> {
                               : 25,
                         ),
                         orientation: MatrixOrientation.Horizontal,
-          
+                        
                         nodeBuilder: (context, node) {
                           final energyNode = _findNode(root, node.id)!;
                           return GestureDetector(
@@ -278,10 +247,8 @@ class _SpiderViewState extends State<SpiderView> {
                 ),
               ),
               // Zoom controls
-              Positioned(
-                bottom: 12,
-                right: 12,
-                child: Column(
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     InkWell(
                       onTap: _zoomIn,
@@ -293,7 +260,7 @@ class _SpiderViewState extends State<SpiderView> {
                         child: Icon(Icons.add, size: 24, color: Colors.white),
                       ),
                     ),
-                    SizedBox(height: 8),
+                    SpaceW10(),
                     InkWell(
                       onTap: _resetZoom,
                       child: CircleAvatar(
@@ -308,7 +275,7 @@ class _SpiderViewState extends State<SpiderView> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 8),
+                        SpaceW10(),
                     InkWell(
                       onTap: _zoomOut,
                       child: CircleAvatar(
@@ -325,7 +292,7 @@ class _SpiderViewState extends State<SpiderView> {
                     ),
                   ],
                 ),
-              ),
+              
             ],
           );
         }

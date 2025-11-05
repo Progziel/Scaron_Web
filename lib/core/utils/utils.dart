@@ -5,8 +5,11 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/widgets/confirmation_dialog.dart' show ConfirmationDialog;
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
-import 'package:flutter/material.dart' show LinearGradient, Alignment, FocusNode, BuildContext, VoidCallback, Color, IconData, SizedBox, EdgeInsets, Widget, TextStyle, KeyEventResult, ScaffoldMessenger, Colors, Icons, Icon, TextOverflow, Text, Expanded, Row, SnackBarBehavior, BorderRadius, RoundedRectangleBorder, SnackBarAction, SnackBar, Navigator, showDialog, showDatePicker, TimeOfDay, showTimePicker, MainAxisAlignment, MainAxisSize, AssetImage, CircleAvatar, FontWeight, Offset, GlobalKey, Size, RenderBox, BoxDecoration, Border;
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show LinearGradient, Alignment, FocusNode, BuildContext, VoidCallback, Color, IconData, SizedBox, EdgeInsets, Widget, TextStyle, KeyEventResult, ScaffoldMessenger, Colors, Icons, Icon, TextOverflow, Text, Expanded, Row, SnackBarBehavior, BorderRadius, RoundedRectangleBorder, SnackBarAction, SnackBar, Navigator, showDialog, showDatePicker, TimeOfDay, showTimePicker, MainAxisAlignment, MainAxisSize, AssetImage, CircleAvatar, FontWeight, Offset, GlobalKey, Size, RenderBox, BoxDecoration, Border, TextButton, IconButton, Material;
 import 'package:flutter/services.dart' show HardwareKeyboard, LogicalKeyboardKey, KeyDownEvent;
+import 'package:flutter/widgets.dart' show MediaQuery;
 import 'package:intl/intl.dart';
 import "package:path/path.dart" as path;
 
@@ -60,75 +63,114 @@ FocusNode getFieldFocusNode(void Function() callBack) {
     },
   );
 }
-
 enum SnackbarType { success, info, warning, error }
 
 Future<void> showCustomSnackbar({
   required BuildContext context,
   required String message,
   SnackbarType type = SnackbarType.info,
-  Duration duration = const Duration(seconds: 1),
+  Duration duration = const Duration(seconds: 3),
   String? actionLabel,
   VoidCallback? onActionPressed,
 }) async {
+  // Web only
+  if (!kIsWeb) return;
+
   ScaffoldMessenger.of(context).clearSnackBars();
+
   final Color bgColor;
   final IconData icon;
 
   switch (type) {
     case SnackbarType.success:
-      bgColor = Colors.green;
+      bgColor = const Color(0xFF4CAF50);
       icon = Icons.check_circle;
       break;
     case SnackbarType.info:
-      bgColor = Colors.blue;
+      bgColor = const Color(0xFF2196F3);
       icon = Icons.info;
       break;
     case SnackbarType.warning:
-      bgColor = Colors.amber;
+      bgColor = const Color(0xFFFF9800);
       icon = Icons.warning;
       break;
     case SnackbarType.error:
-      bgColor = Colors.red;
+      bgColor = const Color(0xFFF44336);
       icon = Icons.error;
       break;
   }
 
-  final snackBar = SnackBar(
-    content: Row(
-      children: [
-        Icon(icon, color: Colors.white.withValues(alpha: 0.8), size: 24),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            message,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white.withValues(alpha: 0.8),
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+  // Create a custom overlay entry for top-right positioning
+  final overlay = Overlay.of(context);
+  late OverlayEntry overlayEntry;
+
+  overlayEntry = OverlayEntry(
+    builder: (context) => Positioned(
+      top: 24,
+      right: 24,
+      child: Material(
+        color: Colors.transparent,
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 400),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.2),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: Colors.white, size: 24),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  message,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (actionLabel != null)
+                TextButton(
+                  onPressed: () {
+                    onActionPressed?.call();
+                    overlayEntry.remove();
+                  },
+                  child: Text(
+                    actionLabel,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+              IconButton(
+                icon: const Icon(Icons.close, color: Colors.white, size: 20),
+                onPressed: () => overlayEntry.remove(),
+              ),
+            ],
           ),
         ),
-      ],
+      ),
     ),
-    backgroundColor: bgColor,
-    duration: duration,
-    behavior: SnackBarBehavior.floating,
-    margin: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-    action: actionLabel != null
-        ? SnackBarAction(
-            label: actionLabel,
-            textColor: Colors.white,
-            onPressed: onActionPressed ?? () {},
-          )
-        : null,
-    showCloseIcon: true,
-    closeIconColor: Colors.white.withValues(alpha: 0.8),
   );
 
-  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  overlay.insert(overlayEntry);
+
+  // Auto-remove after duration
+  Future.delayed(duration, () {
+    if (overlayEntry.mounted) {
+      overlayEntry.remove();
+    }
+  });
 }
 String getNumberWithCommas(num number) {
   final formatter = NumberFormat('#,##0', "en");

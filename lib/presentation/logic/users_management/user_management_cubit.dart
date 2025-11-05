@@ -72,7 +72,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
 
     final extraQuery = {
       if (state.searchQuery.isNotEmpty) 'search': state.searchQuery,
-      if (roleFilter.isNotEmpty) 'role': roleFilter,
+      if (roleFilter.isNotEmpty) 'type': roleFilter,
       if (state.userFilters != null) ...state.userFilters!,
     };
 
@@ -263,7 +263,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
 
   List<UserFilterRole> getVisibleRoles(dynamic currentRole) {
     final normalizedRole = currentRole;
-    developer.log('Current user role: $normalizedRole', name: 'UserManagementCubit');
+
     switch (normalizedRole) {
       case UserRole.admin:
         return [
@@ -285,7 +285,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
       case UserRole.distributor:
         return [UserFilterRole.installer, UserFilterRole.endUser];
       default:
-        developer.log('Unknown role: $normalizedRole, returning default roles', name: 'UserManagementCubit');
+       
         return [UserFilterRole.all];
     }
   }
@@ -306,7 +306,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
       isPaginationLoading: false,
     ));
     fetchUsers(showLoading: true);
-    developer.log('Applying user filters: $filters', name: 'UserManagementCubit');
+
   }
 
   void resetUserFilters() {
