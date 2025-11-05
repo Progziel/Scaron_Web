@@ -47,7 +47,7 @@ class WeatherComponent extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        "${cubit.state.plantOverView?.weather?.temperature}°C",
+                        "${cubit.state.plantOverView?.weather?.temperature ?? 0}°C",
                         style: AppStyles.heading()
                       ),
                       const SizedBox(height: 4),

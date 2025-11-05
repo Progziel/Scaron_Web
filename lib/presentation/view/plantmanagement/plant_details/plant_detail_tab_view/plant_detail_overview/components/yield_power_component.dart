@@ -38,7 +38,7 @@ class YieldPowerComponent extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            "${ConversionUtils.formatPower(state.plantOverView?.todayGeneration)}",
+                            ConversionUtils.formatPower(state.plantOverView?.todayGeneration ?? 0) ,
                             style: AppStyles.body1(color: AppColors.textPrimary)
                           ),
                         ],
@@ -68,7 +68,7 @@ class YieldPowerComponent extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                                 "${ConversionUtils.formatPower(state.plantOverView?.kwp)}",
+                                 ConversionUtils.formatPower(state.plantOverView?.kwp ?? 0),
                             style: AppStyles.body1(color: AppColors.textPrimary)
                           ),
                         ],

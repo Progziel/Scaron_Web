@@ -1,5 +1,9 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/app_indicator.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/core/widgets/status_indicator.dart';
 import 'package:elios_app/data/models/states_activity_model.dart';
 import 'package:elios_app/presentation/logic/states_activity/states_activity_cubit.dart';
@@ -16,64 +20,49 @@ class StatesActivityChart extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<StatesActivityCubit, StatesActivityState>(
       builder: (context, state) {
-        return Card(
-          elevation: 4,
-          color: Colors.white,
-          child: Padding(
-            padding: EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  StringKeys.statesActivityText,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(height: 12), // Reduced from 16
-                Expanded(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: state.isLoading
-                            ? Center(
-                                child: CircularProgressIndicator(),
-                              )
-                            : state.errorMessage != null
-                                ? Center(
-                                    child: Text(
-                                      state.errorMessage!,
-                                      style: TextStyle(color: Colors.red),
+        return EliosCommonCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                StringKeys.statesActivityText,
+                style: AppStyles.subHeading()
+              ),
+              SizedBox(height: 12), // Reduced from 16
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: state.isLoading
+                          ? Center(
+                              child: AppIndicator()
+                            )
+                          : state.statesActivityData != null
+                                  ? _buildActivityRows(state.statesActivityData!)
+                                  : Center(
+                                      child: NoDataWidget(showRefresh: false,
+                                      )
                                     ),
-                                  )
-                                : state.statesActivityData != null
-                                    ? _buildActivityRows(state.statesActivityData!)
+                    ),
+                    Gap(8), // Reduced from 10
+                    Expanded(
+                      child: SizedBox(
+                        height: 100, // Reduced from 120
+                        child: state.isLoading
+                            ? Center(child: AppIndicator())
+                            :  state.statesActivityData != null
+                                    ? _buildPieChart(state.statesActivityData!)
                                     : Center(
-                                        child: Text('No data available'),
-                                      ),
+                                      child: NoDataWidget(showRefresh: false,
+                                      )
+                                    ),
                       ),
-                      Gap(8), // Reduced from 10
-                      Expanded(
-                        child: SizedBox(
-                          height: 100, // Reduced from 120
-                          child: state.isLoading
-                              ? Center(child: CircularProgressIndicator())
-                              : state.errorMessage != null
-                                  ? Center(
-                                      child: Text(
-                                        state.errorMessage!,
-                                        style: TextStyle(color: Colors.red, fontSize: 12),
-                                      ),
-                                    )
-                                  : state.statesActivityData != null
-                                      ? _buildPieChart(state.statesActivityData!)
-                                      : Center(child: Text('No data available')),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
       },
@@ -109,10 +98,7 @@ class StatesActivityChart extends StatelessWidget {
       return Center(
         child: Text(
           'No activity data',
-          style: TextStyle(
-            color: Colors.grey[600],
-            fontSize: 14,
-          ),
+          style: AppStyles.body()
         ),
       );
     }
@@ -156,21 +142,17 @@ class StatesActivityChart extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           StatusIndicator(
-              textStyle: TextStyle(
-                fontSize: 12, // Reduced from 13
-                color: Color(0xff4A4A68),
-                fontWeight: FontWeight.w600,
-              ),
+              textStyle: AppStyles.body(),
               label: label,
               dotColor: dotColor,
               bgColor: Colors.transparent),
-          Gap(8), // Reduced from 10
+          Gap(8), 
           Text(
             "$count",
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
+            style:  AppStyles.subHeading2(
+           
               color: AppColors.primary,
-              fontSize: 11, // Reduced from 12
+             
             ),
           ),
         ],

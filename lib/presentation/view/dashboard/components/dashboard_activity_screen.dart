@@ -1,8 +1,11 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/presentation/logic/activity_log_cubit/activity_state.dart';
 import 'package:elios_app/presentation/logic/activity_log_cubit/activity_cubit.dart';
@@ -18,7 +21,8 @@ import '../../../../navigation/route_name.dart';
 import '../../../../core/widgets/shimmer/table_shimmer.dart';
 
 class DashboardActivityScreen extends StatelessWidget {
-  const DashboardActivityScreen({super.key});
+  final bool showViewBn;
+  const DashboardActivityScreen({super.key, required this.showViewBn});
 
   @override
   Widget build(BuildContext context) {
@@ -31,19 +35,11 @@ class DashboardActivityScreen extends StatelessWidget {
           );
         }
         if (state.errorMessage != null) {
-          return Center(child: Text("Error: ${state.errorMessage}"));
+          return Center(child: NoDataWidget(onTap: (){context.read<ActivityLogCubit>().refresh();},));
         }
         final logs = state.logsPaginate.getCachedData();
 
-        return Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: Colors.grey.withValues(alpha: 0.3),
-            ),
-          ),
+        return EliosCommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -51,13 +47,10 @@ class DashboardActivityScreen extends StatelessWidget {
                 children: [
                   Text(
                     StringKeys.activityLogText,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xff4A4A68),
-                      fontSize: 20,
-                    ),
+                    style: AppStyles.subHeading()
                   ),
                   const Spacer(),
+                  if(showViewBn == true)
                   TextButton(
                     onPressed: () {
                       context.read<SidePanelCubit>().setSelectedIndex(
@@ -86,31 +79,31 @@ class DashboardActivityScreen extends StatelessWidget {
                 child: ListingTable(
                   headerColor: const Color(0xffFAFAFA),
                   columns: [
-                    ListingColumn(
-                      title: TableTitleWidget(title: StringKeys.id),
-                      fixedWidth: 40
-                    ),
-                    ListingColumn(title: TableTitleWidget(title:  StringKeys.userName)),
+                    // ListingColumn(
+                    //   title: TableTitleWidget(title: StringKeys.id),
+                    //   // fixedWidth: 40
+                    // ),
+                    ListingColumn(title: TableTitleWidget(title:  StringKeys.userName),  fixedWidth: 200),
                     ListingColumn(title: TableTitleWidget(title:  StringKeys.roles)),
                     ListingColumn(title: TableTitleWidget(title:  StringKeys.actions)),
                     ListingColumn(title: TableTitleWidget(title:  StringKeys.timeStampText)),
                   ],
                   rows: logs.map((log) {
                     return ListingRow(cells: [
-                      ListingCell(
-                        child: TableSubTitleWidget(
-                         subTitle:  log.id.toString(),
-                         maxLines: 1,
-                          // style: const TextStyle(
-                          //   fontWeight: FontWeight.w500,
-                          //   fontSize: 15,
-                          //   color: Color(0xffA3A3A3),
-                          // ),
-                        ),
-                      ),
+                      // ListingCell(
+                      //   child: TableSubTitleWidget(
+                      //    subTitle:  log.id.toString(),
+                      //    maxLines: 1,
+                      //     // style: const TextStyle(
+                      //     //   fontWeight: FontWeight.w500,
+                      //     //   fontSize: 15,
+                      //     //   color: Color(0xffA3A3A3),
+                      //     // ),
+                      //   ),
+                      // ),
                       ListingCell(
                         child:
-                            _userCell(log.fullName ?? '', AppImages.dummyUser),
+                            _userCell(log.fullName?? '', log.imageUrl ?? ''),
                       ),
                       ListingCell(
                         child: TableSubTitleWidget(
@@ -156,7 +149,7 @@ class DashboardActivityScreen extends StatelessWidget {
         const SizedBox(width: 8),
         TableSubTitleWidget(
          subTitle:  name,
-         maxLines: 1,
+         maxLines: 2,
          
           
         ),

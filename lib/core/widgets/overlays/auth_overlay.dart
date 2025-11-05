@@ -55,41 +55,41 @@ class AuthOverlay extends StatelessWidget {
               ],
             ),
           ),
-          PopupMenuItem(
-            value: 1,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      isDark
-                          ? Icons.light_mode_outlined
-                          : Icons.dark_mode_outlined,
-                      size: 16,
-                      color: isDark ? Colors.white : const Color(0xff667085),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      isDark ? "Light Mode" : "Dark Mode",
-                      style: TextStyle(
-                        color: isDark ? Colors.white : const Color(0xff667085),
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(width: 3),
-                ThemeSwitch(
-                  onToggle: () {
-                    Navigator.pop(context);
-                  },
-                ),
-              ],
-            ),
-          ),
+          // PopupMenuItem(
+          //   value: 1,
+          //   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          //   child: Row(
+          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //     children: [
+          //       Row(
+          //         children: [
+          //           Icon(
+          //             isDark
+          //                 ? Icons.light_mode_outlined
+          //                 : Icons.dark_mode_outlined,
+          //             size: 16,
+          //             color: isDark ? Colors.white : const Color(0xff667085),
+          //           ),
+          //           const SizedBox(width: 8),
+          //           Text(
+          //             isDark ? "Light Mode" : "Dark Mode",
+          //             style: TextStyle(
+          //               color: isDark ? Colors.white : const Color(0xff667085),
+          //               fontSize: 13,
+          //               fontWeight: FontWeight.w600,
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //       const SizedBox(width: 3),
+          //       ThemeSwitch(
+          //         onToggle: () {
+          //           Navigator.pop(context);
+          //         },
+          //       ),
+          //     ],
+          //   ),
+          // ),
           PopupMenuItem(
             value: 2,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

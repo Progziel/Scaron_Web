@@ -1,5 +1,6 @@
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_detail/plant_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_detail/plant_detail_state.dart';
 import 'package:flutter/material.dart';
@@ -78,7 +79,7 @@ class PowerGenOverview extends StatelessWidget {
                         ),
                         const Gap(20),
                         Text(
-                          '${cubit.state.plantOverView?.powerGeneration}' ,
+                          ConversionUtils.formatPower(cubit.state.plantOverView?.powerGeneration ?? 0) ,
                           style: AppStyles.subHeading(color: AppColors.textPrimary) 
                           
                         ),
@@ -137,7 +138,7 @@ class PowerGenOverview extends StatelessWidget {
                               //   image: AppImages.dollarDash,
                               // ),
                              Text(
-                          '${cubit.state.plantOverView?.unit} ${cubit.state.plantOverView?.revenue}' ,
+                          '${cubit.state.plantOverView?.unit ?? '\$'} ${cubit.state.plantOverView?.revenue ?? 0.0}' ,
                           style: AppStyles.subHeading(color: AppColors.textPrimary) 
                           
                         ),

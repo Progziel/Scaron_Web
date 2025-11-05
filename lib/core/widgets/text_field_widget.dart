@@ -165,7 +165,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                   : null,
               decoration: InputDecoration(
                 hintText: widget.hintText,
-                hintStyle: AppStyles.body(),
+                hintStyle: AppStyles.body(color: AppColors.textGrey),
                 contentPadding: widget.contentPaddng ??
                     const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                 focusedBorder: OutlineInputBorder(

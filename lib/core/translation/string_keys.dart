@@ -538,10 +538,12 @@ class StringKeys {
   static const alertOverviewText = 'Alerts overviews';
   static const overView = 'Overview';
   static const ciriticalText = 'Critical';
+  static const inActive = 'In-Active';
+  static const active = 'Active';
   static const remoteSetting = 'Remote Setting';
   static const warningText = 'Warning';
   static const resolvedText = 'Resolved';
-  static const totalAlerts = 'TotalAlerts';
+  static const totalAlerts = 'Total Alerts';
   static const alertsListText = "Alerts List";
   static const viewText = "View";
   static const timeStampText = 'TimeStamp';
@@ -779,8 +781,9 @@ class StringKeys {
   static const devicesucesscontext =
       "Your new device has been added to the system.";
   static const deletePlatncontext = "Yes, Delete Plant";
-  static const deletePlatntsubtitleText =
-      "This action will remove all linked data including devices, logs, and performance history from the system. This operation is irreversible. Are you sure you want to proceed?";
+  static const deleteUserContext = "Yes, Delete User";
+  static const deletePlatntsubtitleText = "This action will remove all linked data including devices, logs, and performance history from the system. This operation is irreversible. Are you sure you want to proceed?";
+
   static const basicInfoText = "Basic Info";
   static const assignUserText = "Assign User";
   static const linkAccount = "Link Account";
@@ -849,6 +852,7 @@ class StringKeys {
   static const String next = 'Next';
   static const String cancel = 'Cancel';
   static const String create = 'Create';
+  static const String createUser = 'Create User';
 
   // Dropdown Hint Texts
   static const String selectType = 'Select type';
@@ -934,6 +938,7 @@ class StringKeys {
   static const phonenumText = "0983902839021";
 
   static const deletePlatnText = 'Delete Plant';
+  static const deleteUserText = 'Delete User';
   static const deviceuserText = 'James Anderson Devices';
   static const devceStatus = 'Device Status';
   static const devicelocation = 'Device Location';

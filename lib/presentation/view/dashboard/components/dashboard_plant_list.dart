@@ -126,6 +126,7 @@ class DashboardPlantList extends StatelessWidget {
                             headerColor: Color(0xffF5F5F5),
                             columns: [
                               ListingColumn(
+                                fixedWidth: 40,
                                   title: const TableTitleWidget(
                              title:    StringKeys.sNo,
                               )),
@@ -186,17 +187,21 @@ class DashboardPlantList extends StatelessWidget {
                                 ListingCell(
                                   child: TableSubTitleWidget(
                                   subTitle:   plant.name ?? 'Unknown',
+                                  maxLines: 1,
                                    
                                   ),
                                 ),
                                 ListingCell(
-                                  child: _userCell(
-                                      plant.customerEmail ?? 'Unknown',
-                                      AppImages.dummyUser),
+                                  child: TableSubTitleWidget(
+                                  subTitle:   plant.customerEmail ?? 'Unknown',
+                                  maxLines: 1,
+                                   
+                                  ),
                                 ),
                                 ListingCell(
                                   child: TableSubTitleWidget(
                                    subTitle:  plant.address ?? 'Unknown',
+                                   maxLines: 1,
                                   
                                   ),
                                 ),
@@ -227,8 +232,9 @@ class DashboardPlantList extends StatelessWidget {
                                     );
                                     },
                                     onEdit: () {
-                                      AppNavigation.pushNamed(
-                                          RouteName.addplant);
+                                   AppNavigation.pushNamed(
+                                        RouteName.updatePlant,
+                                        pathParameters: {'id': plant.name ?? ''});
                                     },
                                     onDelete: () {
                                       showDialog(

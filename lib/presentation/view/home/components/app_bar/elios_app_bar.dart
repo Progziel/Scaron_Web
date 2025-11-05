@@ -1,5 +1,7 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/overlays/auth_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -57,11 +59,8 @@ class EliosAppBar extends StatelessWidget {
                                     "Jack";
                     return Text(
                       "Welcome $userName",
-                      style: TextStyle(
-                        color: AppColors.primary,
-                        fontSize: 28,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      maxLines: 1,
+                      style: AppStyles.heading2(color: AppColors.textPrimary)
                     );
                   },
                 ),
@@ -97,11 +96,7 @@ class EliosAppBar extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             "Notification",
-                            style: TextStyle(
-                              color: AppColors.greyishBlack,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style:AppStyles.body1()
                           ),
                           const SizedBox(width: 8),
                           EliosPngAsset(image: AppImages.arrowDown),
@@ -123,22 +118,23 @@ class EliosAppBar extends StatelessWidget {
                   
                   return Row(
                     children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: AppColors.primary,
-                            width: 0.8,
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: CircleAvatar(
-                          radius: 20,
-                          backgroundImage:
-                              profileImage != null && profileImage.isNotEmpty
-                                  ? NetworkImage(profileImage)
-                                  : AssetImage(AppImages.dummyUser),
-                        ),
-                      ),
+                      CustomCircularImage(isBorder: true,path: profileImage,),
+                      // Container(
+                      //   decoration: BoxDecoration(
+                      //     border: Border.all(
+                      //       color: AppColors.primary,
+                      //       width: 0.8,
+                      //     ),
+                      //     borderRadius: BorderRadius.circular(20),
+                      //   ),
+                      //   child: CircleAvatar(
+                      //     radius: 20,
+                      //     backgroundImage:
+                      //         profileImage != null && profileImage.isNotEmpty
+                      //             ? NetworkImage(profileImage)
+                      //             : AssetImage(AppImages.dummyUser),
+                      //   ),
+                      // ),
                       const SizedBox(width: 5),
                       Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -146,17 +142,11 @@ class EliosAppBar extends StatelessWidget {
                         children: [
                           Text(
                             userName,
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: AppColors.black,
-                            ),
+                            style: AppStyles.body2(color: AppColors.textBlack)
                           ),
                           Text(
                             userRole,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: AppColors.grey,
-                            ),
+                            style: AppStyles.body3()
                           ),
                         ],
                       ),

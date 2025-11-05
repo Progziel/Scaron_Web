@@ -63,6 +63,7 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         onChanged: cubit.updateName,
                         labelText: StringKeys.plantName,
                         hintText: StringKeys.plantName,
+                        maxLength: 25,
                         validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                       ),
                       EliosDropdown<String>(

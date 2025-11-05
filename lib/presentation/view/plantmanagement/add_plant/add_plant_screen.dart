@@ -213,7 +213,7 @@ class _AddPlantScreenState extends State<AddPlantScreen>
                     children: [
                       BasicInfoTabScreen(
                         formKey: _formKeys[0],
-                        nextTab: () => _nextTab(cubit, state), // Pass cubit
+                        nextTab: () => _nextTab(cubit, state),
                       ),
                       AssignUserTab(
                         formKey: _formKeys[1],

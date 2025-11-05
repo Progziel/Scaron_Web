@@ -1,3 +1,4 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/status_indicator.dart';
 import 'package:elios_app/navigation/route_name.dart';
@@ -7,6 +8,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/styles/app_images.dart';
 import '../../../../core/styles/theme/app_color.dart';
+import '../../../../core/widgets/elios_common_card.dart';
 import '../../../../core/widgets/elios_png_asset.dart';
 import 'package:elios_app/presentation/logic/alerts/dashboard_alert_cubit.dart';
 import 'package:elios_app/presentation/logic/alerts/dashboard_alert_state.dart';
@@ -24,10 +26,6 @@ class _DashboardAlertsOverviewSectionState
     extends State<DashboardAlertsOverviewSection>
     with TickerProviderStateMixin {
   int touchedIndex = -1;
-  // late AnimationController _animationController;
-  // late AnimationController _pulseController;
-  // late Animation<double> _scaleAnimation;
-  // late Animation<double> _pulseAnimation;
 
   @override
   Widget build(BuildContext context) {
@@ -40,22 +38,16 @@ class _DashboardAlertsOverviewSectionState
 
         // Use live data counts
         final int critical = state.alerts.where((alert) =>
-          alert.status.toLowerCase() == 'critical' ||
-          alert.status.toLowerCase() == 'fault' ||
-          alert.status.toLowerCase() == 'faults'
-        ).length;
+            alert.status.toLowerCase() == 'critical' ||
+            alert.status.toLowerCase() == 'fault' ||
+            alert.status.toLowerCase() == 'faults').length;
+
         final int warning = state.alerts.where((alert) =>
-          alert.status.toLowerCase() == 'warning'
-        ).length;
+            alert.status.toLowerCase() == 'warning').length;
+
         final int total = state.alertsPaginate.totalCount;
 
-        return Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey.withOpacity(0.3)),
-          ),
+        return EliosCommonCard(
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,19 +58,19 @@ class _DashboardAlertsOverviewSectionState
                     Text(
                       StringKeys.alertOverviewText,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xff4A4A68),
-                        fontSize: 20,
-                      ),
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xff4A4A68),
+                            fontSize: 20,
+                          ),
                     ),
                     const Spacer(),
                     TextButton(
                       onPressed: () {
                         context.read<SidePanelCubit>().setSelectedIndex(
-                          4,
-                          context,
-                          RouteName.alerts,
-                        );
+                              4,
+                              context,
+                              RouteName.alerts,
+                            );
                       },
                       child: Row(
                         children: [
@@ -96,6 +88,7 @@ class _DashboardAlertsOverviewSectionState
                   ],
                 ),
                 const SizedBox(height: 16),
+          
                 /// Content Row
                 Row(
                   children: [
@@ -105,19 +98,34 @@ class _DashboardAlertsOverviewSectionState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           GestureDetector(
-                            onTap: () => setState(() => touchedIndex = touchedIndex == 0 ? -1 : 0),
-                            child: _alertRow("Critical / Fault(s)", critical, Colors.red, Colors.red.shade50,
-                                isSelected: touchedIndex == 0),
+                            onTap: () => setState(() {
+                              touchedIndex = touchedIndex == 0 ? -1 : 0;
+                            }),
+                            child: _alertRow(
+                             StringKeys.inActive,
+                              critical,
+                              Colors.red,
+                              Colors.red.shade50,
+                              isSelected: touchedIndex == 0,
+                            ),
                           ),
                           const SizedBox(height: 8),
                           GestureDetector(
-                            onTap: () => setState(() => touchedIndex == 1 ? -1 : 1),
-                            child: _alertRow(StringKeys.warningText, warning, Colors.orange, Colors.orange.shade50,
-                                isSelected: touchedIndex == 1),
+                            onTap: () => setState(() {
+                              touchedIndex = touchedIndex == 1 ? -1 : 1;
+                            }),
+                            child: _alertRow(
+                            StringKeys.active,
+                              warning,
+                              Colors.orange,
+                              Colors.orange.shade50,
+                              isSelected: touchedIndex == 1,
+                            ),
                           ),
                         ],
                       ),
                     ),
+          
                     /// Right side: donut chart
                     Expanded(
                       child: SizedBox(
@@ -128,20 +136,34 @@ class _DashboardAlertsOverviewSectionState
                             PieChart(
                               PieChartData(
                                 pieTouchData: PieTouchData(
-                                  touchCallback: (FlTouchEvent event, pieTouchResponse) {
+                                  touchCallback:
+                                      (FlTouchEvent event, pieTouchResponse) {
                                     setState(() {
                                       if (!event.isInterestedForInteractions ||
                                           pieTouchResponse == null ||
-                                          pieTouchResponse.touchedSection == null) {
+                                          pieTouchResponse.touchedSection ==
+                                              null) {
                                         touchedIndex = -1;
                                         return;
                                       }
-                                      final touchedSectionIndex = pieTouchResponse
-                                          .touchedSection!.touchedSectionIndex;
-                                      if (touchedIndex == touchedSectionIndex) {
-                                        touchedIndex = -1;
+          
+                                      final touchedSectionIndex =
+                                          pieTouchResponse
+                                              .touchedSection!
+                                              .touchedSectionIndex;
+          
+                                      // Rebuild sections to know actual mapping
+                                      final sections =
+                                          _dashboardShowingSections(
+                                              critical, warning);
+                                      if (touchedSectionIndex <
+                                          sections.length) {
+                                        touchedIndex =
+                                            touchedIndex == touchedSectionIndex
+                                                ? -1
+                                                : touchedSectionIndex;
                                       } else {
-                                        touchedIndex = touchedSectionIndex;
+                                        touchedIndex = -1;
                                       }
                                     });
                                   },
@@ -149,7 +171,8 @@ class _DashboardAlertsOverviewSectionState
                                 sectionsSpace: 2,
                                 centerSpaceRadius: 60,
                                 startDegreeOffset: -90,
-                                sections: _dashboardShowingSections(critical, warning),
+                                sections:
+                                    _dashboardShowingSections(critical, warning),
                               ),
                             ),
                             Column(
@@ -157,16 +180,14 @@ class _DashboardAlertsOverviewSectionState
                               children: [
                                 Text(
                                   "$total",
-                                  style: const TextStyle(
-                                    fontSize: 26,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xff1C1C1E),
+                                  style: AppStyles.heading2(
+                                  color: AppColors.textBlack
                                   ),
                                 ),
-                                const Text(
+                                 Text(
                                   StringKeys.totalAlerts,
-                                  style: TextStyle(
-                                    fontSize: 13,
+                                  style: AppStyles.body2(
+                                
                                     color: Color(0xff9E9E9E),
                                   ),
                                 ),
@@ -186,63 +207,88 @@ class _DashboardAlertsOverviewSectionState
     );
   }
 
-  List<PieChartSectionData> _dashboardShowingSections(int critical, int warning) {
-    return List.generate(2, (i) {
-      final isTouched = i == touchedIndex;
-      final fontSize = isTouched ? 16.0 : 14.0;
-      final radius = isTouched ? 45.0 : 40.0;
-      final widgetSize = isTouched ? 65.0 : 60.0;
-      switch (i) {
-        case 0:
-          return PieChartSectionData(
-            color: const Color(0xffFF7E7E),
-            value: critical.toDouble(),
-            title: '',
-            radius: radius,
-            titleStyle: TextStyle(
-              fontSize: fontSize,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-            badgeWidget: isTouched ? _Badge(
-              '$critical',
-              size: widgetSize,
-              borderColor: const Color(0xffFF7E7E),
-            ) : null,
-            titlePositionPercentageOffset: 0.55,
-            badgePositionPercentageOffset: .98,
-          );
-        case 1:
-          return PieChartSectionData(
-            color: const Color(0xffFFCD79),
-            value: warning.toDouble(),
-            title: '',
-            radius: radius,
-            titleStyle: TextStyle(
-              fontSize: fontSize,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-            badgeWidget: isTouched ? _Badge(
-              '$warning',
-              size: widgetSize,
-              borderColor: const Color(0xffFFCD79),
-            ) : null,
-            titlePositionPercentageOffset: 0.55,
-            badgePositionPercentageOffset: .98,
-          );
-        default:
-          throw Error();
-      }
-    });
+  /// Fixed: Only include sections with value > 0
+  /// Always return at least one section (prevents fl_chart crash)
+  List<PieChartSectionData> _dashboardShowingSections(
+      int critical, int warning) {
+    final List<PieChartSectionData> sections = [];
+
+    // Critical section (only if > 0)
+    if (critical > 0) {
+      final isTouched = touchedIndex == sections.length; // next index
+      sections.add(
+        PieChartSectionData(
+          color: const Color(0xffFF7E7E),
+          value: critical.toDouble(),
+          title: '',
+          radius: isTouched ? 45.0 : 40.0,
+          titleStyle: const TextStyle(
+            fontSize: 14.0,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+          badgeWidget: isTouched
+              ? _Badge(
+                  '$critical',
+                  size: 65.0,
+                  borderColor: const Color(0xffFF7E7E),
+                )
+              : null,
+          titlePositionPercentageOffset: 0.55,
+          badgePositionPercentageOffset: 0.98,
+        ),
+      );
+    }
+
+    // Warning section (only if > 0)
+    if (warning > 0) {
+      final isTouched = touchedIndex == sections.length;
+      sections.add(
+        PieChartSectionData(
+          color: const Color(0xffFFCD79),
+          value: warning.toDouble(),
+          title: '',
+          radius: isTouched ? 45.0 : 40.0,
+          titleStyle: const TextStyle(
+            fontSize: 14.0,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+          badgeWidget: isTouched
+              ? _Badge(
+                  '$warning',
+                  size: 65.0,
+                  borderColor: const Color(0xffFFCD79),
+                )
+              : null,
+          titlePositionPercentageOffset: 0.55,
+          badgePositionPercentageOffset: 0.98,
+        ),
+      );
+    }
+
+    // If no data → show placeholder
+    if (sections.isEmpty) {
+      return [
+        PieChartSectionData(
+          color: Colors.grey[300]!,
+          value: 1,
+          title: '',
+          radius: 40.0,
+        ),
+      ];
+    }
+
+    return sections;
   }
 
-  Widget _alertRow(String label, int count, Color dotColor, Color bgColor, {bool isSelected = false}) {
+  Widget _alertRow(String label, int count, Color dotColor, Color bgColor,
+      {bool isSelected = false}) {
     return AnimatedContainer(
-      duration: Duration(milliseconds: 200),
+      duration: const Duration(milliseconds: 200),
       padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
       decoration: BoxDecoration(
-        color: isSelected ? dotColor.withOpacity(0.1) : Color(0xffF4F4F4),
+        color: isSelected ? dotColor.withOpacity(0.1) : const Color(0xffF4F4F4),
         borderRadius: BorderRadius.circular(8),
         border: isSelected ? Border.all(color: dotColor, width: 1) : null,
       ),
@@ -252,8 +298,8 @@ class _DashboardAlertsOverviewSectionState
           StatusIndicator(label: label, dotColor: dotColor, bgColor: bgColor),
           Text(
             "$count",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
+            style: AppStyles.subHeading(
+         
               color: isSelected ? dotColor : Colors.black87,
             ),
           ),
@@ -269,6 +315,7 @@ class _Badge extends StatelessWidget {
     required this.size,
     required this.borderColor,
   });
+
   final String svgAsset;
   final double size;
   final Color borderColor;
@@ -282,11 +329,8 @@ class _Badge extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         shape: BoxShape.circle,
-        border: Border.all(
-          color: borderColor,
-          width: 2,
-        ),
-        boxShadow: <BoxShadow>[
+        border: Border.all(color: borderColor, width: 2),
+        boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(.5),
             offset: const Offset(3, 3),

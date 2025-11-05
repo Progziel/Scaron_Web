@@ -1,5 +1,6 @@
 
 import 'package:elios_app/core/widgets/elios_common_card.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/presentation/view/devicemanagement/device_management_screen.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
@@ -53,22 +54,11 @@ class DeviceChartCustom extends StatelessWidget {
                 SizedBox(
                   height: 300,
                   child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Error: ${state.errorMessage}',
-                          style: const TextStyle(color: Colors.red),
-                        ),
-                        const SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: () {
-                            context.read<DeviceListCubit>().refreshChart();
-                          },
-                          child: const Text('Retry'),
-                        ),
-                      ],
-                    ),
+                    child: NoDataWidget(
+                      onTap: (){
+                             context.read<DeviceListCubit>().refreshChart();
+                      },
+                    )
                   ),
                 )
               else

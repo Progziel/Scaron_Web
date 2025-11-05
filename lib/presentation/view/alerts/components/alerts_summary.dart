@@ -1,4 +1,7 @@
+import 'package:elios_app/core/styles/app_styles.dart';
+import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:flutter/material.dart';
 
@@ -7,27 +10,15 @@ class AlertsSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.2),
-            spreadRadius: 2,
-            blurRadius: 5,
-          ),
-        ],
-      ),
+    return EliosCommonCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Text(
+               Text(
                 StringKeys.alertsSummaryText,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: AppStyles.subHeading()
               ),
               Spacer(),
               SizedBox(
@@ -85,11 +76,7 @@ class AlertsSummary extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 16,
-              color: Color(0xff4A4A68),
-              fontWeight: FontWeight.w500,
-            ),
+            style: AppStyles.body()
           ),
           const SizedBox(height: 8),
           Row(
@@ -97,15 +84,10 @@ class AlertsSummary extends StatelessWidget {
               Expanded(
                 child: _buildGradientProgressBar(gradient, value / 100),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 20),
               Text(
                 value.toInt().toString(),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Color(
-                      0xFFFF9A56), // Using orange color similar to the image
-                ),
+                style: AppStyles.subHeading(color: AppColors.textPrimary)
               ),
             ],
           ),

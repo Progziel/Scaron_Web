@@ -24,6 +24,7 @@ import 'package:elios_app/core/translation/string_keys.dart';
 import '../../../../core/styles/app_images.dart';
 import '../../../../core/widgets/filter_widget.dart';
 import '../../../../core/widgets/image_shell_component.dart';
+import '../../../../core/widgets/overlays/elios_alert_dialog.dart';
 import '../../../../core/widgets/table_title_widget.dart';
 import '../../../../data/enums/filter_enums.dart'; // Import StringKeys
 import '../../../../initializer.dart';
@@ -278,9 +279,27 @@ class _UserListState extends State<UserList> {
                             final id = user.id ?? '';
                             AppNavigation.pushNamed(RouteName.userEditTabView, extra: id);
                           },
-                          onDelete: () => context
+                          onDelete: () {
+                             showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return EliosAlertDialog(
+                                            asset: AppImages.bin,
+                                            title: StringKeys.deleteUserText,
+                                            buttonText:
+                                                StringKeys.deleteUserContext,
+                                            subTitle: StringKeys
+                                                .deletePlatntsubtitleText,
+                                            onTap: () {
+                                              Navigator.pop(context);
+
+                                             context
                               .read<UserManagementCubit>()
-                              .deleteUser(user.id ?? ''),
+                              .deleteUser(user.id ?? '');
+                                            },
+                                          );
+                                        });
+                          }
                         ),
                       ),
                     ]);

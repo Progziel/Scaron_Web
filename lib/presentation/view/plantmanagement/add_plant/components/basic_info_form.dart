@@ -5,6 +5,8 @@ import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/date_field_widget.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/core/widgets/text_field_widget.dart';
+import 'package:elios_app/navigation/app_navigation.dart';
+import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plant_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -81,6 +83,7 @@ class BasicInfoForm extends StatelessWidget {
                         onChanged: cubit.updateName,
                         labelText: StringKeys.plantName,
                         hintText: StringKeys.plantName,
+                        maxLength: 25,
                         validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                       ),
                       EliosDropdown<String>(
@@ -189,7 +192,9 @@ class BasicInfoForm extends StatelessWidget {
                           borderColor: AppColors.grey,
                           backgroundColor: AppColors.white,
                           borderRadius: 10,
-                          onTap: () => Navigator.pop(context),
+                          onTap: () {
+                            AppNavigation.popUntil(RouteName.plantManagement);
+                          },
                         ),
                         const SizedBox(width: 16),
                         CustomButton(

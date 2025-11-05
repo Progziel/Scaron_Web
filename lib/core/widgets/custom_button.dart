@@ -43,7 +43,7 @@ class CustomButton extends StatelessWidget {
             color: borderColor ?? Colors.transparent,
             width: 1.5,
           ),
-          borderRadius: BorderRadius.circular(borderRadius ?? 6),
+          borderRadius: BorderRadius.circular(borderRadius ?? 10),
         ),
         child: Center(
             child: isLoading

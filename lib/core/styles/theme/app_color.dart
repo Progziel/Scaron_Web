@@ -42,4 +42,5 @@ static const themeTextDark2 = Color(0xff4A4A68);
  static const textPrimary = Color(0xFFFAA61A);
  static const textBlack = Colors.black;
  static const textWhite = Colors.white;
+ static const textGrey = Color.fromARGB(255, 196, 196, 196);
 }

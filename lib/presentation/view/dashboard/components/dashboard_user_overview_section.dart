@@ -1,4 +1,6 @@
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,87 +29,64 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
       builder: (context, state) {
         // Show loading state
         if (state.isLoadingCount) {
-          return Card(
-            color: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Header shimmer
-                  Row(
-                    children: [
-                      Container(
-                        width: 180,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[300],
-                          borderRadius: BorderRadius.circular(4),
-                        ),
+          return EliosCommonCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Header shimmer
+                Row(
+                  children: [
+                    Container(
+                      width: 180,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(4),
                       ),
-                      const Spacer(),
-                      Container(
-                        width: 80,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[300],
-                          borderRadius: BorderRadius.circular(4),
-                        ),
+                    ),
+                    const Spacer(),
+                    Container(
+                      width: 80,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(4),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  // Cards shimmer
-                  Shimmer.fromColors(
-                    baseColor: Colors.grey[300]!,
-                    highlightColor: Colors.grey[100]!,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: List.generate(
-                        4,
-                        (index) => Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                            child: UserRoleCardShimmer(),
-                          ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                // Cards shimmer
+                Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(
+                      4,
+                      (index) => Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                          child: UserRoleCardShimmer(),
                         ),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           );
         }
 
         // Show error state
         if (state.errorMessage != null) {
-          return Card(
-            color: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              child: Center(
-                child: Column(
-                  children: [
-                    Icon(Icons.error_outline, color: Colors.red[400], size: 48),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Error: ${state.errorMessage}',
-                      style: TextStyle(color: Colors.red[600]),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () {
-                        context.read<DashboardCubit>().refreshDashboardCount();
-                      },
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
-              ),
+          return EliosCommonCard(
+            child: Center(
+              child: NoDataWidget(
+                onTap: (){
+                  context.read<DashboardCubit>().refreshDashboardCount();
+                },
+              )
             ),
           );
         }
@@ -140,129 +119,124 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
         // Calculate total for progress bar
         final totalUsers = cardData.fold<int>(0, (sum, item) => sum + (item['count'] as int));
 
-        return Card(
-          color: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-            child: EliosResponsiveness(
-              mobile: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        StringKeys.userRoleOverview, 
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 20,
-                          color: Color(0xff4A4A68),
-                        ),
+        return EliosCommonCard(
+          child: EliosResponsiveness(
+            mobile: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      StringKeys.userRoleOverview, 
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                        color: Color(0xff4A4A68),
                       ),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: () {
-                          context.read<SidePanelCubit>().setSelectedChildIndex(
-                                1,
-                                0,
-                                RouteName.users,
-                                arguments: {
-                                  'role': UserRole.admin,
-                                },
-                                toggle: true,
-                              );
-                        },
-                        child: Row(
-                          children: [
-                            Text(
-                              StringKeys.viewAll, 
-                              style: const TextStyle(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.bold,
-                              ),
+                    ),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: () {
+                        context.read<SidePanelCubit>().setSelectedChildIndex(
+                              1,
+                              0,
+                              RouteName.users,
+                              arguments: {
+                                'role': UserRole.admin,
+                              },
+                              toggle: true,
+                            );
+                      },
+                      child: Row(
+                        children: [
+                          Text(
+                            StringKeys.viewAll, 
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.bold,
                             ),
-                            EliosPngAsset(image: AppImages.arrowTo),
-                          ],
-                        ),
+                          ),
+                          EliosPngAsset(image: AppImages.arrowTo),
+                        ],
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  Column(
-                    children: cardData.map((item) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Column(
+                  children: cardData.map((item) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0),
+                      child: _UserRoleCard(
+                        image: item['image'] as String,
+                        label: item['label'] as String,
+                        count: item['count'] as int,
+                        totalUsers: totalUsers,
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+            desktop: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      StringKeys.userRoleOverview, 
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                        color: Color(0xff4A4A68),
+                      ),
+                    ),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: () {
+                        context.read<SidePanelCubit>().setSelectedChildIndex(
+                              1,
+                              0,
+                              RouteName.users,
+                              arguments: {
+                                'role': UserRole.admin,
+                              },
+                              toggle: true,
+                            );
+                      },
+                      child: Row(
+                        children: [
+                          Text(
+                            StringKeys.viewAll, 
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          EliosPngAsset(image: AppImages.arrowTo),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 40),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: cardData.map((item) {
+                    return Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
                         child: _UserRoleCard(
                           image: item['image'] as String,
                           label: item['label'] as String,
                           count: item['count'] as int,
                           totalUsers: totalUsers,
                         ),
-                      );
-                    }).toList(),
-                  ),
-                ],
-              ),
-              desktop: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        StringKeys.userRoleOverview, 
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 20,
-                          color: Color(0xff4A4A68),
-                        ),
                       ),
-                      const Spacer(),
-                      TextButton(
-                        onPressed: () {
-                          context.read<SidePanelCubit>().setSelectedChildIndex(
-                                1,
-                                0,
-                                RouteName.users,
-                                arguments: {
-                                  'role': UserRole.admin,
-                                },
-                                toggle: true,
-                              );
-                        },
-                        child: Row(
-                          children: [
-                            Text(
-                              StringKeys.viewAll, 
-                              style: const TextStyle(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            EliosPngAsset(image: AppImages.arrowTo),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 40),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: cardData.map((item) {
-                      return Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                          child: _UserRoleCard(
-                            image: item['image'] as String,
-                            label: item['label'] as String,
-                            count: item['count'] as int,
-                            totalUsers: totalUsers,
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                  ),
-                ],
-              ),
+                    );
+                  }).toList(),
+                ),
+              ],
             ),
           ),
         );

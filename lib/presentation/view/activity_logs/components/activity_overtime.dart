@@ -1,4 +1,5 @@
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/presentation/logic/activity_analytics/activity_analytics_cubit.dart';
 import 'package:elios_app/presentation/logic/activity_analytics/activity_analytics_state.dart';
@@ -14,72 +15,67 @@ class ActivityOverTimeChart extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ActivityAnalyticsCubit, ActivityAnalyticsState>(
       builder: (context, state) {
-        return Card(
-          elevation: 4,
-          color: Colors.white,
-          child: Padding(
-            padding: EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      StringKeys.activityOverTime,
-                      style: TextStyle(
-                        fontSize: 20,
-                        color: Color(0xff4A4A68),
-                        fontWeight: FontWeight.bold,
-                      ),
+        return EliosCommonCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    StringKeys.activityOverTime,
+                    style: TextStyle(
+                      fontSize: 20,
+                      color: Color(0xff4A4A68),
+                      fontWeight: FontWeight.bold,
                     ),
-                    Spacer(),
-                    EliosDropdown<String>(
-                      width: 200,
-                      height: 48,
-                      items: [
-                        StringKeys.yearlyText,
-                        StringKeys.monthlyText,
-                        StringKeys.weeklyText,
-                      ],
-                      onItemSelected: (item) {
-                        // Map UI text to API period values
-                        String period = 'MONTHLY';
-                        if (item == StringKeys.yearlyText) {
-                          period = 'YEARLY';
-                        } else if (item == StringKeys.weeklyText) {
-                          period = 'WEEKLY';
-                        } else if (item == StringKeys.monthlyText) {
-                          period = 'MONTHLY';
-                        }
-                        context.read<ActivityAnalyticsCubit>().changePeriod(period);
-                      },
-                      getLabel: (label) => label,
-                    ),
-                    Gap(10),
-                  ],
-                ),
-                SizedBox(height: 12), // Reduced from 16
-                Expanded(
-                  child: state.isLoading
-                      ? Center(
-                          child: CircularProgressIndicator(),
-                        )
-                      : state.errorMessage != null
-                          ? Center(
-                              child: Text(
-                                state.errorMessage!,
-                                style: TextStyle(color: Colors.red),
+                  ),
+                  Spacer(),
+                  EliosDropdown<String>(
+                    width: 200,
+                    height: 48,
+                    items: [
+                      StringKeys.yearlyText,
+                      StringKeys.monthlyText,
+                      StringKeys.weeklyText,
+                    ],
+                    onItemSelected: (item) {
+                      // Map UI text to API period values
+                      String period = 'MONTHLY';
+                      if (item == StringKeys.yearlyText) {
+                        period = 'YEARLY';
+                      } else if (item == StringKeys.weeklyText) {
+                        period = 'WEEKLY';
+                      } else if (item == StringKeys.monthlyText) {
+                        period = 'MONTHLY';
+                      }
+                      context.read<ActivityAnalyticsCubit>().changePeriod(period);
+                    },
+                    getLabel: (label) => label,
+                  ),
+                  Gap(10),
+                ],
+              ),
+              SizedBox(height: 12), // Reduced from 16
+              Expanded(
+                child: state.isLoading
+                    ? Center(
+                        child: CircularProgressIndicator(),
+                      )
+                    : state.errorMessage != null
+                        ? Center(
+                            child: Text(
+                              state.errorMessage!,
+                              style: TextStyle(color: Colors.red),
+                            ),
+                          )
+                        : state.analyticsData != null
+                            ? _buildChart(state.analyticsData!)
+                            : Center(
+                                child: Text('No data available'),
                               ),
-                            )
-                          : state.analyticsData != null
-                              ? _buildChart(state.analyticsData!)
-                              : Center(
-                                  child: Text('No data available'),
-                                ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
       },

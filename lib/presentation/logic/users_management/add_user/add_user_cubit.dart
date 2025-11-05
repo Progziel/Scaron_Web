@@ -1,10 +1,12 @@
 
+import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/data/models/multi_user_model/multi_user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../navigation/route_name.dart';
 import '../../upload_images/upload_images_cubit.dart';
 import 'add_user_state.dart';
 import 'dart:developer' as developer;
@@ -193,7 +195,7 @@ class AddUserCubit extends Cubit<AddUserState> {
 
     response.fold(
       (error) {
-        developer.log('Error: $error', name: 'AddUserCubit');
+        AppLogger.error('Error: $error', );
         showCustomSnackbar(
           context: context,
           message: error,
@@ -209,7 +211,7 @@ class AddUserCubit extends Cubit<AddUserState> {
           message: 'User created successfully!',
           type: SnackbarType.success,
         );
-        AppNavigation.pop();
+        AppNavigation.popUntil(RouteName.users);
       },
     );
   }

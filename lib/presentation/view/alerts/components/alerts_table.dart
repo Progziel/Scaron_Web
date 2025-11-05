@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/utils.dart';
@@ -67,11 +68,7 @@ class _AlertsTableState extends State<AlertsTable> {
                 children: [
                   Text(
                    StringKeys.alertsListText,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xff4A4A68),
-                      fontSize: 20,
-                    ),
+                    style: AppStyles.subHeading()
                   ),
                   Spacer(),
                   SizedBox(
@@ -83,26 +80,8 @@ class _AlertsTableState extends State<AlertsTable> {
                       },
                     ),
                   ),
-                  const Gap(10),
-                  ColumnOverlay(
-                    onColumnsChanged: (cols) {},
-                    columns: [
-                      ColumnModel(name: StringKeys.timeStampText),
-                      ColumnModel(name:StringKeys.sntext),
-                      ColumnModel(name: StringKeys.deviceTypeText),
-                      ColumnModel(name: StringKeys.plantNameText),
-                      ColumnModel(name: StringKeys.userNameText),
-                      ColumnModel(name: StringKeys.alarmDetailsText),
-                      ColumnModel(name: StringKeys.statusText),
-                      ColumnModel(name:StringKeys.actionsText),
-                    ],
-                  ),
-                  const Gap(10),
-                  UserFilter(
-                    userRole: UserRole.admin, // Default role, can be adjusted
-                    isAlertFilter: true, 
-                  ),
-                  const Gap(20),
+                
+                 
                 ],
               ),
               const SizedBox(height: 12),

@@ -61,21 +61,21 @@ class ActivityLogs extends StatelessWidget {
                     Expanded(
                       flex: 2,
                       child: SizedBox(
-                        height: 300,
+                        height: 350,
                         child: ActivityOverTimeChart(),
                       ),
                     ),
                     const Gap(16),
                     Expanded(
                       child: SizedBox(
-                        height: 300,
+                        height: 350,
                         child: StatesActivityChart(),
                       ),
                     ),
                   ],
                 ),
                 const Gap(16),
-                Expanded(child: DashboardActivityScreen()),
+                Expanded(child: DashboardActivityScreen(showViewBn: false,)),
               ],
             ),
           );

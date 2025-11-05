@@ -88,9 +88,10 @@ class _DeviceListState extends State<DeviceList> {
                   // ✅ SHOW BUTTON ONLY IF allowDeviceCreation IS TRUE
                   if (localStorage.getUser()?.allowDeviceCreation ?? false)
                     CustomButton(
+                      height: 50,
                       title: StringKeys.adddeviceText,
                       backgroundColor: AppColors.primary,
-                      borderRadius: 10,
+                   
                       onTap: () {
                         showAddDeviceDialog(context);
                         // Device list will be refreshed automatically via parentContext when device is added
@@ -100,10 +101,7 @@ class _DeviceListState extends State<DeviceList> {
                   if (localStorage.getUser()?.allowDeviceCreation ?? false)
                     const SizedBox(width: 12),
           
-                  UserFilter(
-                    userRole: UserRole.admin,
-                    isDashboardFilter: true,
-                  ),
+                 
                 ],
               ),
               SizedBox(height: 12),
