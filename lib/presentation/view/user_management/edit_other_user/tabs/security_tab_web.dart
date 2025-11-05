@@ -48,9 +48,11 @@ class SecurityTabWeb extends StatelessWidget {
                               builder: (context) {
                                 return EliosSwitch(
                                   value: state.tfaPendingValue,
-                                  onChanged: (value) {
-                                    cubit.toggleTFA(context,value);
-                                  },
+                                  onChanged: state.isLoading2
+                                      ? null
+                                      : (value) {
+                                          cubit.toggleTFA(context, value);
+                                        },
                                 );
                               }
                             ),

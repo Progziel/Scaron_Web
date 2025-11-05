@@ -5,7 +5,6 @@ import 'package:elios_app/core/widgets/overlays/reporting/reports_device_overlay
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import '../../../../core/widgets/elios_search_field.dart';
 import '../../../../core/widgets/overlays/column_overlay/column_overlay.dart';
 
 
@@ -35,13 +34,6 @@ class ReportingTableHeader extends StatelessWidget {
               ),
         ),
         EliosResponsiveness(mobile: SizedBox(width: 20), desktop: Spacer()),
-        SizedBox(
-          width: 300,
-          child: EliosSearchField(
-            onChanged: (value) {},
-          ),
-        ),
-        Gap(10),
         ReportingDeviceOverlay(onDevicesChanged: onDevicesChanged),
         Gap(10),
         ColumnOverlay(onColumnsChanged: onColumnChanged),

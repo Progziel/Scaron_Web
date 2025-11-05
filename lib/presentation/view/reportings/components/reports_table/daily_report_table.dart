@@ -50,16 +50,6 @@ class DailyReportTable extends StatelessWidget {
                   ),
                   const Spacer(),
                   
-                  // Search Icon
-                  IconButton(
-                    onPressed: () {
-                      // TODO: Implement search
-                    },
-                    icon: const Icon(Icons.search, size: 20),
-                    tooltip: 'Search',
-                  ),
-                  const SizedBox(width: 8),
-                  
                   // Device Selector Dropdown
                   SizedBox(
                     width: 200,
@@ -112,7 +102,16 @@ class DailyReportTable extends StatelessWidget {
                 child: state.isLoadingDeviceReports
                     ? const Center(child: CircularProgressIndicator())
                     : deviceReports.isEmpty
-                        ? const Center(child: Text('No daily records found'))
+                        ? Center(
+                            child: Text(
+                              StringKeys.noDataFound,
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey[600],
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          )
                         : ListingTable(
                             headerColor: const Color(0xffFAFAFA),
                             columns: [

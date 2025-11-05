@@ -9,20 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:gap/gap.dart';
-
 enum DeviceType { total, inverter, battery }
-
 class DevicemanagementScreen extends StatefulWidget {
   const DevicemanagementScreen({super.key});
-
   @override
   State<DevicemanagementScreen> createState() => _DevicemanagementScreenState();
 }
-
 class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
-  
   DeviceType selectedDeviceType = DeviceType.total;
-
   String _mapDeviceTypeToString(DeviceType type) {
     switch (type) {
       case DeviceType.inverter:
@@ -33,10 +27,9 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
         return 'ALL';
     }
   }
-
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider( 
+    return MultiBlocProvider(
       providers: [
         BlocProvider<DeviceListCubit>(
           create: (context) => DeviceListCubit(),
@@ -108,13 +101,10 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
     );
   }
 }
-
 class DetailRow extends StatelessWidget {
   final String label;
   final String value;
-
   const DetailRow({super.key, required this.label, required this.value});
-
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -138,7 +128,6 @@ class DetailRow extends StatelessWidget {
     );
   }
 }
-
 class ChartData {
   ChartData(this.month, this.inverters, this.batteries, this.faults, this.total);
   final String month;
@@ -147,3 +136,18 @@ class ChartData {
   final int faults;
   final int total;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

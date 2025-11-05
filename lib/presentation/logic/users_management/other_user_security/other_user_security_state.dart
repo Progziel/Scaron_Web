@@ -1,5 +1,5 @@
 import '../../../../data/models/user_model/other_user_model.dart';
-import '../../../../data/models/user_model/user_model.dart';    
+
 class OtherUserSecurityState {
   final String newPassword;
   final String confirmPassword;

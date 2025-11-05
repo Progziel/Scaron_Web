@@ -59,7 +59,19 @@ class ReportingCubit extends Cubit<ReportingState> {
   /// - 'year' -> yyyy
   String _formatDateForType(String date, String type) {
     try {
-      final dateTime = DateTime.parse(date);
+      // Handle different input formats
+      String dateToParse = date;
+      
+      // If date is already in YYYY-MM format (for monthly), add day 1 for parsing
+      if (date.length == 7 && date.contains('-') && !date.contains('-', 7)) {
+        dateToParse = '$date-01';
+      }
+      // If date is already in YYYY format (for yearly), add month and day for parsing
+      else if (date.length == 4 && RegExp(r'^\d{4}$').hasMatch(date)) {
+        dateToParse = '$date-01-01';
+      }
+      
+      final dateTime = DateTime.parse(dateToParse);
       
       switch (type) {
         case 'month':

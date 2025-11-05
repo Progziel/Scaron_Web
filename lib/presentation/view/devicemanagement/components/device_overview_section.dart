@@ -8,18 +8,15 @@ import 'package:elios_app/core/widgets/device_card_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-
 // Device Overview Section Widget
 class DeviceOverviewSection extends StatelessWidget {
   final DeviceType selectedDeviceType;
   final Function(DeviceType) onDeviceSelected;
-
   const DeviceOverviewSection({
     super.key,
     required this.selectedDeviceType,
     required this.onDeviceSelected,
   });
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceListCubit, DeviceListState>(
@@ -115,7 +112,6 @@ class DeviceOverviewSection extends StatelessWidget {
                       selectedDeviceType: selectedDeviceType,
                       onTap: () => onDeviceSelected(DeviceType.battery),
                     ),
-                   
                   ],
                 ),
             ],
@@ -125,3 +121,14 @@ class DeviceOverviewSection extends StatelessWidget {
     );
   }
 }
+
+
+
+
+
+
+
+
+
+
+

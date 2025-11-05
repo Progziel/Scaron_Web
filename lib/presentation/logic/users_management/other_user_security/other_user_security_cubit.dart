@@ -8,18 +8,49 @@ import '../../../../core/utils/validation_util.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../initializer.dart';
 import '../../../../core/translation/string_keys.dart'; 
-import '../../../../data/models/user_model/user_model.dart';
 
 class OtherUserSecurityCubit extends Cubit<OtherUserSecurityState> {
 
   final  otherUserRepository = sl<OtherUserRepository>();
    final String  userId;
   OtherUserSecurityCubit({required this.userId})
-      : super(OtherUserSecurityState.initial());  
+      : super(OtherUserSecurityState.initial()) {
+    // Initialize by fetching user data
+    init();
+  }  
 
 
 final passwordController = TextEditingController();
 final confirmPasswordController = TextEditingController();
+
+  /// Initialize and fetch user data
+  Future<void> init() async {
+    await fetchUserData();
+  }
+
+  /// Fetch user data to get current TFA status
+  Future<void> fetchUserData() async {
+    emit(state.copyWith(isLoading2: true));
+    
+    final response = await otherUserRepository.getOtherUserById(userId: userId);
+    
+    response.fold(
+      (error) {
+        emit(state.copyWith(
+          isLoading2: false,
+          errorMessage: error,
+        ));
+      },
+      (user) {
+        emit(state.copyWith(
+          isLoading2: false,
+          user: user,
+          tfaPendingValue: user.tfaEnabled ?? false,
+          errorMessage: null,
+        ));
+      },
+    );
+  }
 
   void updateNewPassword(String password) {
     final validationResult = Validators.validate(password);
@@ -95,17 +126,47 @@ final confirmPasswordController = TextEditingController();
   }
  
    void toggleTFA(BuildContext context, bool value) async {
-    emit(state.copyWith(isLoading2: true));
+    // Store the previous value in case we need to revert
+    final previousValue = state.user?.tfaEnabled ?? false;
+    
+    // Optimistically update the UI
+    emit(state.copyWith(isLoading2: true, tfaPendingValue: value));
+    
     final userModel = OtherUserModel(
       id: userId,
       tfaEnabled: value,
-    
     );
-    try {
-      await otherUserRepository.otherUserUpdate( updateModel: userModel);
-      emit(state.copyWith(isLoading2: false));
-    } catch (e) {
-      emit(state.copyWith(isLoading2: false, errorMessage: 'Failed to update TFA: $e'));
-    }
+    
+    final response = await otherUserRepository.otherUserUpdate(updateModel: userModel);
+    
+    response.fold(
+      (error) {
+        // Revert the toggle on error
+        emit(state.copyWith(
+          isLoading2: false,
+          errorMessage: error,
+          tfaPendingValue: previousValue,
+        ));
+        showCustomSnackbar(
+          context: context,
+          message: error,
+          type: SnackbarType.error,
+        );
+      },
+      (updatedUser) {
+        // Update state with the new user data
+        emit(state.copyWith(
+          isLoading2: false,
+          user: updatedUser,
+          tfaPendingValue: updatedUser.tfaEnabled ?? false,
+          errorMessage: null,
+        ));
+        showCustomSnackbar(
+          context: context,
+          message: value ? 'TFA Enabled' : 'TFA Disabled',
+          type: SnackbarType.success,
+        );
+      },
+    );
   }
 }

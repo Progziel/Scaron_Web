@@ -1,5 +1,6 @@
 import 'package:elios_app/data/models/paginate/paginate.dart';
 import 'package:elios_app/data/models/alerts_model/alert_model.dart'; 
+
 class DashboardAlertState {
   final bool isLoading;
   final Paginate<AlertModel> alertsPaginate;

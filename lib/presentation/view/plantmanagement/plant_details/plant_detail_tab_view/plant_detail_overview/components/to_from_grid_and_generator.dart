@@ -18,8 +18,8 @@ class ToFromGridAndGenerator extends StatelessWidget {
     return BlocBuilder<PlantDetailCubit, PlantDetailState>(
 
       builder: (context,state) {
-     final  cubit = context.read<PlantDetailCubit>();
-     final  state = cubit.state;
+    //  final  cubit = context.read<PlantDetailCubit>();
+    //  final  state = cubit.state;
         return Row(
           children: [
             Expanded(

@@ -147,7 +147,7 @@ class _ColumnDisplayOverlayState extends State<ColumnOverlayComponent> {
             widget.onColumnsChanged(workingColumns);
             widget.onClose();
           },
-          applyText: 'Close',
+          applyText: 'OK',
         ),
       ],
     );
