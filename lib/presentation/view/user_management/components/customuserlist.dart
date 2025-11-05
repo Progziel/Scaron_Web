@@ -1,6 +1,5 @@
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
-import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
@@ -61,70 +60,90 @@ class _UserListState extends State<UserList> {
 
   @override
   Widget build(BuildContext context) {
-    final userMgmtCubit = context.read<UserManagementCubit>();
-    final visibleRoles =
-        userMgmtCubit.getVisibleRoles(localStorage.getUser()?.role);
-    List<String> roleItems = visibleRoles.map((e) {
-      switch (e) {
-        case UserFilterRole.subAdmin:
-          return 'Sub Admin';
-        case UserFilterRole.distributor:
-          return 'Distributor';
-        case UserFilterRole.installer:
-          return 'Installer';
-        case UserFilterRole.endUser:
-          return 'Customer';
-        case UserFilterRole.all:
-          return 'All';
-      }
-    }).toList();
+    return BlocBuilder<UserManagementCubit, UserManagementState>(
+      builder: (context, state) {
+        final userMgmtCubit = context.read<UserManagementCubit>();
+        final visibleRoles =
+            userMgmtCubit.getVisibleRoles(localStorage.getUser()?.role);
+        List<String> roleItems = visibleRoles.map((e) {
+          switch (e) {
+            case UserFilterRole.subAdmin:
+              return 'Sub Admin';
+            case UserFilterRole.distributor:
+              return 'Distributor';
+            case UserFilterRole.installer:
+              return 'Installer';
+            case UserFilterRole.endUser:
+              return 'Customer';
+            case UserFilterRole.all:
+              return 'All';
+          }
+        }).toList();
 
-    String? selectedRoleLabel;
+        // ✅ GET SELECTED ROLE FROM STATE
+        String selectedRoleLabel = 'All';
+        switch (state.selectedRole) {
+          case UserFilterRole.subAdmin:
+            selectedRoleLabel = 'Sub Admin';
+            break;
+          case UserFilterRole.distributor:
+            selectedRoleLabel = 'Distributor';
+            break;
+          case UserFilterRole.installer:
+            selectedRoleLabel = 'Installer';
+            break;
+          case UserFilterRole.endUser:
+            selectedRoleLabel = 'Customer';
+            break;
+          case UserFilterRole.all:
+            selectedRoleLabel = 'All';
+            break;
+        }
 
-    return EliosCommonCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
+        return EliosCommonCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-               Text(
-                'Users List',
-                style: AppStyles.subHeading()
-              ),
-              const Spacer(),
-              // Role dropdown (same behavior as filter widget)
-              SizedBox(
-                width: 200,
-                child: EliosDropdown<String>(
-                  items: roleItems,
-                  selectedItem: selectedRoleLabel ?? 'All',
-                  height: 45, // match search field height
-                  hintText: StringKeys.selectRole,
-                  getLabel: (s) => s,
-                  onItemSelected: (value) {
-                    selectedRoleLabel = value;
-                    if (value == null) return;
-                    switch (value) {
-                      case 'All':
-                        userMgmtCubit.filterByStatus(UserFilterRole.all);
-                        break;
-                      case 'Sub Admin':
-                        userMgmtCubit.filterByStatus(UserFilterRole.subAdmin);
-                        break;
-                      case 'Distributor':
-                        userMgmtCubit.filterByStatus(UserFilterRole.distributor);
-                        break;
-                      case 'Installer':
-                        userMgmtCubit.filterByStatus(UserFilterRole.installer);
-                        break;
-                      case 'Customer':
-                        userMgmtCubit.filterByStatus(UserFilterRole.endUser);
-                        break;
-                    }
-                  },
-                ),
-              ),
+              Row(
+                children: [
+                   Text(
+                    'Users List',
+                    style: AppStyles.subHeading()
+                  ),
+                  const Spacer(),
+                  // ✅ Role dropdown - CONNECTED TO STATE
+                  SizedBox(
+                    width: 200,
+                    child: EliosDropdown<String>(
+                      items: roleItems,
+                      selectedItem: selectedRoleLabel,
+                      height: 45, // match search field height
+                      hintText: StringKeys.selectRole,
+                      getLabel: (s) => s,
+                      onItemSelected: (value) {
+                        if (value == null) return;
+                        // ✅ TRIGGER FILTER WHEN ROLE IS SELECTED - THIS WILL REFRESH THE LIST
+                        switch (value) {
+                          case 'All':
+                            userMgmtCubit.filterByStatus(UserFilterRole.all);
+                            break;
+                          case 'Sub Admin':
+                            userMgmtCubit.filterByStatus(UserFilterRole.subAdmin);
+                            break;
+                          case 'Distributor':
+                            userMgmtCubit.filterByStatus(UserFilterRole.distributor);
+                            break;
+                          case 'Installer':
+                            userMgmtCubit.filterByStatus(UserFilterRole.installer);
+                            break;
+                          case 'Customer':
+                            userMgmtCubit.filterByStatus(UserFilterRole.endUser);
+                            break;
+                        }
+                      },
+                    ),
+                  ),
               const SizedBox(width: 12),
               Expanded(
                 child: EliosSearchField(
@@ -156,35 +175,35 @@ class _UserListState extends State<UserList> {
                   localStorage.getUser()?.role != UserRole.endUser)
                 const SizedBox(width: 12),
       
-              ImageShellComponent(
-                onTap: () {
-                  showFilterDialog(
-                    context: context,
-                    filterType: FilterType.user,
-                    onApply: (filters) {
-                      context
-                          .read<UserManagementCubit>()
-                          .applyUserFilters(filters);
+                  ImageShellComponent(
+                    onTap: () {
+                      showFilterDialog(
+                        context: context,
+                        filterType: FilterType.user,
+                        onApply: (filters) {
+                          context
+                              .read<UserManagementCubit>()
+                              .applyUserFilters(filters);
+                        },
+                        onReset: () {
+                          context.read<UserManagementCubit>().resetUserFilters();
+                        },
+                      );
                     },
-                    onReset: () {
-                      context.read<UserManagementCubit>().resetUserFilters();
-                    },
-                  );
-                },
-                image: AppImages.filter,
+                    image: AppImages.filter,
+                  ),
+                ],
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          const Divider(
-            height: 1,
-            color: Color.fromARGB(255, 193, 193, 193),
-          ),
-          const SizedBox(height: 16),
-          Flexible(
-            fit: FlexFit.loose,
-            child: BlocBuilder<UserManagementCubit, UserManagementState>(
-              builder: (context, state) {
+              const SizedBox(height: 12),
+              const Divider(
+                height: 1,
+                color: Color.fromARGB(255, 193, 193, 193),
+              ),
+              const SizedBox(height: 16),
+              Flexible(
+                fit: FlexFit.loose,
+                child: BlocBuilder<UserManagementCubit, UserManagementState>(
+                  builder: (context, state) {
                 final cubit = context.read<UserManagementCubit>();
                 final allUsers = state.users.getCachedData();
                 var filtered = allUsers.where((u) {
@@ -348,11 +367,13 @@ class _UserListState extends State<UserList> {
                       ),
                   ],
                 );
-              },
-            ),
+                  },
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 

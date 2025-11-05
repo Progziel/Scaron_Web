@@ -38,8 +38,12 @@ class EliosButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: width ?? double.maxFinite,
+        // ✅ ADJUST HEIGHT: If height is explicitly set, use it; otherwise calculate based on padding
         height: height ?? 50,
-        // padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        // ✅ ADD PADDING TO PREVENT TEXT CLIPPING - Only if height is not explicitly set or is large enough
+        padding: height != null && height! < 40 
+          ? const EdgeInsets.symmetric(horizontal: 20, vertical: 8)
+          : const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(
           color: backgroundColor ?? Colors.transparent,
           border: Border.all(
@@ -67,6 +71,8 @@ class EliosButton extends StatelessWidget {
   Widget get mainChild => Text(
     title,
     textAlign: TextAlign.center,
+    // ✅ PREVENT TEXT OVERFLOW/CLIPPING
+    overflow: TextOverflow.visible,
     style: AppStyles.body(
       color:
           textColor ??
@@ -74,7 +80,9 @@ class EliosButton extends StatelessWidget {
               ? AppColors.white
               : borderColor ?? AppColors.black),
       fontWeight: FontWeight.w600,
-      fontSize: textSize ?? 16
+      fontSize: textSize ?? 16,
+      // ✅ ENSURE PROPER LINE HEIGHT
+      height: 1.2,
     ),
   );
 }
