@@ -27,6 +27,7 @@ import '../../../core/widgets/image_shell_component.dart';
 import '../../../core/widgets/overlays/crud_pop_up_menu.dart';
 import '../../../data/enums/filter_enums.dart';
 import '../../../data/models/plant_model/plant_api_model.dart';
+import 'package:elios_app/initializer.dart';
 
 class PlantList extends StatefulWidget {
   const PlantList({super.key});
@@ -89,17 +90,21 @@ class _PlantListState extends State<PlantList> {
                   //   onDateRangeSelected: (startDate, endDate) {},
                   // ),
                   const SizedBox(width: 12),
-                  CustomButton(
-                    height: 45,
-                    width: 200,
-                    title: StringKeys.addPlanttext,
-                    backgroundColor: AppColors.primary,
-                    borderRadius: 10,
-                    onTap: () async {
-                      AppNavigation.pushReplacementNamed(RouteName.addplant);
-                    },
-                  ),
-                  const SizedBox(width: 12),
+                  // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE
+                  if (localStorage.getUser()?.allowPlantCreation ?? false)
+                    CustomButton(
+                      height: 45,
+                      width: 200,
+                      title: StringKeys.addPlanttext,
+                      backgroundColor: AppColors.primary,
+                      borderRadius: 10,
+                      onTap: () async {
+                        AppNavigation.pushReplacementNamed(RouteName.addplant);
+                      },
+                    ),
+                  // ✅ ADD SPACING ONLY IF BUTTON IS SHOWN
+                  if (localStorage.getUser()?.allowPlantCreation ?? false)
+                    const SizedBox(width: 12),
                   ImageShellComponent(
                     onTap: () {
                       showFilterDialog(

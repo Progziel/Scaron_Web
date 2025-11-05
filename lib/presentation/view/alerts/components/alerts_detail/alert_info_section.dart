@@ -7,12 +7,16 @@ import 'package:gap/gap.dart';
 import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/elios_container_layout.dart';
+import 'package:elios_app/initializer.dart';
 
 class AlertInfoSection extends StatelessWidget {
   const AlertInfoSection({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // ✅ CHECK PERMISSION FROM LOCALSTORAGE
+    final bool allowDeviceCreation = localStorage.getUser()?.allowDeviceCreation ?? false;
+    
     return EliosContainerLayout(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,15 +32,17 @@ class AlertInfoSection extends StatelessWidget {
                 ),
               ),
               Spacer(),
-              CustomButton(
-                onTap: () {
-                  showAddDeviceDialog(context);
-                  // AppNavigation.pushNamed(RouteName.devicemanagement);
-                },
-                borderRadius: 10,
-                title: StringKeys.remoteSetting,
-                backgroundColor: AppColors.primary,
-              ),
+              // ✅ SHOW BUTTON ONLY IF allowDeviceCreation IS TRUE
+              if (allowDeviceCreation)
+                CustomButton(
+                  onTap: () {
+                    showAddDeviceDialog(context);
+                    // AppNavigation.pushNamed(RouteName.devicemanagement);
+                  },
+                  borderRadius: 10,
+                  title: StringKeys.remoteSetting,
+                  backgroundColor: AppColors.primary,
+                ),
             ],
           ),
           const Divider(color: Colors.grey, thickness: 0.5),

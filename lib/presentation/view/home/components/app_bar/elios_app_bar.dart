@@ -9,6 +9,9 @@ import '../../../../../core/styles/app_images.dart';
 import '../../../../logic/home/side_panel/side_panel_cubit.dart';
 import '../../../../logic/home/side_panel/side_panel_state.dart';
 import '../../../../logic/notifications/notification_state.dart';
+import '../../../../logic/settings/user_profile/user_cubit.dart';
+import '../../../../logic/settings/user_profile/user_state.dart';
+import '../../../../../data/models/user_model/user_model.dart';
 import '../../../../../core/widgets/overlays/notification_overlay.dart';
 
 class EliosAppBar extends StatelessWidget {
@@ -46,13 +49,21 @@ class EliosAppBar extends StatelessWidget {
             children: [
               const SizedBox(width: 8),
               if (!context.isSmallerThanDesktop) ...[
-                Text(
-                  sidePanelState.appBarTitle,
-                  style: TextStyle(
-                    color: AppColors.primary,
-                    fontSize: 28,
-                    fontWeight: FontWeight.w600,
-                  ),
+                // ✅ USE UserProfileCubit STATE FOR WELCOME MESSAGE WITH NAME
+                BlocBuilder<UserProfileCubit, UserProfileState>(
+                  builder: (context, userProfileState) {
+                    final userName = userProfileState.user?.name ?? 
+                                    sidePanelState.appUser.name ?? 
+                                    "Jack";
+                    return Text(
+                      "Welcome $userName",
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 28,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    );
+                  },
                 ),
               ],
               Spacer(),
@@ -100,43 +111,58 @@ class EliosAppBar extends StatelessWidget {
                   },
                 ),
               const SizedBox(width: 20),
-              Container(
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: AppColors.primary,
-                    width: 0.8,
-                  ),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: CircleAvatar(
-                  radius: 20,
-                  backgroundImage:
-                      sidePanelState.appUser.profileImage != null &&
-                              sidePanelState.appUser.profileImage!.isNotEmpty
-                          ? NetworkImage(sidePanelState.appUser.profileImage!)
-                          : AssetImage(AppImages.dummyUser),
-                ),
-              ),
-              const SizedBox(width: 5),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    sidePanelState.appUser.name ?? "Jack Daniels",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: AppColors.black,
-                    ),
-                  ),
-                  Text(
-                    'Admin',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.grey,
-                    ),
-                  ),
-                ],
+              // ✅ USE UserProfileCubit STATE FOR PROFILE INFO
+              BlocBuilder<UserProfileCubit, UserProfileState>(
+                builder: (context, userProfileState) {
+                  final user = userProfileState.user ?? sidePanelState.appUser;
+                  final profileImage = user.profileImage;
+                  final userName = user.name ?? "Jack Daniels";
+                  final userRole = user.role != null 
+                      ? userRoleToString(user.role!)
+                      : 'Admin';
+                  
+                  return Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: AppColors.primary,
+                            width: 0.8,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: CircleAvatar(
+                          radius: 20,
+                          backgroundImage:
+                              profileImage != null && profileImage.isNotEmpty
+                                  ? NetworkImage(profileImage)
+                                  : AssetImage(AppImages.dummyUser),
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            userName,
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: AppColors.black,
+                            ),
+                          ),
+                          Text(
+                            userRole,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.grey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  );
+                },
               ),
               const SizedBox(width: 10),
               AuthOverlay(sidePanelCubit: sidePanelCubit),

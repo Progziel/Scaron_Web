@@ -136,7 +136,9 @@ class _UserListState extends State<UserList> {
               //   onSubAdminsChanged: onSubAdminsChanged,
               // ),
               const SizedBox(width: 12),
-              if (localStorage.getUser()?.role != UserRole.endUser) ...[
+              // ✅ SHOW BUTTON ONLY IF allowUserCreation IS TRUE AND USER IS NOT END USER
+              if ((localStorage.getUser()?.allowUserCreation ?? false) && 
+                  localStorage.getUser()?.role != UserRole.endUser) ...[
                 CustomButton(
                   height: 45,
                   width: 200,
@@ -148,7 +150,10 @@ class _UserListState extends State<UserList> {
                   },
                 ),
               ],
-              const SizedBox(width: 12),
+              // ✅ ADD SPACING ONLY IF BUTTON IS SHOWN
+              if ((localStorage.getUser()?.allowUserCreation ?? false) && 
+                  localStorage.getUser()?.role != UserRole.endUser)
+                const SizedBox(width: 12),
       
               ImageShellComponent(
                 onTap: () {

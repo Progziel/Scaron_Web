@@ -13,6 +13,7 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/widgets/elios_button.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:flutter/services.dart';
+import 'package:elios_app/initializer.dart';
 
 class AddDeviceView extends StatelessWidget {
   final String plantId;
@@ -24,6 +25,25 @@ class AddDeviceView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // ✅ CHECK PERMISSION FROM LOCALSTORAGE
+    final bool allowDeviceCreation = localStorage.getUser()?.allowDeviceCreation ?? false;
+    
+    // If no permission, show error and pop back
+    if (!allowDeviceCreation) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showCustomSnackbar(
+          context: context,
+          message: 'You do not have permission to create devices.',
+          type: SnackbarType.error,
+        );
+        Navigator.of(context).pop();
+      });
+      return Scaffold(
+        appBar: AppBar(title: Text(StringKeys.addSN)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
     final bool hasPreselectedPlant = plantId.isNotEmpty;
 
     return MultiBlocProvider(

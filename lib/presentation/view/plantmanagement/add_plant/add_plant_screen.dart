@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../logic/plant_management/add_plant/add_plant_state.dart';
 import '../../../logic/upload_images/upload_images_cubit.dart';
+import 'package:elios_app/initializer.dart';
 
 class AddPlantScreen extends StatefulWidget {
   const AddPlantScreen({super.key});
@@ -115,6 +116,25 @@ class _AddPlantScreenState extends State<AddPlantScreen>
 
   @override
   Widget build(BuildContext context) {
+    // ✅ CHECK PERMISSION FROM LOCALSTORAGE
+    final bool allowPlantCreation = localStorage.getUser()?.allowPlantCreation ?? false;
+    
+    // If no permission, show error and pop back
+    if (!allowPlantCreation) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showCustomSnackbar(
+          context: context,
+          message: 'You do not have permission to create plants.',
+          type: SnackbarType.error,
+        );
+        Navigator.of(context).pop();
+      });
+      return Scaffold(
+        appBar: AppBar(title: const Text('Add Plant')),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
     return MultiBlocProvider(
       providers: [
         BlocProvider(

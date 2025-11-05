@@ -28,8 +28,7 @@ class DeviceDetailOverview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [BlocProvider(create: (context) => DeviceDetailCubit(goodsId: goodsId, email: email)
-        ..getDeviceDetailByGoodsId(goodsId),),
+      providers: [BlocProvider(create: (context) => DeviceDetailCubit(goodsId: goodsId, email: email)),
         BlocProvider(create: (context)=> DeviceGraphCubit(goodsId: goodsId, email: email)),
         BlocProvider(create: (context)=> DeviceBatteryGraphCubit(sn: goodsId, ))
         ],

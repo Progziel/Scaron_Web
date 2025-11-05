@@ -7,6 +7,7 @@ import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:go_router/go_router.dart';
+import 'package:elios_app/initializer.dart';
 
 class AssignDevicePlantPage extends StatefulWidget {
   const AssignDevicePlantPage({Key? key}) : super(key: key);
@@ -140,14 +141,16 @@ class _AssignDevicePlantPageState extends State<AssignDevicePlantPage> {
               ),
             ),
             const SizedBox(width: 12),
-            CustomButton(
-              title: StringKeys.addPlanttext,
-              backgroundColor: AppColors.primary,
-              borderRadius: 10,
-              onTap: () {
-                AppNavigation.pushReplacementNamed(RouteName.addplant);
-              },
-            ),
+            // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE
+            if (localStorage.getUser()?.allowPlantCreation ?? false)
+              CustomButton(
+                title: StringKeys.addPlanttext,
+                backgroundColor: AppColors.primary,
+                borderRadius: 10,
+                onTap: () {
+                  AppNavigation.pushReplacementNamed(RouteName.addplant);
+                },
+              ),
           ],
         ),
         const SizedBox(height: 40),

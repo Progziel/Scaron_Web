@@ -22,6 +22,7 @@ import '../../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../../core/widgets/listing_table/listing_table.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
+import 'package:elios_app/initializer.dart';
 
 enum DevicelistStatus { total, online, offline, faults }
 
@@ -89,16 +90,20 @@ class _DeviceListState extends State<DeviceList> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  CustomButton(
-                    title: StringKeys.adddeviceText,
-                    backgroundColor: AppColors.primary,
-                    borderRadius: 10,
-                    onTap: () {
-                      showAddDeviceDialog(context);
-                      // Device list will be refreshed automatically via parentContext when device is added
-                    },
-                  ),
-                  const SizedBox(width: 12),
+                  // ✅ SHOW BUTTON ONLY IF allowDeviceCreation IS TRUE
+                  if (localStorage.getUser()?.allowDeviceCreation ?? false)
+                    CustomButton(
+                      title: StringKeys.adddeviceText,
+                      backgroundColor: AppColors.primary,
+                      borderRadius: 10,
+                      onTap: () {
+                        showAddDeviceDialog(context);
+                        // Device list will be refreshed automatically via parentContext when device is added
+                      },
+                    ),
+                  // ✅ ADD SPACING ONLY IF BUTTON IS SHOWN
+                  if (localStorage.getUser()?.allowDeviceCreation ?? false)
+                    const SizedBox(width: 12),
           
                   UserFilter(
                     userRole: UserRole.admin,
