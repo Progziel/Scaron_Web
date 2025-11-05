@@ -8,6 +8,7 @@ import 'package:elios_app/presentation/view/devicemanagement/assign_device_plant
     show AssignDevicePlantPage;
 import 'package:elios_app/presentation/view/user_management/edit_other_user/user_edit_tab_view.dart';
 import 'package:elios_app/presentation/view/devicemanagement/device_managemenet_data.dart';
+import 'package:elios_app/presentation/view/devicemanagement/add_device.dart';
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/add_plant_screen.dart';
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/add_user.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_managment_screeen.dart';
@@ -198,8 +199,14 @@ class AppRouter {
             name: RouteName.addplant,
             pageBuilder: (context, state) => const AddPlantScreen(),
           ),
-
-       
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/adddevice',
+            name: RouteName.adddevice,
+            pageBuilder: (context, state) {
+              final plantId = state.uri.queryParameters['plantId'] ?? '';
+              return AddDeviceView(plantId: plantId);
+            },
+          ),
           troute.TransitionRoute.fadeTransitionRoute(
               path: '/plantDetail/:plantId',
               name: RouteName.plantDetail,

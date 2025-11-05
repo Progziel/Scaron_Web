@@ -11,6 +11,7 @@ import 'package:elios_app/presentation/logic/upload_images/upload_images_state.d
 import 'package:elios_app/presentation/logic/users_management/add_user/add_user_cubit.dart';
 import 'package:elios_app/presentation/logic/users_management/add_user/add_user_state.dart';
 import 'package:elios_app/core/widgets/media_widgets/upload_profile_widget.dart';
+import 'package:elios_app/core/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -36,6 +37,25 @@ class AddUserPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // ✅ CHECK PERMISSION FROM LOCALSTORAGE
+    final bool allowUserCreation = localStorage.getUser()?.allowUserCreation ?? false;
+    
+    // If no permission, show error and pop back
+    if (!allowUserCreation) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showCustomSnackbar(
+          context: context,
+          message: 'You do not have permission to create users.',
+          type: SnackbarType.error,
+        );
+        Navigator.of(context).pop();
+      });
+      return Scaffold(
+        appBar: AppBar(title: const Text('Add User')),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
     // Get current user and their role
     final currentUser = localStorage.getUser();
     final currentRole = currentUser?.role;

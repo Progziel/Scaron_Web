@@ -24,6 +24,7 @@ import '../../../../core/widgets/listing_table/listing_table.dart';
 import '../../../../data/enums/filter_enums.dart';
 import '../../../../navigation/app_navigation.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
+import 'package:elios_app/initializer.dart';
  
 class DashboardPlantList extends StatelessWidget {
   const DashboardPlantList({super.key});
@@ -60,17 +61,20 @@ class DashboardPlantList extends StatelessWidget {
                         ),
                   ),
                   Spacer(),
-                  CustomButton(
-                    height: 45,
-                    width: 200,
-                    title: StringKeys.addPlanttext,
-                    backgroundColor: AppColors.primary,
-                    borderRadius: 10,
-                    onTap: () {
-                      AppNavigation.pushReplacementNamed(RouteName.addplant);
-                    },
-                  ),
-                  Gap(10),
+                  // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE
+                  if (localStorage.getUser()?.allowPlantCreation ?? false)
+                    CustomButton(
+                      height: 45,
+                      width: 200,
+                      title: StringKeys.addPlanttext,
+                      backgroundColor: AppColors.primary,
+                      borderRadius: 10,
+                      onTap: () {
+                        AppNavigation.pushReplacementNamed(RouteName.addplant);
+                      },
+                    ),
+                  if (localStorage.getUser()?.allowPlantCreation ?? false)
+                    Gap(10),
                   ImageShellComponent(
                     onTap: () {
                       showFilterDialog(

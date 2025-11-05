@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:gap/gap.dart';
 enum DeviceType { total, inverter, battery }
+
 class DevicemanagementScreen extends StatefulWidget {
   const DevicemanagementScreen({super.key});
   @override

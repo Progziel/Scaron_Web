@@ -21,65 +21,53 @@ class SidePanelItem {
 }
 
 class SidePanelItemList {
-  static final List<SidePanelItem> sidePanelItems = [
-    SidePanelItem(
-      title: 'Dashboard',
-      image: AppImages.dashboard,
-      routeName: RouteName.dashboard,
-    ),
-    if (localStorage.getUser()?.role != UserRole.endUser)
-      SidePanelItem(
-        title: 'User Management',
-        image: AppImages.users,
-        routeName: RouteName.users,
-      ),
-  //   if(localStorage.getUser()?.role != UserRole.endUser)
-  //  SidePanelItem(
-  //     title: 'User Management',
-  //     image: AppImages.users,
-  //     routeName: RouteName.users,
-  //     // Parent should expand; no direct route
-  //     // children: [
-  //     //   SidePanelItem(
-  //     //     title: 'All Users',
-  //     //     routeName: RouteName.users,
-  //     //     arguments: {
-  //     //       'role': UserRole.admin,
-  //     //     },
-  //     //   ),
-  //     // ],
-  //   ),
+  // ✅ CONVERT TO GETTER SO IT EVALUATES DYNAMICALLY BASED ON CURRENT USER ROLE
+  static List<SidePanelItem> get sidePanelItems {
+    final userRole = localStorage.getUser()?.role;
     
-   
-    SidePanelItem(
-      title: 'Plant Management',
-      image: AppImages.plant,
-      routeName: RouteName.plantManagement,
-    ),
-    SidePanelItem(
-      title: 'Device Management',
-      image: AppImages.device,
-      routeName: RouteName.devicemanagement,
-    ),
-    SidePanelItem(
-      title: 'Alerts',
-      image: AppImages.bell,
-      routeName: RouteName.alerts,
-    ),
-    SidePanelItem(
-      title: 'Reporting',
-      image: AppImages.reporting,
-      routeName: RouteName.reporting,
-    ),
-    SidePanelItem(
-      title: 'Activity Logs',
-      image: AppImages.logs,
-      routeName: RouteName.activityLogs,
-    ),
-    SidePanelItem(
-      title: 'Settings',
-      image: AppImages.settings,
-      routeName: RouteName.settings,
-    ),
-  ];
+    return [
+      SidePanelItem(
+        title: 'Dashboard',
+        image: AppImages.dashboard,
+        routeName: RouteName.dashboard,
+      ),
+      // ✅ HIDE USER MANAGEMENT TAB WHEN ROLE IS END USER
+      if (userRole != UserRole.endUser)
+        SidePanelItem(
+          title: 'User Management',
+          image: AppImages.users,
+          routeName: RouteName.users,
+        ),
+      SidePanelItem(
+        title: 'Plant Management',
+        image: AppImages.plant,
+        routeName: RouteName.plantManagement,
+      ),
+      SidePanelItem(
+        title: 'Device Management',
+        image: AppImages.device,
+        routeName: RouteName.devicemanagement,
+      ),
+      SidePanelItem(
+        title: 'Alerts',
+        image: AppImages.bell,
+        routeName: RouteName.alerts,
+      ),
+      SidePanelItem(
+        title: 'Reporting',
+        image: AppImages.reporting,
+        routeName: RouteName.reporting,
+      ),
+      SidePanelItem(
+        title: 'Activity Logs',
+        image: AppImages.logs,
+        routeName: RouteName.activityLogs,
+      ),
+      SidePanelItem(
+        title: 'Settings',
+        image: AppImages.settings,
+        routeName: RouteName.settings,
+      ),
+    ];
+  }
 }
