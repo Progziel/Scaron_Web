@@ -40,7 +40,7 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
           builder: (context, state) {
             return EliosResponsiveness(
               mobile: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
+             
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -56,10 +56,10 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                         );
                       },
                     ),
-                    const Gap(20),
+      
                     if (selectedDeviceType == DeviceType.total)
                       DeviceChartCustom(),
-                    const Gap(20),
+                
                     SizedBox(
                       height: context.height * 0.8,
                       child: DeviceList(),
@@ -67,32 +67,29 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                   ],
                 ),
               ),
-              desktop: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    DeviceOverviewSection(
-                      selectedDeviceType: selectedDeviceType,
-                      onDeviceSelected: (type) {
-                        setState(() {
-                          selectedDeviceType = type;
-                        });
-                        // Filter devices by type
-                        context.read<DeviceListCubit>().filterByDeviceType(
-                          _mapDeviceTypeToString(type),
-                        );
-                      },
-                    ),
-                    const Gap(24),
-                    if (selectedDeviceType == DeviceType.total)
-                      DeviceChartCustom(),
-                    const Gap(24),
-                    Expanded(
-                      child: DeviceList(),
-                    ),
-                  ],
-                ),
+              desktop: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DeviceOverviewSection(
+                    selectedDeviceType: selectedDeviceType,
+                    onDeviceSelected: (type) {
+                      setState(() {
+                        selectedDeviceType = type;
+                      });
+                      // Filter devices by type
+                      context.read<DeviceListCubit>().filterByDeviceType(
+                        _mapDeviceTypeToString(type),
+                      );
+                    },
+                  ),
+          
+                  if (selectedDeviceType == DeviceType.total)
+                    DeviceChartCustom(),
+          
+                  Expanded(
+                    child: DeviceList(),
+                  ),
+                ],
               ),
             );
           },

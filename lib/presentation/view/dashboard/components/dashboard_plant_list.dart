@@ -234,7 +234,7 @@ class DashboardPlantList extends StatelessWidget {
                                             asset: AppImages.bin,
                                             title: StringKeys.deletePlatnText,
                                             buttonText:
-                                                StringKeys.deleteButtonText,
+                                                StringKeys.deleteButtonTextPlant,
                                             subTitle: StringKeys
                                                 .deletePlatntsubtitleText,
                                             onTap: () {

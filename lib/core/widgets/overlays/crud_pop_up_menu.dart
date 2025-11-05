@@ -13,6 +13,7 @@ class CrudPopUpMenu extends StatelessWidget {
   final bool showViewIcon;
   final bool showEditIcon;
   final bool showDeleteIcon;
+  final IconData? editIcon;
 
   const CrudPopUpMenu({
     super.key,
@@ -25,6 +26,7 @@ class CrudPopUpMenu extends StatelessWidget {
     this.viewText = "View",
     this.editText = "Edit",
     this.deleteText = "Delete",
+    this.editIcon ,
   });
 
   @override
@@ -52,7 +54,7 @@ class CrudPopUpMenu extends StatelessWidget {
               Visibility(
                 visible: showViewIcon,
                 child: const Icon(
-                  Icons.visibility,
+                  Icons.visibility_outlined,
                   color: Color(0xff6C6C6C),
                   size: 18,
                 ),
@@ -71,7 +73,7 @@ class CrudPopUpMenu extends StatelessWidget {
               Visibility(
                 visible: showEditIcon,
                 child: Icon(
-                  Icons.edit,
+                editIcon ??  Icons.edit_outlined,
                   color: Color(0xff6C6C6C),
                   size: 18,
                 ),
@@ -90,7 +92,7 @@ class CrudPopUpMenu extends StatelessWidget {
               Visibility(
                 visible: showDeleteIcon,
                 child: Icon(
-                  Icons.delete,
+                  Icons.delete_outline,
                   color: AppColors.errors,
                   size: 18,
                 ),

@@ -1,5 +1,7 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_card_widget.dart' show DeviceCard;
 import 'package:elios_app/presentation/view/devicemanagement/device_management_screen.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
@@ -8,6 +10,9 @@ import 'package:elios_app/core/widgets/device_card_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+
+import '../../../../core/styles/theme/app_color.dart';
+import '../../../../core/widgets/elios_common_card.dart';
 // Device Overview Section Widget
 class DeviceOverviewSection extends StatelessWidget {
   final DeviceType selectedDeviceType;
@@ -21,20 +26,7 @@ class DeviceOverviewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceListCubit, DeviceListState>(
       builder: (context, state) {
-        return Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.1),
-                spreadRadius: 2,
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
+        return EliosCommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -46,13 +38,9 @@ class DeviceOverviewSection extends StatelessWidget {
                     color: Colors.orange,
                   ),
                   const SizedBox(width: 8),
-                  const Text(
+                   Text(
                     StringKeys.deviceOverviewText,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
-                    ),
+                    style: AppStyles.heading2(color: AppColors.textBlack)
                   ),
                 ],
               ),
@@ -63,21 +51,7 @@ class DeviceOverviewSection extends StatelessWidget {
                 Center(
                   child: Padding(
                     padding: const EdgeInsets.all(20.0),
-                    child: Column(
-                      children: [
-                        Text(
-                          'Error: ${state.errorMessage}',
-                          style: const TextStyle(color: Colors.red),
-                        ),
-                        const SizedBox(height: 10),
-                        ElevatedButton(
-                          onPressed: () {
-                            context.read<DeviceListCubit>().refreshOverview();
-                          },
-                          child: const Text('Retry'),
-                        ),
-                      ],
-                    ),
+                    child: NoDataWidget(onTap: (){ context.read<DeviceListCubit>().refreshOverview();},)
                   ),
                 )
               else

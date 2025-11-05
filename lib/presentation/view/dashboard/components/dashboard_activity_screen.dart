@@ -121,7 +121,8 @@ class DashboardActivityScreen extends StatelessWidget {
                       ListingCell(
                         child: TableSubTitleWidget(
                         subTitle:   log.action ?? '',
-                          
+                        textAlign: TextAlign.center,
+              
                         ),
                       ),
                       ListingCell(
@@ -148,10 +149,15 @@ class DashboardActivityScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
   
       children: [
-        CustomCircularImage(isBorder: true,path: avatarPath,),
+        CustomCircularImage( 
+          height: 35,
+          width: 35,
+          isBorder: true,path: avatarPath,),
         const SizedBox(width: 8),
-        TableTitleWidget(
-         title:  name,
+        TableSubTitleWidget(
+         subTitle:  name,
+         maxLines: 1,
+         
           
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
@@ -27,9 +28,9 @@ class EliosAlertDialog extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: SizedBox(
-        width: 450,
+        width: 400,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: 450),
+          constraints: BoxConstraints(maxHeight: 400),
           child: EliosContainerLayout(
               child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
@@ -40,28 +41,21 @@ class EliosAlertDialog extends StatelessWidget {
                 Gap(10),
                 Text(
                   title,
-                  style: TextStyle(
-                    color: Color(0xff333333),
-                    fontWeight: FontWeight.w700,
-                    fontSize: 27,
-                  ),
+                  style: AppStyles.subHeading(color: AppColors.textBlack),
                   textAlign: TextAlign.center,
                 ),
                 Gap(10),
                 if (subTitle != null) ...[
                   Text(
                     subTitle!,
-                    style: TextStyle(
-                      color: Color(0xff3F3F3F),
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                    ),
+                    style: AppStyles.body2(),
                     textAlign: TextAlign.center,
                   ),
                   Gap(10),
                 ],
                 Gap(30),
                 CustomButton(
+                  height: 50,
                   title: buttonText,
                   backgroundColor: AppColors.primary,
                   borderRadius: 10,

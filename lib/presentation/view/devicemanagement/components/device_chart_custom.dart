@@ -1,4 +1,5 @@
 
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/presentation/view/devicemanagement/device_management_screen.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
@@ -15,20 +16,7 @@ class DeviceChartCustom extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceListCubit, DeviceListState>(
       builder: (context, state) {
-        return Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.1),
-                spreadRadius: 2,
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
+        return EliosCommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

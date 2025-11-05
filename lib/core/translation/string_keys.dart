@@ -588,6 +588,7 @@ class StringKeys {
   static const deleteDevice = "Delete Device";
   static const deleteDevicecontext = "Are you sure you want to delete device?";
   static const deleteButtonText = "Yes, Delete Device";
+  static const deleteButtonTextPlant = "Yes, Delete Plant";
 
 // Battery Device
 

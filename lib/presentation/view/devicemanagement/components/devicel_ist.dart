@@ -1,12 +1,17 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/overlays/add_device_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart';
+import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_status_chip.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
@@ -59,13 +64,7 @@ class _DeviceListState extends State<DeviceList> {
       builder: (context, state) {
         final cubit = context.read<DeviceListCubit>();
 
-        return Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey.withOpacity(0.3)),
-          ),
+        return EliosCommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -73,11 +72,7 @@ class _DeviceListState extends State<DeviceList> {
                 children: [
                   Text(
                     StringKeys.devicelistText,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xff4A4A68),
-                    ),
+                    style: AppStyles.subHeading()
                   ),
                   Spacer(),
                   Expanded(
@@ -90,6 +85,7 @@ class _DeviceListState extends State<DeviceList> {
                   ),
                   const SizedBox(width: 12),
                   CustomButton(
+                    height: 45,
                     title: StringKeys.adddeviceText,
                     backgroundColor: AppColors.primary,
                     borderRadius: 10,
@@ -98,12 +94,7 @@ class _DeviceListState extends State<DeviceList> {
                       // Device list will be refreshed automatically via parentContext when device is added
                     },
                   ),
-                  const SizedBox(width: 12),
-          
-                  UserFilter(
-                    userRole: UserRole.admin,
-                    isDashboardFilter: true,
-                  ),
+                  
                 ],
               ),
               SizedBox(height: 12),
@@ -200,64 +191,60 @@ class _DeviceListState extends State<DeviceList> {
                                   scrollController: cubit.scrollController,
                                   columns: [
                     ListingColumn(
-                      title: Text(StringKeys.sntext,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
+                      title: TableTitleWidget(title:  StringKeys.sntext,
+                    
+                              ),
                     ),
                     ListingColumn(
-                      title: Text(StringKeys.statusText,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
+                      title: TableTitleWidget(title:  StringKeys.statusText,
+                     
+                              ),
                     ),
                     ListingColumn(
-                      title: Text(StringKeys.deviceOwnerText,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
+                      title: TableTitleWidget(title:  StringKeys.deviceOwnerText,
+                    
+                              ),
                     ),
                     ListingColumn(
-                      title: Text(StringKeys.deviceTypeText,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
+                      title: TableTitleWidget(title:  StringKeys.deviceTypeText,
+                  
+                              ),
+                    ),
+                    
+                    ListingColumn(
+                      title: TableTitleWidget(title:  StringKeys.sntext,
+                       
+                              ),
                     ),
                     ListingColumn(
-                      title: Text(StringKeys.plantNameText,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
+                      title: TableTitleWidget(title:  StringKeys.capacityText,
+                         
+                              ),
                     ),
                     ListingColumn(
-                      title: Text(StringKeys.sntext,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
+                      title: TableTitleWidget(title:  StringKeys.locationText,
+                       
+                              ),
                     ),
+                    // ListingColumn(
+                    //   title: TableTitleWidget(title:  StringKeys.wifiText,
+             
+                    //           ),
+                    // ),
                     ListingColumn(
-                      title: Text(StringKeys.capacityText,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
-                    ),
-                    ListingColumn(
-                      title: Text(StringKeys.locationText,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
-                    ),
-                    ListingColumn(
-                      title: Text(StringKeys.wifiText,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
-                    ),
-                    ListingColumn(
-                      title: Text(StringKeys.actionsText,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.bold)),
+                      title: TableTitleWidget(title:  StringKeys.actionsText,
+                      
+                              ),
                     ),
                   ],
                   rows: filteredDevices.asMap().entries.map((entry) {
                     int index = entry.key;
                     var device = entry.value;
-
+          
                     return ListingRow(cells: [
                       ListingCell(
-                        child: Text("${index + 1}",
-                            style: const TextStyle(fontSize: 12)),
+                        child: TableSubTitleWidget(
+                            subTitle: "${index + 1}",),
                       ),
                       ListingCell(
                         child: PlantIndicator(status: device.status ?? 'Unknown'),
@@ -267,35 +254,33 @@ class _DeviceListState extends State<DeviceList> {
                         alignment: Alignment.centerLeft,
                       ),
                       ListingCell(
-                        child: Text(device.deviceType ?? '',
-                            style: const TextStyle(fontSize: 12)),
+                        child: TableSubTitleWidget(
+                            subTitle: device.deviceType ?? '',),
+                      ),
+                     
+                      ListingCell(
+                        child: TableSubTitleWidget(subTitle:  device.goodsId ?? '',
+                           ),
                       ),
                       ListingCell(
-                        child: Text(device.goodsName ?? 'Unknown',
-                            style: const TextStyle(
-                                fontSize: 12, fontWeight: FontWeight.w500)),
+                        child: TableSubTitleWidget(subTitle: ConversionUtils.formatPower(device.capacity),
+                            ),
                       ),
                       ListingCell(
-                        child: Text(device.goodsId ?? '',
-                            style: const TextStyle(fontSize: 12)),
+                        child: TableSubTitleWidget(subTitle:  device.customerEmail ?? 'Unknown',
+                 
+                           ),
                       ),
-                      ListingCell(
-                        child: Text("${device.capacity ?? 0} kW",
-                            style: const TextStyle(fontSize: 12)),
-                      ),
-                      ListingCell(
-                        child: Text(device.customerEmail ?? 'Unknown',
-                            style: const TextStyle(fontSize: 12)),
-                      ),
-                      ListingCell(
-                        child: Icon(Icons.wifi, size: 16, color: Colors.blue),
-                      ),
+                      // ListingCell(
+                      //   child: Icon(Icons.wifi, size: 16, color: Colors.blue),
+                      // ),
                       ListingCell(
                         child: CrudPopUpMenu(
-                          showDeleteIcon: false,
-                          showEditIcon: false,
+                          showDeleteIcon: true,
+                          showEditIcon: true,
                           showViewIcon: true,
                           editText: StringKeys.remoteSetting,
+                          editIcon: Icons.wifi_outlined,
                           onView: () {
                             if (device.goodsId != null && device.customerEmail != null) {
                               AppNavigation.pushNamed(
@@ -406,19 +391,16 @@ class _DeviceListState extends State<DeviceList> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        CircleAvatar(
-          radius: 12,
-          backgroundImage: AssetImage(avatarPath),
-        ),
+        CustomCircularImage(
+        height: 35,
+        width: 35,
+        isBorder: true,path: avatarPath,),
+       
         const SizedBox(width: 8),
         Flexible(
-          child: Text(
-            name,
-            style: const TextStyle(
-              fontWeight: FontWeight.w500,
-              fontSize: 12,
-            ),
-            overflow: TextOverflow.ellipsis,
+          child: TableSubTitleWidget(
+           subTitle:  name,
+            maxLines: 1,
           ),
         ),
       ],
