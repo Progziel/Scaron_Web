@@ -2,6 +2,7 @@ import 'package:elios_app/data/repositories/reporting_repository/reporting_repos
 import 'package:elios_app/initializer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
+import '../../../core/utils/app_logger_util.dart';
 import 'reportingstate.dart';
 
 class ReportingCubit extends Cubit<ReportingState> {
@@ -53,7 +54,7 @@ class ReportingCubit extends Cubit<ReportingState> {
 
       result.fold(
         (error) {
-          print('❌ Error loading more reports: $error');
+          AppLogger.error('❌ Error loading more reports: $error');
           emit(state.copyWith(
             error: error,
             isPaginationLoading: false,
@@ -88,7 +89,7 @@ class ReportingCubit extends Cubit<ReportingState> {
         },
       );
     } catch (e) {
-      print('❌ Exception loading more reports: $e');
+        AppLogger.error('❌ Exception loading more reports: $e');
       emit(state.copyWith(
         error: e.toString(),
         isPaginationLoading: false,
@@ -113,11 +114,11 @@ class ReportingCubit extends Cubit<ReportingState> {
       
       result.fold(
         (error) {
-          print('Error fetching SN list: $error');
+            AppLogger.error('Error fetching SN list: $error');
           emit(state.copyWith(error: error));
         },
         (snList) {
-          print('✅ Fetched ${snList.length} device serial numbers');
+            AppLogger.info('✅ Fetched ${snList.length} device serial numbers');
           
           // ✅ DON'T AUTO-SELECT - Let user select manually
           emit(state.copyWith(
@@ -129,7 +130,7 @@ class ReportingCubit extends Cubit<ReportingState> {
         },
       );
     } catch (e) {
-      print('Exception in fetchDeviceSNList: $e');
+        AppLogger.error('Exception in fetchDeviceSNList: $e');
       emit(state.copyWith(error: e.toString()));
     }
   }
@@ -164,7 +165,7 @@ class ReportingCubit extends Cubit<ReportingState> {
           return '${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}';
       }
     } catch (e) {
-      print('Error parsing date: $e');
+        AppLogger.error('Error parsing date: $e');
       return date; // Return original if parsing fails
     }
   }
@@ -172,7 +173,7 @@ class ReportingCubit extends Cubit<ReportingState> {
   /// Fetch device report based on current selections (RESETS PAGINATION)
   Future<void> fetchDeviceReport() async {
     if (state.selectedSN == null) {
-      print('⚠️ No device selected');
+        AppLogger.info('⚠️ No device selected');
       return;
     }
 
@@ -190,8 +191,8 @@ class ReportingCubit extends Cubit<ReportingState> {
       // Format date based on report type
       final formattedDate = _formatDateForType(state.selectedDate, state.selectedType);
       
-      print('📅 Formatted date for type "${state.selectedType}": $formattedDate');
-      print('📄 Loading page 1 with pageSize: ${state.pageSize}');
+        AppLogger.info('📅 Formatted date for type "${state.selectedType}": $formattedDate');
+        AppLogger.info('📄 Loading page 1 with pageSize: ${state.pageSize}');
       
       final result = await reportingRepository.getDeviceReport(
         sn: state.selectedSN!,
@@ -203,23 +204,22 @@ class ReportingCubit extends Cubit<ReportingState> {
       
       result.fold(
         (error) {
-          print('❌ Error fetching device report: $error');
+           AppLogger.info('❌ Error fetching device report: $error');
           emit(state.copyWith(
             error: error,
             isLoadingDeviceReports: false,
           ));
         },
         (reports) {
-          print('═══════════════════════════════════════');
-          print('✅ Successfully fetched device reports');
-          print('═══════════════════════════════════════');
-          print('📊 Report Type: ${state.selectedType}');
-          print('📊 Device SN: ${state.selectedSN}');
-          print('📊 Formatted Date: ${_formatDateForType(state.selectedDate, state.selectedType)}');
-          print('📊 Page: 1');
-          print('📊 Page Size: ${state.pageSize}');
-          print('📊 Entries in this page: ${reports.length}');
-          print('═══════════════════════════════════════');
+            AppLogger.info('═══════════════════════════════════════');
+            AppLogger.info('✅ Successfully fetched device reports');
+            AppLogger.info('═══════════════════════════════════════');
+            AppLogger.info('📊 Report Type: ${state.selectedType}');
+            AppLogger.info('📊 Device SN: ${state.selectedSN}');
+            AppLogger.info('📊 Formatted Date: ${_formatDateForType(state.selectedDate, state.selectedType)}');
+           AppLogger.info('📊 Page Size: ${state.pageSize}');
+           AppLogger.info('📊 Entries in this page: ${reports.length}');
+           AppLogger.info('═══════════════════════════════════════');
           
           // Check if we've reached max (less than pageSize means no more data)
           if (reports.length < state.pageSize) {
@@ -236,7 +236,7 @@ class ReportingCubit extends Cubit<ReportingState> {
         },
       );
     } catch (e) {
-      print('❌ Exception in fetchDeviceReport: $e');
+       AppLogger.error('❌ Exception in fetchDeviceReport: $e');
       emit(state.copyWith(
         error: e.toString(),
         isLoadingDeviceReports: false,

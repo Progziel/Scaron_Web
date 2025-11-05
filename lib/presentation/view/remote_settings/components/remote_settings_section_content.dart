@@ -1,6 +1,8 @@
 import 'package:elios_app/data/models/remote_settings/register_field_model.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/utils/app_logger_util.dart';
+
 class RemoteSettingsSectionContent extends StatefulWidget {
   final String sectionName;
   final List<RegisterFieldModel> fields;
@@ -74,14 +76,14 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
     }
 
     // Show what's being sent
-    print('═══════════════════════════════════════');
-    print('📤 Sending Update from UI');
-    print('Modified Values: $_modifiedValues');
-    print('Number of changes: ${_modifiedValues.length}');
+     AppLogger.info('═══════════════════════════════════════');
+     AppLogger.info('📤 Sending Update from UI');
+     AppLogger.info('Modified Values: $_modifiedValues');
+     AppLogger.info('Number of changes: ${_modifiedValues.length}');
     _modifiedValues.forEach((key, value) {
-      print('  $key => $value (${value.runtimeType})');
+       AppLogger.info('  $key => $value (${value.runtimeType})');
     });
-    print('═══════════════════════════════════════');
+     AppLogger.info('═══════════════════════════════════════');
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

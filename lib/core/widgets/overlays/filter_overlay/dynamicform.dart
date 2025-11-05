@@ -4,6 +4,8 @@ import 'package:elios_app/core/widgets/overlays/filter_overlay/dd.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../utils/app_logger_util.dart';
+
 // Complete example configurations using your components
 class FilterConfigExamples {
   
@@ -390,7 +392,7 @@ class _ScreenExamplesState extends State<ScreenExamples> {
             },
             onApply: () {
               // Apply alert filters
-              print("Alert filters applied: $alertFilters");
+               AppLogger.info("Alert filters applied: $alertFilters");
               Navigator.pop(context);
             },
           ),
@@ -419,7 +421,7 @@ class _ScreenExamplesState extends State<ScreenExamples> {
             },
             onApply: () {
               // Apply plant filters
-              print("Plant filters applied: $plantFilters");
+               AppLogger.info("Plant filters applied: $plantFilters");
               Navigator.pop(context);
             },
           ),
@@ -448,7 +450,7 @@ class _ScreenExamplesState extends State<ScreenExamples> {
             },
             onApply: () {
               // Apply device filters
-              print("Device filters applied: $deviceFilters");
+               AppLogger.info("Device filters applied: $deviceFilters");
               Navigator.pop(context);
             },
           ),

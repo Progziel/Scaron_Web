@@ -9,6 +9,8 @@ import 'package:elios_app/presentation/view/reportings/components/reports_table/
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/utils/app_logger_util.dart';
+
 class ReportingTabView extends StatefulWidget {
   const ReportingTabView({super.key, required this.tabController});
   final TabController tabController;
@@ -49,21 +51,21 @@ class _ReportingTabViewState extends State<ReportingTabView> {
     switch (tabIndex) {
       case 0:
         reportType = 'day';
-        print('📊 Switching to Daily Reports tab');
+         AppLogger.info('📊 Switching to Daily Reports tab');
         break;
       case 1:
         reportType = 'month';
-        print('📊 Switching to Monthly Reports tab');
+         AppLogger.info('📊 Switching to Monthly Reports tab');
         break;
       case 2:
         reportType = 'year';
-        print('📊 Switching to Annual Reports tab');
+         AppLogger.info('📊 Switching to Annual Reports tab');
         break;
       default:
         reportType = 'day';
     }
     
-    print('🔄 Setting report type to: $reportType');
+     AppLogger.info('🔄 Setting report type to: $reportType');
     cubit.selectType(reportType);
   }
 

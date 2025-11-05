@@ -3,7 +3,9 @@ import 'package:elios_app/core/widgets/overlays/reporting/components/reports_dat
 import 'package:elios_app/core/widgets/overlays/reporting/components/reports_drop_down.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
-import 'package:elios_app/core/translation/string_keys.dart'; // Import StringKeys
+import 'package:elios_app/core/translation/string_keys.dart';
+
+import '../../../utils/app_logger_util.dart'; // Import StringKeys
 
 class UserFilterComponent extends StatefulWidget {
   final VoidCallback onClose;
@@ -175,7 +177,7 @@ class _UserFilterComponentState extends State<UserFilterComponent> {
                     'assignUnder': selectedDepartment,
                   };
 
-    print('Applying filters: $filters'); // Debug log
+     AppLogger.info('Applying filters: $filters'); // Debug log
     widget.onFiltersChanged(filters);
     widget.onClose();
   }

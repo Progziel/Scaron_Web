@@ -227,7 +227,7 @@ class AddDeviceView extends StatelessWidget {
                                                 return;
                                               }
             
-                                              debugPrint(
+                                               AppLogger.info(
                                                 'AddDeviceView adding with sn: ${state.sn}, '
                                                 'deviceType: ${state.deviceType}, plantId: $finalPlantId',
                                               );

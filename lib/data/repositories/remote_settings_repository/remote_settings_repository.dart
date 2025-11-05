@@ -3,6 +3,8 @@ import 'package:elios_app/core/constants/app_urls.dart';
 import 'package:elios_app/data/models/remote_settings/remote_settings_model.dart';
 import 'package:elios_app/initializer.dart';
 
+import '../../../core/utils/app_logger_util.dart';
+
 class RemoteSettingsRepository {
   // Get register map (available fields)
   Future<Either<String, RemoteSettingsModel>> getRegisterMap() async {
@@ -11,14 +13,14 @@ class RemoteSettingsRepository {
         url: AppUrls.getRegisterMap,
       );
 
-      print('Register Map API Response: ${response.data}');
+       AppLogger.info('Register Map API Response: ${response.data}');
 
       if (!response.failed && response.data != null) {
         final status = response.data['status'] ?? response.data['success'];
         
         if (status == 'success' || status == true) {
           final model = RemoteSettingsModel.fromJson(response.data);
-          print('Parsed Register Map: ${model.totalFields} fields in ${model.sectionNames.length} sections');
+           AppLogger.info('Parsed Register Map: ${model.totalFields} fields in ${model.sectionNames.length} sections');
           return right(model);
         }
       }
@@ -34,8 +36,8 @@ class RemoteSettingsRepository {
 
       return left(errorMessage);
     } catch (e, stackTrace) {
-      print('ERROR in getRegisterMap: $e');
-      print('Stack trace: $stackTrace');
+       AppLogger.info('ERROR in getRegisterMap: $e');
+       AppLogger.info('Stack trace: $stackTrace');
       return left('Error: ${e.toString()}');
     }
   }
@@ -55,15 +57,15 @@ class RemoteSettingsRepository {
         queryParams['registers'] = registers;
       }
 
-      print('Remote Settings Request URL: $url');
-      print('Remote Settings Query Params: $queryParams');
+       AppLogger.info('Remote Settings Request URL: $url');
+       AppLogger.info('Remote Settings Query Params: $queryParams');
 
       final response = await networkRepository.get(
         url: url,
         extraQuery: queryParams,
       );
 
-      print('Remote Settings Values API Response: ${response.data}');
+       AppLogger.info('Remote Settings Values API Response: ${response.data}');
 
       if (!response.failed && response.data != null) {
         // Check for success status
@@ -71,7 +73,7 @@ class RemoteSettingsRepository {
         
         if (status == 'success' || status == true) {
           final model = RemoteSettingsModel.fromJson(response.data);
-          print('Parsed Remote Settings: ${model.totalFields} fields');
+           AppLogger.info('Parsed Remote Settings: ${model.totalFields} fields');
           return right(model);
         }
       }
@@ -88,8 +90,8 @@ class RemoteSettingsRepository {
 
       return left(errorMessage);
     } catch (e, stackTrace) {
-      print('ERROR in getRemoteSettingsValues: $e');
-      print('Stack trace: $stackTrace');
+       AppLogger.info('ERROR in getRemoteSettingsValues: $e');
+       AppLogger.info('Stack trace: $stackTrace');
       return left('Error: ${e.toString()}');
     }
   }
@@ -116,34 +118,34 @@ class RemoteSettingsRepository {
         'registers': formattedRegisters,
       };
 
-      print('═══════════════════════════════════════');
-      print('Set Remote Settings Request');
-      print('URL: $url');
-      print('Body: $requestBody');
-      print('Registers Keys (String): ${formattedRegisters.keys.toList()}');
-      print('Registers Values (int): ${formattedRegisters.values.toList()}');
-      print('Registers Types: ${formattedRegisters.map((k, v) => MapEntry(k, "${k.runtimeType} => ${v.runtimeType}"))}');
-      print('═══════════════════════════════════════');
+       AppLogger.info('═══════════════════════════════════════');
+       AppLogger.info('Set Remote Settings Request');
+       AppLogger.info('URL: $url');
+       AppLogger.info('Body: $requestBody');
+       AppLogger.info('Registers Keys (String): ${formattedRegisters.keys.toList()}');
+       AppLogger.info('Registers Values (int): ${formattedRegisters.values.toList()}');
+       AppLogger.info('Registers Types: ${formattedRegisters.map((k, v) => MapEntry(k, "${k.runtimeType} => ${v.runtimeType}"))}');
+       AppLogger.info('═══════════════════════════════════════');
 
       final response = await networkRepository.post(
         url: url,
         data: requestBody,
       );
 
-      print('═══════════════════════════════════════');
-      print('Set Remote Settings Response');
-      print('Failed: ${response.failed}');
-      print('Success: ${response.success}');
-      print('Status Code: ${response.data?['statusCode'] ?? 'N/A'}');
-      print('Data: ${response.data}');
-      print('Message: ${response.message}');
-      print('═══════════════════════════════════════');
+       AppLogger.info('═══════════════════════════════════════');
+       AppLogger.info('Set Remote Settings Response');
+       AppLogger.info('Failed: ${response.failed}');
+       AppLogger.info('Success: ${response.success}');
+       AppLogger.info('Status Code: ${response.data?['statusCode'] ?? 'N/A'}');
+       AppLogger.info('Data: ${response.data}');
+       AppLogger.info('Message: ${response.message}');
+       AppLogger.info('═══════════════════════════════════════');
 
       if (!response.failed && response.data != null) {
         final status = response.data['status'] ?? response.data['success'];
         
         if (status == 'success' || status == true) {
-          print('✅ Remote Settings Updated Successfully');
+           AppLogger.info('✅ Remote Settings Updated Successfully');
           return right(true);
         }
       }
@@ -160,11 +162,11 @@ class RemoteSettingsRepository {
         errorMessage = response.message.isNotEmpty ? response.message : errorMessage;
       }
 
-      print('❌ Error: $errorMessage');
+       AppLogger.info('❌ Error: $errorMessage');
       return left(errorMessage);
     } catch (e, stackTrace) {
-      print('ERROR in setRemoteSettings: $e');
-      print('Stack trace: $stackTrace');
+       AppLogger.info('ERROR in setRemoteSettings: $e');
+       AppLogger.info('Stack trace: $stackTrace');
       return left('Error: ${e.toString()}');
     }
   }

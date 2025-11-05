@@ -3,6 +3,8 @@ import 'package:elios_app/core/constants/app_urls.dart';
 import 'package:elios_app/data/models/reporting/device_report_model.dart';
 import 'package:elios_app/initializer.dart';
 
+import '../../../core/utils/app_logger_util.dart';
+
 class ReportingRepository {
 
   /// Get list of device serial numbers
@@ -12,7 +14,7 @@ class ReportingRepository {
         url: AppUrls.getDeviceSNList,
       );
 
-      print('Device SN List Response: ${response.data}');
+       AppLogger.info('Device SN List Response: ${response.data}');
 
       if (!response.failed && response.data != null) {
         final data = response.data as Map<String, dynamic>;
@@ -27,8 +29,8 @@ class ReportingRepository {
 
       return left('Failed to fetch device SN list');
     } catch (e, stackTrace) {
-      print('Error fetching device SN list: $e');
-      print('Stack trace: $stackTrace');
+       AppLogger.info('Error fetching device SN list: $e');
+       AppLogger.info('Stack trace: $stackTrace');
       return left('Error: ${e.toString()}');
     }
   }
@@ -60,64 +62,64 @@ class ReportingRepository {
         'pageSize': pageSize.toString(),
       };
 
-      print('═══════════════════════════════════════');
-      print('📊 Fetching Device Report');
-      print('Request Body: $requestBody');
-      print('═══════════════════════════════════════');
+       AppLogger.info('═══════════════════════════════════════');
+       AppLogger.info('📊 Fetching Device Report');
+       AppLogger.info('Request Body: $requestBody');
+       AppLogger.info('═══════════════════════════════════════');
 
       final response = await networkRepository.post(
         url: AppUrls.getDeviceReport,
         data: requestBody,
       );
 
-      print('═══════════════════════════════════════');
-      print('📥 Device Report API Response');
-      print('═══════════════════════════════════════');
-      print('Full Response: ${response.data}');
-      print('Response Type: ${response.data.runtimeType}');
-      print('═══════════════════════════════════════');
+       AppLogger.info('═══════════════════════════════════════');
+       AppLogger.info('📥 Device Report API Response');
+       AppLogger.info('═══════════════════════════════════════');
+       AppLogger.info('Full Response: ${response.data}');
+       AppLogger.info('Response Type: ${response.data.runtimeType}');
+       AppLogger.info('═══════════════════════════════════════');
 
       if (!response.failed && response.data != null) {
         final data = response.data as Map<String, dynamic>;
         
-        print('📋 Response Status: ${data['status']}');
-        print('📋 Response Message: ${data['message'] ?? 'N/A'}');
+         AppLogger.info('📋 Response Status: ${data['status']}');
+         AppLogger.info('📋 Response Message: ${data['message'] ?? 'N/A'}');
         
         if (data['status'] == 'success' && data['data'] != null) {
           final reportData = data['data'];
-          print('📊 Report Data Type: ${reportData.runtimeType}');
-          print('📊 Report Data: $reportData');
+           AppLogger.info('📊 Report Data Type: ${reportData.runtimeType}');
+           AppLogger.info('📊 Report Data: $reportData');
           
           if (reportData is List) {
-            print('📊 Total Entries: ${reportData.length}');
+             AppLogger.info('📊 Total Entries: ${reportData.length}');
             final reportList = reportData
                 .map((item) {
-                  print('📄 Parsing entry: $item');
+                   AppLogger.info('📄 Parsing entry: $item');
                   return DeviceReportModel.fromJson(item as Map<String, dynamic>);
                 })
                 .toList();
             
-            print('═══════════════════════════════════════');
-            print('✅ Successfully parsed ${reportList.length} report entries');
-            print('═══════════════════════════════════════');
+             AppLogger.info('═══════════════════════════════════════');
+             AppLogger.info('✅ Successfully parsed ${reportList.length} report entries');
+             AppLogger.info('═══════════════════════════════════════');
             
-            // Print each report entry details
+
             for (var i = 0; i < reportList.length; i++) {
-              print('📄 Report Entry ${i + 1}:');
-              print('   ${reportList[i].toString()}');
+               AppLogger.info('📄 Report Entry ${i + 1}:');
+               AppLogger.info('   ${reportList[i].toString()}');
             }
             
             return right(reportList);
           } else {
-            print('⚠️ Data is not a List, it is: ${reportData.runtimeType}');
+             AppLogger.info('⚠️ Data is not a List, it is: ${reportData.runtimeType}');
           }
         } else {
-          print('❌ API returned status: ${data['status']}');
-          print('❌ Error message: ${data['message'] ?? 'No message'}');
+           AppLogger.info('❌ API returned status: ${data['status']}');
+           AppLogger.info('❌ Error message: ${data['message'] ?? 'No message'}');
         }
       } else {
-        print('❌ API call failed');
-        print('❌ Failed flag: ${response.failed}');
+         AppLogger.info('❌ API call failed');
+         AppLogger.info('❌ Failed flag: ${response.failed}');
       }
 
       String errorMessage = 'Failed to fetch device report';
@@ -128,11 +130,11 @@ class ReportingRepository {
                       errorMessage;
       }
       
-      print('❌ Error: $errorMessage');
+       AppLogger.info('❌ Error: $errorMessage');
       return left(errorMessage);
     } catch (e, stackTrace) {
-      print('❌ Exception fetching device report: $e');
-      print('Stack trace: $stackTrace');
+       AppLogger.info('❌ Exception fetching device report: $e');
+       AppLogger.info('Stack trace: $stackTrace');
       return left('Error: ${e.toString()}');
     }
   }
