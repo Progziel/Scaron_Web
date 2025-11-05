@@ -96,7 +96,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
         }
       },
       (result) {
-        final (totalPagesResult, usersResult) = result;
+        final (totalPagesResult, usersResult, activeCount, inactiveCount) = result;
         final existingUsers = currentPaginate.getCachedData();
         final existingIds = existingUsers.map((p) => p.id).toSet();
         final newUniqueUsers = usersResult.where((p) => !existingIds.contains(p.id)).toList();
@@ -120,16 +120,12 @@ class UserManagementCubit extends Cubit<UserManagementState> {
         }
 
         final roleCounts = _calculateCounts(mergedUsersList);
-        // Read aggregated counts from API (fields: Active, InActive) if present
-        int apiActive = state.activeUserCount;
-        int apiInactive = state.inactiveUserCount;
-        final withCounts = usersResult.firstWhere(
-          (u) => u.active != null || u.inactive != null,
-          orElse: () => usersResult.isNotEmpty ? usersResult.first : UserListModel(),
-        );
-        if (withCounts.active != null) apiActive = withCounts.active!;
-        if (withCounts.inactive != null) apiInactive = withCounts.inactive!;
-
+        
+        // ✅ Get Active/InActive from API response (from repository)
+        // Use the values from API, or fallback to existing state values
+        final apiActive = activeCount > 0 ? activeCount : state.activeUserCount;
+        final apiInactive = inactiveCount > 0 ? inactiveCount : state.inactiveUserCount;
+        
         final newPaginate = currentPaginate.copyWith(
           totalPages: newTotalPages,
           currentPage: nextCurrentPage,
@@ -142,6 +138,9 @@ class UserManagementCubit extends Cubit<UserManagementState> {
           offlineCount: 0,
           faultCount: 0,
           standbyCount: 0,
+          // ✅ SET ACTIVE/INACTIVE FROM API RESPONSE
+          activeCount: apiActive,
+          inactiveCount: apiInactive,
         );
 
         final updatedCounts = {

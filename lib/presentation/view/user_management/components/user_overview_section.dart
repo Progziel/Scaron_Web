@@ -9,8 +9,6 @@ import '../../../../core/styles/app_images.dart';
 import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/widgets/elios_png_asset.dart';
 import '../../../../initializer.dart';
-import '../../../../navigation/route_name.dart';
-import '../../../logic/home/side_panel/side_panel_cubit.dart';
 import '../../../logic/dashboard/dashboard_cubit.dart';
 import '../../../logic/dashboard/dashboard_state.dart';
 

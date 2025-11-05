@@ -43,7 +43,7 @@ class UserRepository {
   }
 
   // Fetch all user list with pagination
-  Future<Either<String, (int, List<UserListModel>)>> getAllUserList({
+  Future<Either<String, (int, List<UserListModel>, int, int)>> getAllUserList({
     int page = 1,
     Map<String, dynamic>? extraQuery,
     required String userId,
@@ -67,7 +67,10 @@ class UserRepository {
           .map((json) => UserListModel.fromJson(json as Map<String, dynamic>))
           .toList();
       final totalPages = dataMap["totalPages"] as int? ?? 0;
-      return right((totalPages, users));
+      // ✅ EXTRACT ACTIVE/INACTIVE FROM API RESPONSE
+      final activeCount = dataMap["Active"] ?? dataMap["active"] ?? 0;
+      final inactiveCount = dataMap["InActive"] ?? dataMap["inactive"] ?? 0;
+      return right((totalPages, users, activeCount as int, inactiveCount as int));
     }
     return left(response.message);
   }

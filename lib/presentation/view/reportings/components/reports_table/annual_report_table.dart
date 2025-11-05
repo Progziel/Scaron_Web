@@ -56,7 +56,7 @@ class AnnualReportTable extends StatelessWidget {
                     child: EliosDropdown<String>(
                       items: state.deviceSNList,
                       selectedItem: state.selectedSN,
-                      hintText: '1 Device selected',
+                      hintText: 'Select SN', // ✅ SHOW "Select SN" BY DEFAULT
                       getLabel: (sn) => sn,
                       onItemSelected: (sn) {
                         if (sn != null) cubit.selectDevice(sn);
@@ -101,10 +101,12 @@ class AnnualReportTable extends StatelessWidget {
               Expanded(
                 child: state.isLoadingDeviceReports
                     ? const Center(child: CircularProgressIndicator())
-                    : deviceReports.isEmpty
+                    : (state.selectedSN == null || deviceReports.isEmpty)
                         ? Center(
                             child: Text(
-                              StringKeys.noDataFound,
+                              state.selectedSN == null 
+                                  ? 'Please select a device SN to view reports'
+                                  : StringKeys.noDataFound,
                               style: TextStyle(
                                 fontSize: 16,
                                 color: Colors.grey[600],
@@ -112,34 +114,78 @@ class AnnualReportTable extends StatelessWidget {
                               ),
                             ),
                           )
-                        : ListingTable(
-                            headerColor: const Color(0xffFAFAFA),
-                            columns:  [
-                              ListingColumn(title: Text("Month", style: headingStyle)),
-                              ListingColumn(title: Text(StringKeys.snNumberText, style: headingStyle)),
-                              ListingColumn(title: Text("Monthly yield (kWh)", style: headingStyle)),
-                              ListingColumn(title: Text("Monthly full Load Hours", style: headingStyle)),
-                              ListingColumn(title: Text("Energy to grid(kWh)", style: headingStyle)),
-                              ListingColumn(title: Text("Energy From grid (kWh)", style: headingStyle)),
-                              ListingColumn(title: Text("Charge( kWh)", style: headingStyle)),
-                              ListingColumn(title: Text("Discharge (kWh)", style: headingStyle)),
-                              ListingColumn(title: Text("Consumed (kWh)", style: headingStyle)),
-                              ListingColumn(title: Text("PV (kWh)", style: headingStyle)),
+                        : Column(
+                            children: [
+                              Expanded(
+                                child: ListingTable(
+                                  scrollController: cubit.scrollController,
+                                  headerColor: const Color(0xffFAFAFA),
+                                  columns:  [
+                                    ListingColumn(title: Text("Month", style: headingStyle)),
+                                    ListingColumn(title: Text(StringKeys.snNumberText, style: headingStyle)),
+                                    ListingColumn(title: Text("Monthly yield (kWh)", style: headingStyle)),
+                                    ListingColumn(title: Text("Monthly full Load Hours", style: headingStyle)),
+                                    ListingColumn(title: Text("Energy to grid(kWh)", style: headingStyle)),
+                                    ListingColumn(title: Text("Energy From grid (kWh)", style: headingStyle)),
+                                    ListingColumn(title: Text("Charge( kWh)", style: headingStyle)),
+                                    ListingColumn(title: Text("Discharge (kWh)", style: headingStyle)),
+                                    ListingColumn(title: Text("Consumed (kWh)", style: headingStyle)),
+                                    ListingColumn(title: Text("PV (kWh)", style: headingStyle)),
+                                  ],
+                                  rows: deviceReports.map((report) {
+                                    return ListingRow(cells: [
+                                      ListingCell(child: Text(report.inTime ?? '-', style: cellStyle)),
+                                      ListingCell(child: Text(report.sn ?? '-', style: cellStyle)),
+                                      ListingCell(child: Text(_formatValue(report.production), style: cellStyle)),
+                                      ListingCell(child: Text('-', style: cellStyle)), // Full Load Hours
+                                      ListingCell(child: Text(_formatValue(report.powerGrid), style: cellStyle)),
+                                      ListingCell(child: Text('-', style: cellStyle)), // Energy From Grid
+                                      ListingCell(child: Text('-', style: cellStyle)), // Charge
+                                      ListingCell(child: Text('-', style: cellStyle)), // Discharge
+                                      ListingCell(child: Text(_formatValue(report.consumption), style: cellStyle)),
+                                      ListingCell(child: Text('-', style: cellStyle)), // PV
+                                    ]);
+                                  }).toList(),
+                                ),
+                              ),
+                              // ✅ PAGINATION LOADING INDICATOR
+                              if (state.isPaginationLoading)
+                                Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Text(
+                                        'Loading more reports...',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              // ✅ SHOW "NO MORE DATA" WHEN REACHED MAX
+                              if (state.hasReachedMax && deviceReports.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Text(
+                                    'All reports loaded (${deviceReports.length} total)',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ),
                             ],
-                            rows: deviceReports.map((report) {
-                              return ListingRow(cells: [
-                                ListingCell(child: Text(report.inTime ?? '-', style: cellStyle)),
-                                ListingCell(child: Text(report.sn ?? '-', style: cellStyle)),
-                                ListingCell(child: Text(_formatValue(report.production), style: cellStyle)),
-                                ListingCell(child: Text('-', style: cellStyle)), // Full Load Hours
-                                ListingCell(child: Text(_formatValue(report.powerGrid), style: cellStyle)),
-                                ListingCell(child: Text('-', style: cellStyle)), // Energy From Grid
-                                ListingCell(child: Text('-', style: cellStyle)), // Charge
-                                ListingCell(child: Text('-', style: cellStyle)), // Discharge
-                                ListingCell(child: Text(_formatValue(report.consumption), style: cellStyle)),
-                                ListingCell(child: Text('-', style: cellStyle)), // PV
-                              ]);
-                            }).toList(),
                           ),
               ),
             ],

@@ -1,13 +1,99 @@
 import 'package:elios_app/data/repositories/reporting_repository/reporting_repository.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/material.dart';
 import 'reportingstate.dart';
 
 class ReportingCubit extends Cubit<ReportingState> {
   final ReportingRepository reportingRepository = sl<ReportingRepository>();
+  final ScrollController scrollController = ScrollController();
+  int _currentPage = 1;
+  bool _hasReachedMax = false;
 
   ReportingCubit() : super(ReportingState.empty()) {
     _loadInitialReports();
+    _setupScrollListener();
+  }
+
+  // ✅ SETUP SCROLL LISTENER FOR INFINITE SCROLL
+  void _setupScrollListener() {
+    scrollController.addListener(() {
+      if (scrollController.hasClients) {
+        // Load more when user scrolls near bottom (200px from end)
+        if (scrollController.position.pixels >=
+            scrollController.position.maxScrollExtent - 200) {
+          if (!_hasReachedMax && 
+              !state.isPaginationLoading && 
+              !state.isLoadingDeviceReports &&
+              !isClosed) {
+            _loadMoreReports();
+          }
+        }
+      }
+    });
+  }
+
+  // ✅ LOAD MORE REPORTS (NEXT PAGE)
+  Future<void> _loadMoreReports() async {
+    if (state.selectedSN == null || _hasReachedMax) return;
+
+    emit(state.copyWith(isPaginationLoading: true));
+
+    try {
+      final formattedDate = _formatDateForType(state.selectedDate, state.selectedType);
+      final nextPage = _currentPage + 1;
+
+      final result = await reportingRepository.getDeviceReport(
+        sn: state.selectedSN!,
+        date: formattedDate,
+        type: state.selectedType,
+        page: nextPage,
+        pageSize: state.pageSize,
+      );
+
+      result.fold(
+        (error) {
+          print('❌ Error loading more reports: $error');
+          emit(state.copyWith(
+            error: error,
+            isPaginationLoading: false,
+          ));
+        },
+        (newReports) {
+          if (newReports.isEmpty) {
+            // No more data available
+            _hasReachedMax = true;
+            emit(state.copyWith(
+              hasReachedMax: true,
+              isPaginationLoading: false,
+            ));
+          } else {
+            // Append new reports to existing list
+            final updatedReports = [...state.deviceReports, ...newReports];
+            _currentPage = nextPage;
+            
+            // If returned less than pageSize, we've reached the end
+            if (newReports.length < state.pageSize) {
+              _hasReachedMax = true;
+            }
+
+            emit(state.copyWith(
+              deviceReports: updatedReports,
+              currentPage: _currentPage,
+              hasReachedMax: _hasReachedMax,
+              isPaginationLoading: false,
+              error: null,
+            ));
+          }
+        },
+      );
+    } catch (e) {
+      print('❌ Exception loading more reports: $e');
+      emit(state.copyWith(
+        error: e.toString(),
+        isPaginationLoading: false,
+      ));
+    }
   }
 
   void _loadInitialReports() {
@@ -33,18 +119,13 @@ class ReportingCubit extends Cubit<ReportingState> {
         (snList) {
           print('✅ Fetched ${snList.length} device serial numbers');
           
-          // Auto-select first SN if available
-          final firstSN = snList.isNotEmpty ? snList.first : null;
-          
+          // ✅ DON'T AUTO-SELECT - Let user select manually
           emit(state.copyWith(
             deviceSNList: snList,
-            selectedSN: firstSN,
+            selectedSN: null, // No auto-selection
           ));
           
-          // Auto-fetch report for first device
-          if (firstSN != null) {
-            fetchDeviceReport();
-          }
+          // ✅ DON'T AUTO-FETCH - Wait for user to select SN
         },
       );
     } catch (e) {
@@ -88,25 +169,36 @@ class ReportingCubit extends Cubit<ReportingState> {
     }
   }
 
-  /// Fetch device report based on current selections
+  /// Fetch device report based on current selections (RESETS PAGINATION)
   Future<void> fetchDeviceReport() async {
     if (state.selectedSN == null) {
       print('⚠️ No device selected');
       return;
     }
 
-    emit(state.copyWith(isLoadingDeviceReports: true));
+    // ✅ RESET PAGINATION WHEN FETCHING NEW REPORT
+    _currentPage = 1;
+    _hasReachedMax = false;
+
+    emit(state.copyWith(
+      isLoadingDeviceReports: true,
+      currentPage: 1,
+      hasReachedMax: false,
+    ));
 
     try {
       // Format date based on report type
       final formattedDate = _formatDateForType(state.selectedDate, state.selectedType);
       
       print('📅 Formatted date for type "${state.selectedType}": $formattedDate');
+      print('📄 Loading page 1 with pageSize: ${state.pageSize}');
       
       final result = await reportingRepository.getDeviceReport(
         sn: state.selectedSN!,
         date: formattedDate,
         type: state.selectedType,
+        page: 1,
+        pageSize: state.pageSize,
       );
       
       result.fold(
@@ -124,23 +216,21 @@ class ReportingCubit extends Cubit<ReportingState> {
           print('📊 Report Type: ${state.selectedType}');
           print('📊 Device SN: ${state.selectedSN}');
           print('📊 Formatted Date: ${_formatDateForType(state.selectedDate, state.selectedType)}');
-          print('📊 Total Entries: ${reports.length}');
+          print('📊 Page: 1');
+          print('📊 Page Size: ${state.pageSize}');
+          print('📊 Entries in this page: ${reports.length}');
           print('═══════════════════════════════════════');
           
-          // Print detailed report data
-          if (reports.isNotEmpty) {
-            print('📋 Report Entries Details:');
-            for (var i = 0; i < reports.length; i++) {
-              print('   Entry ${i + 1}: ${reports[i]}');
-            }
-          } else {
-            print('⚠️ No report entries found for the selected criteria');
+          // Check if we've reached max (less than pageSize means no more data)
+          if (reports.length < state.pageSize) {
+            _hasReachedMax = true;
           }
-          print('═══════════════════════════════════════');
           
           emit(state.copyWith(
             deviceReports: reports,
             isLoadingDeviceReports: false,
+            currentPage: 1,
+            hasReachedMax: _hasReachedMax,
             error: null,
           ));
         },
@@ -265,4 +355,10 @@ class ReportingCubit extends Cubit<ReportingState> {
   int get totalDailyReports => state.dailyReports.length;
   int get totalMonthlyReports => state.monthlyReports.length;
   int get totalAnnualReports => state.annualReports.length;
+
+  @override
+  Future<void> close() {
+    scrollController.dispose();
+    return super.close();
+  }
 }

@@ -6,6 +6,7 @@ import 'package:elios_app/initializer.dart';
 import '../../models/user_model/session_model.dart';
 
 class SessionRepository {
+
   Future<Either<String, SessionModel>> getActiveSessions() async {
     final response = await networkRepository.get(
       url: AppUrls.getActiveSession,
@@ -18,6 +19,7 @@ class SessionRepository {
   }
 
   Future<Either<String, bool>> logOutAllSessions() async {
+    
     final response = await networkRepository.post(
       url: AppUrls.logOutAllSession,
     );

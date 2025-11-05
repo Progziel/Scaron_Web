@@ -42,16 +42,22 @@ class ReportingRepository {
   ///   - 'month': 'yyyy-mm' (e.g., '2025-09')
   ///   - 'year': 'yyyy' (e.g., '2025')
   /// - type: Report type ('day', 'month', or 'year')
+  /// - page: Page number for pagination (default: 1)
+  /// - pageSize: Number of items per page (default: 20)
   Future<Either<String, List<DeviceReportModel>>> getDeviceReport({
     required String sn,
     required String date,
     required String type,
+    int page = 1,
+    int pageSize = 20,
   }) async {
     try {
       final requestBody = {
         'sn': sn,
         'date': date,
         'type': type,
+        'page': page.toString(),
+        'pageSize': pageSize.toString(),
       };
 
       print('═══════════════════════════════════════');

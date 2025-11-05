@@ -9,6 +9,7 @@ import 'package:elios_app/data/models/paginate/paginate.dart';
 import '../../../core/utils/app_logger_util.dart';
 
 class ActivityLogCubit extends Cubit<ActivityLogState> {
+  
   final ActivityLogRepository activityLogRepository = sl<ActivityLogRepository>();
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;

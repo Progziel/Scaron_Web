@@ -34,7 +34,7 @@ class UserOverviewCubit extends Cubit<UserOverviewState> {
   Future<void> _fetchUsers() async {
     final res = await _userRepo.getAllUserList(page: 1, userId: userId);
     res.fold((e) => AppLogger.error(e), (tuple) {
-      final (_, list) = tuple;
+      final (_, list, _, totalCount) = tuple;
       emit(state.copyWith(users: list));
     });
   }
