@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/utils/validation_util.dart';
@@ -51,7 +50,7 @@ class ForgotPassCubit extends Cubit<ForgotPassState> {
                 type: SnackbarType.success,
               );
               AppNavigation.pushNamed(
-                RouteName.verifyOtp,
+                RouteName.verifyOtp,  
                 pathParameters: {'email': state.email},
               );
             },

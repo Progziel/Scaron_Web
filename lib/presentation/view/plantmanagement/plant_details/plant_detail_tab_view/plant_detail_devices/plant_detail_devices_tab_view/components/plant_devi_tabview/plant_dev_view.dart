@@ -63,23 +63,27 @@ class PlantDetailDevicesBatteryTabView extends StatelessWidget {
                   child:Text(device.capacity.toString()),
                 ),
                 ListingCell(
-                child:  Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40.0,vertical: 8),
+                child: Padding(
+                  // ✅ REDUCE VERTICAL PADDING TO GIVE MORE SPACE TO BUTTON
+                  padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 4),
                   child: EliosButton(
-                  textSize: 14,
-                                
-                  borderColor: AppColors.primary,
-                  title:StringKeys.viewDetail,onTap: (){
-                //        AppNavigation.pushNamed(
-                //   RouteName.deviceOverview,
-                //   extra: DeviceArgs(
-                //     goodsId: device.goodsId ?? '',
-                //     email: device.customerEmail ?? '',
-                //     sign: signToPass,
-                //   ),
-                // );
-                  }, ),
-                )
+                    textSize: 14,
+                    // ✅ INCREASE BUTTON HEIGHT TO PREVENT TEXT CLIPPING (allows for padding + text)
+                    height: 40,
+                    borderColor: AppColors.primary,
+                    title: StringKeys.viewDetail,
+                    onTap: () {
+                      //        AppNavigation.pushNamed(
+                      //   RouteName.deviceOverview,
+                      //   extra: DeviceArgs(
+                      //     goodsId: device.goodsId ?? '',
+                      //     email: device.customerEmail ?? '',
+                      //     sign: signToPass,
+                      //   ),
+                      // );
+                    },
+                  ),
+                ),
                 )
               
               ],
