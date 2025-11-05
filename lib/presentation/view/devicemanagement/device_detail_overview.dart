@@ -89,9 +89,8 @@ class DeviceDetailOverview extends StatelessWidget {
               // Top Row - Power Generation, Revenue, Yield/Capacity, Weather
 
               // Energy Flow & Device Information
-              Wrap(
-                spacing: 20,
-                runSpacing: 20,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SizedBox(
                     height: 800,

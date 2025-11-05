@@ -4,6 +4,8 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_button.dart';
 
+import '../../../../core/utils/app_logger_util.dart';
+
 class DynamicPopup extends StatelessWidget {
   final String title;
   final String buttonText;
@@ -268,13 +270,13 @@ class _ExampleUsageState extends State<ExampleUsage> {
         onConfigPressed: () {
           Navigator.pop(context);
           // Handle configuration device action
-          print("Configuration Device pressed");
+           AppLogger.info("Configuration Device pressed");
           // Navigate to configuration screen or show another dialog
         },
         onViewPressed: () {
           Navigator.pop(context);
           // Handle view action
-          print("View pressed");
+           AppLogger.info("View pressed");
         },
       ),
     );

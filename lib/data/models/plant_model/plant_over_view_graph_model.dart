@@ -1,4 +1,6 @@
 // plant_over_view_graph_model.dart
+import '../../../core/utils/app_logger_util.dart';
+
 class PlantOverviewGraphModel {
   final String? type;
   final List<PlantOverviewGraphDate>? date;
@@ -6,20 +8,20 @@ class PlantOverviewGraphModel {
   PlantOverviewGraphModel({this.type, this.date});
 
   factory PlantOverviewGraphModel.fromJson(Map<String, dynamic> json) {
-    print("Parsing JSON: $json"); // SEE WHAT'S COMING
+     AppLogger.info("Parsing JSON: $json"); // SEE WHAT'S COMING
 
     final type = json['type'] as String?;
     final dateList = (json['date'] as List<dynamic>?)
         ?.map((e) {
           final item = e as Map<String, dynamic>;
           final date = PlantOverviewGraphDate.fromJson(item);
-          print("  → Date: ${date.inDate}, Value: ${date.pac}");
+           AppLogger.info("  → Date: ${date.inDate}, Value: ${date.pac}");
           return date;
         })
         .toList();
 
     final model = PlantOverviewGraphModel(type: type, date: dateList);
-    print("Created Model → Type: $type, Points: ${dateList?.length ?? 0}");
+     AppLogger.info("Created Model → Type: $type, Points: ${dateList?.length ?? 0}");
     return model;
   }
 }
