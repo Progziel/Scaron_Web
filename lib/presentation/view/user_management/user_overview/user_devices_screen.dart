@@ -1,9 +1,10 @@
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/app_logger_util.dart';
-import '../../../../core/utils/utils.dart';
+
 import '../../../../core/widgets/elios_common_card.dart';
 import '../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../core/widgets/listing_table/listing_column.dart';
@@ -54,10 +55,7 @@ class UserDevicesScreen extends StatelessWidget {
               Expanded(
                 child: state.devices.isEmpty
                     ? Center(
-                        child: Text(
-                          'No devices found',
-                          style: headingStyle,
-                        ),
+                        child: NoDataWidget(showRefresh: false,)
                       )
                     : ListingTable(
                         headerColor: const Color(0xffFAFAFA),

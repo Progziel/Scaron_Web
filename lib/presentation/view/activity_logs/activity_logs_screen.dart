@@ -46,7 +46,7 @@ class ActivityLogs extends StatelessWidget {
                     child: StatesActivityChart(),
                   ),
                   const Gap(10),
-                  Container(
+                  SizedBox(
                     height: context.height * 0.6,
                     child: ActivityLogTable(),
                   ),

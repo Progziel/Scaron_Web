@@ -35,29 +35,29 @@ class PlantmanagmentScreeen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildValueBoxOrShimmer(
-                      isLoading: state.isLoadingAnalytics,
-                      image: AppImages.dashboard,
-                      title: StringKeys.currentPowerText,
-                      value: ConversionUtils.formatPower(cubit.state.analyticsCount?.currentPower),
-                    ),
+                          isLoading: state.isLoadingAnalytics,
+                          image: AppImages.currentPower,
+                          title: StringKeys.currentPowerText,
+                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.currentPower),
+                        ),
+                   _buildValueBoxOrShimmer(
+                          isLoading: state.isLoadingAnalytics,
+                          image: AppImages.todayYield,
+                          title: StringKeys.todayYield,
+                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.todayGeneration),
+                        ),
                     _buildValueBoxOrShimmer(
-                      isLoading: state.isLoadingAnalytics,
-                      image: AppImages.dashboard,
-                      title: StringKeys.todayYield,
-                       value: ConversionUtils.formatPower(cubit.state.analyticsCount?.todayGeneration),
-                    ),
+                          isLoading: state.isLoadingAnalytics,
+                          image: AppImages.totalYield,
+                          title: StringKeys.totalYield,
+                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.totalGeneration),
+                        ),
                     _buildValueBoxOrShimmer(
-                      isLoading: state.isLoadingAnalytics,
-                      image: AppImages.dashboard,
-                      title: StringKeys.totalYield,
-                       value: ConversionUtils.formatPower(cubit.state.analyticsCount?.totalGeneration),
-                    ),
-                    _buildValueBoxOrShimmer(
-                      isLoading: state.isLoadingAnalytics,
-                      image: AppImages.dashboard,
-                      title: StringKeys.totalYieldsText,
-                        value: ConversionUtils.formatPower(cubit.state.analyticsCount?.totalKwp),
-                    ),
+                          isLoading: state.isLoadingAnalytics,
+                          image: AppImages.totalCapacityIcon,
+                          title: StringKeys.totalYieldsText,
+                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.totalKwp),
+                        ),
                     SizedBox(
                       height: context.height * 0.8,
                       child: PlantList(),
@@ -74,7 +74,7 @@ class PlantmanagmentScreeen extends StatelessWidget {
                       Expanded(
                         child: _buildValueBoxOrShimmer(
                           isLoading: state.isLoadingAnalytics,
-                          image: AppImages.plantType,
+                          image: AppImages.currentPower,
                           title: StringKeys.currentPowerText,
                           value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.currentPower),
                         ),
@@ -82,7 +82,7 @@ class PlantmanagmentScreeen extends StatelessWidget {
                       Expanded(
                         child: _buildValueBoxOrShimmer(
                           isLoading: state.isLoadingAnalytics,
-                          image: AppImages.totalGen,
+                          image: AppImages.todayYield,
                           title: StringKeys.todayYield,
                           value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.todayGeneration),
                         ),
@@ -90,7 +90,7 @@ class PlantmanagmentScreeen extends StatelessWidget {
                       Expanded(
                         child: _buildValueBoxOrShimmer(
                           isLoading: state.isLoadingAnalytics,
-                          image: AppImages.plantType,
+                          image: AppImages.totalYield,
                           title: StringKeys.totalYield,
                           value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.totalGeneration),
                         ),
@@ -98,7 +98,7 @@ class PlantmanagmentScreeen extends StatelessWidget {
                       Expanded(
                         child: _buildValueBoxOrShimmer(
                           isLoading: state.isLoadingAnalytics,
-                          image: AppImages.totalCapacity,
+                          image: AppImages.totalCapacityIcon,
                           title: StringKeys.totalYieldsText,
                           value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.totalKwp),
                         ),

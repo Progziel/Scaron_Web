@@ -1,12 +1,17 @@
+
+import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/data/repositories/reporting_repository/reporting_repository.dart';
 import 'package:elios_app/initializer.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
+
 import '../../../core/utils/app_logger_util.dart';
 import 'reportingstate.dart';
 
 class ReportingCubit extends Cubit<ReportingState> {
-  final ReportingRepository reportingRepository = sl<ReportingRepository>();
+  final  reportingRepository = sl<ReportingRepository>();
   final ScrollController scrollController = ScrollController();
   int _currentPage = 1;
   bool _hasReachedMax = false;
@@ -361,4 +366,44 @@ class ReportingCubit extends Cubit<ReportingState> {
     scrollController.dispose();
     return super.close();
   }
+
+
+
+
+//export report
+// 2. ADD METHOD TO YOUR CUBIT (ReportingCubit)
+Future<void> exportDeviceReport(context) async {
+  if (state.selectedSN == null) {
+    AppLogger.info('⚠️ No device selected for export');
+    showCustomSnackbar(context: context, message: StringKeys.exportError);
+    return;
+  }
+
+  emit(state.copyWith(isExporting: true));
+
+  try {
+    final formattedDate = _formatDateForType(state.selectedDate, state.selectedType);
+    
+    AppLogger.info('📥 Starting export for SN: ${state.selectedSN}');
+    
+    await reportingRepository.downloadReportCSV(
+      sn: state.selectedSN!,
+      date: formattedDate,
+      type: state.selectedType,
+    );
+    
+    emit(state.copyWith(
+      isExporting: false,
+      error: null,
+    ));
+  } catch (e) {
+    AppLogger.error('❌ Exception in exportDeviceReport: $e');
+    emit(state.copyWith(
+      error: e.toString(),
+      isExporting: false,
+    ));
+  }
+}
+
+
 }

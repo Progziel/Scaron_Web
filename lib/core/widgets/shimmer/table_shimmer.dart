@@ -9,13 +9,13 @@ class TableShimmer extends StatelessWidget {
   final Color? highlightColor;
 
   const TableShimmer({
-    Key? key,
+    super.key,
     this.rowCount = 5,
     this.columnCount = 5,
     this.height,
     this.baseColor,
     this.highlightColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -84,12 +84,12 @@ class ListShimmer extends StatelessWidget {
   final Color? highlightColor;
 
   const ListShimmer({
-    Key? key,
+    super.key,
     this.itemCount = 5,
     this.height,
     this.baseColor,
     this.highlightColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -155,16 +155,16 @@ class CardShimmer extends StatelessWidget {
   final Color? highlightColor;
 
   const CardShimmer({
-    Key? key,
+    super.key,
     this.itemCount = 3,
     this.height,
     this.baseColor,
     this.highlightColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: height,
       child: Shimmer.fromColors(
         baseColor: baseColor ?? Colors.grey[300]!,
@@ -224,10 +224,10 @@ class ValueBoxShimmer extends StatelessWidget {
   final Color? highlightColor;
 
   const ValueBoxShimmer({
-    Key? key,
+    super.key,
     this.baseColor,
     this.highlightColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -289,8 +289,8 @@ class ValueBoxShimmer extends StatelessWidget {
 
 class UserRoleCardShimmer extends StatelessWidget {
   const UserRoleCardShimmer({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -363,10 +363,10 @@ class AlertOverviewShimmer extends StatelessWidget {
   final Color? highlightColor;
 
   const AlertOverviewShimmer({
-    Key? key,
+    super.key,
     this.baseColor,
     this.highlightColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

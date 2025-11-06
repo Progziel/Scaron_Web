@@ -1,6 +1,7 @@
 class AppImages {
   AppImages._();
   static const baseDir = 'assets/images';
+  static const baseDirIcon = 'assets/icons';
   static const loginBg = '$baseDir/login_bg.png';
   static const headerBanner = '$baseDir/header_banner.png';
   static const appLogo = '$baseDir/app_logo.png';
@@ -130,4 +131,28 @@ class AppImages {
 
 
  
+
+
+
+//icons  
+//Plant Detail
+  static const sn = '$baseDirIcon/sn.png';
+  static const deviceIcon = '$baseDirIcon/device.png';
+  static const iconBattery = '$baseDirIcon/battery.png';
+  static const capacity = '$baseDirIcon/capacity.png';
+  static const location = '$baseDirIcon/location.png';
+//Dashboard
+  static const totalPlantIcon = '$baseDirIcon/totalPlant.png';
+  static const totalGenIcon = '$baseDirIcon/totalGeneration.png';
+  static const totalCapacityIcon = '$baseDirIcon/totalCapacity.png';
+  static const totalDeviceIcon = '$baseDirIcon/totalDevice.png';
+  static const userIcon = '$baseDirIcon/user.png';
+
+//Plant
+  static const currentPower = '$baseDirIcon/currentPower.png';
+  static const todayYield = '$baseDirIcon/todayYield.png';
+  static const totalYield = '$baseDirIcon/totalYield.png';
+
+//dialog
+  static const questionMark = '$baseDirIcon/questionMark.png';
 }

@@ -53,6 +53,7 @@ dependencies:
   syncfusion_flutter_charts: ^30.2.7
   syncfusion_flutter_gauges: ^30.2.7
   flutter_screenutil: ^5.9.3
+  flutter_local_notifications: ^19.4.2
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +70,8 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/fonts/
+    - assets/icons/
 
   fonts:
     - family: Inter

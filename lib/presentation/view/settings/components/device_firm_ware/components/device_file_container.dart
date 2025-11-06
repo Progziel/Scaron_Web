@@ -7,8 +7,6 @@ import 'package:flutter/material.dart';
 import '../../../../../../core/styles/app_styles.dart';
 import '../../../../../../core/translation/string_keys.dart';
 import '../../../../../../core/utils/app_logger_util.dart';
-import '../../../../../../core/utils/spaces_util.dart';
-import '../../../../../../initializer.dart';
 
 class DeviceFileContainer extends StatefulWidget {
   final Function(Uint8List? bytes, String? name) onFileSelected;

@@ -7,7 +7,7 @@ class UserOverviewStatusChip extends StatelessWidget {
   final int count;
   final bool selected;
   final VoidCallback onTap;
-  const UserOverviewStatusChip({required this.label, required this.count, required this.selected, required this.onTap});
+  const UserOverviewStatusChip({super.key, required this.label, required this.count, required this.selected, required this.onTap});
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

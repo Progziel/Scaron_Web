@@ -1,1 +1,21 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"eliosapp-110b3","appId":"1:348947308358:android:a1e1694e3f3a0a03370f47","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"eliosapp-110b3","configurations":{"android":"1:348947308358:android:a1e1694e3f3a0a03370f47","ios":"1:348947308358:ios:ef51b9685cbeec22370f47","macos":"1:348947308358:ios:ef51b9685cbeec22370f47","web":"1:348947308358:web:5fc79b3352cca2e2370f47","windows":"1:348947308358:web:51399fa70ae00aff370f47"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "eliosapp-110b3",
+          "appId": "1:348947308358:android:a1e1694e3f3a0a03370f47",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "eliosapp-cd925",
+          "configurations": {
+            "web": "1:613139141568:web:12a5b15422c8ada8abee25"
+          }
+        }
+      }
+    }
+  }
+}

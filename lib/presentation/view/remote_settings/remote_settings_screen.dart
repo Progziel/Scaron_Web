@@ -1,3 +1,7 @@
+import 'package:elios_app/core/styles/app_styles.dart';
+import 'package:elios_app/core/utils/spaces_util.dart';
+import 'package:elios_app/core/utils/utils.dart';
+import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/logic/remote_settings/remote_settings_cubit.dart';
 import 'package:elios_app/presentation/logic/remote_settings/remote_settings_state.dart';
@@ -28,37 +32,31 @@ class RemoteSettingsScreen extends StatelessWidget {
         builder: (context) {
           return Scaffold(
             backgroundColor: Colors.white,
-            appBar: AppBar(
-              title: Text('Remote Settings - $serialNumber'),
-              backgroundColor: Colors.white,
-              elevation: 1,
-              automaticallyImplyLeading: true,
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.refresh),
-                  onPressed: () {
-                    context.read<RemoteSettingsCubit>().refresh();
-                  },
-                ),
-              ],
-            ),
+            // appBar: AppBar(
+            //   title: Text('Remote Settings - $serialNumber'),
+            //   backgroundColor: Colors.white,
+            //   elevation: 1,
+            //   automaticallyImplyLeading: true,
+            //   actions: [
+            //     IconButton(
+            //       icon: const Icon(Icons.refresh),
+            //       onPressed: () {
+            //         context.read<RemoteSettingsCubit>().refresh();
+            //       },
+            //     ),
+            //   ],
+            // ),
             body: BlocConsumer<RemoteSettingsCubit, RemoteSettingsState>(
               listener: (context, state) {
-                if (state.errorMessage != null) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(state.errorMessage!),
-                      backgroundColor: Colors.red,
-                    ),
-                  );
-                }
+               
                 if (state.successMessage != null) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(state.successMessage!),
-                      backgroundColor: Colors.green,
-                    ),
-                  );
+                  showCustomSnackbar(context: context, message: state.successMessage ?? '',type: SnackbarType.success);
+                  // ScaffoldMessenger.of(context).showSnackBar(
+                  //   SnackBar(
+                  //     content: Text(state.successMessage!),
+                  //     backgroundColor: Colors.green,
+                  //   ),
+                  // );
                 }
               },
               builder: (context, state) {
@@ -67,14 +65,11 @@ class RemoteSettingsScreen extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const CircularProgressIndicator(color: Colors.orange),
-                        const SizedBox(height: 16),
+                       AppIndicator(),
+                        SpaceH10(),
                         Text(
                           'Loading remote settings...',
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey[600],
-                          ),
+                          style: AppStyles.body()
                         ),
                       ],
                     ),

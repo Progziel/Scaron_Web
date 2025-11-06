@@ -69,8 +69,8 @@ class DeviceCard extends StatelessWidget {
                 ),
                 child: Image.asset(
                   imagePath,
-                  width: 24,
-                  height: 24,
+                  width: 45,
+                  height: 45,
                   color: isSelected ? Colors.white : color,
                   fit: BoxFit.contain,
                 ),

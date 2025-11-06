@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 class EliosCommonCard extends StatelessWidget {
-  const EliosCommonCard({super.key, required this.child});
+  const EliosCommonCard({super.key, required this.child, this.color});
   final Widget child;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -10,7 +11,7 @@ class EliosCommonCard extends StatelessWidget {
       margin: EdgeInsets.all(10),
       padding: EdgeInsets.all(25),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color:color ?? Colors.white,
         borderRadius: BorderRadius.circular(12),
       ),
       child: child,

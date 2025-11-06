@@ -1,3 +1,4 @@
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:flutter/material.dart';
 
@@ -55,10 +56,10 @@ class PlantDetailDevicesTabBar extends StatelessWidget {
                 ),
                 child: Text(
                   title,
-                  style: TextStyle(
+                  style: AppStyles.subHeading(
                     color: Color(0xff4A4A4A),
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                    fontSize: 14,
+                    // fontSize: 14,
                   ),
                   textAlign: TextAlign.center,
                 ),

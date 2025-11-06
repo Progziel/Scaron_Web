@@ -1,14 +1,25 @@
+
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
+
+import 'package:elios_app/core/widgets/elios_common_card.dart';
+import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/utils/utils.dart';
+
+import '../../../../../core/styles/app_styles.dart';
+import '../../../../../core/widgets/app_indicator.dart';
 import '../../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../../core/widgets/listing_table/listing_table.dart';
-import '../../../../../core/widgets/elios_dropdown.dart';
+
+import '../../../../../initializer.dart';
 import '../../../../logic/reporting/reportingcubit.dart';
 import '../../../../logic/reporting/reportingstate.dart';
+
+import '../../widgets/pagination_loader_widget.dart';
+import '../header_filters.dart';
 
 class AnnualReportTable extends StatelessWidget {
   final List<Map<String, dynamic>> data;
@@ -25,93 +36,24 @@ class AnnualReportTable extends StatelessWidget {
         final cubit = context.read<ReportingCubit>();
         final deviceReports = state.deviceReports;
 
-        return Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: Colors.grey.withValues(alpha: 0.3),
-            ),
-          ),
+        return EliosCommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header Row
-              Row(
-                children: [
-                  const Text(
-                    'Device Report',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  const Spacer(),
-                  
-                  // Device Selector Dropdown
-                  SizedBox(
-                    width: 200,
-                    child: EliosDropdown<String>(
-                      items: state.deviceSNList,
-                      selectedItem: state.selectedSN,
-                      hintText: 'Select SN', // ✅ SHOW "Select SN" BY DEFAULT
-                      getLabel: (sn) => sn,
-                      onItemSelected: (sn) {
-                        if (sn != null) cubit.selectDevice(sn);
-                      },
-                      height: 48,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  
-                  // Calendar/Date Icon
-                  IconButton(
-                    onPressed: () async {
-                      final date = await showDatePicker(
-                        context: context,
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime(2020),
-                        lastDate: DateTime.now(),
-                      );
-                      if (date != null) {
-                        final formattedDate = '${date.year}';
-                        cubit.selectDate(formattedDate);
-                      }
-                    },
-                    icon: const Icon(Icons.calendar_today, size: 20),
-                    tooltip: 'Select Date: ${state.selectedDate}',
-                  ),
-                  const SizedBox(width: 8),
-                  
-                  // Filter Icon
-                  IconButton(
-                    onPressed: () {
-                      _showFilterDialog(context, state, cubit);
-                    },
-                    icon: const Icon(Icons.tune, size: 20),
-                    tooltip: 'Filter',
-                  ),
-                ],
-              ),
+           ReportingHeaderFilters(state: state, cubit: cubit,   ),
               const SizedBox(height: 16),
               
               // Table Content
               Expanded(
                 child: state.isLoadingDeviceReports
-                    ? const Center(child: CircularProgressIndicator())
+                    ? const Center(child: AppIndicator())
                     : (state.selectedSN == null || deviceReports.isEmpty)
                         ? Center(
                             child: Text(
                               state.selectedSN == null 
-                                  ? 'Please select a device SN to view reports'
+                                  ? StringKeys.selectDeviceSn
                                   : StringKeys.noDataFound,
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.grey[600],
-                                fontWeight: FontWeight.w500,
-                              ),
+                              style: AppStyles.body()
                             ),
                           )
                         : Column(
@@ -121,68 +63,44 @@ class AnnualReportTable extends StatelessWidget {
                                   scrollController: cubit.scrollController,
                                   headerColor: const Color(0xffFAFAFA),
                                   columns:  [
-                                    ListingColumn(title: Text("Month", style: headingStyle)),
-                                    ListingColumn(title: Text(StringKeys.snNumberText, style: headingStyle)),
-                                    ListingColumn(title: Text("Monthly yield (kWh)", style: headingStyle)),
-                                    ListingColumn(title: Text("Monthly full Load Hours", style: headingStyle)),
-                                    ListingColumn(title: Text("Energy to grid(kWh)", style: headingStyle)),
-                                    ListingColumn(title: Text("Energy From grid (kWh)", style: headingStyle)),
-                                    ListingColumn(title: Text("Charge( kWh)", style: headingStyle)),
-                                    ListingColumn(title: Text("Discharge (kWh)", style: headingStyle)),
-                                    ListingColumn(title: Text("Consumed (kWh)", style: headingStyle)),
-                                    ListingColumn(title: Text("PV (kWh)", style: headingStyle)),
+                                ListingColumn(title: TableTitleWidget(title: StringKeys.timeStamp)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.sn)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.production)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.powerGrid)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.powerBattery)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.epsLoad)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.couplePower)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.directConsumed)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.consumption)),
+ListingColumn(title: TableTitleWidget(title: StringKeys.soc)),
                                   ],
                                   rows: deviceReports.map((report) {
                                     return ListingRow(cells: [
-                                      ListingCell(child: Text(report.inTime ?? '-', style: cellStyle)),
-                                      ListingCell(child: Text(report.sn ?? '-', style: cellStyle)),
-                                      ListingCell(child: Text(_formatValue(report.production), style: cellStyle)),
-                                      ListingCell(child: Text('-', style: cellStyle)), // Full Load Hours
-                                      ListingCell(child: Text(_formatValue(report.powerGrid), style: cellStyle)),
-                                      ListingCell(child: Text('-', style: cellStyle)), // Energy From Grid
-                                      ListingCell(child: Text('-', style: cellStyle)), // Charge
-                                      ListingCell(child: Text('-', style: cellStyle)), // Discharge
-                                      ListingCell(child: Text(_formatValue(report.consumption), style: cellStyle)),
-                                      ListingCell(child: Text('-', style: cellStyle)), // PV
+                                      ListingCell(child: TableSubTitleWidget(subTitle:  report.inTime ?? '-', )),
+                                      ListingCell(child: TableSubTitleWidget(subTitle:  report.sn ?? '-', )),
+                                      ListingCell(child: TableSubTitleWidget(subTitle:  report.production.toString(), )),
+                                      ListingCell(child: TableSubTitleWidget(subTitle: ConversionUtils.formatPower(report.powerGrid), )),
+                                      ListingCell(child: TableSubTitleWidget(subTitle:  ConversionUtils.formatPower(report.powerBattery), )),
+                                      ListingCell(child: TableSubTitleWidget(subTitle:   conversionUtils.formatReportValue(report.epsload),)),
+                                      ListingCell(child: TableSubTitleWidget(subTitle:   conversionUtils.formatReportValue(report.couple), )), 
+                                      ListingCell(child: TableSubTitleWidget(subTitle:  conversionUtils.formatReportValue(report.consumedDirectly), )),
+                                      ListingCell(child: TableSubTitleWidget(subTitle:   conversionUtils.formatReportValue(report.consumption), )), 
+                                    
+                                      ListingCell(child: TableSubTitleWidget(subTitle:   (report.soc ?? 0).toString(),  )), 
                                     ]);
                                   }).toList(),
                                 ),
                               ),
-                              // ✅ PAGINATION LOADING INDICATOR
+                        
                               if (state.isPaginationLoading)
-                                Padding(
-                                  padding: const EdgeInsets.all(16.0),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      SizedBox(
-                                        width: 20,
-                                        height: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Text(
-                                        'Loading more reports...',
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          color: Colors.grey[600],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              // ✅ SHOW "NO MORE DATA" WHEN REACHED MAX
+                               PaginationReportLoaderWidget(),
+                         
                               if (state.hasReachedMax && deviceReports.isNotEmpty)
                                 Padding(
                                   padding: const EdgeInsets.all(16.0),
                                   child: Text(
-                                    'All reports loaded (${deviceReports.length} total)',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.grey[600],
-                                    ),
+                                    '${StringKeys.allReportLoaded} (${deviceReports.length} ${StringKeys.total})',
+                                    style: AppStyles.body()
                                   ),
                                 ),
                             ],
@@ -195,42 +113,7 @@ class AnnualReportTable extends StatelessWidget {
     );
   }
   
-  void _showFilterDialog(BuildContext context, ReportingState state, ReportingCubit cubit) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Filter Options'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('Report Type:'),
-            const SizedBox(height: 8),
-            SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(value: 'day', label: Text('Day')),
-                ButtonSegment(value: 'month', label: Text('Month')),
-                ButtonSegment(value: 'year', label: Text('Year')),
-              ],
-              selected: {state.selectedType},
-              onSelectionChanged: (Set<String> selected) {
-                cubit.selectType(selected.first);
-                Navigator.pop(context);
-              },
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
-          ),
-        ],
-      ),
-    );
-  }
 
-  String _formatValue(double? value) {
-    if (value == null || value == 0) return '-';
-    return value.toStringAsFixed(2);
-  }
+
+ 
 }

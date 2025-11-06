@@ -1,5 +1,6 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/extension.dart';
+import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/logic/reporting/reportingcubit.dart';
 import 'package:elios_app/presentation/logic/reporting/reportingstate.dart' show ReportingState;
@@ -74,12 +75,12 @@ class _ReportingTabViewState extends State<ReportingTabView> {
     return BlocBuilder<ReportingCubit, ReportingState>(
       builder: (context, state) {
         if (state.isLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return const Center(child: AppIndicator());
         }
 
-        if (state.error != null) {
-          return Center(child: Text("${StringKeys.errorText}: ${state.error}"));
-        }
+        // if (state.error != null) {
+        //   return Center(child: Text("${StringKeys.errorText}: ${state.error}"));
+        // }
 
         return TabBarView(
           physics: const NeverScrollableScrollPhysics(),

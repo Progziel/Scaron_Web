@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
 
 import 'package:flutter/cupertino.dart';
@@ -29,7 +30,7 @@ class PlantDetailInfo extends StatelessWidget {
                 plantType: state?.plantType ?? '',
                 capacityPerBlock: state?.capacity?.toStringAsFixed(3) ?? '',
                 tariffType: state?.currency ?? '',
-                tariffRate: '${state?.tariff ??0.0}/Kwh',
+                tariffRate: ConversionUtils.formatPower(state?.tariff)
               ),
               BasicInfoComponent(
                 longitude: state?.longitude ?? 0.0,

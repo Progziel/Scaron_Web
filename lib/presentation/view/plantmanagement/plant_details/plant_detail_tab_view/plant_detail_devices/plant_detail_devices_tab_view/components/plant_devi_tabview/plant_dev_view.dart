@@ -5,10 +5,10 @@ import 'package:elios_app/core/widgets/listing_table/listing_cell.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_row.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_table.dart';
 import 'package:elios_app/core/widgets/no_data_widget.dart';
+import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_device/plant_device_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../../../../../core/widgets/app_indicator.dart';
 import '../../../../../../../../../core/widgets/listing_table/listing_column.dart';
 
 import '../../../../../../../../logic/plant_management/plant_device/plant_device_state.dart';
@@ -21,7 +21,7 @@ class PlantDetailDevicesBatteryTabView extends StatelessWidget {
       builder: (context, state) {
         final devices = state.devices ?? [];
         if (state.isLoading) {
-          return const AppIndicator(size: 25,);
+          return Center(child: CircularProgressIndicator(color: AppColors.primary,));
         }
 
         if (devices.isEmpty && !state.isLoading) {
@@ -34,12 +34,12 @@ class PlantDetailDevicesBatteryTabView extends StatelessWidget {
         return ListingTable(
           headerColor: Color(0xffF9F9F9),
           columns: [
-            ListingColumn(title: Text(StringKeys.deviceIdText)),
-            ListingColumn(title: Text(StringKeys.deviceNameText)),
-            ListingColumn(title: Text(StringKeys.deviceTypeText)),
-            ListingColumn(title: Text(StringKeys.power)),
-            ListingColumn(title: Text(StringKeys.capacity)),
-            ListingColumn(title: Text(StringKeys.actions)),
+            ListingColumn(title: TableTitleWidget(title:  StringKeys.deviceIdText)),
+            ListingColumn(title: TableTitleWidget(title:  StringKeys.deviceNameText)),
+            ListingColumn(title: TableTitleWidget(title:  StringKeys.deviceTypeText)),
+            ListingColumn(title: TableTitleWidget(title:  StringKeys.power)),
+            ListingColumn(title: TableTitleWidget(title:  StringKeys.capacity)),
+            ListingColumn(title: TableTitleWidget(title:  StringKeys.actions)),
 
           ],
           rows: List.generate(
@@ -48,19 +48,19 @@ class PlantDetailDevicesBatteryTabView extends StatelessWidget {
             return ListingRow(
               cells: [
                 ListingCell(
-                  child: Text(device.autoId ?? ''),
+                  child: TableSubTitleWidget(subTitle:  device.autoId ?? ''),
                 ),
                 ListingCell(
-                  child:Text(device.displayName ?? ''),
+                  child:TableSubTitleWidget(subTitle:  device.displayName ?? ''),
                 ),
                 ListingCell(
-                  child: Text(device.deviceType ?? ''),
+                  child: TableSubTitleWidget(subTitle:  device.deviceType ?? ''),
                 ),
                 ListingCell(
-                  child:Text(device.currentPower.toString()),
+                  child:TableSubTitleWidget(subTitle:  device.currentPower.toString()),
                 ),
                 ListingCell(
-                  child:Text(device.capacity.toString()),
+                  child:TableSubTitleWidget(subTitle:  device.capacity.toString()),
                 ),
                 ListingCell(
                 child: Padding(

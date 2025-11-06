@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, ReadContext;
 
 class AdvanceSettingForm extends StatelessWidget {
-  const AdvanceSettingForm({Key? key}) : super(key: key);
+  const AdvanceSettingForm({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -273,7 +273,7 @@ class AdvanceSettingForm extends StatelessWidget {
             const SizedBox(height: 16),
 
             // AFD Function Switch
-            Container(
+            SizedBox(
               height: 48,
               child: Row(
                 children: [
@@ -301,7 +301,7 @@ class AdvanceSettingForm extends StatelessWidget {
             const SizedBox(height: 8),
 
             // DRM Function Switch
-            Container(
+            SizedBox(
               height: 48,
               child: Row(
                 children: [

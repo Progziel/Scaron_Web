@@ -1,10 +1,10 @@
 
 class DeviceFlowDetailModel {
-    double? pv;
-    String? grid;
-    String? battery;
-    String? generator;
-    String? loadConsumed;
+    num? pv;
+    num? grid;
+    num? battery;
+    num? generator;
+    num? loadConsumed;
 
     DeviceFlowDetailModel({
         this.pv,
@@ -15,7 +15,7 @@ class DeviceFlowDetailModel {
     });
 
     factory DeviceFlowDetailModel.fromJson(Map<String, dynamic> json) => DeviceFlowDetailModel(
-        pv: json["PV"]?.toDouble(),
+        pv: json["PV"],
         grid: json["Grid"],
         battery: json["Battery"],
         generator: json["Generator"],

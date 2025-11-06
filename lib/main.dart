@@ -1,10 +1,12 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:elios_app/services/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/presentation/view/elios_app.dart';
 
 Future<void> main() async {
   await Initializer.initialize();
+  NotificationService.init();
   final savedThemeMode = await AdaptiveTheme.getThemeMode();
   runApp(EliosApp(savedTheme: savedThemeMode));
 }

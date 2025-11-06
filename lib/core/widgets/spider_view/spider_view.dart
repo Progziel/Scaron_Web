@@ -183,6 +183,7 @@ class _SpiderViewState extends State<SpiderView> {
             children: [
               Expanded(
                 child: SingleChildScrollView(
+                  
                   child: InteractiveViewer(
                     transformationController: _transformationController,
                     // Chota boundary margin - graph andar hi rahega

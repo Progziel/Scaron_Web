@@ -134,7 +134,7 @@ class FeatureSettingForm extends StatelessWidget {
             const SizedBox(height: 16),
 
             // Switches
-            Container(
+            SizedBox(
               height: 48,
               child: Row(
                 children: [
@@ -161,7 +161,7 @@ class FeatureSettingForm extends StatelessWidget {
             ),
             const SizedBox(height: 8),
 
-            Container(
+            SizedBox(
               height: 48,
               child: Row(
                 children: [
@@ -188,7 +188,7 @@ class FeatureSettingForm extends StatelessWidget {
             ),
             const SizedBox(height: 8),
 
-            Container(
+            SizedBox(
               height: 48,
               child: Row(
                 children: [

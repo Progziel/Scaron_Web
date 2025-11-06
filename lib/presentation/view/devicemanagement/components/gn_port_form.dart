@@ -9,7 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 
 class GENPortForm extends StatelessWidget {
-  const GENPortForm({Key? key}) : super(key: key);
+  const GENPortForm({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +172,7 @@ class GENPortForm extends StatelessWidget {
             const SizedBox(height: 16),
 
             /// Switch row
-            Container(
+            SizedBox(
               height: 48,
               child: Row(
                 children: [

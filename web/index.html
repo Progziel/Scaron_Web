@@ -5,7 +5,7 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Elios">
 
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -16,7 +16,9 @@
 
   <title>Elios</title>
   <link rel="manifest" href="manifest.json">
-  
+     <!-- Firebase SDKs (required for web push notifications) -->
+  <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-messaging.js"></script>
   <script id="splash-screen-script">
     function removeSplashFromWeb() {
       const container = document.getElementById("loading");
@@ -69,6 +71,7 @@
   <div id="loading">
     <img src="intro_gif.gif" alt="Loading..." class="loading-gif">
   </div>
+  
   <script src="flutter_bootstrap.js" async></script>
 
 </body>

@@ -6,6 +6,7 @@ class ReportingState {
   final List<Map<String, dynamic>> dailyReports;
   final List<Map<String, dynamic>> monthlyReports;
   final List<Map<String, dynamic>> annualReports;
+  final bool isExporting;
   
   // New fields for device reporting
   final List<String> deviceSNList;
@@ -38,6 +39,7 @@ class ReportingState {
     this.pageSize = 20, // Load 20 items per page
     this.hasReachedMax = false,
     this.isPaginationLoading = false,
+    this.isExporting = false
   }) : selectedDate = selectedDate ?? _getCurrentDate();
 
   static String _getCurrentDate() {
@@ -84,6 +86,7 @@ class ReportingState {
     int? pageSize,
     bool? hasReachedMax,
     bool? isPaginationLoading,
+    bool? isExporting
   }) {
     return ReportingState(
       isLoading: isLoading ?? this.isLoading,
@@ -101,6 +104,7 @@ class ReportingState {
       pageSize: pageSize ?? this.pageSize,
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
       isPaginationLoading: isPaginationLoading ?? this.isPaginationLoading,
+      isExporting: isExporting ?? this.isExporting,
     );
   }
 }

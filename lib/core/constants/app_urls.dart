@@ -56,6 +56,7 @@ class AppUrls {
   // Reporting / Device Reports
   static const getDeviceSNList = '/SnList';
   static const getDeviceReport = '/deviceReport';
+  static const exportReport = '/deviceReport/export';
 
   //third party
   static const signatureUrl = '/OpenAPI/v1/Openapi/getSign';

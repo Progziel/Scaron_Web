@@ -10,7 +10,7 @@ class UserOverviewKpiBox extends StatelessWidget {
   final bool selected;
   final double scale;
   final VoidCallback? onTap;
-  const UserOverviewKpiBox({required this.title, required this.value, required this.color, this.selected = false, this.onTap, required this.icon, required this.scale});
+  const UserOverviewKpiBox({super.key, required this.title, required this.value, required this.color, this.selected = false, this.onTap, required this.icon, required this.scale});
 
   @override
   Widget build(BuildContext context) {

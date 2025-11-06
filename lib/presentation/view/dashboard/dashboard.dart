@@ -46,28 +46,28 @@ class Dashboard extends StatelessWidget {
                     state.isLoadingCount
                         ? const ValueBoxShimmer()
                         : ValueBox(
-                            image: AppImages.totalPlant,
-                            title: StringKeys.totalPlantstext,
-                            value: state.dashboardCount?.totalPlant.toString() ?? "0",
-                          ),
+                                  image: AppImages.totalPlantIcon,
+                                  title: StringKeys.totalPlantstext,
+                                  value: state.dashboardCount?.totalPlant.toString() ?? "0"),
                     state.isLoadingCount
                         ? const ValueBoxShimmer()
                         : ValueBox(
-                            image: AppImages.totalUsers,
-                            title: StringKeys.totalUser,
-                            value: state.dashboardCount?.userCount.toString() ?? "0"),
+                                  scale: 2.4,
+                                  image: AppImages.userIcon,
+                                 title: StringKeys.totalUser,
+                                  value: state.dashboardCount?.userCount.toString() ?? "0"),
                     state.isLoadingCount
                         ? const ValueBoxShimmer()
                         : ValueBox(
-                            image: AppImages.totalRevenue,
-                            title: StringKeys.totalRevenue,
-                            value: "\$0"), // This field is not in API response
+                                  image: AppImages.totalDeviceIcon,
+                                  title: StringKeys.totalDevicesText,
+                                  value: state.dashboardCount?.totalDevice.toString() ?? '0'),
                     state.isLoadingCount
                         ? const ValueBoxShimmer()
                         : ValueBox(
-                            image: AppImages.totalCapacity,
-                            title:  StringKeys.totalCapacity,
-                            value:  ConversionUtils.formatPower(state.dashboardCount?.totalCapacity ?? 0)),
+                                  image: AppImages.totalCapacityIcon,
+                                  title: StringKeys.totalCapacity,
+                                  value: ConversionUtils.formatPower(state.dashboardCount?.totalCapacity ?? 0)),
                     SizedBox(
                         height: context.height * 0.6,
                         child: DashboardActivityScreen(showViewBn: true,)),
@@ -93,7 +93,7 @@ class Dashboard extends StatelessWidget {
                           child: state.isLoadingCount
                               ? const ValueBoxShimmer()
                               : ValueBox(
-                                  image: AppImages.totalPlant,
+                                  image: AppImages.totalPlantIcon,
                                   title: StringKeys.totalPlantstext,
                                   value: state.dashboardCount?.totalPlant.toString() ?? "0"),
                         ),
@@ -101,7 +101,8 @@ class Dashboard extends StatelessWidget {
                           child: state.isLoadingCount
                               ? const ValueBoxShimmer()
                               : ValueBox(
-                                  image: AppImages.totalGen,
+                                  scale: 2.4,
+                                  image: AppImages.userIcon,
                                  title: StringKeys.totalUser,
                                   value: state.dashboardCount?.userCount.toString() ?? "0"),
                         ),
@@ -109,7 +110,7 @@ class Dashboard extends StatelessWidget {
                           child: state.isLoadingCount
                               ? const ValueBoxShimmer()
                               : ValueBox(
-                                  image: AppImages.device,
+                                  image: AppImages.totalDeviceIcon,
                                   title: StringKeys.totalDevicesText,
                                   value: state.dashboardCount?.totalDevice.toString() ?? '0'),
                         ),
@@ -117,7 +118,7 @@ class Dashboard extends StatelessWidget {
                           child: state.isLoadingCount
                               ? const ValueBoxShimmer()
                               : ValueBox(
-                                  image: AppImages.totalCapacity,
+                                  image: AppImages.totalCapacityIcon,
                                   title: StringKeys.totalCapacity,
                                   value: ConversionUtils.formatPower(state.dashboardCount?.totalCapacity ?? 0)),
                         ),

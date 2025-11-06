@@ -273,7 +273,7 @@
     },
     {
       "name": "flutter",
-      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/packages/flutter",
+      "rootUri": "file:///C:/flutter/packages/flutter",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -368,6 +368,30 @@
       "languageVersion": "3.5"
     },
     {
+      "name": "flutter_local_notifications",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_local_notifications-19.5.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
+    },
+    {
+      "name": "flutter_local_notifications_linux",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_local_notifications_linux-6.0.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
+    },
+    {
+      "name": "flutter_local_notifications_platform_interface",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_local_notifications_platform_interface-9.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
+    },
+    {
+      "name": "flutter_local_notifications_windows",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_local_notifications_windows-1.0.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
+    },
+    {
       "name": "flutter_localization",
       "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_localization-0.3.3",
       "packageUri": "lib/",
@@ -375,7 +399,7 @@
     },
     {
       "name": "flutter_localizations",
-      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/packages/flutter_localizations",
+      "rootUri": "file:///C:/flutter/packages/flutter_localizations",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -405,7 +429,7 @@
     },
     {
       "name": "flutter_test",
-      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/packages/flutter_test",
+      "rootUri": "file:///C:/flutter/packages/flutter_test",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -417,7 +441,7 @@
     },
     {
       "name": "flutter_web_plugins",
-      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/packages/flutter_web_plugins",
+      "rootUri": "file:///C:/flutter/packages/flutter_web_plugins",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -825,7 +849,7 @@
     },
     {
       "name": "sky_engine",
-      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/bin/cache/pkg/sky_engine",
+      "rootUri": "file:///C:/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -950,6 +974,12 @@
       "languageVersion": "3.5"
     },
     {
+      "name": "timezone",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/timezone-0.10.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.19"
+    },
+    {
       "name": "touchable",
       "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/touchable-1.0.2",
       "packageUri": "lib/",
@@ -1048,7 +1078,7 @@
   ],
   "generator": "pub",
   "generatorVersion": "3.9.2",
-  "flutterRoot": "file:///C:/src/flutter_windows_3.32.8-stable/flutter",
-  "flutterVersion": "3.35.4",
+  "flutterRoot": "file:///C:/flutter",
+  "flutterVersion": "3.35.5",
   "pubCache": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache"
 }

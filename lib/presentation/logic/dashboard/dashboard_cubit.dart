@@ -6,6 +6,8 @@ import 'package:elios_app/initializer.dart';
 import 'dart:async';
 import 'dart:math';
 
+import '../../../services/notification_service.dart';
+
 class DashboardCubit extends Cubit<DashboardState> {
   Timer? _timer;
   final Random _random = Random();
@@ -16,6 +18,7 @@ class DashboardCubit extends Cubit<DashboardState> {
     _recentloadInitialPlants();
     _fetchDashboardCount();
     _startTimer();
+     NotificationService.sendFcmTokenToServerIfNeeded();
   }
 
   void _loadInitialActivityLogs() {

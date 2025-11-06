@@ -41,13 +41,13 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCbV4E4hEBNbXN47MmExauWhpugBNVv-ug',
-    appId: '1:348947308358:web:5fc79b3352cca2e2370f47',
-    messagingSenderId: '348947308358',
-    projectId: 'eliosapp-110b3',
-    authDomain: 'eliosapp-110b3.firebaseapp.com',
-    storageBucket: 'eliosapp-110b3.firebasestorage.app',
-    measurementId: 'G-VB1EDVR4ZV',
+    apiKey: 'AIzaSyAAqwxpOXN9m9KRFbIa8Yw4tp_zwXijz3c',
+    appId: '1:613139141568:web:12a5b15422c8ada8abee25',
+    messagingSenderId: '613139141568',
+    projectId: 'eliosapp-cd925',
+    authDomain: 'eliosapp-cd925.firebaseapp.com',
+    storageBucket: 'eliosapp-cd925.firebasestorage.app',
+    measurementId: 'G-MQFRSBY5G7',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(

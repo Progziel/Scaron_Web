@@ -2,8 +2,16 @@ import 'package:dartz/dartz.dart';
 import 'package:elios_app/core/constants/app_urls.dart';
 import 'package:elios_app/data/models/reporting/device_report_model.dart';
 import 'package:elios_app/initializer.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../core/utils/app_logger_util.dart';
+import 'dart:convert';
+
+import 'package:elios_app/core/constants/app_constants.dart';
+
+import 'package:http/http.dart' as http;
+import 'package:universal_html/html.dart' as html;
+
 
 class ReportingRepository {
 
@@ -35,17 +43,7 @@ class ReportingRepository {
     }
   }
 
-  /// Get device report by serial number, date, and type
-  /// 
-  /// Parameters:
-  /// - sn: Serial number of the device
-  /// - date: Date format depends on type:
-  ///   - 'day': 'yyyy-mm-dd' (e.g., '2025-09-15')
-  ///   - 'month': 'yyyy-mm' (e.g., '2025-09')
-  ///   - 'year': 'yyyy' (e.g., '2025')
-  /// - type: Report type ('day', 'month', or 'year')
-  /// - page: Page number for pagination (default: 1)
-  /// - pageSize: Number of items per page (default: 20)
+
   Future<Either<String, List<DeviceReportModel>>> getDeviceReport({
     required String sn,
     required String date,
@@ -62,28 +60,19 @@ class ReportingRepository {
         'pageSize': pageSize.toString(),
       };
 
-       AppLogger.info('═══════════════════════════════════════');
-       AppLogger.info('📊 Fetching Device Report');
-       AppLogger.info('Request Body: $requestBody');
-       AppLogger.info('═══════════════════════════════════════');
+    
 
       final response = await networkRepository.post(
         url: AppUrls.getDeviceReport,
         data: requestBody,
       );
 
-       AppLogger.info('═══════════════════════════════════════');
-       AppLogger.info('📥 Device Report API Response');
-       AppLogger.info('═══════════════════════════════════════');
-       AppLogger.info('Full Response: ${response.data}');
-       AppLogger.info('Response Type: ${response.data.runtimeType}');
-       AppLogger.info('═══════════════════════════════════════');
+     
 
       if (!response.failed && response.data != null) {
         final data = response.data as Map<String, dynamic>;
         
-         AppLogger.info('📋 Response Status: ${data['status']}');
-         AppLogger.info('📋 Response Message: ${data['message'] ?? 'N/A'}');
+
         
         if (data['status'] == 'success' && data['data'] != null) {
           final reportData = data['data'];
@@ -99,9 +88,7 @@ class ReportingRepository {
                 })
                 .toList();
             
-             AppLogger.info('═══════════════════════════════════════');
-             AppLogger.info('✅ Successfully parsed ${reportList.length} report entries');
-             AppLogger.info('═══════════════════════════════════════');
+         
             
 
             for (var i = 0; i < reportList.length; i++) {
@@ -138,5 +125,101 @@ class ReportingRepository {
       return left('Error: ${e.toString()}');
     }
   }
+
+
+Future<Either<String, Uint8List>> exportReport({
+  required String sn,
+  required String date,
+  required String type,
+}) async {
+  try {
+    final response = await networkRepository.post(
+      url: AppUrls.exportReport,
+      data: {
+        "sn": sn,
+        "type": type,
+        "date": date,
+      },
+    );
+    
+    if (!response.failed) {
+      // Return the bytes from response
+      return right(response as Uint8List);
+    }
+    return left(response.message);
+  } catch (e) {
+    return left('Failed to export report: $e');
+  }
+}
+
+//export report
+// 2. DOWNLOAD CSV FILE FOR WEB
+Future<void> downloadReportCSV({
+  required String sn,
+  required String date,
+  required String type,
+}) async {
+  try {
+    // Get token from storage
+
+    
+    // Build URL with query parameters
+    final url = Uri.parse('${baseUrl}/api''${AppUrls.exportReport}').replace(
+      queryParameters: {
+        'sn': sn,
+        'date': date,
+        'type': type,
+      },
+    );
+
+    AppLogger.info('📡 Calling API: $url');
+
+    final response = await http.get(
+      url,
+      headers: {
+        "Authorization": "Bearer ${localStorage.getBearerToken()}",
+        "Accept": "text/csv",
+      },
+    );
+
+    AppLogger.info('📊 Response Status: ${response.statusCode}');
+    AppLogger.info('📊 Response Content-Type: ${response.headers['content-type']}');
+
+    if (response.statusCode == 200) {
+      // Get CSV as string from response body
+      final csvString = response.body;
+      
+      AppLogger.info('✅ CSV data received: ${csvString.length} characters');
+      AppLogger.info('✅ First 100 chars: ${csvString.substring(0, csvString.length > 100 ? 100 : csvString.length)}');
+
+      // Convert string to UTF-8 bytes
+      final bytes = utf8.encode(csvString);
+      
+      // Create blob with proper CSV content type
+      final blob = html.Blob([bytes], 'text/csv;charset=utf-8');
+      final downloadUrl = html.Url.createObjectUrlFromBlob(blob);
+      
+      final fileName = 'report_${sn}_${DateTime.now().millisecondsSinceEpoch}.csv';
+      final anchor = html.AnchorElement(href: downloadUrl)
+        ..setAttribute("download", fileName)
+        ..style.display = 'none';
+      
+      html.document.body?.append(anchor);
+      anchor.click();
+      anchor.remove();
+      
+      html.Url.revokeObjectUrl(downloadUrl);
+      
+      AppLogger.info('✅ Report downloaded successfully: $fileName');
+    } else {
+      AppLogger.error('❌ Failed to download report. Status: ${response.statusCode}');
+      AppLogger.error('❌ Response: ${response.body}');
+      throw Exception('Failed to download report: ${response.statusCode}');
+    }
+  } catch (e) {
+    AppLogger.error('❌ Download error: $e');
+    throw Exception('Download error: $e');
+  }
+}
 }
 

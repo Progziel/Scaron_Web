@@ -57,4 +57,8 @@ class ConversionUtils {
       return "${value.toStringAsFixed(2)} W";
     }
   }
+   String formatReportValue(double? value) {
+    if (value == null || value == 0) return '-';
+    return value.toStringAsFixed(2);
+  }
 }

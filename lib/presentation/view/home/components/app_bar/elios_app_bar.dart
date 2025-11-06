@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_styles.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
@@ -56,9 +57,9 @@ class EliosAppBar extends StatelessWidget {
                   builder: (context, userProfileState) {
                     final userName = userProfileState.user?.name ?? 
                                     sidePanelState.appUser.name ?? 
-                                    "Jack";
+                                    "";
                     return Text(
-                      "Welcome $userName",
+                      "${StringKeys.welcome} $userName",
                       maxLines: 1,
                       style: AppStyles.heading2(color: AppColors.textPrimary)
                     );
@@ -95,7 +96,7 @@ class EliosAppBar extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            "Notification",
+                            StringKeys.notification,
                             style:AppStyles.body1()
                           ),
                           const SizedBox(width: 8),
@@ -111,10 +112,10 @@ class EliosAppBar extends StatelessWidget {
                 builder: (context, userProfileState) {
                   final user = userProfileState.user ?? sidePanelState.appUser;
                   final profileImage = user.profileImage;
-                  final userName = user.name ?? "Jack Daniels";
+                  final userName = user.name ?? "";
                   final userRole = user.role != null 
                       ? userRoleToString(user.role!)
-                      : 'Admin';
+                      : '';
                   
                   return Row(
                     children: [

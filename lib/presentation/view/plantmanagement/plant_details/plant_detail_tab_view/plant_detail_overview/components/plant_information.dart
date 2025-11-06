@@ -1,11 +1,15 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/spaces_util.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_detail/plant_detail_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../../../core/styles/theme/app_color.dart';
 import '../../../../../../logic/plant_management/plant_detail/plant_detail_state.dart';
 
 class PlantInformation extends StatelessWidget {
@@ -24,11 +28,11 @@ class PlantInformation extends StatelessWidget {
               Row(
                 children: [
                   Text(StringKeys.plantInormationText,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
+                      style: AppStyles.subHeading(
+                      
                         color: Color(0xff4A4A68),
-                      )),
+                      )
+                      ),
                   // const Spacer(),
                   // Icon(
                   //   Icons.more_vert_rounded,
@@ -36,7 +40,8 @@ class PlantInformation extends StatelessWidget {
                   // ),
                 ],
               ),
-              const Divider(),
+              SpaceH10(),
+              const Divider(color: AppColors.lightGrey,),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 20),
                 child: Row(
@@ -44,7 +49,7 @@ class PlantInformation extends StatelessWidget {
                   children: [
                     // EliosPngAsset(image: AppImages.plantBody),
                     CustomCircularImage(
-                    height: 300,
+                    height: 400,
                     width: 250,
                     radius: 10,
                     isBorder: false,path: state.plantInfo?.plantProfile ?? '',),
@@ -54,10 +59,10 @@ class PlantInformation extends StatelessWidget {
                         children: [
                           _infoCard(
                             child: _infoRow(
-                              leftIcon: AppImages.plantOwner,
+                              leftIcon: AppImages.sn,
                               leftTitle:  StringKeys.plantOwner,
                               leftValue: state.plantInfo?.customer?.fullName ?? '',
-                              rightIcon: AppImages.plantType,
+                              rightIcon: AppImages.deviceIcon,
                               rightTitle:  StringKeys.plantType,
                               rightValue: state.plantInfo?.plantType ?? '',
                             ),
@@ -65,10 +70,10 @@ class PlantInformation extends StatelessWidget {
                           const SizedBox(height: 12),
                           _infoCard(
                             child: _infoRow(
-                              leftIcon: AppImages.plantName,
+                              leftIcon: AppImages.iconBattery,
                               leftTitle:  StringKeys.plantNameText,
                               leftValue: state.plantInfo?.name ?? '',
-                              rightIcon: AppImages.plantCapacity,
+                              rightIcon: AppImages.capacity,
                               rightTitle:  StringKeys.capacity,
                               rightValue: state.plantInfo?.capacity?.toStringAsFixed(2) ?? '',
                             ),
@@ -76,7 +81,7 @@ class PlantInformation extends StatelessWidget {
                           const SizedBox(height: 12),
                           _infoCard(
                             child: _singleInfoRow(
-                              icon: AppImages.plantLocation,
+                              icon: AppImages.location,
                               title: StringKeys.location,
                               value: state.plantInfo?.address ?? '',
                             ),
@@ -95,14 +100,10 @@ class PlantInformation extends StatelessWidget {
   }
 
   Widget _infoCard({required Widget child}) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: child,
-    );
+    return EliosCommonCard(
+      
+    color: Colors.grey.shade100,
+    child: child);
   }
 
   Widget _infoRow({
@@ -149,18 +150,12 @@ class PlantInformation extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xff7F7FA2),
-                  )),
+                  style: AppStyles.subHeading2()
+                  ),
               const SizedBox(height: 4),
               Text(value,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xffADADB4),
-                  )),
+                     style: AppStyles.body()
+                  ),
             ],
           ),
         ),
@@ -181,18 +176,12 @@ class PlantInformation extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xff7F7FA2),
-                )),
+                style: AppStyles.subHeading2()
+                ),
             const SizedBox(height: 4),
             Text(value,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xffADADB4),
-                )),
+                style: AppStyles.body()
+                ),
           ],
         ),
       ],

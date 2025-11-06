@@ -1,12 +1,16 @@
+
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/extension.dart';
+
 import 'package:elios_app/presentation/logic/home/side_panel/side_panel_cubit.dart';
 import 'package:flutter/material.dart';
 import '../../../initializer.dart';
 import '../../../navigation/route_name.dart';
 import '../../styles/app_images.dart';
 import '../../styles/theme/app_color.dart';
+import '../dialog_widget.dart';
 import '../elios_png_asset.dart';
-import '../theme_switch.dart';
+
 
 class AuthOverlay extends StatelessWidget {
   const AuthOverlay({super.key, required this.sidePanelCubit});
@@ -27,8 +31,20 @@ class AuthOverlay extends StatelessWidget {
         if (value == 0) {
           sidePanelCubit.setSelectedIndex(7, context, RouteName.settings);
         } else if (value == 2) {
-          localStorage.clear();
-          sidePanelCubit.setSelectedIndex(0, context, RouteName.login);
+          showDialog(
+              context: context,
+              builder: (context) {
+                return DialogWidget(
+                image: AppImages.questionMark,
+                title: StringKeys.logOutTitle,
+                subTitle: StringKeys.logOutSubTitle,
+                bnTitle: StringKeys.signOut,
+                pressed: () { 
+                      localStorage.clear();
+           sidePanelCubit.setSelectedIndex(0, context, RouteName.login);
+                 },);
+              });
+         
         }
       },
       itemBuilder: (context) {
@@ -102,7 +118,7 @@ class AuthOverlay extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "Sign Out",
+                  StringKeys.signOut,
                   style: TextStyle(
                     color: isDark ? Colors.white : const Color(0xff667085),
                     fontSize: 13,

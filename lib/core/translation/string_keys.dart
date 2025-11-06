@@ -1,6 +1,7 @@
 
 class StringKeys {
-  static const appName = 'appName';
+  static const appName = 'Elios';
+  static const welcome = 'Welcome';
     static const selectDeviceType = 'selectDeviceType';
     static const addSN = 'addSN';
     static const deviceSuccess = 'deviceSuccess';
@@ -10,6 +11,7 @@ class StringKeys {
       'Choose the types of notifications you want to receive about system activity, device performance, and user actions';
   static const fullName = 'Full name';
   static const notifications = 'Notifications';
+  static const notification = 'Notification';
   static const edit = 'Edit';
   static const update = 'Update';
   static const fullNameHintText = 'Jack Daniels';
@@ -529,6 +531,7 @@ class StringKeys {
   static const disableText = 'Enable';
   static const currentText = 'Current';
   static const signOutAllDevices = 'Sign out All Devices';
+  static const signOut = 'Sign Out';
   static const lastActiveText = 'Last Active';
   static const changePasswordText = 'Change Password';
   static const emailError = 'A valid email required and cannot be left empty.';
@@ -718,4 +721,29 @@ static const time = "Time";
 static const errorCode = "Error Code";
 static const modelName = "Model Name";
 static const noChartsDataAvailable = "No chart data available";
+static const exportError = "No device selected for export";
+static const loadingReport = "Loading more reports...";
+static const allReportLoaded = "All reports loaded";
+static const total = "total";
+static const selectDeviceSn = "Please select a device SN to view reports";
+
+
+
+static const String timeStamp = "TimeStamp";
+
+  static const String production = "Production";
+  static const String powerGrid = "Power Grid";
+  static const String powerBattery = "Power Battery";
+  static const String epsLoad = "EPS Load";
+  static const String couplePower = "Couple Power";
+  static const String directConsumed = "Direct Consumed";
+
+  static const String soc = "SOC";
+
+
+//dialog
+   static const logOutTitle = 'Are you sure you want to sign out?';
+   static const logOutSubTitle = 'Any unsaved information will be lost.';
+
 }
+ 

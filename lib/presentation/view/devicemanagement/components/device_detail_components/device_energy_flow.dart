@@ -2,7 +2,7 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
-import 'package:elios_app/core/widgets/app_indicator.dart';
+
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/data/models/device_model/device_flow_model.dart';

@@ -10,7 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:elios_app/initializer.dart';
 
 class AssignDevicePlantPage extends StatefulWidget {
-  const AssignDevicePlantPage({Key? key}) : super(key: key);
+  const AssignDevicePlantPage({super.key});
 
   @override
   _AssignDevicePlantPageState createState() => _AssignDevicePlantPageState();

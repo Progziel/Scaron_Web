@@ -1,6 +1,8 @@
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/presentation/logic/activity_analytics/activity_analytics_cubit.dart';
 import 'package:elios_app/presentation/logic/activity_analytics/activity_analytics_state.dart';
 import 'package:flutter/material.dart';
@@ -60,19 +62,13 @@ class ActivityOverTimeChart extends StatelessWidget {
               Expanded(
                 child: state.isLoading
                     ? Center(
-                        child: CircularProgressIndicator(),
+                        child: AppIndicator()
                       )
-                    : state.errorMessage != null
-                        ? Center(
-                            child: Text(
-                              state.errorMessage!,
-                              style: TextStyle(color: Colors.red),
-                            ),
-                          )
+                    
                         : state.analyticsData != null
                             ? _buildChart(state.analyticsData!)
                             : Center(
-                                child: Text('No data available'),
+                                child: NoDataWidget(showRefresh: false,)
                               ),
               ),
             ],

@@ -392,7 +392,7 @@ class GeneratorInfoTab extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            Container(
+            SizedBox(
               height: 300,
               child: LineChart(
                 LineChartData(

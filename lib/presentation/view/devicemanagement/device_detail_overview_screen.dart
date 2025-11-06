@@ -1,10 +1,7 @@
 import 'package:elios_app/presentation/view/devicemanagement/device_detail_overview.dart';
-import 'package:elios_app/core/widgets/elios_button.dart';
-import 'package:elios_app/core/styles/theme/app_color.dart';
-import 'package:elios_app/navigation/app_navigation.dart';
-import 'package:elios_app/navigation/route_name.dart';
+
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
-import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

@@ -10,9 +10,9 @@ import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/overlays/add_device_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
-import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart';
+
 import 'package:elios_app/core/widgets/table_title_widget.dart';
-import 'package:elios_app/data/models/user_model/user_model.dart';
+
 import 'package:elios_app/presentation/view/devicemanagement/components/device_status_chip.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
 import 'package:elios_app/presentation/view/remote_settings/remote_settings_screen.dart';
