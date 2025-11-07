@@ -12,7 +12,9 @@ class DeviceListCubit extends Cubit<DeviceListState> {
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;
   int totalPages = 1;
+  int pageSize = 10; // Dynamic page size
   bool hasReachedMax = false;
+  bool isPageNavigation = false; // Track if user is navigating pages
   String searchQuery = '';
   DeviceListStatus selectedStatus = DeviceListStatus.total;
   String selectedDeviceType = 'ALL'; // New state for device type
@@ -27,21 +29,34 @@ class DeviceListCubit extends Cubit<DeviceListState> {
   }
 
   void setupScrollListener() {
-    scrollController.addListener(() {
-      if (scrollController.hasClients && !isClosed) {
-        final position = scrollController.position;
-        final maxScroll = position.maxScrollExtent;
-        final currentScroll = position.pixels;
-        
-        // Trigger when user scrolls within 300px of the bottom
-        if (currentScroll >= maxScroll - 300) {
-          if (!hasReachedMax && !state.isLoading) {
-            developer.log('Loading more devices: page $currentPage', name: 'DeviceListCubit');
-            fetchDevices(showLoading: false);
-          }
-        }
-      }
-    });
+    // Disabled infinite scroll - pagination is now handled by page navigation only
+    // scrollController.addListener(() {
+    //   if (scrollController.hasClients && !isClosed) {
+    //     final position = scrollController.position;
+    //     final maxScroll = position.maxScrollExtent;
+    //     final currentScroll = position.pixels;
+    //     
+    //     // Trigger when user scrolls within 300px of the bottom
+    //     if (currentScroll >= maxScroll - 300) {
+    //       if (!hasReachedMax && !state.isLoading && !isPageNavigation) {
+    //         // Only load more on scroll if not using page navigation
+    //         developer.log('Loading more devices: page $currentPage', name: 'DeviceListCubit');
+    //         fetchDevices(showLoading: false);
+    //       }
+    //     }
+    //   }
+    // });
+  }
+  
+  // Method to go to specific page
+  void goToPage(int page) {
+    if (isClosed || page < 1 || page > totalPages) return;
+    currentPage = page;
+    hasReachedMax = false;
+    isPageNavigation = true; // Set flag for page navigation
+    // Clear devices and fetch fresh data for the selected page
+    emit(state.copyWith(devices: []));
+    fetchDevices(showLoading: true);
   }
 
 // Add this method to your DeviceListCubit class:
@@ -113,6 +128,7 @@ Future<void> deleteDevice(String sn) async {
     final response = await deviceRepository.getDeviceListByType(
       status: statusFilter,
       page: currentPage,
+      pageSize: pageSize,
       extraQuery: extraQuery,
       userId: localStorage.getUser()?.id ?? '',
       type: typeFilter,
@@ -132,41 +148,15 @@ Future<void> deleteDevice(String sn) async {
         final (totalPagesResult, recordsCountResult, onlineCountResult, offlineCountResult, faultCountResult, currentPageDevicesCount, devicesResult) = result;
         totalPages = totalPagesResult;
         
-        // Merge only unique devices based on their autoId (infinite scroll)
-        final existingIds = <String>{};
-        final existingGoodsIds = <String>{};
-        for (final device in state.devices) {
-          if (device.autoId != null) {
-            existingIds.add(device.autoId!);
-          }
-          if (device.goodsId != null) {
-            existingGoodsIds.add(device.goodsId!);
-          }
-        }
-        final newUniqueDevices = <Device>[];
-        for (final device in devicesResult) {
-          // Check both autoId and goodsId for uniqueness
-          final isDuplicate = (device.autoId != null && existingIds.contains(device.autoId!)) ||
-                             (device.goodsId != null && existingGoodsIds.contains(device.goodsId!));
-          if (!isDuplicate) {
-            newUniqueDevices.add(device);
-            if (device.autoId != null) {
-              existingIds.add(device.autoId!);
-            }
-            if (device.goodsId != null) {
-              existingGoodsIds.add(device.goodsId!);
-            }
-          }
-        }
-        final mergedDevices = [...state.devices, ...newUniqueDevices];
+        // Always show only current page data (no infinite scroll)
+        final finalDevices = devicesResult;
+        isPageNavigation = false; // Reset flag
+        
         hasReachedMax = currentPage >= totalPages;
-        if (!hasReachedMax) {
-          currentPage++;
-        }
 
         if (!isClosed) {
           emit(state.copyWith(
-            devices: mergedDevices,
+            devices: finalDevices,
             isLoading: false,
             errorMessage: null,
             hasReachedMax: hasReachedMax,
@@ -187,6 +177,7 @@ Future<void> deleteDevice(String sn) async {
     if (isClosed) return;
     selectedStatus = status;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(
       devices: [],
@@ -199,6 +190,7 @@ Future<void> deleteDevice(String sn) async {
     if (isClosed) return;
     searchQuery = query;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(devices: []));
     fetchDevices(showLoading: true);
@@ -207,6 +199,7 @@ Future<void> deleteDevice(String sn) async {
   void refresh() {
     if (isClosed) return;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(devices: []));
     fetchDevices(showLoading: true);
@@ -216,6 +209,7 @@ Future<void> deleteDevice(String sn) async {
     if (isClosed) return;
     selectedDeviceType = deviceType;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(devices: []));
     fetchDevices(showLoading: true);

@@ -198,9 +198,13 @@ class ActivityLogTable extends StatelessWidget {
                     rows: logs.asMap().entries.map((entry) {
                       final index = entry.key;
                       final log = entry.value;
+                      // Calculate SN based on current page: page 1 = 1-10, page 2 = 11-20, etc.
+                      final currentPage = state.logsPaginate.currentPage;
+                      final itemsPerPage = 10;
+                      final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
                       return DataRow(
                         cells: [
-                          DataCell(Text("${index + 1}", style: const TextStyle(fontSize: 12))),
+                          DataCell(Text("$sn", style: const TextStyle(fontSize: 12))),
                           DataCell(Text(log.fullName ?? 'Unknown', style: const TextStyle(fontSize: 12))),
                           DataCell(Text(log.action ?? 'Unknown', style: const TextStyle(fontSize: 12))),
                           DataCell(

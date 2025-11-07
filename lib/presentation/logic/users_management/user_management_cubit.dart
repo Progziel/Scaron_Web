@@ -24,17 +24,28 @@ class UserManagementCubit extends Cubit<UserManagementState> {
   }
 
   void setupScrollListener() {
-    scrollController.addListener(() {
-      if (scrollController.hasClients) {
-        if (scrollController.position.pixels >=
-            scrollController.position.maxScrollExtent - 200) {
-          if (!state.hasReachedMax && !state.isPaginationLoading && !isClosed) {
-            fetchUsers(showLoading: false);
-            developer.log('Fetching more users, page: ${state.users.currentPage}', name: 'UserManagementCubit');
-          }
-        }
-      }
-    });
+    // Disabled infinite scroll - pagination is now handled by page navigation only
+    // scrollController.addListener(() {
+    //   if (scrollController.hasClients) {
+    //     if (scrollController.position.pixels >=
+    //         scrollController.position.maxScrollExtent - 200) {
+    //       if (!state.hasReachedMax && !state.isPaginationLoading && !isClosed) {
+    //         fetchUsers(showLoading: false);
+    //         developer.log('Fetching more users, page: ${state.users.currentPage}', name: 'UserManagementCubit');
+    //       }
+    //     }
+    //   }
+    // });
+  }
+  
+  // Method to go to specific page
+  void goToPage(int page) {
+    if (isClosed || page < 1 || page > state.users.totalPages) return;
+    final emptyPaginate = Paginate<UserListModel>.empty();
+    emit(state.copyWith(
+      users: emptyPaginate.copyWith(currentPage: page),
+    ));
+    fetchUsers(showLoading: true);
   }
 
   Future<void> fetchUsers({bool showLoading = true}) async {
@@ -49,7 +60,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
     }
 
     final currentPaginate = state.users;
-    final currentPage = currentPaginate.currentPage;
+    final currentPage = currentPaginate.currentPage > 0 ? currentPaginate.currentPage : 1;
 
     String? roleFilter;
     switch (state.selectedRole) {
@@ -97,29 +108,16 @@ class UserManagementCubit extends Cubit<UserManagementState> {
       },
       (result) {
         final (totalPagesResult, usersResult, activeCount, inactiveCount) = result;
-        final existingUsers = currentPaginate.getCachedData();
-        final existingIds = existingUsers.map((p) => p.id).toSet();
-        final newUniqueUsers = usersResult.where((p) => !existingIds.contains(p.id)).toList();
-        final mergedUsersList = [...existingUsers, ...newUniqueUsers];
         final newTotalPages = totalPagesResult;
-        final newHasReachedMax = currentPage >= newTotalPages;
-        final nextCurrentPage = newHasReachedMax ? currentPage : currentPage + 1;
-
-        const int pageSize = 10;
+        
+        // Always show only current page data (no infinite scroll)
+        final currentPageUsers = usersResult;
+        
         final Map<int, List<UserListModel>> newDataMap = <int, List<UserListModel>>{};
+        newDataMap[currentPage] = currentPageUsers;
 
-        final calculatedTotalPages = (mergedUsersList.length / pageSize).ceil();
-
-        for (int page = 1; page <= calculatedTotalPages; page++) {
-          final int start = (page - 1) * pageSize;
-          final int end = min(start + pageSize, mergedUsersList.length);
-
-          if (start < mergedUsersList.length) {
-            newDataMap[page] = mergedUsersList.sublist(start, end);
-          }
-        }
-
-        final roleCounts = _calculateCounts(mergedUsersList);
+        // Get cached data for counts calculation - use current page users for now
+        final roleCounts = _calculateCounts(currentPageUsers);
         
         // ✅ Get Active/InActive from API response (from repository)
         // Use the values from API, or fallback to existing state values
@@ -128,8 +126,8 @@ class UserManagementCubit extends Cubit<UserManagementState> {
         
         final newPaginate = currentPaginate.copyWith(
           totalPages: newTotalPages,
-          currentPage: nextCurrentPage,
-          totalCount: mergedUsersList.length,
+          currentPage: currentPage,
+          totalCount: currentPaginate.totalCount, // Keep total count from API
           data: newDataMap,
           distributorCount: roleCounts[UserFilterRole.distributor] ?? 0,
           installerCount: roleCounts[UserFilterRole.installer] ?? 0,
@@ -163,7 +161,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
           ));
         }
 
-        developer.log('Users fetched: ${mergedUsersList.length}, totalPages: $newTotalPages', name: 'UserManagementCubit');
+        developer.log('Users fetched: ${currentPageUsers.length}, totalPages: $newTotalPages', name: 'UserManagementCubit');
       },
     );
   }

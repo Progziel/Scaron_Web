@@ -17,6 +17,7 @@ class DashboardAlertCubit extends Cubit<DashboardAlertState> {
 
   DashboardAlertCubit() : super(DashboardAlertState.initial()) {
     fetchAlerts(showLoading: true);
+    fetchAlertsSummary();
     setupScrollListener();
   }
 
@@ -122,6 +123,39 @@ class DashboardAlertCubit extends Cubit<DashboardAlertState> {
       alertsPaginate: Paginate<AlertModel>.empty(),
     ));
     fetchAlerts(showLoading: true);
+    fetchAlertsSummary();
+  }
+
+  Future<void> fetchAlertsSummary({String? period}) async {
+    if (isClosed) return;
+    
+    final selectedPeriod = period ?? state.period;
+    
+    emit(state.copyWith(isLoadingSummary: true, period: selectedPeriod));
+    
+    final response = await plantRepository.getAlertsSummary(period: selectedPeriod);
+    
+    if (isClosed) return;
+    
+    response.fold(
+      (error) {
+        AppLogger.info('Error fetching alerts summary: $error');
+        emit(state.copyWith(
+          isLoadingSummary: false,
+        ));
+      },
+      (summary) {
+        emit(state.copyWith(
+          alertsSummary: summary,
+          isLoadingSummary: false,
+        ));
+      },
+    );
+  }
+
+  void updatePeriod(String period) {
+    if (isClosed) return;
+    fetchAlertsSummary(period: period);
   }
 
   @override

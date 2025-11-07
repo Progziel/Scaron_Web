@@ -46,13 +46,14 @@ class DeviceRepository {
   Future<Either<String, (int, int, int, int, int, int, List<Device>)>> getDeviceListByType({
     String? status, // 'ONLINE', 'OFFLINE', 'FAULT', null for no filter
     int page = 1,
+    int pageSize = 10,
     Map<String, dynamic>? extraQuery,
     required String userId,
     String? type, // Updated to accept device type
   }) async {
     final queryParams = {
       'page': page.toString(),
-      'pageSize': '10',
+      'pageSize': pageSize.toString(),
       'userId': userId,
       // Backend expects 'type' (e.g., INVERTER | BATTERY)
       if (type != null) 'deviceType': type,

@@ -16,6 +16,7 @@ class AppUrls {
   static const addDevice = '/addDevice';
   static const notificationList = '/notificationList';
   static const getPlantsAlerts = '/getPlantsAlerts';
+  static const getAlertsSummary = '/getAlertsSummary';
   static const getNotificationPreference = "/getNotificationPreference";
   static const getDeviceListOfPlant = '/getDeviceListOfPlant';
   static const getDeviceByGoodsID = '/getDeviceBySn';

@@ -10,6 +10,7 @@ import 'package:elios_app/data/models/dashboard/dashboard_count_model.dart';
 import 'package:elios_app/data/models/analytics/analytics_count_model.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/alerts_model/alert_model.dart';
+import 'package:elios_app/data/models/alerts_model/alerts_summary_model.dart';
 
 import '../../../core/widgets/spider_view/energymodel.dart';
 import '../../models/plant_model/device_flow_detail.dart';
@@ -19,12 +20,13 @@ class PlantRepository {
   // Updated Plant Repository Method
   Future<Either<String, Paginate<PlantApiModel>>> getPlants({
     int page = 1,
+    int pageSize = 10,
     Map<String, dynamic>? extraQuery,
     required String userId,
   }) async {
     final queryParams = {
       'page': page.toString(),
-      'pageSize': '10',
+      'pageSize': pageSize.toString(),
       'userId': userId,
       if (extraQuery != null) ...extraQuery,
     };
@@ -275,5 +277,24 @@ class PlantRepository {
     return left(response.data['message'] ??
         response.message ??
         'Failed to fetch plant overview');
+  }
+
+  // Add method for fetching alerts summary
+  Future<Either<String, AlertsSummaryModel>> getAlertsSummary({
+    String period = 'daily',
+  }) async {
+    final response = await networkRepository.get(
+      url: AppUrls.getAlertsSummary,
+      extraQuery: {'period': period},
+    );
+
+    if (!response.failed && response.data['status'] == 'success') {
+      final data = response.data['data'] as Map<String, dynamic>;
+      final summary = AlertsSummaryModel.fromJson(data);
+      return right(summary);
+    }
+    return left(response.data['message'] ??
+        response.message ??
+        'Failed to fetch alerts summary');
   }
 }
