@@ -273,7 +273,7 @@
     },
     {
       "name": "flutter",
-      "rootUri": "file:///C:/flutter/packages/flutter",
+      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/packages/flutter",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -399,7 +399,7 @@
     },
     {
       "name": "flutter_localizations",
-      "rootUri": "file:///C:/flutter/packages/flutter_localizations",
+      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/packages/flutter_localizations",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -429,7 +429,7 @@
     },
     {
       "name": "flutter_test",
-      "rootUri": "file:///C:/flutter/packages/flutter_test",
+      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/packages/flutter_test",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -441,7 +441,7 @@
     },
     {
       "name": "flutter_web_plugins",
-      "rootUri": "file:///C:/flutter/packages/flutter_web_plugins",
+      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/packages/flutter_web_plugins",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -849,7 +849,7 @@
     },
     {
       "name": "sky_engine",
-      "rootUri": "file:///C:/flutter/bin/cache/pkg/sky_engine",
+      "rootUri": "file:///C:/src/flutter_windows_3.32.8-stable/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -1078,7 +1078,7 @@
   ],
   "generator": "pub",
   "generatorVersion": "3.9.2",
-  "flutterRoot": "file:///C:/flutter",
-  "flutterVersion": "3.35.5",
+  "flutterRoot": "file:///C:/src/flutter_windows_3.32.8-stable/flutter",
+  "flutterVersion": "3.35.4",
   "pubCache": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache"
 }

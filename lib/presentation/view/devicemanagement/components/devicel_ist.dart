@@ -117,7 +117,7 @@ class _DeviceListState extends State<DeviceList> {
                 children: [
                   Devicestatuschip(
                     title: StringKeys.totalText,
-                    count: state.devices.length,
+                    count: state.recordsCount,
                     status: DevicelistStatus.total,
                     color: Colors.orange,
                     onTap: () {
@@ -129,7 +129,7 @@ class _DeviceListState extends State<DeviceList> {
                   const SizedBox(width: 8),
                   Devicestatuschip(
                     title: StringKeys.onlinText,
-                    count: state.devices.where((d) => d.status?.toLowerCase() == 'online').length,
+                    count: state.onlineCount,
                     status: DevicelistStatus.online,
                     color: Colors.green,
                     onTap: () {
@@ -141,7 +141,7 @@ class _DeviceListState extends State<DeviceList> {
                   const SizedBox(width: 8),
                   Devicestatuschip(
                     title: StringKeys.offlineText,
-                    count: state.devices.where((d) => d.status?.toLowerCase() == 'offline').length,
+                    count: state.offlineCount,
                     status: DevicelistStatus.offline,
                     color: Colors.grey,
                     onTap: () {
@@ -153,7 +153,7 @@ class _DeviceListState extends State<DeviceList> {
                   const SizedBox(width: 8),
                   Devicestatuschip(
                     title: StringKeys.faultsText,
-                    count: state.devices.where((d) => d.status?.toLowerCase() == 'fault' || d.status?.toLowerCase() == 'faults').length,
+                    count: state.faultCount,
                     status: DevicelistStatus.faults,
                     color: Colors.red,
                     onTap: () {
