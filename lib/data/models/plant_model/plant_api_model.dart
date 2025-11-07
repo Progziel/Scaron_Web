@@ -31,6 +31,7 @@ class PlantApiModel {
     String? status;
     String? autoID;
     String? customerEmail;
+    String? customerName;
     File? imageFile;
 
     PlantApiModel({
@@ -45,6 +46,7 @@ class PlantApiModel {
         this.status,
         this.autoID,
         this.customerEmail,
+        this.customerName,
         this.imageFile,
     });
 
@@ -60,6 +62,7 @@ class PlantApiModel {
         status: json["status"],
         autoID: json["AutoID"],
         customerEmail: json["CustomerEmail"],
+        customerName: json["customerName"],
     );
 
     Map<String, dynamic> toJson() => {

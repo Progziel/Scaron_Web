@@ -301,6 +301,7 @@ class StringKeys {
   static const plantinfosectionText = "Plant Info & Location";
   static const addPlanttext = "Add Plant";
   static const plantownerText = "Plant Owner";
+
   static const totaltext = "Total";
   static const deviceTotalText = "Device Total";
   static const nextText = "Next";
@@ -744,6 +745,10 @@ static const String timeStamp = "TimeStamp";
 //dialog
    static const logOutTitle = 'Are you sure you want to sign out?';
    static const logOutSubTitle = 'Any unsaved information will be lost.';
+
+
+//No Data Title
+   static const noDataInverter = 'No inverter has been found. Please add an inverter';
 
 }
  

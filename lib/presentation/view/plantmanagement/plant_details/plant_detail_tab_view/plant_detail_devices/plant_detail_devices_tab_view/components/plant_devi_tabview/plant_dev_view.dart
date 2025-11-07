@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../../../../core/widgets/listing_table/listing_column.dart';
 
+import '../../../../../../../../../navigation/app_navigation.dart';
+import '../../../../../../../../../navigation/route_name.dart';
 import '../../../../../../../../logic/plant_management/plant_device/plant_device_state.dart';
 class PlantDetailDevicesBatteryTabView extends StatelessWidget {
   const PlantDetailDevicesBatteryTabView({super.key});
@@ -26,9 +28,7 @@ class PlantDetailDevicesBatteryTabView extends StatelessWidget {
 
         if (devices.isEmpty && !state.isLoading) {
           return NoDataWidget(
-            onTap: () {
-              context.read<PlantDeviceCubit>().loadDevices();
-            },
+            showRefresh: false,
           );
         }
         return ListingTable(
@@ -73,14 +73,15 @@ class PlantDetailDevicesBatteryTabView extends StatelessWidget {
                     borderColor: AppColors.primary,
                     title: StringKeys.viewDetail,
                     onTap: () {
-                      //        AppNavigation.pushNamed(
-                      //   RouteName.deviceOverview,
-                      //   extra: DeviceArgs(
-                      //     goodsId: device.goodsId ?? '',
-                      //     email: device.customerEmail ?? '',
-                      //     sign: signToPass,
-                      //   ),
-                      // );
+                         if (device.goodsId != null && device.customerEmail != null) {
+                              AppNavigation.pushNamed(
+                                RouteName.deviceOverview,
+                                extra: {
+                                  'goodsId': device.goodsId!,
+                                  'email': device.customerEmail!,
+                                },
+                              );
+                            }
                     },
                   ),
                 ),

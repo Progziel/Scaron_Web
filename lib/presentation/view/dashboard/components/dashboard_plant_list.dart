@@ -183,7 +183,7 @@ class DashboardPlantList extends StatelessWidget {
                                 ),
                                 ListingCell(
                                   child: TableSubTitleWidget(
-                                  subTitle:   plant.customerEmail ?? 'Unknown',
+                                  subTitle:   plant.customerName ?? 'Unknown',
                                   maxLines: 1,
                                    
                                   ),

@@ -55,7 +55,7 @@ class DeviceRepository {
       'pageSize': 10,
       'userId': userId,
       // Backend expects 'type' (e.g., INVERTER | BATTERY)
-      if (type != null) 'type': type,
+      if (type != null) 'deviceType': type,
       if (status != null) 'status': status,
       if (extraQuery != null) ...extraQuery,
     };

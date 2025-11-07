@@ -28,9 +28,11 @@ class PlantDetailDevicesInverterTabView extends StatelessWidget {
 
         if (devices.isEmpty && !state.isLoading) {
           return NoDataWidget(
-            onTap: () {
-              context.read<PlantDeviceCubit>().loadDevices();
-            },
+             showRefresh: false,
+        
+            // onTap: () {
+            //   context.read<PlantDeviceCubit>().loadDevices();
+            // },
           );
         }
         return ListingTable(

@@ -12,7 +12,8 @@ import '../utils/spaces_util.dart';
 class NoDataWidget extends StatelessWidget {
 final void Function()? onTap;
 final bool? showRefresh;
-  const NoDataWidget({super.key, this.onTap, this.showRefresh = true, });
+final String? title;
+  const NoDataWidget({super.key, this.onTap, this.showRefresh = true, this.title, });
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,7 @@ final bool? showRefresh;
               children: [
                 Image.asset(AppImages.logo,scale: 1.5,),
                      SpaceH10(),
-                Text(StringKeys.noDataFound, style: AppStyles.body()),
+                Text(title ??StringKeys.noDataFound, style: AppStyles.body()),
                 SpaceH10(),
                 if(showRefresh == true)
                 InkWell(

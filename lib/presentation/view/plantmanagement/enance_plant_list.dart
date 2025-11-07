@@ -6,6 +6,7 @@ import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
+import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
@@ -230,6 +231,7 @@ class _PlantListState extends State<PlantList> {
                                   headerColor: Color(0xffFAFAFA),
                                   columns: [
                               ListingColumn(
+                                fixedWidth: 40,
                                   title: TableTitleWidget(title:  StringKeys.sntext,
                                   )),
                               ListingColumn(
@@ -255,6 +257,7 @@ class _PlantListState extends State<PlantList> {
                                       )),
                              
                               ListingColumn(
+                                
                                   title: TableTitleWidget( title: StringKeys.actionsText,
                                      )),
                             ],
@@ -274,7 +277,7 @@ class _PlantListState extends State<PlantList> {
                                        )),
                                 ListingCell(
                                   child: _userCell(
-                                      plant.customerEmail ?? 'Unknown',
+                                      plant.customerName ?? 'Unknown',
                                       AppImages.dummyUser),
                                 ),
                                 ListingCell(
@@ -401,10 +404,8 @@ class _PlantListState extends State<PlantList> {
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        CircleAvatar(
-          radius: 16,
-          backgroundImage: AssetImage(avatarPath),
-        ),
+        CustomCircularImage(isBorder: true,path: avatarPath,),
+        
         const SizedBox(width: 8),
         Expanded(
           child: Text(
