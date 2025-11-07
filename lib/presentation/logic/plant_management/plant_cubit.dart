@@ -13,7 +13,9 @@ class PlantListCubit extends Cubit<PlantListState> {
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;
   int totalPages = 1;
+  int pageSize = 10; // Dynamic page size
   bool hasReachedMax = false;
+  bool isPageNavigation = false; // Track if user is navigating pages
   String searchQuery = '';
   PlantStatus selectedStatus = PlantStatus.all;
 
@@ -25,21 +27,35 @@ class PlantListCubit extends Cubit<PlantListState> {
   }
 
   void setupScrollListener() {
-    scrollController.addListener(() {
-      if (scrollController.hasClients && !isClosed) {
-        final position = scrollController.position;
-        final maxScroll = position.maxScrollExtent;
-        final currentScroll = position.pixels;
-        
-        // Trigger when user scrolls within 300px of the bottom
-        if (currentScroll >= maxScroll - 300) {
-          if (!hasReachedMax && !state.isLoading) {
-            AppLogger.info('Loading more plants: page $currentPage');
-            fetchPlants(showLoading: false);
-          }
-        }
-      }
-    });
+    // Disabled infinite scroll - pagination is now handled by page navigation only
+    // scrollController.addListener(() {
+    //   if (scrollController.hasClients && !isClosed) {
+    //     final position = scrollController.position;
+    //     final maxScroll = position.maxScrollExtent;
+    //     final currentScroll = position.pixels;
+    //     
+    //     // Trigger when user scrolls within 300px of the bottom
+    //     if (currentScroll >= maxScroll - 300) {
+    //       if (!hasReachedMax && !state.isLoading) {
+    //         // Increase page size when scrolling
+    //         pageSize += 10;
+    //         AppLogger.info('Loading more plants: page $currentPage, pageSize: $pageSize');
+    //         fetchPlants(showLoading: false);
+    //       }
+    //     }
+    //   }
+    // });
+  }
+  
+  // Method to go to specific page
+  void goToPage(int page) {
+    if (isClosed || page < 1 || page > totalPages) return;
+    currentPage = page;
+    hasReachedMax = false;
+    isPageNavigation = true; // Set flag for page navigation
+    // Clear plants and fetch fresh data for the selected page
+    emit(state.copyWith(plantsPaginate: Paginate<PlantApiModel>.empty()));
+    fetchPlants(showLoading: true);
   }
 
 // Add this method to your PlantListCubit class:
@@ -115,6 +131,7 @@ Future<void> deletePlant({
 
     final response = await plantRepository.getPlants(
       page: currentPage,
+      pageSize: pageSize,
       extraQuery: extraQuery,
       userId: localStorage.getUser()?.id ?? '',
     );
@@ -132,33 +149,11 @@ Future<void> deletePlant({
       (paginateData) {
         totalPages = paginateData.totalPages;
         
-        // Merge pagination data if loading more pages
-        Paginate<PlantApiModel> mergedPaginate;
-        
-        if (currentPage == 1) {
-          // First page - use data as is
-          mergedPaginate = paginateData;
-        } else {
-          // Get existing plants
-          final existingPlants = state.plants;
-          final newPlants = paginateData.getPageData(paginateData.currentPage);
-          
-          // Merge only unique plants based on their id
-          final existingIds = existingPlants.map((p) => p.id).toSet();
-          final newUniquePlants = newPlants.where((p) => !existingIds.contains(p.id)).toList();
-          final allPlants = [...existingPlants, ...newUniquePlants];
-          
-          // Create updated paginate with merged data
-          mergedPaginate = paginateData.copyWith(
-            data: {1: allPlants}, // Store all plants in page 1 for cached list
-            totalCount: paginateData.totalCount,
-          );
-        }
+        // Always show only current page data (no infinite scroll)
+        final mergedPaginate = paginateData;
+        isPageNavigation = false; // Reset flag
 
         hasReachedMax = currentPage >= totalPages;
-        if (!hasReachedMax) {
-          currentPage++;
-        }
 
         if (!isClosed) {
           emit(state.copyWith(
@@ -228,6 +223,7 @@ Future<void> deletePlant({
  void applyPlantFilters(Map<String, dynamic> filters) {
     if (isClosed) return;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(
       plantsPaginate: Paginate<PlantApiModel>.empty(),
@@ -239,6 +235,7 @@ Future<void> deletePlant({
     if (isClosed) return;
     selectedStatus = status;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(
       plantsPaginate: Paginate<PlantApiModel>.empty(),
@@ -251,6 +248,7 @@ Future<void> deletePlant({
     if (isClosed) return;
     searchQuery = query;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(
       plantsPaginate: Paginate<PlantApiModel>.empty(),
@@ -261,6 +259,7 @@ Future<void> deletePlant({
   void resetPlantFilters() {
     if (isClosed) return;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(
       plantsPaginate: Paginate<PlantApiModel>.empty(),
@@ -271,6 +270,7 @@ Future<void> deletePlant({
   void refresh() {
     if (isClosed) return;
     currentPage = 1;
+    pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(
       plantsPaginate: Paginate<PlantApiModel>.empty(),

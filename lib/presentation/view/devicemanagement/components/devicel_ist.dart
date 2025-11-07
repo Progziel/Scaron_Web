@@ -10,6 +10,7 @@ import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/overlays/add_device_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
+import 'package:elios_app/core/widgets/pagination_widget.dart';
 
 import 'package:elios_app/core/widgets/table_title_widget.dart';
 
@@ -250,11 +251,16 @@ class _DeviceListState extends State<DeviceList> {
                   rows: filteredDevices.asMap().entries.map((entry) {
                     int index = entry.key;
                     var device = entry.value;
+                    // Calculate SN based on current page: page 1 = 1-10, page 2 = 11-20, etc.
+                    final cubit = context.read<DeviceListCubit>();
+                    final currentPage = cubit.state.currentPage;
+                    final itemsPerPage = 10;
+                    final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
           
                     return ListingRow(cells: [
                       ListingCell(
                         child: TableSubTitleWidget(
-                            subTitle: "${index + 1}",),
+                            subTitle: "$sn",),
                       ),
                       ListingCell(
                         child: PlantIndicator(status: device.status ?? 'Unknown'),
@@ -375,17 +381,16 @@ class _DeviceListState extends State<DeviceList> {
                           ],
                         ),
                       ),
-                    // Show "No more devices" when reached max
-                    if (state.hasReachedMax && filteredDevices.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Text(
-                          'All devices loaded',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[600],
-                          ),
-                        ),
+                    // Pagination widget at bottom
+                    if (state.recordsCount > 0)
+                      PaginationWidget(
+                        currentPage: state.currentPage,
+                        totalPages: state.totalPages > 0 ? state.totalPages : 1,
+                        totalItems: state.recordsCount,
+                        itemsPerPage: 10,
+                        onPageChanged: (page) {
+                          cubit.goToPage(page);
+                        },
                       ),
                   ],
                 ),

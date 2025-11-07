@@ -1,5 +1,6 @@
 import 'package:elios_app/data/models/paginate/paginate.dart';
-import 'package:elios_app/data/models/alerts_model/alert_model.dart'; 
+import 'package:elios_app/data/models/alerts_model/alert_model.dart';
+import 'package:elios_app/data/models/alerts_model/alerts_summary_model.dart';
 
 class DashboardAlertState {
   final bool isLoading;
@@ -7,6 +8,9 @@ class DashboardAlertState {
   final bool hasReachedMax;
   final String? errorMessage;
   final String searchQuery;
+  final AlertsSummaryModel? alertsSummary;
+  final bool isLoadingSummary;
+  final String period; // 'daily', 'monthly', 'yearly'
 
   const DashboardAlertState({
     this.isLoading = false,
@@ -14,6 +18,9 @@ class DashboardAlertState {
     this.hasReachedMax = false,
     this.errorMessage,
     this.searchQuery = '',
+    this.alertsSummary,
+    this.isLoadingSummary = false,
+    this.period = 'daily',
   });
 
   factory DashboardAlertState.initial() {
@@ -31,6 +38,9 @@ class DashboardAlertState {
     bool? hasReachedMax,
     String? errorMessage,
     String? searchQuery,
+    AlertsSummaryModel? alertsSummary,
+    bool? isLoadingSummary,
+    String? period,
   }) {
     return DashboardAlertState(
       isLoading: isLoading ?? this.isLoading,
@@ -38,6 +48,9 @@ class DashboardAlertState {
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
       errorMessage: errorMessage ?? this.errorMessage,
       searchQuery: searchQuery ?? this.searchQuery,
+      alertsSummary: alertsSummary ?? this.alertsSummary,
+      isLoadingSummary: isLoadingSummary ?? this.isLoadingSummary,
+      period: period ?? this.period,
     );
   }
 }

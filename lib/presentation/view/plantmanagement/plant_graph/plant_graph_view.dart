@@ -260,8 +260,13 @@ class PlantOverViewGraph extends StatelessWidget {
           orElse: () => PlantOverviewGraphModel(date: []),
         );
 
+        // Filter out items with null or empty dates
+        final validDates = (overview.date ?? []).where((item) => 
+          item.inDate != null && item.inDate!.isNotEmpty
+        ).toList();
+        
         return LineSeries<PlantOverviewGraphDate, String>(
-          dataSource: overview.date ?? [],
+          dataSource: validDates,
           xValueMapper: (PlantOverviewGraphDate data, _) => data.inDate ?? '',
           yValueMapper: (PlantOverviewGraphDate data, _) => data.pac?.toDouble() ?? 0,
           name: typeInfo['name'] as String,
@@ -281,36 +286,42 @@ class PlantOverViewGraph extends StatelessWidget {
     switch (timePeriod.toLowerCase()) {
       case 'day':
         labelFormatter = (String date) {
+          if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse(date);
             return DateFormat('MM/dd HH:mm').format(parsedDate); // e.g., 10/11 14:00
           } catch (e) {
+            AppLogger.info('Error parsing date in day formatter: $date, error: $e');
             return date;
           }
         };
         break;
       case 'month':
         labelFormatter = (String date) {
+          if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse('$date-01');
             return DateFormat('MMM d').format(parsedDate); // e.g., Oct 1
           } catch (e) {
+            AppLogger.info('Error parsing date in month formatter: $date, error: $e');
             return date;
           }
         };
         break;
       case 'year':
         labelFormatter = (String date) {
+          if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse('$date-01-01');
             return DateFormat('yyyy').format(parsedDate); // e.g., 2025
           } catch (e) {
+            AppLogger.info('Error parsing date in year formatter: $date, error: $e');
             return date;
           }
         };
         break;
       default:
-        labelFormatter = (String date) => date;
+        labelFormatter = (String date) => date.isEmpty ? '' : date;
     }
 
     return SizedBox(
@@ -375,10 +386,12 @@ class PlantOverViewGraph extends StatelessWidget {
           return "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
         });
         labelFormatter = (String date) {
+          if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse(date);
             return DateFormat('MM/dd').format(parsedDate); // e.g., 10/11
           } catch (e) {
+            AppLogger.info('Error parsing date in date selector (day): $date, error: $e');
             return date;
           }
         };
@@ -389,10 +402,12 @@ class PlantOverViewGraph extends StatelessWidget {
           return "${date.year}-${date.month.toString().padLeft(2, '0')}";
         });
         labelFormatter = (String date) {
+          if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse('$date-01');
             return DateFormat('MMM yy').format(parsedDate); // e.g., Oct 2025
           } catch (e) {
+            AppLogger.info('Error parsing date in date selector (month): $date, error: $e');
             return date;
           }
         };
@@ -405,10 +420,12 @@ class PlantOverViewGraph extends StatelessWidget {
     } else {
       items = ["${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}"];
       labelFormatter = (String date) {
+        if (date.isEmpty || date.trim().isEmpty) return '';
         try {
           final parsedDate = DateTime.parse(date);
           return DateFormat('MM/dd').format(parsedDate); // e.g., 10/11
         } catch (e) {
+          AppLogger.info('Error parsing date in date selector (default): $date, error: $e');
           return date;
         }
       };

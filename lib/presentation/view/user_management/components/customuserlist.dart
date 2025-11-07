@@ -28,6 +28,7 @@ import '../../../../core/widgets/table_title_widget.dart';
 import '../../../../data/enums/filter_enums.dart'; // Import StringKeys
 import '../../../../initializer.dart';
 import '../../../../core/widgets/elios_dropdown.dart';
+import '../../../../core/widgets/pagination_widget.dart';
 
 enum UserStatus { total, online, offline, faults }
 
@@ -271,8 +272,12 @@ class _UserListState extends State<UserList> {
                   rows: filtered.asMap().entries.map((entry) {
                     int index = entry.key;
                     final user = entry.value;
+                    // Calculate SN based on current page: page 1 = 1-10, page 2 = 11-20, etc.
+                    final currentPage = state.users.currentPage;
+                    final itemsPerPage = 10;
+                    final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
                     return ListingRow(cells: [
-                      ListingCell(child: TableSubTitleWidget(subTitle:  "${index + 1}",)),
+                      ListingCell(child: TableSubTitleWidget(subTitle:  "$sn",)),
                       ListingCell(
                           child: _userCell(
                               user.fullName ?? '-', AppImages.dummyUser)),
@@ -352,17 +357,16 @@ class _UserListState extends State<UserList> {
                           ],
                         ),
                       ),
-                    // Show "No more users" when reached max
-                    if (state.hasReachedMax && filtered.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Text(
-                          'All users loaded',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[600],
-                          ),
-                        ),
+                    // Pagination widget at bottom - show always when there are items
+                    if (state.users.totalCount > 0)
+                      PaginationWidget(
+                        currentPage: state.users.currentPage,
+                        totalPages: state.users.totalPages > 0 ? state.users.totalPages : 1,
+                        totalItems: state.users.totalCount,
+                        itemsPerPage: 10,
+                        onPageChanged: (page) {
+                          cubit.goToPage(page);
+                        },
                       ),
                   ],
                 );

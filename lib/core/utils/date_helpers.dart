@@ -16,11 +16,17 @@ class DateHelpers {
   }
 
  static String formatTime(String dateString) {
-
+    if (dateString.isEmpty || dateString.trim().isEmpty) {
+      return '';
+    }
+    try {
       DateTime utcTime = DateTime.parse(dateString);
       DateTime localTime = utcTime.toLocal();
-      return DateFormat('hh:mm a').format(localTime); 
-    
+      return DateFormat('hh:mm a').format(localTime);
+    } catch (e) {
+      // Return empty string or original string if parsing fails
+      return '';
+    }
   } 
 static String formatDateString(String? dateString) {
     // If null or empty, return an empty string or a default label

@@ -23,6 +23,7 @@ import '../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../core/widgets/listing_table/listing_table.dart';
+import '../../../../core/widgets/pagination_widget.dart';
 import '../../../core/widgets/filter_widget.dart';
 import '../../../core/widgets/image_shell_component.dart';
 import '../../../core/widgets/overlays/crud_pop_up_menu.dart';
@@ -133,7 +134,6 @@ class _PlantListState extends State<PlantList> {
                 height: 1,
                 color: const Color.fromARGB(255, 193, 193, 193),
               ),
-              const SizedBox(height: 16),
               Row(
                 children: [
                   Plantstatuschip(
@@ -264,11 +264,15 @@ class _PlantListState extends State<PlantList> {
                             rows: filteredPlants.asMap().entries.map((entry) {
                               int index = entry.key;
                               var plant = entry.value;
+                              // Calculate SN based on current page: page 1 = 1-10, page 2 = 11-20, etc.
+                              final currentPage = cubit.state.plantsPaginate.currentPage;
+                              final itemsPerPage = 10;
+                              final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
 
                               return ListingRow(cells: [
                                 ListingCell(
                                     child:
-                                        TableSubTitleWidget(subTitle:  "${index + 1}", )),
+                                        TableSubTitleWidget(subTitle:  "$sn", )),
                                 ListingCell(
                                     child: PlantIndicator(
                                         status: plant.status ?? 'Unknown')),
@@ -377,17 +381,16 @@ class _PlantListState extends State<PlantList> {
                           ],
                         ),
                       ),
-                    // Show "No more plants" when reached max
-                    if (state.hasReachedMax && filteredPlants.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Text(
-                          'All plants loaded',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[600],
-                          ),
-                        ),
+                    // Pagination widget at bottom - show always when there are items
+                    if (state.plantsPaginate.totalCount > 0)
+                      PaginationWidget(
+                        currentPage: state.plantsPaginate.currentPage,
+                        totalPages: state.plantsPaginate.totalPages > 0 ? state.plantsPaginate.totalPages : 1,
+                        totalItems: state.plantsPaginate.totalCount,
+                        itemsPerPage: 10,
+                        onPageChanged: (page) {
+                          cubit.goToPage(page);
+                        },
                       ),
                   ],
                 ),
