@@ -19,6 +19,10 @@ class DeviceListState {
   final DeviceChartModel? deviceChart;
   final bool isLoadingChart;
   final int totalCount;
+  final int recordsCount;
+  final int onlineCount;
+  final int offlineCount;
+  final int faultCount;
   final int currentPage;
   final int totalPages;
 
@@ -36,6 +40,10 @@ class DeviceListState {
     this.deviceChart,
     this.isLoadingChart = false,
     this.totalCount = 0,
+    this.recordsCount = 0,
+    this.onlineCount = 0,
+    this.offlineCount = 0,
+    this.faultCount = 0,
     this.currentPage = 1,
     this.totalPages = 1,
   });
@@ -56,6 +64,10 @@ class DeviceListState {
     DeviceChartModel? deviceChart,
     bool? isLoadingChart,
     int? totalCount,
+    int? recordsCount,
+    int? onlineCount,
+    int? offlineCount,
+    int? faultCount,
     int? currentPage,
     int? totalPages,
     bool clearError = false,
@@ -74,6 +86,10 @@ class DeviceListState {
       deviceChart: deviceChart ?? this.deviceChart,
       isLoadingChart: isLoadingChart ?? this.isLoadingChart,
       totalCount: totalCount ?? this.totalCount,
+      recordsCount: recordsCount ?? this.recordsCount,
+      onlineCount: onlineCount ?? this.onlineCount,
+      offlineCount: offlineCount ?? this.offlineCount,
+      faultCount: faultCount ?? this.faultCount,
       currentPage: currentPage ?? this.currentPage,
       totalPages: totalPages ?? this.totalPages,
     );

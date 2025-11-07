@@ -43,7 +43,7 @@ class DeviceRepository {
     return left(response.data['message'] ?? response.message ?? 'Failed to fetch flow diagram');
   }
   // get device list of dashboard
-  Future<Either<String, (int, int, List<Device>)>> getDeviceListByType({
+  Future<Either<String, (int, int, int, int, int, int, List<Device>)>> getDeviceListByType({
     String? status, // 'ONLINE', 'OFFLINE', 'FAULT', null for no filter
     int page = 1,
     Map<String, dynamic>? extraQuery,
@@ -52,7 +52,7 @@ class DeviceRepository {
   }) async {
     final queryParams = {
       'page': page.toString(),
-      'pageSize': 10,
+      'pageSize': '10',
       'userId': userId,
       // Backend expects 'type' (e.g., INVERTER | BATTERY)
       if (type != null) 'deviceType': type,
@@ -72,11 +72,14 @@ class DeviceRepository {
           .map((json) => Device.fromJson(json as Map<String, dynamic>))
           .toList();
       final totalPages = (dataMap["totalPages"] as num?)?.toInt() ?? 0;
-      final totalCount = (dataMap["totalCount"] as num?)?.toInt() ?? 
-                        (dataMap["total"] as num?)?.toInt() ?? 
-                        (dataMap["totalSize"] as num?)?.toInt() ?? 
-                        (totalPages * 10); // Fallback: estimate from totalPages
-      return right((totalPages, totalCount, devices));
+      final recordsCount = (dataMap["recordsCount"] as num?)?.toInt() ?? 
+                          (dataMap["totalCount"] as num?)?.toInt() ?? 
+                          (dataMap["total"] as num?)?.toInt() ?? 
+                          (totalPages * 10); // Fallback: estimate from totalPages
+      final onlineCount = (dataMap["online"] as num?)?.toInt() ?? 0;
+      final offlineCount = (dataMap["offline"] as num?)?.toInt() ?? 0;
+      final faultCount = (dataMap["fault"] as num?)?.toInt() ?? 0;
+      return right((totalPages, recordsCount, onlineCount, offlineCount, faultCount, devices.length, devices));
     }
     return left(response.message);
   }

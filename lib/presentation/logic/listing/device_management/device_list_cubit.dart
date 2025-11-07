@@ -129,20 +129,33 @@ Future<void> deleteDevice(String sn) async {
         }
       },
       (result) {
-        final (totalPagesResult, totalCountResult, devicesResult) = result;
+        final (totalPagesResult, recordsCountResult, onlineCountResult, offlineCountResult, faultCountResult, currentPageDevicesCount, devicesResult) = result;
         totalPages = totalPagesResult;
         
         // Merge only unique devices based on their autoId (infinite scroll)
         final existingIds = <String>{};
+        final existingGoodsIds = <String>{};
         for (final device in state.devices) {
           if (device.autoId != null) {
             existingIds.add(device.autoId!);
           }
+          if (device.goodsId != null) {
+            existingGoodsIds.add(device.goodsId!);
+          }
         }
         final newUniqueDevices = <Device>[];
         for (final device in devicesResult) {
-          if (device.autoId != null && !existingIds.contains(device.autoId!)) {
+          // Check both autoId and goodsId for uniqueness
+          final isDuplicate = (device.autoId != null && existingIds.contains(device.autoId!)) ||
+                             (device.goodsId != null && existingGoodsIds.contains(device.goodsId!));
+          if (!isDuplicate) {
             newUniqueDevices.add(device);
+            if (device.autoId != null) {
+              existingIds.add(device.autoId!);
+            }
+            if (device.goodsId != null) {
+              existingGoodsIds.add(device.goodsId!);
+            }
           }
         }
         final mergedDevices = [...state.devices, ...newUniqueDevices];
@@ -157,7 +170,11 @@ Future<void> deleteDevice(String sn) async {
             isLoading: false,
             errorMessage: null,
             hasReachedMax: hasReachedMax,
-            totalCount: totalCountResult,
+            totalCount: recordsCountResult,
+            recordsCount: recordsCountResult,
+            onlineCount: onlineCountResult,
+            offlineCount: offlineCountResult,
+            faultCount: faultCountResult,
             currentPage: currentPage,
             totalPages: totalPages,
           ));
