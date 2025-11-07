@@ -740,6 +740,8 @@ static const String timeStamp = "TimeStamp";
   static const String directConsumed = "Direct Consumed";
 
   static const String soc = "SOC";
+  static const String deviceReport = "Device Report";
+  static const String pleaseSelectADevice = "Please select a device";
 
 
 //dialog

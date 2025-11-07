@@ -1,4 +1,5 @@
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 
 import 'package:flutter/material.dart';
@@ -39,9 +40,10 @@ class ReportingTabBar extends StatelessWidget {
               backgroundColor: AppColors.primary,
               onTap: () {
                 if (state.selectedSN == null) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Please select a device')),
-                  );
+                  showCustomSnackbar(context: context, message: StringKeys.pleaseSelectADevice);
+                  // ScaffoldMessenger.of(context).showSnackBar(
+                  //   const SnackBar(content: Text('Please select a device')),
+                  // );
                   return;
                 }
 

@@ -3,6 +3,7 @@ import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/conversion_utils.dart';
+import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
@@ -260,8 +261,9 @@ class _DeviceListState extends State<DeviceList> {
                         child: PlantIndicator(status: device.status ?? 'Unknown'),
                       ),
                       ListingCell(
-                        child: _userCell(device.customerEmail ?? 'Unknown', AppImages.dummyUser),
-                        alignment: Alignment.centerLeft,
+                        child:TableSubTitleWidget(
+                            subTitle: device.customerName?? 'Unknown',), 
+                       
                       ),
                       ListingCell(
                         child: TableSubTitleWidget(
@@ -277,7 +279,7 @@ class _DeviceListState extends State<DeviceList> {
                             ),
                       ),
                       ListingCell(
-                        child: TableSubTitleWidget(subTitle:  device.customerEmail ?? 'Unknown',
+                        child: TableSubTitleWidget(subTitle:  device.address ?? 'Unknown',
                  
                            ),
                       ),
@@ -314,11 +316,12 @@ class _DeviceListState extends State<DeviceList> {
                                 ),
                               );
                             } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Device information missing'),
-                                ),
-                              );
+                              showCustomSnackbar(context: context, message: 'Device information missing');
+                              // ScaffoldMessenger.of(context).showSnackBar(
+                              //   const SnackBar(
+                              //     content: Text('Device information missing'),
+                              //   ),
+                              // );
                             }
                           },
                           onDelete: () {
@@ -397,24 +400,6 @@ class _DeviceListState extends State<DeviceList> {
     );
   }
 
-  Widget _userCell(String name, String avatarPath) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        CustomCircularImage(
-        height: 35,
-        width: 35,
-        isBorder: true,path: avatarPath,),
-       
-        const SizedBox(width: 8),
-        Flexible(
-          child: TableSubTitleWidget(
-           subTitle:  name,
-            maxLines: 1,
-          ),
-        ),
-      ],
-    );
-  }
+ 
 }
 

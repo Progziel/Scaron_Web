@@ -154,14 +154,14 @@ class AddUserCubit extends Cubit<AddUserState> {
 
     final String? userImage = uploadImageCubit.state.profileImageUrl;
 
-    if ( userImage == null) {
-      emit(state.copyWith(isLoading: false));
-      showCustomSnackbar(context: context, message: "At least one image is required", type: SnackbarType.error);
-      return;
-    }
+    // if ( userImage == null) {
+    //   emit(state.copyWith(isLoading: false));
+    //   showCustomSnackbar(context: context, message: "At least one image is required", type: SnackbarType.error);
+    //   return;
+    // }
     emit(state.copyWith(isLoading: true));
     final createModel = CreateMultiUserModel(
-      imageUrl:userImage ,
+      imageUrl:userImage ?? '',
       fullName: state.fullName ,
       email: state.email,
       phone: state.phone ,
@@ -188,7 +188,7 @@ class AddUserCubit extends Cubit<AddUserState> {
       password: state.password,
       fullName: state.fullName,
       phone: state.phone ,
-         imageUrl:userImage ,
+         imageUrl:userImage  ?? '',
       role: _mapRoleToApiFormat(state.selectedUserRole ?? ''),
       parentId: state.selectedAssignUnderNameId ?? '',
     );

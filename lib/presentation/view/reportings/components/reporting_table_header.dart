@@ -1,3 +1,4 @@
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/core/widgets/overlays/filter_overlay/user_filter.dart' show UserFilter;
 import 'package:elios_app/core/widgets/overlays/reporting/components/reports_model.dart';
@@ -27,7 +28,7 @@ class ReportingTableHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          "Device Report",
+          StringKeys.deviceReport,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Colors.black87,

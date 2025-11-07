@@ -1,3 +1,4 @@
+import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/data/models/remote_settings/register_field_model.dart';
 import 'package:flutter/material.dart';
 
@@ -66,12 +67,13 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
 
   void _handleUpdate() {
     if (_modifiedValues.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No changes to save'),
-          backgroundColor: Colors.orange,
-        ),
-      );
+      showCustomSnackbar(context: context, message: 'No changes to save');
+      // ScaffoldMessenger.of(context).showSnackBar(
+      //   const SnackBar(
+      //     content: Text('No changes to save'),
+      //     backgroundColor: Colors.orange,
+      //   ),
+      // );
       return;
     }
 

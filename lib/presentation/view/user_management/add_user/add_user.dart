@@ -1,5 +1,7 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
+import 'package:elios_app/core/utils/spaces_util.dart';
+import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
@@ -53,7 +55,7 @@ class AddUserPage extends StatelessWidget {
       });
       return Scaffold(
         appBar: AppBar(title: const Text('Add User')),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const Center(child: AppIndicator()),
       );
     }
 
@@ -143,10 +145,16 @@ class AddUserPage extends StatelessWidget {
                       keyboardType: TextInputType.name,
                     ),
                     const SizedBox(height: 16),
-                    SettingsTextField(
-                      label: 'Email',
-                      onChanged: cubit.updateEmail,
-                      keyboardType: TextInputType.emailAddress,
+                    Column(
+                      children: [
+                           
+                        SettingsTextField(
+                          label: 'Email',
+                          onChanged: cubit.updateEmail,
+                          keyboardType: TextInputType.emailAddress,
+                        ),
+                          SpaceH16()
+                      ],
                     ),
                     const SizedBox(height: 16),
                     SettingsTextField(
@@ -345,10 +353,15 @@ class AddUserPage extends StatelessWidget {
                         ),
                         const SizedBox(width: 16),
                         Expanded(
-                          child: SettingsTextField(
-                            label: 'Email',
-                            onChanged: cubit.updateEmail,
-                            keyboardType: TextInputType.emailAddress,
+                          child: Column(
+                            children: [
+                              SettingsTextField(
+                                label: 'Email',
+                                onChanged: cubit.updateEmail,
+                                keyboardType: TextInputType.emailAddress,
+                              ),
+                              SpaceH16()
+                            ],
                           ),
                         ),
                       ],

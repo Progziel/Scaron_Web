@@ -254,7 +254,10 @@ class _UserListState extends State<UserList> {
                         headerColor: const Color(0xffFAFAFA),
                         columns: [
                     ListingColumn(
-                        title: TableTitleWidget(title:  StringKeys.sNo,)),
+                      fixedWidth: 40,
+                        title: TableTitleWidget(
+                        
+                        title:  StringKeys.sNo,)),
                     ListingColumn(
                         title: TableTitleWidget(title:  StringKeys.userName, )),
                     ListingColumn(

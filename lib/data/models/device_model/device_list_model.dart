@@ -42,6 +42,8 @@ class Device {
   int? capacity;
   String? deviceType;
   String? customerEmail;
+  String? customerName;
+  String? address;
 
 
   Device({
@@ -58,6 +60,8 @@ class Device {
     this.capacity,
     this.deviceType,
     this.customerEmail,
+    this.customerName,
+    this.address,
   });
 
   factory Device.fromJson(Map<String, dynamic> json) => Device(
@@ -74,6 +78,8 @@ class Device {
     capacity: json["capacity"],
     deviceType: json["deviceType"],
     customerEmail: json["customerEmail"],
+    customerName: json["customerName"],
+    address: json["address"],
   );
 
   Map<String, dynamic> toJson() => {

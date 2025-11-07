@@ -1,3 +1,4 @@
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/styles/app_styles.dart';
@@ -17,7 +18,7 @@ class ReportingHeaderFilters extends StatelessWidget {
     return // Header Row
         Row(
       children: [
-        Text('Device Report', style: AppStyles.body()),
+        Text(StringKeys.deviceReport, style: AppStyles.body()),
         const Spacer(),
 
         // Device Selector Dropdown

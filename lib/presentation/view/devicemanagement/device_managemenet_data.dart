@@ -100,13 +100,13 @@ class _DeviceDcontentViewState extends State<DeviceDcontentView> {
                 });
             context.read<DeviceManagementCubit>().clearMessages();
           } else if (state.errorMessage != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.errorMessage!),
-                backgroundColor: Colors.red,
-              ),
-            );
-            context.read<DeviceManagementCubit>().clearMessages();
+            // ScaffoldMessenger.of(context).showSnackBar(
+            //   SnackBar(
+            //     content: Text(state.errorMessage!),
+            //     backgroundColor: Colors.red,
+            //   ),
+            // );
+            // context.read<DeviceManagementCubit>().clearMessages();
           }
         },
         builder: (context, state) {

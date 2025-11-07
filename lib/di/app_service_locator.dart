@@ -3,6 +3,7 @@ import 'package:elios_app/data/repositories/activity_analytics/activity_analytic
 import 'package:elios_app/data/repositories/states_activity/states_activity_repo.dart';
 import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
 import 'package:elios_app/data/repositories/reporting_repository/reporting_repository.dart';
+
 import '../data/repositories/auth_repository/auth_repository.dart';
 import '../data/repositories/image_repository/image_repo.dart';
 import '../data/repositories/notification_repository/notification_repository.dart';
@@ -16,7 +17,7 @@ import '../presentation/logic/reporting/device_repository.dart/device_repo.dart'
 import '../presentation/logic/states_activity/states_activity_cubit.dart';
 import '../presentation/logic/alerts/dashboard_alert_cubit.dart';
 import '../data/repositories/user_repository/other_user_repository.dart';
-import '../presentation/logic/reporting/device_repository.dart/device_repo.dart';
+
 class AppServiceLocator {
   static void initializeAppSl() {
     sl.registerSingleton<ActivityLogRepository>(ActivityLogRepository());
@@ -38,6 +39,7 @@ class AppServiceLocator {
     sl.registerSingleton<ReportingRepository>(ReportingRepository());
     sl.registerSingleton<DeviceRepository>(DeviceRepository());
     sl.registerSingleton<DeviceThirdRepository>(DeviceThirdRepository());
+
   }
 
   static Future<void> dispose() async {
