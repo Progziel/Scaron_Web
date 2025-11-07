@@ -6,6 +6,7 @@ class SettingsTextField extends StatelessWidget {
   final String? prefix;
   final String? suffixText; // New parameter for suffix
   final int maxLines;
+  final int? maxLength;
   final bool readOnly;
   final String? value;
   final String? hint;
@@ -20,6 +21,7 @@ class SettingsTextField extends StatelessWidget {
 
   const SettingsTextField({
     super.key,
+    this.maxLength,
     required this.label,
     this.value,
     this.fillColor,
@@ -60,6 +62,7 @@ class SettingsTextField extends StatelessWidget {
           inputFormatters: inputFormatters,
           obscureText: obscureText,
           maxLines: maxLines,
+          maxLength: maxLength,
           style: TextStyle(
             fontSize: 14,
             color: readOnly ? Colors.grey[600] : Colors.black87,

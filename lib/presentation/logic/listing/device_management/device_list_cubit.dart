@@ -28,10 +28,15 @@ class DeviceListCubit extends Cubit<DeviceListState> {
 
   void setupScrollListener() {
     scrollController.addListener(() {
-      if (scrollController.hasClients) {
-        if (scrollController.position.pixels >=
-            scrollController.position.maxScrollExtent - 200) {
-          if (!hasReachedMax && !state.isLoading && !isClosed) {
+      if (scrollController.hasClients && !isClosed) {
+        final position = scrollController.position;
+        final maxScroll = position.maxScrollExtent;
+        final currentScroll = position.pixels;
+        
+        // Trigger when user scrolls within 300px of the bottom
+        if (currentScroll >= maxScroll - 300) {
+          if (!hasReachedMax && !state.isLoading) {
+            developer.log('Loading more devices: page $currentPage', name: 'DeviceListCubit');
             fetchDevices(showLoading: false);
           }
         }

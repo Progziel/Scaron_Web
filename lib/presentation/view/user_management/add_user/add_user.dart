@@ -13,6 +13,7 @@ import 'package:elios_app/presentation/logic/users_management/add_user/add_user_
 import 'package:elios_app/core/widgets/media_widgets/upload_profile_widget.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AddUserPage extends StatelessWidget {
@@ -136,7 +137,8 @@ class AddUserPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     SettingsTextField(
-                      label: 'Full Name',
+                      maxLength: 30,
+                      label: 'Name',
                       onChanged: cubit.updateFullName,
                       keyboardType: TextInputType.name,
                     ),
@@ -151,6 +153,10 @@ class AddUserPage extends StatelessWidget {
                       label: 'Phone',
                       onChanged: cubit.updatePhone,
                       keyboardType: TextInputType.phone,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                        LengthLimitingTextInputFormatter(16),
+                      ],
                     ),
                     const SizedBox(height: 16),
                     // Show user role dropdown only if there are available roles
@@ -331,7 +337,8 @@ class AddUserPage extends StatelessWidget {
                       children: [
                         Expanded(
                           child: SettingsTextField(
-                            label: 'Full Name',
+                            maxLength: 30,
+                            label: 'Name',
                             onChanged: cubit.updateFullName,
                             keyboardType: TextInputType.name,
                           ),
@@ -354,6 +361,10 @@ class AddUserPage extends StatelessWidget {
                             label: 'Phone',
                             onChanged: cubit.updatePhone,
                             keyboardType: TextInputType.phone,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                              LengthLimitingTextInputFormatter(16),
+                            ],
                           ),
                         ),
                         const SizedBox(width: 16),
@@ -389,30 +400,35 @@ class AddUserPage extends StatelessWidget {
                               },
                             ),
                           ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: _buildDropdownField(
-                              'Assign Under Name',
-                              effectiveAssignUnderNameId != null
-                                  ? state.availableAssignUnderNames
-                                      .firstWhere((u) => u.id == effectiveAssignUnderNameId)
-                                      .fullName ?? ''
-                                  : null,
-                              state.availableAssignUnderNames
-                                  .map((user) => user.fullName ?? '')
-                                  .toList(),
-                              (name) {
-                                if (name != null) {
-                                  final user = state.availableAssignUnderNames
-                                      .firstWhere((u) => u.fullName == name);
-                                  cubit.updateAssignUnderName(
-                                    user.id!,
-                                    user.fullName ?? '',
-                                  );
-                                }
-                              },
+                          // Only show Assign Under Name if role is selected and names are available
+                          if (state.selectedAssignUnderRole != null &&
+                              !state.isLoading &&
+                              state.availableAssignUnderNames.isNotEmpty) ...[
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: _buildDropdownField(
+                                'Assign Under Name',
+                                effectiveAssignUnderNameId != null
+                                    ? state.availableAssignUnderNames
+                                        .firstWhere((u) => u.id == effectiveAssignUnderNameId)
+                                        .fullName ?? ''
+                                    : null,
+                                state.availableAssignUnderNames
+                                    .map((user) => user.fullName ?? '')
+                                    .toList(),
+                                (name) {
+                                  if (name != null) {
+                                    final user = state.availableAssignUnderNames
+                                        .firstWhere((u) => u.fullName == name);
+                                    cubit.updateAssignUnderName(
+                                      user.id!,
+                                      user.fullName ?? '',
+                                    );
+                                  }
+                                },
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     const SizedBox(height: 16),

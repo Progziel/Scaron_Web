@@ -28,6 +28,7 @@ import '../../../../../core/widgets/listing_table/listing_table.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/initializer.dart';
+import 'package:elios_app/data/models/user_model/user_model.dart';
 
 enum DevicelistStatus { total, online, offline, faults }
 
@@ -85,20 +86,22 @@ class _DeviceListState extends State<DeviceList> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  // ✅ SHOW BUTTON ONLY IF allowDeviceCreation IS TRUE
-                  if (localStorage.getUser()?.allowDeviceCreation ?? false)
+                  // ✅ SHOW BUTTON ONLY IF allowDeviceCreation IS TRUE AND ROLE IS NOT END USER
+                  if ((localStorage.getUser()?.allowDeviceCreation ?? false) && 
+                      localStorage.getUser()?.role != UserRole.endUser)
                     CustomButton(
                       height: 50,
                       title: StringKeys.adddeviceText,
                       backgroundColor: AppColors.primary,
                    
                       onTap: () {
-                        showAddDeviceDialog(context);
+                        showAddDeviceDialog(context, parentContext: context);
                         // Device list will be refreshed automatically via parentContext when device is added
                       },
                     ),
                   // ✅ ADD SPACING ONLY IF BUTTON IS SHOWN
-                  if (localStorage.getUser()?.allowDeviceCreation ?? false)
+                  if ((localStorage.getUser()?.allowDeviceCreation ?? false) && 
+                      localStorage.getUser()?.role != UserRole.endUser)
                     const SizedBox(width: 12),
           
                  

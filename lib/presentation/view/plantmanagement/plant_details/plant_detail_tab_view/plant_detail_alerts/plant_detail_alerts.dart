@@ -1,8 +1,6 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
-
 import 'package:elios_app/core/widgets/listing_table/listing_table.dart';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -11,7 +9,6 @@ import '../../../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../../../core/widgets/no_data_widget.dart';
-
 import '../../../../../../navigation/app_navigation.dart';
 import '../../../../../../navigation/route_name.dart';
 import '../../../../../logic/plant_management/plant_alerts/plant_alert_cubit.dart';

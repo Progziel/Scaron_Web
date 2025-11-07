@@ -38,7 +38,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen>
     return EliosResponsiveness(
       mobile: Column(
         children: [
-          PlantDetailTabBar(tabController: tabController),
+          PlantDetailTabBar(tabController: tabController, plantId: widget.plantId),
           Expanded(
               child: PlantDetailTabView(
             tabController: tabController,
@@ -52,7 +52,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen>
       ),
       desktop: Column(
         children: [
-          PlantDetailTabBar(tabController: tabController),
+          PlantDetailTabBar(tabController: tabController, plantId: widget.plantId),
           Expanded(
               child: PlantDetailTabView(
             tabController: tabController,

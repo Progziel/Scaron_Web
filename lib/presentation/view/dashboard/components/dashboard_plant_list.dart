@@ -26,6 +26,7 @@ import '../../../../data/enums/filter_enums.dart';
 import '../../../../navigation/app_navigation.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/initializer.dart';
+import 'package:elios_app/data/models/user_model/user_model.dart';
  
 class DashboardPlantList extends StatelessWidget {
   const DashboardPlantList({super.key});
@@ -62,8 +63,9 @@ class DashboardPlantList extends StatelessWidget {
                         ),
                   ),
                   Spacer(),
-                  // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE
-                  if (localStorage.getUser()?.allowPlantCreation ?? false)
+                  // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE AND ROLE IS NOT END USER
+                  if ((localStorage.getUser()?.allowPlantCreation ?? false) && 
+                      localStorage.getUser()?.role != UserRole.endUser)
                     CustomButton(
                       height: 45,
                       width: 200,
@@ -74,7 +76,8 @@ class DashboardPlantList extends StatelessWidget {
                         AppNavigation.pushReplacementNamed(RouteName.addplant);
                       },
                     ),
-                  if (localStorage.getUser()?.allowPlantCreation ?? false)
+                  if ((localStorage.getUser()?.allowPlantCreation ?? false) && 
+                      localStorage.getUser()?.role != UserRole.endUser)
                     Gap(10),
                   ImageShellComponent(
                     onTap: () {
@@ -95,18 +98,22 @@ class DashboardPlantList extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Expanded(
-                child: showShimmer
-                    ? TableShimmer(
-                        rowCount: 5,
-                        columnCount: 9,
-                        height: 400,
-                      )
-                    : plants.isEmpty
-                        ? Center(
-                            child: NoDataWidget(showRefresh: false,)
-                          )
-                        : ListingTable(
-                            headerColor: Color(0xffF5F5F5),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: showShimmer
+                          ? TableShimmer(
+                              rowCount: 5,
+                              columnCount: 9,
+                              height: 400,
+                            )
+                          : plants.isEmpty
+                              ? Center(
+                                  child: NoDataWidget(showRefresh: false,)
+                                )
+                              : ListingTable(
+                                  scrollController: cubit.scrollController,
+                                  headerColor: Color(0xffF5F5F5),
                             columns: [
                               ListingColumn(
                                 fixedWidth: 40,
@@ -252,7 +259,50 @@ class DashboardPlantList extends StatelessWidget {
                                 ),
                               ]);
                             }).toList(),
+                                ),
+                    ),
+                    // Pagination loading indicator
+                    if (state.isLoading && plants.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.primary,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              'Loading more plants...',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    // Show "No more plants" when reached max
+                    if (state.hasReachedMax && plants.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          'All plants loaded',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[600],
                           ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ],
           ),

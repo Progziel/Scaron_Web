@@ -59,6 +59,8 @@ void showAddDeviceDialog(BuildContext context) {
   showDialog(
     context: context,
     barrierDismissible: false,
-    builder: (BuildContext context) => const AddDeviceDialog(),
+    builder: (BuildContext dialogContext) => AddDeviceDialog(
+      parentContext: context, // Pass parent context for refreshing lists
+    ),
   );
 }
