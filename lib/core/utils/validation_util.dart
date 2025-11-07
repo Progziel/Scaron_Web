@@ -45,44 +45,44 @@ static PasswordValidationResult validate(String password) {
       );
     }
 
-    // const uppercasePattern = r'(?=.*[A-Z])';
-    // if (!RegExp(uppercasePattern).hasMatch(password)) {
-    //   return PasswordValidationResult(
-    //     isValid: false,
-    //     errorMessage: 'Password must contain at least one uppercase letter',
-    //   );
-    // }
-
-    // const lowercasePattern = r'(?=.*[a-z])';
-    // if (!RegExp(lowercasePattern).hasMatch(password)) {
-    //   return PasswordValidationResult(
-    //     isValid: false,
-    //     errorMessage: 'Password must contain at least one lowercase letter',
-    //   );
-    // }
-
-    // const numberPattern = r'(?=.*\d)';
-    // if (!RegExp(numberPattern).hasMatch(password)) {
-    //   return PasswordValidationResult(
-    //     isValid: false,
-    //     errorMessage: 'Password must contain at least one number',
-    //   );
-    // }
-
-    // const specialCharPattern = r'(?=.*[@$!%*?&])';
-    // if (!RegExp(specialCharPattern).hasMatch(password)) {
-    //   return PasswordValidationResult(
-    //     isValid: false,
-    //     errorMessage: 'Password must contain at least one special character (@\$!%*?&)',
-    //   );
-    // }
 
     return PasswordValidationResult(isValid: true, errorMessage: null);
   }
+
+
+
+
+
 }
 class PasswordValidationResult {
   final bool isValid;
   final String? errorMessage;
 
   PasswordValidationResult({required this.isValid, this.errorMessage});
+}
+
+
+/// utils/phone_validator.dart
+class PhoneValidator {
+
+  static const int maxLength = 16;
+  static final RegExp _phoneRegExp = RegExp(r'^\+?\d{1,15}$');
+
+  static String? validate(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter a phone number';
+    }
+
+    final trimmed = value.replaceAll(RegExp(r'\s'), '');
+
+    if (trimmed.length > maxLength) {
+      return 'Phone number is too long (max $maxLength characters)';
+    }
+
+    if (!_phoneRegExp.hasMatch(trimmed)) {
+      return 'Enter a valid phone number (e.g. +1234567890)';
+    }
+
+    return null; 
+  }
 }

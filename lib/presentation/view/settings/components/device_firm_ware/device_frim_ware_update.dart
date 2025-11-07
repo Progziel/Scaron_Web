@@ -56,6 +56,7 @@ class DeviceFirmwareUpgrade extends StatelessWidget {
                             hintText: StringKeys.enterFirmWareTitle,
                             controller: cubit.titleController,
                             onChanged: cubit.updateTitle,
+                            maxLength: 25,
                             validator: (v) =>
                                 v?.isEmpty ?? true ? 'Required' : null,
                           ),
@@ -66,6 +67,7 @@ class DeviceFirmwareUpgrade extends StatelessWidget {
                             labelText: StringKeys.firmWareVersion,
                             hintText: StringKeys.enterFirmWareVersion,
                             controller: cubit.versionController,
+                                maxLength: 25,
                             onChanged: cubit.updateVersion,
                             validator: (v) =>
                                 v?.isEmpty ?? true ? 'Required' : null,

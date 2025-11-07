@@ -40,6 +40,7 @@ class AuthOverlay extends StatelessWidget {
                 subTitle: StringKeys.logOutSubTitle,
                 bnTitle: StringKeys.signOut,
                 pressed: () { 
+                Navigator.pop(context);
                       localStorage.clear();
            sidePanelCubit.setSelectedIndex(0, context, RouteName.login);
                  },);

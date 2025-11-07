@@ -11,7 +11,7 @@ class SidePanelCubit extends Cubit<SidePanelState> {
     // appSocket = SocketService();
     // final user = localStorage.getUser();
     // emit(state.copyWith(appUser: user));
-    setAppBarTitle(title: "Welcome Jack");
+    setAppBarTitle(title: "Welcome");
     setRouteIndex();
   }
 

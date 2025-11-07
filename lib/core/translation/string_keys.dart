@@ -663,14 +663,14 @@ static const notificationPreferences = "Notification Preferences";
 
   static const assignUnderRole = 'Assigned Under Role';
   static const assignUnderName = 'Assigned Under Name';
-    static const traffic = 'Traffic';
+    static const traffic = 'Tariff ';
   static const timezone = 'Time Zone';
   static const timezoneSubtitle = '(UTC-04:00) New York';
   static const timezoneItem1 = '(UTC-04:00) New York';
   static const timezoneItem2 = '(UTC-04:00) Ashgabat';
   static const inputEarning = 'Input Earning per kwh';
-  static const fixedTraffic = 'Fixed Traffic';
-  static const peakValley = 'Peak-Valley Traffic';
+  static const fixedTraffic = 'Fixed Tariff';
+  static const peakValley = 'Peak-Valley Tariff';
   static const inputYourLocation = 'Input your location';
   static const addPlantSuccess = 'Plant created successfully!';
 

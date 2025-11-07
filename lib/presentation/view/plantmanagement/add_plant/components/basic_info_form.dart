@@ -153,7 +153,7 @@ class BasicInfoForm extends StatelessWidget {
                         onChanged: cubit.updateInstallationDate,
                         hintText: StringKeys.installationDateHint,
                         labelText: StringKeys.installationDate,
-                        firstDate: DateTime.now().subtract(const Duration(days: 0)),
+                        allowPast: true,
                         // validator: (d) => d == null ? 'Required' : null,
                       ),
                     ]),
