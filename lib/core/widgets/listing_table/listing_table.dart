@@ -27,7 +27,7 @@ class ListingTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    Widget table = Padding(
       padding: const EdgeInsets.all(8.0),
       child: DataTable2(
         scrollController: scrollController,
@@ -107,5 +107,23 @@ class ListingTable extends StatelessWidget {
                 .toList(),
       ),
     );
+    
+    // Wrap with NotificationListener to catch scroll events as backup
+    if (scrollController != null) {
+      return NotificationListener<ScrollNotification>(
+        onNotification: (ScrollNotification notification) {
+          if (notification is ScrollUpdateNotification) {
+            final metrics = notification.metrics;
+            if (metrics.pixels >= metrics.maxScrollExtent - 300) {
+              // Scroll position is near bottom - the scrollController listener will handle it
+            }
+          }
+          return false;
+        },
+        child: table,
+      );
+    }
+    
+    return table;
   }
 }

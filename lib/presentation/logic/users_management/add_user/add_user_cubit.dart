@@ -122,7 +122,7 @@ class AddUserCubit extends Cubit<AddUserState> {
       case 'Installer':
         return ['ADMIN', 'SUB_ADMIN', 'DISTRIBUTOR'];
       case 'Distributor':
-        return ['ADMIN', 'SUB_ADMIN'];
+        return ['SUB_ADMIN']; // Only Sub Admin, not Admin
       case 'Sub Admin':
         return ['ADMIN'];
       case 'Admin':

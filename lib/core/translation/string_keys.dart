@@ -270,7 +270,7 @@ class StringKeys {
   static const selectPlantText = "Select Plant ";
   static const platnsuccesText = "Plant Created Successfully";
   static const devicensuccesText = "Device Created Successfully";
-  static const planttext = "Add Plant";
+    static const planttext = "Add Plant";
   static const serielnumber = "Serial Number";
   static const viewPlantText = "View Plant";
   static const viewDeviceText = "View Device";
@@ -300,7 +300,7 @@ class StringKeys {
 
   static const plantinfosectionText = "Plant Info & Location";
   static const addPlanttext = "Add Plant";
-  static const plantownerText = "Plan Owner";
+  static const plantownerText = "Plant Owner";
   static const totaltext = "Total";
   static const deviceTotalText = "Device Total";
   static const nextText = "Next";

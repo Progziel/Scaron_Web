@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/media_widgets/upload_profile_widget.dart';
@@ -44,6 +45,7 @@ class _EditAccountTabWebState extends State<EditAccountTabWeb> {
               ),
               const SizedBox(height: 20),
               TextFieldWidget(
+                maxLength: 30,
                 labelText: StringKeys.fullName,
                 hintText: StringKeys.fullNameHintText,
                 controller: cubit.nameController,
@@ -62,6 +64,10 @@ class _EditAccountTabWebState extends State<EditAccountTabWeb> {
                 hintText: StringKeys.phoneNumberHintText,
                 controller: cubit.phoneNumberController,
                 keyboardType: TextInputType.phone,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                  LengthLimitingTextInputFormatter(16),
+                ],
                 prefixIcon: const Padding(
                   padding: EdgeInsets.all(12),
                   child: Text(

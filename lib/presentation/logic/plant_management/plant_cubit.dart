@@ -26,10 +26,15 @@ class PlantListCubit extends Cubit<PlantListState> {
 
   void setupScrollListener() {
     scrollController.addListener(() {
-      if (scrollController.hasClients) {
-        if (scrollController.position.pixels >=
-            scrollController.position.maxScrollExtent - 200) {
-          if (!hasReachedMax && !state.isLoading && !isClosed) {
+      if (scrollController.hasClients && !isClosed) {
+        final position = scrollController.position;
+        final maxScroll = position.maxScrollExtent;
+        final currentScroll = position.pixels;
+        
+        // Trigger when user scrolls within 300px of the bottom
+        if (currentScroll >= maxScroll - 300) {
+          if (!hasReachedMax && !state.isLoading) {
+            AppLogger.info('Loading more plants: page $currentPage');
             fetchPlants(showLoading: false);
           }
         }

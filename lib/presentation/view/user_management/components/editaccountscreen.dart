@@ -7,6 +7,7 @@ import 'package:elios_app/presentation/logic/settings/settings_cubit.dart';
 import 'package:elios_app/presentation/logic/settings/settings_state.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
+import 'package:flutter/services.dart';
 
 class EditAccountScreen extends StatefulWidget {
   const EditAccountScreen({super.key});
@@ -153,6 +154,10 @@ class _EditAccountScreenState extends State<EditAccountScreen>
           controller: cubit.phoneNumberController,
           label: 'Phone Number',
           keyboardType: TextInputType.phone,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+            LengthLimitingTextInputFormatter(16),
+          ],
         ),
         const SizedBox(height: 16),
         _buildReadOnlyTextField('User Role', cubit.roleController),
@@ -206,6 +211,10 @@ class _EditAccountScreenState extends State<EditAccountScreen>
                 label: 'Phone Number',
                 keyboardType: TextInputType.phone,
                 onChanged: (p3) {},
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                  LengthLimitingTextInputFormatter(16),
+                ],
               ),
             ),
             const SizedBox(width: 16),

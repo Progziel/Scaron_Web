@@ -110,12 +110,14 @@ class AppRouter {
             shouldRedirect: false,
             name: RouteName.remotesetting,
             pageBuilder: (context, state) {
-              final serialNumber = state.uri.queryParameters['serialNumber'] ?? '';
+              final serialNumber =
+                  state.uri.queryParameters['serialNumber'] ?? '';
               final memberId = state.uri.queryParameters['memberId'] ?? '';
               if (serialNumber.isEmpty || memberId.isEmpty) {
                 return Scaffold(
                   body: Center(
-                    child: Text('Missing required parameters: serialNumber and memberId'),
+                    child: Text(
+                        'Missing required parameters: serialNumber and memberId'),
                   ),
                 );
               }
@@ -153,7 +155,9 @@ class AppRouter {
             pageBuilder: (context, state) {
               final userId = state.extra is String
                   ? state.extra as String
-                  : (state.extra is Map ? (state.extra as Map)["userId"] as String : '');
+                  : (state.extra is Map
+                      ? (state.extra as Map)["userId"] as String
+                      : '');
               return UserOverviewScreen(userId: userId);
             },
           ),
@@ -234,12 +238,15 @@ class AppRouter {
             pageBuilder: (context, state) {
               final userId = state.extra is String
                   ? state.extra as String
-                  : (state.extra is Map ? (state.extra as Map)['userId'] as String : '');
+                  : (state.extra is Map
+                      ? (state.extra as Map)['userId'] as String
+                      : '');
               return DefaultTabController(
                 length: 3,
                 child: MultiBlocProvider(
                   providers: [
-                    BlocProvider(create: (_) => UpdateUserCubit(userId: userId)),
+                    BlocProvider(
+                        create: (_) => UpdateUserCubit(userId: userId)),
                     BlocProvider(create: (_) => UploadImageCubit()),
                   ],
                   child: UserEditTabView(
@@ -261,7 +268,7 @@ class AppRouter {
               final params = state.extra as Map<String, dynamic>;
               final goodsId = params['goodsId']?.toString() ?? '';
               final email = params['email']?.toString() ?? '';
-                   
+
               return DeviceDetailOverviewScreen(
                 goodsId: goodsId,
                 email: email,
@@ -303,7 +310,9 @@ class AppRouter {
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/dashboardactivity-logs',
             name: RouteName.dashboardactivityLogs,
-            pageBuilder: (context, state) => const DashboardActivityScreen(showViewBn: true,),
+            pageBuilder: (context, state) => const DashboardActivityScreen(
+              showViewBn: true,
+            ),
           ),
 
           troute.TransitionRoute.fadeTransitionRoute(
@@ -321,8 +330,10 @@ class AppRouter {
             name: RouteName.editAccountPageWeb,
             pageBuilder: (context, state) {
               final userId = state.extra is String
-                ? state.extra as String
-                : (state.extra is Map ? (state.extra as Map)['userId'] as String : '');
+                  ? state.extra as String
+                  : (state.extra is Map
+                      ? (state.extra as Map)['userId'] as String
+                      : '');
               return EditAccountPageWeb(userId: userId);
             },
           ),
@@ -331,8 +342,10 @@ class AppRouter {
             name: RouteName.accessPermissionPageWeb,
             pageBuilder: (context, state) {
               final userId = state.extra is String
-                ? state.extra as String
-                : (state.extra is Map ? (state.extra as Map)['userId'] as String : '');
+                  ? state.extra as String
+                  : (state.extra is Map
+                      ? (state.extra as Map)['userId'] as String
+                      : '');
               return AccessPermissionPageWeb(userId: userId);
             },
           ),
@@ -341,8 +354,10 @@ class AppRouter {
             name: RouteName.securityPageWeb,
             pageBuilder: (context, state) {
               final userId = state.extra is String
-                ? state.extra as String
-                : (state.extra is Map ? (state.extra as Map)['userId'] as String : '');
+                  ? state.extra as String
+                  : (state.extra is Map
+                      ? (state.extra as Map)['userId'] as String
+                      : '');
               return SecurityPageWeb(userId: userId);
             },
           ),

@@ -4,7 +4,6 @@ import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../core/styles/app_styles.dart';
 import '../../../../../core/utils/conversion_utils.dart';
 import '../../../../../core/widgets/app_indicator.dart';
@@ -12,11 +11,9 @@ import '../../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../../core/widgets/listing_table/listing_table.dart';
-
 import '../../../../../initializer.dart';
 import '../../../../logic/reporting/reportingcubit.dart';
 import '../../../../logic/reporting/reportingstate.dart';
-
 import '../../widgets/pagination_loader_widget.dart';
 import '../header_filters.dart';
 

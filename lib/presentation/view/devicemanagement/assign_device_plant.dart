@@ -8,6 +8,7 @@ import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:elios_app/initializer.dart';
+import 'package:elios_app/data/models/user_model/user_model.dart';
 
 class AssignDevicePlantPage extends StatefulWidget {
   const AssignDevicePlantPage({super.key});
@@ -141,8 +142,9 @@ class _AssignDevicePlantPageState extends State<AssignDevicePlantPage> {
               ),
             ),
             const SizedBox(width: 12),
-            // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE
-            if (localStorage.getUser()?.allowPlantCreation ?? false)
+            // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE AND ROLE IS NOT END USER
+            if ((localStorage.getUser()?.allowPlantCreation ?? false) && 
+                localStorage.getUser()?.role != UserRole.endUser)
               CustomButton(
                 title: StringKeys.addPlanttext,
                 backgroundColor: AppColors.primary,
