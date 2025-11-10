@@ -1,9 +1,12 @@
 import 'package:elios_app/core/utils/extension.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import '../../../core/styles/theme/app_color.dart';
 import '../../../core/styles/app_images.dart';
 import '../../../core/widgets/elios_png_asset.dart';
+import '../../../navigation/app_navigation.dart';
+import '../../../navigation/route_name.dart';
 
 class AuthLayout extends StatelessWidget {
   const AuthLayout({
@@ -14,6 +17,7 @@ class AuthLayout extends StatelessWidget {
     required this.buttonText,
     required this.onPressed,
     this.isLoading = false,
+    this.isForgotPassword = false,
   });
   final Widget child;
   final String title;
@@ -21,6 +25,7 @@ class AuthLayout extends StatelessWidget {
   final String buttonText;
   final void Function() onPressed;
   final bool isLoading;
+  final bool isForgotPassword;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +51,7 @@ class AuthLayout extends StatelessWidget {
               image: AppImages.authDots,
             ),
           ),
+        
           Center(
             child: Container(
               constraints: BoxConstraints(maxWidth: 500),
@@ -115,6 +121,37 @@ class AuthLayout extends StatelessWidget {
                                   ),
                           ),
                         ),
+                        if(isForgotPassword)
+                                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top:10.0),
+                      child: RichText(
+                        text: TextSpan(
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.black87,
+                            height: 1.5,
+                          ),
+                          children: [
+                            const TextSpan(
+                                text: "Don’t want to reset your password? "),
+                            TextSpan(
+                              text: "Sign In",
+                              style: TextStyle(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  AppNavigation.clearStackAndNavigateTo(
+                                      RouteName.login);
+                                },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                         const SizedBox(height: 30),
                         Text(
                           "Having trouble? Contact our support team at support@elios.com",

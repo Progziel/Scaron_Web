@@ -15,7 +15,9 @@ class LocalStorageService {
   void setString(String key, String value) {
     storage.write(key, value);
   }
-
+  void setBool(String key, bool value) {
+    storage.write(key, value);
+  }
   String? getString(String key) {
     return storage.read(key);
     
@@ -60,7 +62,10 @@ class LocalStorageService {
     final refreshToken = storage.read('refreshToken');
     return refreshToken != null ? '$refreshToken' : '';
   }
-
+  bool getIsRemember() {
+    final isRemember = storage.read('isRemember');
+    return isRemember;
+  }
   //third party
   String getSignatureToken() {
     final signatureToken = storage.read('signatureToken');
@@ -83,6 +88,9 @@ class LocalStorageService {
 
   void setMessagesCount(int count) {
     setString("messagesCount", count.toString());
+  }
+void setRemember(bool isRemember) {
+    setBool("isRemember", isRemember);
   }
 
   //third party

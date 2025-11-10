@@ -13,6 +13,7 @@ class CustomButton extends StatelessWidget {
   final bool isLoading;
   final Widget? trailing;
   final bool? isPrimaryLoader;
+  final bool? isPadding;
 
   const CustomButton({
     super.key,
@@ -27,6 +28,7 @@ class CustomButton extends StatelessWidget {
     this.height,
     this.textColor,
     this.isPrimaryLoader = false,
+    this.isPadding = true,
   });
 
   @override
@@ -36,7 +38,7 @@ class CustomButton extends StatelessWidget {
       child: Container(
         width: width,
         height: height ?? 60,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding:  EdgeInsets.symmetric(horizontal:isPadding == true ? 20 : 0, vertical:isPadding == true ? 10.0 : 0.0),
         decoration: BoxDecoration(
           color: backgroundColor ?? Colors.transparent,
           border: Border.all(

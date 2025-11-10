@@ -24,9 +24,11 @@ class StringKeys {
       'Upload the latest firmware file to upgrade all compatible devices across the platform. The system will updated detect eligible devices and deploy updates over-the-air.';
   static const saveText = 'Save';
   static const password = 'Password';
+  static const paste = 'Paste';
   static const enterYourPassword = 'Enter Your Password';
   static const forgotYourPassword = 'Forgot your password?';
   static const enterYourName = 'Enter your full Name';
+  static const rememberMe = 'Remember me';
 
 
 // Alerts
@@ -536,6 +538,7 @@ class StringKeys {
   static const lastActiveText = 'Last Active';
   static const changePasswordText = 'Change Password';
   static const emailError = 'A valid email required and cannot be left empty.';
+  static const passwordEmptyError = 'Password cannot be left empty.';
   static const passwordError = 'Please ';
   static const conFirmPasswordError = 'A valid email required and cannot be left empty.';
   static const confirmPassword = "Confirm Password";
@@ -565,14 +568,14 @@ class StringKeys {
   static const forgotPassword = "Forget Password";
   static const enterYourEmailToReset = "Enter your Email to reset your password";
 
-  static const verifyOtp= "Verify Otp";
+  static const verifyOtp= "Verify OTP";
   static const enterOtpTag = "Enter 6-digit otp sent to";
   static const verifyEmail = "Verify Email";
   static const enterAllDigits = "Please enter all digits";
     static const otpCodeTag =
       'Didn’t receive the email? Check your spam folder or try resending the code.';
 
-  static const resendOtp = 'Resend Otp';
+  static const resendOtp = 'Resend OTP';
   static const verifyEmailTag =
       'Enter the 6-digit code we’ve sent to your email to verify your account.';
   static const verifyYourEmail = 'Verify Your Email';

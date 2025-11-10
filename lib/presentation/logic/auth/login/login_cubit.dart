@@ -1,5 +1,6 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/utils.dart';
+import 'package:elios_app/initializer.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/auth/login/login_state.dart';
@@ -25,7 +26,13 @@ class LoginCubit extends Cubit<LoginState> {
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
   }
+void toggleRememberMe() {
+    final newValue = !state.isRemember;
+    localStorage.setRemember(newValue);
+    emit(state.copyWith(isRemember: newValue));
 
+   
+  }
   void onLogin(BuildContext context) {
     emit(state.copyWith(isLoading: true));
 

@@ -5,6 +5,7 @@ class Validators {
   }
 
   static bool isValidPassword(String password) => password.length >= 6;
+  static bool isValidEmptyPassword(String password) => password.isNotEmpty;
   static bool isNotEmpty(String value) => value.trim().isNotEmpty;
   // static double calculatePasswordStrength(String password) {
   //   double strength = 0;

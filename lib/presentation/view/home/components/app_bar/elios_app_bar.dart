@@ -80,18 +80,18 @@ class EliosAppBar extends StatelessWidget {
                             clipBehavior: Clip.none,
                             children: [
                               Image.asset(AppImages.bell),
-                              Positioned(
-                                top: 0,
-                                right: 0,
-                                child: Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.redText,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              ),
+                              // Positioned(
+                              //   top: 0,
+                              //   right: 0,
+                              //   child: Container(
+                              //     width: 8,
+                              //     height: 8,
+                              //     decoration: BoxDecoration(
+                              //       color: AppColors.redText,
+                              //       shape: BoxShape.circle,
+                              //     ),
+                              //   ),
+                              // ),
                             ],
                           ),
                           const SizedBox(width: 8),
