@@ -5,12 +5,14 @@ import 'package:intl/intl.dart';
 import '../../../../core/widgets/elios_dropdown.dart';
 import '../../../../core/widgets/elios_search_field.dart';
 import '../../../../core/widgets/overlays/elios_date_picker.dart';
+import '../../../../core/widgets/pagination_widget.dart';
 import '../../../logic/activity_log_cubit/activity_cubit.dart';
 import '../../../logic/activity_log_cubit/activity_state.dart';
 import 'package:elios_app/core/widgets/shimmer/table_shimmer.dart';
 
 class ActivityLogTable extends StatelessWidget {
-  const ActivityLogTable({super.key});
+  final bool showFilters;
+  const ActivityLogTable({super.key, this.showFilters = true});
 
   @override
   Widget build(BuildContext context) {
@@ -89,92 +91,89 @@ class ActivityLogTable extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Header: Search + Filters
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    // Debug banner
-                    if (logs.isNotEmpty)
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        margin: const EdgeInsets.only(bottom: 12),
-                        decoration: BoxDecoration(
-                          color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
-                              ? Colors.orange[50]
-                              : Colors.blue[50],
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              logs.any((log) => log.userId?.startsWith('mock_user') == true)
-                                  ? Icons.warning
-                                  : Icons.info,
-                              size: 16,
-                              color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
-                                  ? Colors.orange[600]
-                                  : Colors.blue[600],
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
+              if (showFilters)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      if (logs.isNotEmpty)
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          margin: const EdgeInsets.only(bottom: 12),
+                          decoration: BoxDecoration(
+                            color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                                ? Colors.orange[50]
+                                : Colors.blue[50],
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
                                 logs.any((log) => log.userId?.startsWith('mock_user') == true)
-                                    ? 'Showing mock data (${logs.length} logs) - API not available'
-                                    : 'Showing ${logs.length} of ${state.logsPaginate.totalCount} logs (Page ${state.logsPaginate.currentPage}/${state.logsPaginate.totalPages})',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
-                                      ? Colors.orange[600]
-                                      : Colors.blue[600],
+                                    ? Icons.warning
+                                    : Icons.info,
+                                size: 16,
+                                color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                                    ? Colors.orange[600]
+                                    : Colors.blue[600],
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                                      ? 'Showing mock data (${logs.length} logs) - API not available'
+                                      : 'Showing ${logs.length} of ${state.logsPaginate.totalCount} logs (Page ${state.logsPaginate.currentPage}/${state.logsPaginate.totalPages})',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                                        ? Colors.orange[600]
+                                        : Colors.blue[600],
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                    // Filters Row
-                    Row(
-                      children: [
-                        Expanded(
-                          child: EliosSearchField(
-                            onChanged: (value) => context.read<ActivityLogCubit>().search(value),
+                            ],
                           ),
                         ),
-                        const SizedBox(width: 16),
-                        EliosDropdown<String>(
-                          items: const ['All', 'Login', 'Logout', 'Error'],
-                          onItemSelected: (value) {
-                            if (value == 'All') {
-                              context.read<ActivityLogCubit>().resetLogFilters();
-                            } else {
-                              context.read<ActivityLogCubit>().applyLogFilters({'action': value});
-                            }
-                          },
-                          getLabel: (item) => item,
-                        ),
-                        const SizedBox(width: 16),
-                        EliosDateRangePicker(
-                          onDateRangeSelected: (start, end) {
-                            final dateFilter =
-                                '${start.toIso8601String().split('T')[0]},${end.toIso8601String().split('T')[0]}';
-                            context.read<ActivityLogCubit>().filterByDate(dateFilter);
-                          },
-                        ),
-                        const SizedBox(width: 16),
-                        IconButton(
-                          onPressed: () => context.read<ActivityLogCubit>().refresh(),
-                          icon: const Icon(Icons.refresh),
-                          tooltip: 'Refresh',
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
 
-              // Scrollable Table
+                      Row(
+                        children: [
+                          Expanded(
+                            child: EliosSearchField(
+                              onChanged: (value) => context.read<ActivityLogCubit>().search(value),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          EliosDropdown<String>(
+                            items: const ['All', 'Login', 'Logout', 'Error'],
+                            onItemSelected: (value) {
+                              if (value == 'All') {
+                                context.read<ActivityLogCubit>().resetLogFilters();
+                              } else {
+                                context.read<ActivityLogCubit>().applyLogFilters({'action': value});
+                              }
+                            },
+                            getLabel: (item) => item,
+                          ),
+                          const SizedBox(width: 16),
+                          EliosDateRangePicker(
+                            onDateRangeSelected: (start, end) {
+                              final dateFilter =
+                                  '${start.toIso8601String().split('T')[0]},${end.toIso8601String().split('T')[0]}';
+                              context.read<ActivityLogCubit>().filterByDate(dateFilter);
+                            },
+                          ),
+                          const SizedBox(width: 16),
+                          IconButton(
+                            onPressed: () => context.read<ActivityLogCubit>().refresh(),
+                            icon: const Icon(Icons.refresh),
+                            tooltip: 'Refresh',
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
               Expanded(
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -222,10 +221,22 @@ class ActivityLogTable extends StatelessWidget {
                 ),
               ),
 
-              // Pagination Loader
+              if (state.logsPaginate.totalPages > 1)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                  child: PaginationWidget(
+                    currentPage: state.logsPaginate.currentPage,
+                    totalPages: state.logsPaginate.totalPages > 0 ? state.logsPaginate.totalPages : 1,
+                    totalItems: state.logsPaginate.totalCount,
+                    itemsPerPage: state.logsPaginate.pageSize,
+                    onPageChanged: (page) {
+                      context.read<ActivityLogCubit>().goToPage(page);
+                    },
+                  ),
+                ),
               if (state.isPaginationLoading)
                 const Padding(
-                  padding: EdgeInsets.all(16.0),
+                  padding: EdgeInsets.only(bottom: 16),
                   child: CircularProgressIndicator(),
                 ),
             ],

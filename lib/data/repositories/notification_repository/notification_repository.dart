@@ -1,7 +1,4 @@
-
-
 import 'package:dartz/dartz.dart';
-
 import '../../../core/constants/app_urls.dart';
 import '../../../core/utils/app_logger_util.dart';
 import '../../../initializer.dart';
@@ -10,9 +7,6 @@ import '../../models/notification/notification_pref_model.dart';
 import '../../models/paginate/paginate.dart';
 
 class NotificationRepository {
-
-
-
 
 
   Future<Either<String, Paginate<NotificationModel>>> getNotifications({

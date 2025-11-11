@@ -1,6 +1,5 @@
 import 'package:elios_app/data/repositories/activity_log/activity_log_repo.dart';
 import 'package:elios_app/presentation/logic/activity_log_cubit/activity_state.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/activity_model/activity_log_model.dart';
@@ -11,10 +10,8 @@ import '../../../core/utils/app_logger_util.dart';
 class ActivityLogCubit extends Cubit<ActivityLogState> {
   
   final ActivityLogRepository activityLogRepository = sl<ActivityLogRepository>();
-  final ScrollController scrollController = ScrollController();
   int currentPage = 1;
   int totalPages = 1;
-  bool hasReachedMax = false;
 
   ActivityLogCubit() : super(ActivityLogState.initial()) {
     AppLogger.info('ActivityLogCubit constructor called');
@@ -24,24 +21,12 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
         fetchActivityLogs(showLoading: true);
       }
     });
-    setupScrollListener();
-  }
-
-  void setupScrollListener() {
-    scrollController.addListener(() {
-      if (scrollController.hasClients) {
-        if (scrollController.position.pixels >=
-            scrollController.position.maxScrollExtent - 200) {
-          if (!hasReachedMax && !state.isPaginationLoading && !isClosed) {
-            fetchActivityLogs(showLoading: false);
-          }
-        }
-      }
-    });
   }
 
   Future<void> fetchActivityLogs({bool showLoading = true}) async {
-    if (showLoading && currentPage == 1) {
+    final requestedPage = currentPage;
+
+    if (showLoading && state.logsPaginate.getCachedData().isEmpty) {
       if (!isClosed) {
         emit(state.copyWith(isLoading: true));
       }
@@ -84,40 +69,22 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
         }
       },
       (paginateData) {
-        AppLogger.info('Successfully fetched activity logs: ${paginateData.getCachedData().length} items, page: $currentPage');
+        AppLogger.info('Successfully fetched activity logs: ${paginateData.getCachedData().length} items, page: $requestedPage');
         totalPages = paginateData.totalPages;
 
-        Paginate<ActivityLogModel> mergedPaginate;
+        final pageData = paginateData.getPageData(paginateData.currentPage);
+        final normalizedPage = paginateData.currentPage == 0 ? requestedPage : paginateData.currentPage;
+        final normalizedPaginate = paginateData.copyWith(
+          currentPage: normalizedPage,
+          data: {normalizedPage: pageData},
+        );
 
-        if (currentPage == 1) {
-          mergedPaginate = paginateData;
-        } else {
-          final existingData = state.logsPaginate.data;
-          final newLogs = paginateData.getPageData(currentPage);
-
-          final allExistingLogs = state.logsPaginate.getCachedData();
-          final existingIds = allExistingLogs.map((l) => l.id).toSet();
-          final uniqueNewLogs =
-              newLogs.where((l) => !existingIds.contains(l.id)).toList();
-
-          final updatedData = Map<int, List<ActivityLogModel>>.from(existingData);
-          updatedData[currentPage] = uniqueNewLogs;
-
-          mergedPaginate = state.logsPaginate.copyWith(
-            data: updatedData,
-            totalCount: paginateData.totalCount,
-            totalPages: paginateData.totalPages,
-          );
-        }
-
-        hasReachedMax = currentPage >= totalPages;
-        if (!hasReachedMax) {
-          currentPage++;
-        }
+        currentPage = normalizedPage;
+        final hasReachedMax = requestedPage >= totalPages;
 
         if (!isClosed) {
           emit(state.copyWith(
-            logsPaginate: mergedPaginate,
+            logsPaginate: normalizedPaginate,
             isLoading: false,
             isPaginationLoading: false,
             errorMessage: null,
@@ -136,7 +103,6 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
       errorMessage: null,
     ));
     currentPage = 1;
-    hasReachedMax = false;
     fetchActivityLogs(showLoading: true);
   }
 
@@ -148,17 +114,28 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
       errorMessage: null,
     ));
     currentPage = 1;
-    hasReachedMax = false;
     fetchActivityLogs(showLoading: true);
   }
 
   void refresh() {
     if (isClosed) return;
     currentPage = 1;
-    hasReachedMax = false;
     emit(state.copyWith(
       logsPaginate: Paginate<ActivityLogModel>.empty(),
       errorMessage: null,
+      logsFilters: null,
+    ));
+    fetchActivityLogs(showLoading: true);
+  }
+
+  void clearAllFilters() {
+    if (isClosed) return;
+    currentPage = 1;
+    emit(state.copyWith(
+      logsPaginate: Paginate<ActivityLogModel>.empty(),
+      errorMessage: null,
+      searchQuery: '',
+      dateFilter: '',
       logsFilters: null,
     ));
     fetchActivityLogs(showLoading: true);
@@ -172,9 +149,26 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
       errorMessage: null,
     ));
     currentPage = 1;
-    hasReachedMax = false;
     fetchActivityLogs(showLoading: true);
     AppLogger.info('Applying log filters: $filters');
+  }
+
+  void filterByRole(String? role) {
+    if (isClosed) return;
+    final filters = Map<String, dynamic>.from(state.logsFilters ?? {});
+    if (role == null || role.isEmpty) {
+      filters.remove('role');
+    } else {
+      filters['role'] = role;
+    }
+
+    currentPage = 1;
+    emit(state.copyWith(
+      logsPaginate: Paginate<ActivityLogModel>.empty(),
+      logsFilters: filters.isEmpty ? null : filters,
+      errorMessage: null,
+    ));
+    fetchActivityLogs(showLoading: true);
   }
 
   void resetLogFilters() {
@@ -186,9 +180,17 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
       errorMessage: null,
     ));
     currentPage = 1;
-    hasReachedMax = false;
     fetchActivityLogs(showLoading: true);
     AppLogger.info('Resetting log filters');
+  }
+
+  void goToPage(int page) {
+    if (isClosed) return;
+    if (page < 1 || (state.logsPaginate.totalPages > 0 && page > state.logsPaginate.totalPages)) {
+      return;
+    }
+    currentPage = page;
+    fetchActivityLogs(showLoading: true);
   }
 
   void retry() {

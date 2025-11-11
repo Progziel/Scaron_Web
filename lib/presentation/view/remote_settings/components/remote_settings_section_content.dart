@@ -1,7 +1,6 @@
 import 'package:elios_app/core/utils/utils.dart';
-import 'package:elios_app/data/models/remote_settings/register_field_model.dart';
 import 'package:flutter/material.dart';
-
+import 'package:elios_app/data/models/remote_settings/register_field_model.dart';
 import '../../../../core/utils/app_logger_util.dart';
 
 class RemoteSettingsSectionContent extends StatefulWidget {

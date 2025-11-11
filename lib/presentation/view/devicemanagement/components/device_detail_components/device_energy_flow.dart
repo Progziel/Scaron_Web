@@ -105,18 +105,31 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                 ),
                  
                 const SizedBox(height: 30),
-               widget.isMobile 
-               ? deviceFlow == null
-                      ? NoDataFlowDiagram()
-                      : _buildFlowDiagram(deviceFlow)
-               :Expanded(
-                child: SingleChildScrollView(
-                  child: deviceFlow == null
-                      ? NoDataFlowDiagram()
-                      : _buildFlowDiagram(deviceFlow),
-                ),
-              ),
-
+                widget.isMobile
+                    ? (deviceFlow == null
+                        ? NoDataFlowDiagram()
+                        : _buildFlowDiagram(deviceFlow))
+                    : SizedBox(
+                        height: 360,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Container(
+                            color: Colors.white,
+                            child: Scrollbar(
+                              thumbVisibility: true,
+                              child: SingleChildScrollView(
+                                padding: const EdgeInsets.all(12),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(minHeight: 300),
+                                  child: deviceFlow == null
+                                      ? NoDataFlowDiagram()
+                                      : _buildFlowDiagram(deviceFlow),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                 const SizedBox(height: 20),
                 // Action buttons
                Row(

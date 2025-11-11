@@ -7,14 +7,11 @@ import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
-import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/overlays/add_device_dialog.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/core/widgets/pagination_widget.dart';
-
 import 'package:elios_app/core/widgets/table_title_widget.dart';
-
 import 'package:elios_app/presentation/view/devicemanagement/components/device_status_chip.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
 import 'package:elios_app/presentation/view/remote_settings/remote_settings_screen.dart';

@@ -69,8 +69,9 @@ class Dashboard extends StatelessWidget {
                                   title: StringKeys.totalCapacity,
                                   value: ConversionUtils.formatPower(state.dashboardCount?.totalCapacity ?? 0)),
                     SizedBox(
-                        height: context.height * 0.6,
-                        child: DashboardActivityScreen(showViewBn: true,)),
+                      height: context.height * 0.6,
+                      child: DashboardActivityScreen(showViewBn: true,),
+                    ),
                     // Removed fixed height for DashboardUserOverviewSection
                     DashboardUserOverviewSection(),
                     SizedBox(
@@ -130,7 +131,9 @@ class Dashboard extends StatelessWidget {
                       child: Row(
                         spacing: 10,
                         children: [
-                          Expanded(child: DashboardActivityScreen(showViewBn: true,)),
+                          Expanded(
+                            child: DashboardActivityScreen(showViewBn: true,),
+                          ),
                           Expanded(
                               child: Column(
                             spacing: 10,

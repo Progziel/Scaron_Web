@@ -47,16 +47,19 @@ class StatesActivityChart extends StatelessWidget {
                     ),
                     Gap(8), // Reduced from 10
                     Expanded(
-                      child: SizedBox(
-                        height: 100, // Reduced from 120
-                        child: state.isLoading
-                            ? Center(child: AppIndicator())
-                            :  state.statesActivityData != null
-                                    ? _buildPieChart(state.statesActivityData!)
-                                    : Center(
-                                      child: NoDataWidget(showRefresh: false,
-                                      )
-                                    ),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          return SizedBox(
+                            height: constraints.maxHeight,
+                            child: state.isLoading
+                                ? Center(child: AppIndicator())
+                                : state.statesActivityData != null
+                                    ? _buildPieChart(state.statesActivityData!, constraints)
+                                    : const Center(
+                                        child: NoDataWidget(showRefresh: false),
+                                      ),
+                          );
+                        },
                       ),
                     ),
                   ],
@@ -87,7 +90,7 @@ class StatesActivityChart extends StatelessWidget {
     );
   }
 
-  Widget _buildPieChart(StatesActivityModel statesActivityData) {
+  Widget _buildPieChart(StatesActivityModel statesActivityData, BoxConstraints constraints) {
     // Filter out Modbus Write, Notifications, and items with 0 values for better pie chart display
     final filteredData = statesActivityData.chartData.where((ChartData item) => 
       item.value > 0 && item.label != 'Modbus Write' && item.label != 'Notifications'
@@ -103,16 +106,22 @@ class StatesActivityChart extends StatelessWidget {
       );
     }
     
+    final size = constraints.biggest;
+    final radius = (size.shortestSide / 2.4).clamp(36.0, 70.0);
+    final centerRadius = radius * 0.55;
+
     return PieChart(
       PieChartData(
         sectionsSpace: 2,
-        centerSpaceRadius: 30, // Reduced from 40
+        centerSpaceRadius: centerRadius,
         sections: filteredData.map((ChartData item) {
+          final label = '${item.percentage}%';
           return PieChartSectionData(
             value: item.percentage.toDouble(),
             color: item.colorValue,
-            title: '${item.percentage}%',
-            radius: 60, // Reduced from 80
+            title: label,
+            radius: radius,
+            titlePositionPercentageOffset: 0.6,
             titleStyle: titleStyle,
           );
         }).toList(),
@@ -121,7 +130,7 @@ class StatesActivityChart extends StatelessWidget {
   }
 
   TextStyle get titleStyle => TextStyle(
-        fontSize: 16, // Reduced from 18
+        fontSize: 12,
         fontWeight: FontWeight.w700,
         color: Colors.white,
       );
@@ -141,18 +150,18 @@ class StatesActivityChart extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          StatusIndicator(
-              textStyle: AppStyles.body(),
-              label: label,
-              dotColor: dotColor,
-              bgColor: Colors.transparent),
-          Gap(8), 
+          Expanded(
+            child: StatusIndicator(
+                textStyle: AppStyles.body(),
+                label: label,
+                dotColor: dotColor,
+                bgColor: Colors.transparent),
+          ),
+          const Gap(8),
           Text(
             "$count",
             style:  AppStyles.subHeading2(
-           
               color: AppColors.primary,
-             
             ),
           ),
         ],

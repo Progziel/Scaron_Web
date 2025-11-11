@@ -1,10 +1,8 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../logic/plant_management/plant_detail/plant_detail_cubit.dart';
 import '../../../../../logic/plant_management/plant_detail/plant_detail_state.dart';
 import 'components/basic_info_component.dart';

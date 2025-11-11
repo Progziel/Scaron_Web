@@ -92,17 +92,15 @@ class DeviceDetailOverview extends StatelessWidget {
 
               // Energy Flow & Device Information
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    height: 800,
-                    width: 800,
-                    child: const DeviceEnergyFlow(isMobile: false,),
+                  Expanded(
+                    flex: 7,
+                    child: const DeviceEnergyFlow(isMobile: false),
                   ),
-                 
-                  SizedBox(
-                    height: 800,
-                        width: 800,
+                  const Gap(24),
+                  Expanded(
+                    flex: 5,
                     child: DeviceInformation(goodsId: goodsId),
                   ),
                 ],

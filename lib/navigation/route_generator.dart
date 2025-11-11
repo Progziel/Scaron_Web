@@ -313,7 +313,7 @@ class AppRouter {
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/dashboardactivity-logs',
             name: RouteName.dashboardactivityLogs,
-            pageBuilder: (context, state) => const DashboardActivityScreen(
+            pageBuilder: (context, state) => DashboardActivityScreen(
               showViewBn: true,
             ),
           ),

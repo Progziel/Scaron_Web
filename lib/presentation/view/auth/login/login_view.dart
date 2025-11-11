@@ -1,6 +1,5 @@
 import 'package:elios_app/core/styles/app_styles.dart';
-import 'package:elios_app/core/utils/app_logger_util.dart';
-import 'package:elios_app/initializer.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/navigation/app_navigation.dart';

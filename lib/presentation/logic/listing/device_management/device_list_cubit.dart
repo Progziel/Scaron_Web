@@ -7,6 +7,7 @@ import 'package:elios_app/initializer.dart';
 
 
 class DeviceListCubit extends Cubit<DeviceListState> {
+  
   final DeviceRepository deviceRepository = DeviceRepository();
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;

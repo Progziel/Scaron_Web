@@ -53,34 +53,51 @@ class ActivityLogs extends StatelessWidget {
                 ],
               ),
             ),
-            desktop: Column(
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            desktop:
+              SingleChildScrollView(    child:
+            
+            Column(
                   children: [
-                    Expanded(
-                      flex: 2,
-                      child: SizedBox(
-                        height: 350,
-                        child: ActivityOverTimeChart(),
-                      ),
-                    ),
+                SizedBox(
+                  height: context.height * 0.5,
+                    child:  Row(
+                        children: [
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: ActivityOverTimeChart(),
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 8),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: StatesActivityChart(),
+                              ),
+                            ),
+                          ),
+                        ],
+                                  )),
+                   
                     const Gap(16),
-                    Expanded(
-                      child: SizedBox(
-                        height: 350,
-                        child: StatesActivityChart(),
-                      ),
+                  SizedBox(
+                         height: context.height * 1.1,
+                    child:  DashboardActivityScreen(
+                        showViewBn: false,
+                        showFilters: true,
+                    
                     ),
+                    )
+               
                   ],
-                ),
-                const Gap(16),
-                Expanded(child: DashboardActivityScreen(showViewBn: false,)),
-              ],
+                )));
+              },
             ),
           );
-        },
-      ),
-    );
+    
   }
 }

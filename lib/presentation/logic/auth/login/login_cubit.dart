@@ -26,13 +26,13 @@ class LoginCubit extends Cubit<LoginState> {
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
   }
-void toggleRememberMe() {
+
+  void toggleRememberMe() {
     final newValue = !state.isRemember;
     localStorage.setRemember(newValue);
     emit(state.copyWith(isRemember: newValue));
-
-   
   }
+
   void onLogin(BuildContext context) {
     emit(state.copyWith(isLoading: true));
 

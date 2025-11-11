@@ -56,45 +56,47 @@ class DeviceInformation extends StatelessWidget {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else
-                Expanded(
-                  child: Column(
-                    spacing: 20,
-                    children: [
-                      Flexible(
-                        child: _buildSection(
-                          'Device Details',
-                          [
-                            _buildInfoRow('Device Name', device?.deviceName ?? 'N/A'),
-                            _buildInfoRow('Serial Number', device?.sn ?? 'N/A'),
-                            _buildInfoRow('Device Type', device?.deviceType ?? 'N/A'),
-                            _buildInfoRow('Status', device?.status ?? 'N/A'),
-                          ],
-                        ),
+                SizedBox(
+                  height: 360,
+                  child: Scrollbar(
+                    thumbVisibility: true,
+                    interactive: true,
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.only(right: 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildSection(
+                            'Device Details',
+                            [
+                              _buildInfoRow('Device Name', device?.deviceName ?? 'N/A'),
+                              _buildInfoRow('Serial Number', device?.sn ?? 'N/A'),
+                              _buildInfoRow('Device Type', device?.deviceType ?? 'N/A'),
+                              _buildInfoRow('Status', device?.status ?? 'N/A'),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                          _buildSection(
+                            'Plant Information',
+                            [
+                              _buildInfoRow('Plant Name', device?.plantName ?? 'N/A'),
+                              _buildInfoRow('Plant Type', device?.plantType ?? 'N/A'),
+                              _buildInfoRow('Plant Region', device?.plantRegion ?? 'N/A'),
+                              _buildInfoRow('Location', '${device?.plantLat ?? 'N/A'}, ${device?.plantLong ?? 'N/A'}'),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                          _buildSection(
+                            'Customer Information',
+                            [
+                              _buildInfoRow('Customer Name', device?.customerName ?? 'N/A'),
+                              _buildInfoRow('Email', device?.customerEmail ?? 'N/A'),
+                              _buildInfoRow('Phone', device?.customerPhone ?? 'N/A'),
+                            ],
+                          ),
+                        ],
                       ),
-                      
-                      Flexible(
-                        child: _buildSection(
-                          'Plant Information',
-                          [
-                            _buildInfoRow('Plant Name', device?.plantName ?? 'N/A'),
-                            _buildInfoRow('Plant Type', device?.plantType ?? 'N/A'),
-                            _buildInfoRow('Plant Region', device?.plantRegion ?? 'N/A'),
-                            _buildInfoRow('Location', '${device?.plantLat ?? 'N/A'}, ${device?.plantLong ?? 'N/A'}'),
-                          ],
-                        ),
-                      ),
-                    
-                      Flexible(
-                        child: _buildSection(
-                          'Customer Information',
-                          [
-                            _buildInfoRow('Customer Name', device?.customerName ?? 'N/A'),
-                            _buildInfoRow('Email', device?.customerEmail ?? 'N/A'),
-                            _buildInfoRow('Phone', device?.customerPhone ?? 'N/A'),
-                          ],
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
             ],
