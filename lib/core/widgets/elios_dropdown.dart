@@ -221,12 +221,24 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                             items: widget.items.map((item) {
                               return DropdownMenuItem<T>(
                                 value: item,
-                                child: Text(
-                                  widget.getLabel(item),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppStyles.body1()
+                                child: SizedBox(
+                                  width: 200,
+                                  child: Text(
+                                    widget.getLabel(item),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black87,
+                                    ),
+                                  ),
                                 ),
+                                // Text(
+                                //   widget.getLabel(item),
+                                //   maxLines: 2,
+                                //   overflow: TextOverflow.ellipsis,
+                                //   style: AppStyles.body1()
+                                // ),
                               );
                             }).toList(),
                             onChanged: (val) {

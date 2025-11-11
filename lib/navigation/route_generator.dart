@@ -161,7 +161,12 @@ class AppRouter {
                   : (state.extra is Map
                       ? (state.extra as Map)["userId"] as String
                       : '');
-              return UserOverviewScreen(userId: userId);
+                       final userRole = state.extra is String
+                  ? state.extra as String
+                  : (state.extra is Map
+                      ? (state.extra as Map)["userRole"] as String
+                      : '');
+              return UserOverviewScreen(userId: userId, userRole: userRole,);
             },
           ),
           troute.TransitionRoute.fadeTransitionRoute(

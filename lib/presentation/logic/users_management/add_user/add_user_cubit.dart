@@ -1,25 +1,26 @@
 
-import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/utils/utils.dart';
+import 'package:elios_app/data/repositories/multi_repository/multi_repo.dart';
 import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
-import 'package:elios_app/navigation/app_navigation.dart';
+
 import 'package:flutter/material.dart';
-import 'package:elios_app/data/models/multi_user_model/multi_user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../navigation/route_name.dart';
+import '../../../../data/models/multi_user_model/multi_user_model.dart';
 import '../../upload_images/upload_images_cubit.dart';
+import 'add_user_event.dart';
 import 'add_user_state.dart';
 import 'dart:developer' as developer;
-import 'package:elios_app/data/repositories/multi_repository/multi_repo.dart';
-
-
 
 class AddUserCubit extends Cubit<AddUserState> {
   final plantRepository = PlantRepository();
   final multiUserRepository = MultiUserRepository();
 
   AddUserCubit() : super(AddUserState.initial());
-
+final nameController = TextEditingController();
+final emailController = TextEditingController();
+final passwordController = TextEditingController();
+final confirmPasswordController = TextEditingController();
+final phoneController = TextEditingController();
   void updateFullName(String value) {
     emit(state.copyWith(fullName: value));
   }
@@ -122,7 +123,7 @@ class AddUserCubit extends Cubit<AddUserState> {
       case 'Installer':
         return ['ADMIN', 'SUB_ADMIN', 'DISTRIBUTOR'];
       case 'Distributor':
-        return ['SUB_ADMIN']; // Only Sub Admin, not Admin
+        return ['SUB_ADMIN'];
       case 'Sub Admin':
         return ['ADMIN'];
       case 'Admin':
@@ -154,14 +155,10 @@ class AddUserCubit extends Cubit<AddUserState> {
 
     final String? userImage = uploadImageCubit.state.profileImageUrl;
 
-    // if ( userImage == null) {
-    //   emit(state.copyWith(isLoading: false));
-    //   showCustomSnackbar(context: context, message: "At least one image is required", type: SnackbarType.error);
-    //   return;
-    // }
+  
     emit(state.copyWith(isLoading: true));
     final createModel = CreateMultiUserModel(
-      imageUrl:userImage ?? '',
+      imageUrl:userImage ?? '' ,
       fullName: state.fullName ,
       email: state.email,
       phone: state.phone ,
@@ -188,14 +185,14 @@ class AddUserCubit extends Cubit<AddUserState> {
       password: state.password,
       fullName: state.fullName,
       phone: state.phone ,
-         imageUrl:userImage  ?? '',
+         imageUrl:userImage ?? '' ,
       role: _mapRoleToApiFormat(state.selectedUserRole ?? ''),
       parentId: state.selectedAssignUnderNameId ?? '',
     );
 
     response.fold(
       (error) {
-        AppLogger.error('Error: $error', );
+        developer.log('Error: $error', name: 'AddUserCubit');
         showCustomSnackbar(
           context: context,
           message: error,
@@ -211,8 +208,28 @@ class AddUserCubit extends Cubit<AddUserState> {
           message: 'User created successfully!',
           type: SnackbarType.success,
         );
-        AppNavigation.popUntil(RouteName.users);
+      EventBus().fire(UserCreatedEvent(
+          userId: result.id ?? '',
+          userName: result.fullName ?? '',
+          email: result.email ?? '',
+        ));
+        clearAllFields(context);
       },
     );
   }
+    void clearAllFields(BuildContext context) {
+    final uploadImageCubit = context.read<UploadImageCubit>();
+    
+  
+    uploadImageCubit.clearAllImages();
+    nameController.clear();
+    emailController.clear();
+    passwordController.clear();
+    confirmPasswordController.clear();
+    phoneController.clear();
+    emit(AddUserState.initial());
+    
+    developer.log('All fields cleared', name: 'AddUserCubit');
+  }
 }
+

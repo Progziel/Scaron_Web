@@ -65,11 +65,12 @@ class PlantDetailDevicesBatteryTabView extends StatelessWidget {
                 ListingCell(
                 child: Padding(
                   // ✅ REDUCE VERTICAL PADDING TO GIVE MORE SPACE TO BUTTON
-                  padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 4),
                   child: EliosButton(
-                    textSize: 14,
+                    textSize: 12,
                     // ✅ INCREASE BUTTON HEIGHT TO PREVENT TEXT CLIPPING (allows for padding + text)
                     height: 40,
+                    
                     borderColor: AppColors.primary,
                     title: StringKeys.viewDetail,
                     onTap: () {

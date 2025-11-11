@@ -7,6 +7,7 @@ class StringKeys {
     static const deviceSuccess = 'deviceSuccess';
   
     static const plantSuccess = 'plantSuccess';
+    static const plantSuccessfully = 'Plant Added Successfully';
   static const notificationText =
       'Choose the types of notifications you want to receive about system activity, device performance, and user actions';
   static const fullName = 'Full name';

@@ -15,28 +15,37 @@ class TransitionRoute {
     return GoRoute(
       path: path,
       name: name,
-      pageBuilder: (context, state) => CustomTransitionPage<void>(
-        key: state.pageKey,
-        transitionDuration: const Duration(milliseconds: 150),
-        child: MaxWidthBox(
-          maxWidth: 1920,
-          child: ResponsiveScaledBox(
-            width: ResponsiveValue<double>(context, conditionalValues: [
-              Condition.equals(name: MOBILE, value: context.width),
-              Condition.between(start: 0, end: 450, value: context.width),
-              Condition.between(start: 451, end: 800, value: context.width),
-              Condition.between(start: 801, end: 1920, value: context.width),
-            ]).value,
-            child: pageBuilder(context, state),
+      pageBuilder: (context, state) {
+        // Get the screen width with fallback
+        final screenWidth = MediaQuery.of(context).size.width;
+        
+        return CustomTransitionPage<void>(
+          key: state.pageKey,
+          transitionDuration: const Duration(milliseconds: 150),
+          child: MaxWidthBox(
+            maxWidth: 1920,
+            child: ResponsiveScaledBox(
+              width: ResponsiveValue<double>(
+                context,
+                defaultValue: screenWidth, // ✅ CRITICAL: Added defaultValue
+                conditionalValues: [
+                  Condition.equals(name: MOBILE, value: screenWidth),
+                  Condition.between(start: 0, end: 450, value: screenWidth),
+                  Condition.between(start: 451, end: 800, value: screenWidth),
+                  Condition.between(start: 801, end: 1920, value: screenWidth),
+                ],
+              ).value,
+              child: pageBuilder(context, state),
+            ),
           ),
-        ),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(
               opacity: CurveTween(curve: Curves.linear).animate(animation),
-              child: child);
-        },
-      ),
+              child: child,
+            );
+          },
+        );
+      },
       routes: routes,
       // redirect: redirect ??
       //     (shouldRedirect

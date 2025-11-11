@@ -1,5 +1,6 @@
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
+import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ class DeviceInformation extends StatelessWidget {
         final device = state.deviceDetail;
         
         return Container(
+          height: context.height * 0.75,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: Colors.white,
@@ -57,7 +59,7 @@ class DeviceInformation extends StatelessWidget {
                 )
               else
                 SizedBox(
-                  height: 360,
+                  height: 400,
                   child: Scrollbar(
                     thumbVisibility: true,
                     interactive: true,
