@@ -218,14 +218,14 @@ void showFilterDialog({
                         ),
                       ],
                     ),
-                      const SizedBox(height: 20),
-                       EliosDropdown<String>(
-                      items: getRolesForUser(),
-                      labelText: StringKeys.role,
-                      hintText: StringKeys.selectRole,
-                      getLabel: (role) => role,
-                      onItemSelected: (role) => setState(() => selectedRole = role),
-                    ),
+                    //   const SizedBox(height: 20),
+                    //    EliosDropdown<String>(
+                    //   items: getRolesForUser(),
+                    //   labelText: StringKeys.role,
+                    //   hintText: StringKeys.selectRole,
+                    //   getLabel: (role) => role,
+                    //   onItemSelected: (role) => setState(() => selectedRole = role),
+                    // ),
                     const SizedBox(height: 20),
                     TextFieldWidget(
                       controller: userLocationController,

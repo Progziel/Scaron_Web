@@ -1,6 +1,7 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
+import 'package:elios_app/core/utils/conversion_utils.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
@@ -49,36 +50,64 @@ class PlantInformation extends StatelessWidget {
                   children: [
                     // EliosPngAsset(image: AppImages.plantBody),
                     CustomCircularImage(
-                    height: 400,
-                    width: 250,
+                    height: 450,
+                    width: 280,
                     radius: 10,
                     isBorder: false,path: state.plantInfo?.plantProfile ?? '',),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(
                         children: [
-                          _infoCard(
-                            child: _infoRow(
-                              leftIcon: AppImages.sn,
-                              leftTitle:  StringKeys.plantOwner,
-                              leftValue: state.plantInfo?.customer?.fullName ?? '',
-                              rightIcon: AppImages.deviceIcon,
-                              rightTitle:  StringKeys.plantType,
-                              rightValue: state.plantInfo?.plantType ?? '',
+                          // _infoCard(
+                          //   child: _infoRow(
+                          //     leftIcon: AppImages.sn,
+                          //     leftTitle:  StringKeys.plantOwner,
+                          //     leftValue: state.plantInfo?.customer?.fullName ?? '',
+                          //     rightIcon: AppImages.deviceIcon,
+                          //     rightTitle:  StringKeys.plantType,
+                          //     rightValue: state.plantInfo?.plantType ?? '',
+                          //   ),
+                          // ),
+                             _infoCard(
+                            child: _singleInfoRow(
+                              icon:  AppImages.deviceIcon,
+                              title: StringKeys.plantType,
+                              value: state.plantInfo?.plantType ?? '',
                             ),
                           ),
-                          const SizedBox(height: 12),
-                          _infoCard(
-                            child: _infoRow(
-                              leftIcon: AppImages.iconBattery,
-                              leftTitle:  StringKeys.plantNameText,
-                              leftValue: state.plantInfo?.name ?? '',
-                              rightIcon: AppImages.capacity,
-                              rightTitle:  StringKeys.capacity,
-                              rightValue: state.plantInfo?.capacity?.toStringAsFixed(2) ?? '',
+                           _infoCard(
+                            child: _singleInfoRow(
+                              icon:  AppImages.sn,
+                              title:  StringKeys.plantOwner,
+                              value: state.plantInfo?.customer?.fullName ?? '',
                             ),
                           ),
-                          const SizedBox(height: 12),
+                     
+                          // _infoCard(
+                          //   child: _infoRow(
+                          //     leftIcon: AppImages.iconBattery,
+                          //     leftTitle:  StringKeys.plantNameText,
+                          //     leftValue: state.plantInfo?.name ?? '',
+                          //     rightIcon: AppImages.capacity,
+                          //     rightTitle:  StringKeys.capacity,
+                          //     rightValue: state.plantInfo?.capacity?.toStringAsFixed(2) ?? '',
+                          //   ),
+                          // ),
+                        
+                           _infoCard(
+                            child: _singleInfoRow(
+                              icon:  AppImages.capacity,
+                              title: StringKeys.capacity,
+                              value: ConversionUtils.formatPower(state.plantInfo?.capacity ?? 0)
+                            ),
+                          ),
+                          _infoCard(
+                            child: _singleInfoRow(
+                              icon: AppImages.iconBattery,
+                              title: StringKeys.plantNameText,
+                              value: state.plantInfo?.name ?? '',
+                            ),
+                          ),
                           _infoCard(
                             child: _singleInfoRow(
                               icon: AppImages.location,
@@ -101,7 +130,8 @@ class PlantInformation extends StatelessWidget {
 
   Widget _infoCard({required Widget child}) {
     return EliosCommonCard(
-      
+    padding: 10,
+    margin: 10,
     color: Colors.grey.shade100,
     child: child);
   }

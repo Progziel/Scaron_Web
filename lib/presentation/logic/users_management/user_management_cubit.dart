@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:bloc/bloc.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
+import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/data/repositories/user_repository/user_repository.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:flutter/material.dart';
@@ -166,7 +167,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
     );
   }
 
-  Future<void> deleteUser(String userId) async {
+  Future<void> deleteUser(String userId, context) async {
     if (isClosed) return;
 
     emit(state.copyWith(isLoading: true));
@@ -184,6 +185,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
         }
       },
       (_) {
+        showCustomSnackbar(context: context, message: 'User Deleted Successfully');
         AppLogger.success('User deleted successfully: $userId');
         refresh(); // Refresh the user list after deletion
       },

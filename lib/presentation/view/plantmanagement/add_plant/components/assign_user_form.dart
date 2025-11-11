@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/widgets/elios_assets.dart';
+import '../../../../../navigation/app_navigation.dart' show AppNavigation;
+import '../../../../../navigation/route_name.dart';
 
 class AssignUserForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
@@ -99,6 +101,7 @@ class AssignUserForm extends StatelessWidget {
                            SpaceW10(),
                           GestureDetector(
                             onTap: () {
+                                AppNavigation.pushReplacementNamed(RouteName.adduserpage);
                               // AppNavigation.pushNamed(RouteName.addUser),
                             } ,
                             child: Container(

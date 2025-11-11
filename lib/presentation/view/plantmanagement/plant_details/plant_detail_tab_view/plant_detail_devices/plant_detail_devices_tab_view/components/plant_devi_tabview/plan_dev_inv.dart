@@ -68,9 +68,9 @@ class PlantDetailDevicesInverterTabView extends StatelessWidget {
                 ),
                 ListingCell(
                 child:  Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40.0,vertical: 5),
+                     padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 4),
                   child: EliosButton(
-                  textSize: 14,
+                  textSize: 12,
                                 
                   borderColor: AppColors.primary,
                   title:StringKeys.viewDetail,onTap: (){

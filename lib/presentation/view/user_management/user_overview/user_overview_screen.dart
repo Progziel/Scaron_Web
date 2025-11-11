@@ -14,6 +14,7 @@ import 'package:elios_app/core/widgets/listing_table/listing_cell.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_column.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
+import '../../../../data/app_data/user_roles.dart';
 import '../../../logic/users_management/user_overview/user_overview_cubit.dart';
 import '../../../logic/users_management/user_overview/user_overview_state.dart';
 import 'package:elios_app/data/enums/plant_enums.dart';
@@ -26,7 +27,8 @@ enum UserOverviewTab { users, plants, devices }
 
 class UserOverviewScreen extends StatefulWidget {
   final String userId;
-  const UserOverviewScreen({super.key, required this.userId});
+  final String userRole;
+  const UserOverviewScreen({super.key, required this.userId,required this.userRole});
 
   @override
   State<UserOverviewScreen> createState() => _UserOverviewScreenState();
@@ -126,18 +128,32 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
   }
 
   Widget _buildBody(UserOverviewState state) {
+    List<String> getRolesForUser() {
+
+  return widget.userRole == 'ADMIN'
+      ? subAdminRoles2
+      : widget.userRole == 'SUB_ADMIN'
+          ? subAdminRoles2
+          : widget.userRole == 'DISTRIBUTOR'
+              ? distributerRoles2
+              : widget.userRole == 'INSTALLER'
+                  ? installerRoles2
+                  : customerRoles2;
+}
+
     if (state.isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
     // Show based on selected section
     if (section == UserOverviewTab.users) {
-      final roleOptions = [
-        'All',
-        'Sub Admin',
-        'Distributor',
-        'Installer',
-        'Customer'
-      ];
+      final roleOptions = getRolesForUser();
+      // [
+      //   'All',
+      //   'Sub Admin',
+      //   'Distributor',
+      //   'Installer',
+      //   'Customer'
+      // ];
       final rows = state.users.where((u) {
         if (userRoleFilter == 'All') return true;
         final map = {

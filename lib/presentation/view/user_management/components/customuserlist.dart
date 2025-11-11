@@ -299,7 +299,7 @@ class _UserListState extends State<UserList> {
                         child: CrudPopUpMenu(
                           onView: () {
                             final id = user.id ?? '';
-                            AppNavigation.pushNamed(RouteName.userOverview, extra: id);
+                            AppNavigation.pushNamed(RouteName.userOverview, extra: {'userId':id, 'userRole': user.role});
                           },
                           onEdit: () {
                             final id = user.id ?? '';
@@ -318,10 +318,7 @@ class _UserListState extends State<UserList> {
                                                 .deletePlatntsubtitleText,
                                             onTap: () {
                                               Navigator.pop(context);
-
-                                             context
-                              .read<UserManagementCubit>()
-                              .deleteUser(user.id ?? '');
+                                             userMgmtCubit.deleteUser(user.id ?? '',context);
                                             },
                                           );
                                         });

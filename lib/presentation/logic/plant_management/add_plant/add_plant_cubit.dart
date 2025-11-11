@@ -7,7 +7,11 @@ import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/data/models/plant_model/plant_management_model.dart';
 import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
 import 'package:elios_app/presentation/logic/upload_images/upload_images_cubit.dart';
+import '../../../../core/styles/app_images.dart';
+import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../data/models/plant_model/plant_api_model.dart';
+import '../../../view/devicemanagement/components/dynamic_popup.dart';
 import 'add_plant_state.dart';
 
 class AddPlantCubit extends Cubit<AddPlantState> {
@@ -29,36 +33,46 @@ class AddPlantCubit extends Cubit<AddPlantState> {
   // ────── Updates ──────
   void updateName(String v) => _emit(state.plantModel.copyWith(name: v));
 
-  void updateCapacity(String v) => _emit(state.plantModel.copyWith(capacity: num.tryParse(v)));
+  void updateCapacity(String v) =>
+      _emit(state.plantModel.copyWith(capacity: num.tryParse(v)));
   void updateRegion(String v) => _emit(state.plantModel.copyWith(region: v));
-  void updateTariff(String v) => _emit(state.plantModel.copyWith(tariff: num.tryParse(v)));
-  void updateTimeZone(String v) => _emit(state.plantModel.copyWith(timeZone: v));
+  void updateTariff(String v) =>
+      _emit(state.plantModel.copyWith(tariff: num.tryParse(v)));
+  void updateTimeZone(String v) =>
+      _emit(state.plantModel.copyWith(timeZone: v));
   void updateAddress(String v) => _emit(state.plantModel.copyWith(
         address: v,
         latitude: 24.8607,
         longitude: 67.0011,
       ));
-void updatePlantType(String? value) {
-  final updatedModel = state.plantModel.copyWith(plantType: value ?? '');
-  emit(state.copyWith(plantModel: updatedModel, isFormValid: _isFormValid(updatedModel)));
-}
+  void updatePlantType(String? value) {
+    final updatedModel = state.plantModel.copyWith(plantType: value ?? '');
+    emit(state.copyWith(
+        plantModel: updatedModel, isFormValid: _isFormValid(updatedModel)));
+  }
 
-void updateCurrency(String? value) {
-  final updatedModel = state.plantModel.copyWith(currency: value ?? '');
-  emit(state.copyWith(plantModel: updatedModel, isFormValid: _isFormValid(updatedModel)));
-}
+  void updateCurrency(String? value) {
+    final updatedModel = state.plantModel.copyWith(currency: value ?? '');
+    emit(state.copyWith(
+        plantModel: updatedModel, isFormValid: _isFormValid(updatedModel)));
+  }
 
-void updateGridConnectionType(String? value) {
-  final updatedModel = state.plantModel.copyWith(gridConnectionType: value ?? '');
-  emit(state.copyWith(plantModel: updatedModel, isFormValid: _isFormValid(updatedModel)));
-}
+  void updateGridConnectionType(String? value) {
+    final updatedModel =
+        state.plantModel.copyWith(gridConnectionType: value ?? '');
+    emit(state.copyWith(
+        plantModel: updatedModel, isFormValid: _isFormValid(updatedModel)));
+  }
+
   void updateInstallationDate(DateTime? d) =>
       _emit(state.plantModel.copyWith(installationDate: d?.toIso8601String()));
 
-  void updateGridConnectionDate(DateTime? d) =>
-      _emit(state.plantModel.copyWith(gridConnectionDate: d?.toIso8601String()));
-  void updateNotes(String v) => _emit(state.plantModel.copyWith(notes: v, imagesNotes: v));
-  void updateNotifyPlantOwner(bool v) => _emit(state.plantModel.copyWith(notifyCustomer: v));
+  void updateGridConnectionDate(DateTime? d) => _emit(
+      state.plantModel.copyWith(gridConnectionDate: d?.toIso8601String()));
+  void updateNotes(String v) =>
+      _emit(state.plantModel.copyWith(notes: v, imagesNotes: v));
+  void updateNotifyPlantOwner(bool v) =>
+      _emit(state.plantModel.copyWith(notifyCustomer: v));
 
   void updateSelectedUser(String? id, String email) =>
       _emit(state.plantModel.copyWith(customerId: id, customerEmail: email));
@@ -94,7 +108,10 @@ void updateGridConnectionType(String? value) {
   // ────── Load lists ──────
   Future<void> fetchLists() async {
     emit(state.copyWith(isLoading: true));
-    await Future.wait([fetchUserList(showLoading: false), fetchInstallerList(showLoading: false)]);
+    await Future.wait([
+      fetchUserList(showLoading: false),
+      fetchInstallerList(showLoading: false)
+    ]);
     emit(state.copyWith(isLoading: false));
   }
 
@@ -112,15 +129,19 @@ void updateGridConnectionType(String? value) {
     final r = await _repo.getPlantUserList(role: "INSTALLER");
     r.fold(
       (e) => emit(state.copyWith(isLoading: false, errorMessage: e)),
-      (res) => emit(state.copyWith(isLoading: false, installerList: res.data ?? [])),
+      (res) =>
+          emit(state.copyWith(isLoading: false, installerList: res.data ?? [])),
     );
   }
 
   // ────── API CALL ──────
-  Future<void> createPlant(BuildContext ctx, GlobalKey<FormState> formKey) async {
+  Future<void> createPlant(
+      BuildContext ctx, GlobalKey<FormState> formKey) async {
     if (!formKey.currentState!.validate()) {
-
-      showCustomSnackbar(context: ctx, message: StringKeys.allFieldsRequired,type:  SnackbarType.error);
+      showCustomSnackbar(
+          context: ctx,
+          message: StringKeys.allFieldsRequired,
+          type: SnackbarType.error);
       return;
     }
 
@@ -129,8 +150,11 @@ void updateGridConnectionType(String? value) {
     final profile = uploadCubit.state.singleImageUrl;
 
     if (images.isEmpty && profile == null) {
-       showCustomSnackbar(context: ctx, message: StringKeys.imageRequired,type:  SnackbarType.error);
- 
+      showCustomSnackbar(
+          context: ctx,
+          message: StringKeys.imageRequired,
+          type: SnackbarType.error);
+
       return;
     }
 
@@ -141,23 +165,69 @@ void updateGridConnectionType(String? value) {
     );
 
     AppLogger.info('Submitting: ${model.toJson()}');
+    final customerEmail = state.plantModel.customerEmail ?? '';
     final result = await _repo.addPlant(plantModel: model);
 
     result.fold(
       (err) {
         emit(state.copyWith(isLoading: false));
-        
-         showCustomSnackbar(context: ctx, message: err,type:  SnackbarType.error);
+
+        showCustomSnackbar(
+            context: ctx, message: err, type: SnackbarType.error);
       },
       (resp) {
         emit(AddPlantState.initial());
         formKey.currentState?.reset();
         _clearAll();
         uploadCubit.clearAllImages();
-         showCustomSnackbar(context: ctx, message: StringKeys.addPlantSuccess,type:  SnackbarType.success);
-         AppNavigation.popUntil(RouteName.dashboard);
-    
- 
+        showCustomSnackbar(
+            context: ctx,
+            message: StringKeys.addPlantSuccess,
+            type: SnackbarType.success);
+        showDialog(
+          context: ctx,
+          barrierDismissible: false,
+          builder: (_) => DynamicPopup(
+            onButtonPressed: () async {
+              AppNavigation.pushNamed(
+                RouteName.plantDetail,
+                pathParameters: {'plantId': model.id ?? ''},
+                extra: PlantOverviewArgs(
+                  plantId: model.id ?? '',
+                  autoId: model.autoID ?? '',
+                  email: customerEmail,
+                  plantName: model.name ?? '',
+                  sign: '43656afe813682cdb2b3569928181521',
+                ),
+              );
+            },
+
+            showTwoButtons: false,
+            imageAsset: AppImages.success,
+            title: StringKeys.plantSuccessfully,
+            details: {
+              StringKeys.plantName: model.name ?? '',
+              StringKeys.plantType: model.plantType ?? '',
+              StringKeys.gridConnectionType: model.gridConnectionType ?? '',
+              StringKeys.capacity: model.capacity?.toString() ?? '',
+            },
+            buttonText: StringKeys.viewPlant,
+            secondButtonBgColor: AppColors.white,
+            secondButtonBorderColor: AppColors.lightGrey,
+            secondButtonText: '',
+            secondButtonTextColor: AppColors.darkGrey,
+            onClose: () {
+              Navigator.pop(ctx);
+              AppNavigation.popUntil(RouteName.dashboard);
+            },
+           
+            // onButtonPressed: () {
+            //   Navigator.pop(context);
+            //   AppNavigation.pushNamed(RouteName.addDevice);
+            // },
+          ),
+        );
+        //  AppNavigation.popUntil(RouteName.dashboard);
       },
     );
   }
@@ -171,6 +241,4 @@ void updateGridConnectionType(String? value) {
     addressController.clear();
     notesController.clear();
   }
-
-  
 }

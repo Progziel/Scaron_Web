@@ -61,7 +61,7 @@ class WeatherComponent extends StatelessWidget {
                       ),
                     ],
                   ),
-                  EliosPngAsset(image: AppImages.weather),
+                  EliosPngAsset(image: AppImages.weather,scale: 1.5,),
                 ],
               ),
             ),

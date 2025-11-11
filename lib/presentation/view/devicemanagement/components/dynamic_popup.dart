@@ -57,126 +57,129 @@ class DynamicPopup extends StatelessWidget {
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       insetPadding: const EdgeInsets.all(20),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-           Align(
-            alignment: Alignment.topRight,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom:8.0),
-              child: GestureDetector(
-              onTap: onClose,
-              child: Icon(Icons.cancel,color: AppColors.grey,size: 32,)),
-            ),
-           ),
-           
-            if (showHeaderButton) _buildHeader(),
-
-            // Image
-            if (imageAsset != null)
-              Padding(
-                padding: EdgeInsets.only(
-                  bottom: 16,
-                  top: showHeaderButton ? 8 : 0,
+      child: SizedBox(
+        width: 500,
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+             Align(
+              alignment: Alignment.topRight,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom:8.0),
+                child: GestureDetector(
+                onTap: onClose,
+                child: Icon(Icons.cancel,color: AppColors.grey,size: 32,)),
+              ),
+             ),
+             
+              if (showHeaderButton) _buildHeader(),
+        
+              // Image
+              if (imageAsset != null)
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: 16,
+                    top: showHeaderButton ? 8 : 0,
+                  ),
+                  child: Image.asset(
+                    imageAsset!,
+                    height: 80,
+                    width: 80,
+                    fit: BoxFit.contain,
+                  ),
                 ),
-                child: Image.asset(
-                  imageAsset!,
-                  height: 80,
-                  width: 80,
-                  fit: BoxFit.contain,
+        
+              // Title
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
                 ),
               ),
-
-            // Title
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            // Details container
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: AppColors.white,
-                border: Border.all(color: Colors.grey.shade300),
-              ),
-              child: Column(
-                children: details.entries.map((entry) {
-                  return Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 12,
-                      horizontal: 16,
-                    ),
-                    decoration: BoxDecoration(
-                      border: Border(
-                        bottom: BorderSide(
-                          color: entry.key == details.keys.last
-                              ? Colors.transparent
-                              : Colors.grey.shade300,
+              const SizedBox(height: 20),
+        
+              // Details container
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.white,
+                  border: Border.all(color: Colors.grey.shade300),
+                ),
+                child: Column(
+                  children: details.entries.map((entry) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 16,
+                      ),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: entry.key == details.keys.last
+                                ? Colors.transparent
+                                : Colors.grey.shade300,
+                          ),
                         ),
                       ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          entry.key,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.black54,
-                          ),
-                        ),
-                        Flexible(
-                          child: Text(
-                            entry.value,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            entry.key,
                             style: const TextStyle(
                               fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.black87,
+                              color: Colors.black54,
                             ),
-                            textAlign: TextAlign.right,
                           ),
-                        ),
-                      ],
-                    ),
-                  );
-                }).toList(),
+                          Flexible(
+                            child: Text(
+                              entry.value,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black87,
+                              ),
+                              textAlign: TextAlign.right,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList(),
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-
-            // Bottom buttons
-            Row(
-              spacing: 5,
-              children: [
-                if (showTwoButtons)
+              const SizedBox(height: 24),
+        
+              // Bottom buttons
+              Row(
+                spacing: 5,
+                children: [
+                  if (showTwoButtons)
+                    Expanded(
+                      child: EliosButton(
+                        title: secondButtonText ?? "",
+                        backgroundColor: secondButtonBgColor ?? AppColors.primary,
+                        textColor: secondButtonTextColor ?? Colors.white,
+                        borderColor: secondButtonBorderColor ?? AppColors.primary,
+                        onTap: onSecondButtonPressed ?? () {},
+                      ),
+                    ),
                   Expanded(
                     child: EliosButton(
-                      title: secondButtonText ?? "",
-                      backgroundColor: secondButtonBgColor ?? AppColors.primary,
-                      textColor: secondButtonTextColor ?? Colors.white,
-                      borderColor: secondButtonBorderColor ?? AppColors.primary,
-                      onTap: onSecondButtonPressed ?? () {},
+                      title: buttonText,
+                      backgroundColor: AppColors.primary,
+                      onTap: onButtonPressed,
                     ),
                   ),
-                Expanded(
-                  child: EliosButton(
-                    title: buttonText,
-                    backgroundColor: AppColors.primary,
-                    onTap: onButtonPressed,
-                  ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
