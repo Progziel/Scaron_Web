@@ -61,17 +61,18 @@ class MonthlyReportTable extends StatelessWidget {
                                   scrollController: cubit.scrollController,
                                   headerColor: const Color(0xffFAFAFA),
                                   columns: [
-                                    ListingColumn(title: _title(title: StringKeys.timeStamp)),
-                                    ListingColumn(title: _title(title: StringKeys.sntext)),
+                                    ListingColumn(title: _title(title: 'day')),
+                                    
                                     ListingColumn(title: _title(title: StringKeys.production)),
-                                    ListingColumn(title: _title(title: 'Power From Grid')),
+                                    ListingColumn(title: _title(title: 'Power To Grid')),
                                     ListingColumn(title: _title(title: 'Power To Battery')),
                                     ListingColumn(title: _title(title: 'Power From Battery')),
-                                    ListingColumn(title: _title(title: StringKeys.epsLoad)),
-                                    ListingColumn(title: _title(title: StringKeys.couplePower)),
-                                    ListingColumn(title: _title(title: StringKeys.directConsumed)),
+                                    ListingColumn(title: _title(title: 'Epsload')),
+
+                                    ListingColumn(title: _title(title: 'Consumed Directly')),
                                     ListingColumn(title: _title(title: StringKeys.consumption)),
-                                    ListingColumn(title: _title(title: StringKeys.soc)),
+                                    ListingColumn(title: _title(title: StringKeys.sntext)),
+
                                   ],
                                   rows: deviceReports.map((report) {
                                     return ListingRow(cells: [
@@ -80,11 +81,7 @@ class MonthlyReportTable extends StatelessWidget {
                                           subTitle: report.inTime ?? report.periodLabel,
                                         ),
                                       ),
-                                      ListingCell(
-                                        child: _subTitle(
-                                          subTitle: report.sn ?? '-',
-                                        ),
-                                      ),
+                                     
                                       ListingCell(
                                         child: _subTitle(
                                           subTitle: _formatNumber(report.production),
@@ -92,7 +89,7 @@ class MonthlyReportTable extends StatelessWidget {
                                       ),
                                       ListingCell(
                                         child: _subTitle(
-                                          subTitle: _formatNumber(report.powerFromGrid),
+                                          subTitle: _formatNumber(report.powerToGrid),
                                         ),
                                       ),
                                       ListingCell(
@@ -110,11 +107,11 @@ class MonthlyReportTable extends StatelessWidget {
                                           subTitle: _formatNumber(report.epsload),
                                         ),
                                       ),
-                                      ListingCell(
-                                        child: _subTitle(
-                                          subTitle: _formatNumber(report.couple),
-                                        ),
-                                      ),
+                                      // ListingCell(
+                                      //   child: _subTitle(
+                                      //     subTitle: _formatNumber(report.couple),
+                                      //   ),
+                                      // ),
                                       ListingCell(
                                         child: _subTitle(
                                           subTitle: _formatNumber(report.consumedDirectly),
@@ -125,11 +122,16 @@ class MonthlyReportTable extends StatelessWidget {
                                           subTitle: _formatNumber(report.consumption),
                                         ),
                                       ),
-                                      ListingCell(
+                                       ListingCell(
                                         child: _subTitle(
-                                          subTitle: report.soc.toStringAsFixed(0),
+                                          subTitle: report.sn ?? '-',
                                         ),
                                       ),
+                                      // ListingCell(
+                                      //   child: _subTitle(
+                                      //     subTitle: report.soc.toStringAsFixed(0),
+                                      //   ),
+                                      // ),
                                     ]);
                                   }).toList(),
                                 ),

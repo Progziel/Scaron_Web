@@ -73,14 +73,16 @@ class DeviceDetailOverview extends StatelessWidget {
               // Operating Data
               SizedBox(
                 height: context.height * 0.6,
-                child: DeviceOperatingData(goodsId: goodsId),
+                child:     state.deviceDetail?.deviceType == 'INVERTER'
+                      ? DeviceGraphCard()
+                      : DeviceBatteryGraphCard(sn: goodsId),
               ),
-              const SizedBox(height: 16),
-              // Statistics Graph
-              SizedBox(
-                height: context.height * 0.6,
-                child: DeviceStatisticsGraph(goodsId: goodsId),
-              ),
+              // const SizedBox(height: 16),
+              // // Statistics Graph
+              // SizedBox(
+              //   height: context.height * 0.6,
+              //   child: DeviceStatisticsGraph(goodsId: goodsId),
+              // ),
             ],
           ),
         ),
