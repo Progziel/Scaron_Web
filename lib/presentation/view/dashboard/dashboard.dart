@@ -126,7 +126,7 @@ class Dashboard extends StatelessWidget {
                     ),
                     Gap(22),
                     SizedBox(
-                      height: context.height * 0.65,
+                      height: context.height * 0.8,
                       child: Row(
                         spacing: 10,
                         children: [
@@ -146,7 +146,7 @@ class Dashboard extends StatelessWidget {
                     ),
                     Gap(10),
                     SizedBox(
-                      height: context.height * 0.6,
+                      height: context.height * 1,
                       child: DashboardPlantList(),
                     ),
                   ],

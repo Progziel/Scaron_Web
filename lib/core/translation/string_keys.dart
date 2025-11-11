@@ -429,7 +429,7 @@ class StringKeys {
   static const String subAdmin = 'Sub admin';
   static const String distributors = 'Distributors';
   static const String installers = 'Installers';
-  static const String endUsers = 'End users';
+  static const String endUsers = 'Customers';
   static const String viewAll = 'View All';
   static const String viewDetail = 'View Detail';
 

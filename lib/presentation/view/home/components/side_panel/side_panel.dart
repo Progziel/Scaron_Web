@@ -20,7 +20,7 @@ class SidePanel extends StatelessWidget {
 
         return Container(
           width: isDrawer ? null : 350,
-          height: double.infinity,
+          height: double.maxFinite,
           decoration: BoxDecoration(
             color: AppColors.white,
             border: Border(
@@ -140,14 +140,14 @@ class SidePanel extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(right: 50),
-                child: EliosPngAsset(
-                  image: AppImages.authDots,
-                  scale: 0.95,
-                  color: AppColors.lightPrimary,
-                ),
-              ),
+              // Padding(
+              //   padding: const EdgeInsets.only(right: 50),
+              //   child: EliosPngAsset(
+              //     image: AppImages.authDots,
+              //     scale: 0.95,
+              //     color: AppColors.lightPrimary,
+              //   ),
+              // ),
             ],
           ),
         );
