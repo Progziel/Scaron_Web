@@ -1,8 +1,5 @@
 import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/core/utils/conversion_utils.dart';
-
 import 'package:elios_app/core/widgets/elios_common_card.dart';
-import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -13,7 +10,6 @@ import '../../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../../core/widgets/listing_table/listing_table.dart';
 
-import '../../../../../initializer.dart';
 import '../../../../logic/reporting/reportingcubit.dart';
 import '../../../../logic/reporting/reportingstate.dart';
 
@@ -27,6 +23,11 @@ class AnnualReportTable extends StatelessWidget {
     super.key,
     required this.data,
   });
+
+  String _formatNumber(double value) {
+    if (value == 0) return '0';
+    return value.toStringAsFixed(2);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +46,6 @@ class AnnualReportTable extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // Table Content
               Expanded(
                 child: state.isLoadingDeviceReports
                     ? const Center(child: AppIndicator())
@@ -64,103 +64,69 @@ class AnnualReportTable extends StatelessWidget {
                                   scrollController: cubit.scrollController,
                                   headerColor: const Color(0xffFAFAFA),
                                   columns: [
-                                    ListingColumn(title: _title(title: StringKeys.timeStamp)),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.sn,
-                                  
-                                    )),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.production,
-                                      
-                                    )),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.powerGrid,
-                                    
-                                    )),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.powerBattery,
-                                    
-                                    )),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.epsLoad,
-                                    
-                                    )),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.couplePower,
-                                     
-                                    )),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.directConsumed,
-                                     
-                                    )),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.consumption,
-                                   
-                                    )),
-                                    ListingColumn(
-                                        title: _title(
-                                      title: StringKeys.soc,
-                                      
-                                    )),
+                                    ListingColumn(title: _title(title: 'Month')),
+                                    ListingColumn(title: _title(title: StringKeys.sntext)),
+                                    ListingColumn(title: _title(title: StringKeys.production)),
+                                    ListingColumn(title: _title(title: 'Power To Grid')),
+                                    ListingColumn(title: _title(title: 'Power From Grid')),
+                                    ListingColumn(title: _title(title: 'Power To Battery')),
+                                    ListingColumn(title: _title(title: 'Power From Battery')),
+                                    ListingColumn(title: _title(title: StringKeys.epsLoad)),
+                                    ListingColumn(title: _title(title: 'Direct Consumption')),
+                                    ListingColumn(title: _title(title: StringKeys.consumption)),
                                   ],
                                   rows: deviceReports.map((report) {
                                     return ListingRow(cells: [
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle: report.inTime ?? '-',
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: report.periodLabel,
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle: report.sn ?? '-',
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: report.sn ?? '-',
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle: report.production.toString(),
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: _formatNumber(report.production),
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle: ConversionUtils.formatPower(
-                                            report.powerGrid),
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: _formatNumber(report.powerToGrid != 0 ? report.powerToGrid : report.powerGrid),
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle: ConversionUtils.formatPower(
-                                            report.powerBattery),
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: _formatNumber(report.powerFromGrid != 0 ? report.powerFromGrid : report.powerGrid),
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle: conversionUtils
-                                            .formatReportValue(report.epsload),
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: _formatNumber(report.powerToBattery != 0 ? report.powerToBattery : report.powerBattery),
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle: conversionUtils
-                                            .formatReportValue(report.couple),
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: _formatNumber(report.powerFromBattery != 0 ? report.powerFromBattery : report.powerBattery),
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle:
-                                            conversionUtils.formatReportValue(
-                                                report.consumedDirectly),
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: _formatNumber(report.epsload),
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle:
-                                            conversionUtils.formatReportValue(
-                                                report.consumption),
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: _formatNumber(report.consumedDirectly),
+                                        ),
+                                      ),
                                       ListingCell(
-                                          child: _subTitle(
-                                        subTitle: (report.soc ?? 0).toString(),
-                                      )),
+                                        child: _subTitle(
+                                          subTitle: _formatNumber(report.consumption),
+                                        ),
+                                      ),
                                     ]);
                                   }).toList(),
                                 ),
@@ -188,10 +154,10 @@ class AnnualReportTable extends StatelessWidget {
   Text _title({required String title}) => Text(
         title,
         style: AppStyles.body2(),
-           maxLines: 1,
+        maxLines: 1,
         overflow: TextOverflow.ellipsis,
       );
-           Text _subTitle({required String subTitle}) => Text(
+  Text _subTitle({required String subTitle}) => Text(
         subTitle,
         style: AppStyles.body3(),
         maxLines: 1,

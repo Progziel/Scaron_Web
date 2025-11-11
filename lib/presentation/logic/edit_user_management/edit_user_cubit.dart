@@ -1,12 +1,14 @@
 
-import 'package:elios_app/navigation/app_navigation.dart';
+import 'dart:developer' as developer;
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/presentation/logic/upload_images/upload_images_cubit.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/utils/utils.dart';
-import 'dart:developer' as developer;
+import 'package:elios_app/navigation/app_navigation.dart';
+
 import '../../../../initializer.dart';
 import 'edit_user_state.dart';
 import '../../../../data/models/user_model/other_user_model.dart';
@@ -161,7 +163,6 @@ Future<void> toggleTFA(BuildContext context, bool value) async {
 
     emit(state.copyWith(isUpdateLoading: true));
 
-    // ✅ Include ALL fields in update
     final updateModel = OtherUserModel(
       id: userId,
       name: nameController.text.trim().isNotEmpty ? nameController.text.trim() : null,
@@ -170,8 +171,6 @@ Future<void> toggleTFA(BuildContext context, bool value) async {
       address: addressController.text.trim().isNotEmpty ? addressController.text.trim() : null,
       parentId: state.user?.parentId,
       isActive: state.user?.isActive,
-      
-      // ✅ Permissions
       tfaEnabled: state.user?.tfaEnabled,
       allowDeviceCreation: state.user?.allowDeviceCreation,
       allowUserCreation: state.user?.allowUserCreation,
@@ -190,8 +189,6 @@ Future<void> toggleTFA(BuildContext context, bool value) async {
       (result) async {
         showCustomSnackbar(context: context, message: StringKeys.updatedSuccess, type: SnackbarType.success);
         emit(state.copyWith(isUpdateLoading: false));
-        // Optionally refresh data after successful update
-        // fetchUserById(showLoading: false);
         AppNavigation.pop();
       },
     );

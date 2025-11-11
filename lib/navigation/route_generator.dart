@@ -235,42 +235,42 @@ class AppRouter {
             name: RouteName.adduserpage,
             pageBuilder: (context, state) => const AddUserPage(),
           ),
-        troute.TransitionRoute.fadeTransitionRoute(
-  path: '/userEditTabView',
-  name: RouteName.userEditTabView,
-  pageBuilder: (context, state) {
-    // Extract userId and userRole from state.extra
-    String userId = '';
-    String userRole = '';
+          troute.TransitionRoute.fadeTransitionRoute(
+            path: '/userEditTabView',
+            name: RouteName.userEditTabView,
+            pageBuilder: (context, state) {
+              // Extract userId and userRole from state.extra
+              String userId = '';
+              String userRole = '';
 
-    if (state.extra is Map) {
-      final extraMap = state.extra as Map;
-      userId = extraMap['userId'] as String? ?? '';
-      userRole = extraMap['userRole'] as String? ?? '';
-    }
+              if (state.extra is Map) {
+                final extraMap = state.extra as Map;
+                userId = extraMap['userId'] as String? ?? '';
+                userRole = extraMap['userRole'] as String? ?? '';
+              }
 
-    // Determine tab length based on userRole
-    final tabLength = userRole == 'CUSTOMER' ? 2 : 3;
+              // Determine tab length based on userRole
+              final tabLength = userRole == 'CUSTOMER' ? 2 : 3;
 
-    return DefaultTabController(
-      length: tabLength, // Dynamic length based on role
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider(
-            create: (_) => UpdateUserCubit(userId: userId),
+              return DefaultTabController(
+                length: tabLength, // Dynamic length based on role
+                child: MultiBlocProvider(
+                  providers: [
+                    BlocProvider(
+                      create: (_) => UpdateUserCubit(userId: userId),
+                    ),
+                    BlocProvider(
+                      create: (_) => UploadImageCubit(),
+                    ),
+                  ],
+                  child: UserEditTabView(
+                    userId: userId,
+                    userRole: userRole,
+                  ),
+                ),
+              );
+            },
           ),
-          BlocProvider(
-            create: (_) => UploadImageCubit(),
-          ),
-        ],
-        child: UserEditTabView(
-          userId: userId,
-          userRole: userRole,
-        ),
-      ),
-    );
-  },
-),
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/devicemanagement',
             name: RouteName.devicemanagement,

@@ -27,4 +27,18 @@ class NotificationPreferencesModel {
     "allowLoginAlerts": allowLoginAlerts,
     "userId": userId, // Will be set from localStorage when sending updates
   };
+
+  NotificationPreferencesModel copyWith({
+    bool? allowDeviceAlerts,
+    bool? allowFirmwareAlerts,
+    bool? allowLoginAlerts,
+    String? userId,
+  }) {
+    return NotificationPreferencesModel(
+      allowDeviceAlerts: allowDeviceAlerts ?? this.allowDeviceAlerts,
+      allowFirmwareAlerts: allowFirmwareAlerts ?? this.allowFirmwareAlerts,
+      allowLoginAlerts: allowLoginAlerts ?? this.allowLoginAlerts,
+      userId: userId ?? this.userId,
+    );
+  }
 }

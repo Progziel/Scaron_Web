@@ -22,7 +22,7 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
       }
     });
   }
-
+ 
   Future<void> fetchActivityLogs({bool showLoading = true}) async {
     final requestedPage = currentPage;
 

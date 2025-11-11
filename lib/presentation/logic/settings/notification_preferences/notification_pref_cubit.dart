@@ -49,12 +49,26 @@ class NotificationPreferencesCubit extends Cubit<NotificationPreferencesState> {
   }
 
   Future<void> updateNotificationPreferences(NotificationPreferencesModel preferences) async {
-    emit(state.copyWith(isUpdateLoading: true));
+    final previousPrefs = state.preferences;
+
+    // Optimistic update: immediately reflect toggle in UI
+    emit(
+      state.copyWith(
+        preferences: previousPrefs?.copyWith(
+          allowDeviceAlerts: preferences.allowDeviceAlerts,
+          allowFirmwareAlerts: preferences.allowFirmwareAlerts,
+          allowLoginAlerts: preferences.allowLoginAlerts,
+        ),
+        isUpdateLoading: true,
+        errorMessage: null,
+      ),
+    );
+
     final userId = localStorage.getUser()?.id ?? '';
     developer.log('User ID from localStorage: $userId', name: 'NotificationPreferencesCubit');
 
     if (userId.isEmpty) {
-      emit(state.copyWith(isUpdateLoading: false, errorMessage: 'User ID is missing. Please log in.'));
+      emit(state.copyWith(isUpdateLoading: false, errorMessage: 'User ID is missing. Please log in.', preferences: previousPrefs));
       return;
     }
 
@@ -67,14 +81,14 @@ class NotificationPreferencesCubit extends Cubit<NotificationPreferencesState> {
     developer.log('Sending preferences: ${updatedPreferences.toJson()}', name: 'NotificationPreferencesCubit');
 
     final response = await notificationRepository.updateNotificationPreferences(
-      userId: userId, // Pass userId as a parameter for consistency
+      userId: userId,
       preferences: updatedPreferences,
     );
 
     response.fold(
       (error) {
         developer.log('Error updating notification preferences: $error', name: 'NotificationPreferencesCubit');
-        emit(state.copyWith(isUpdateLoading: false, errorMessage: error));
+        emit(state.copyWith(isUpdateLoading: false, errorMessage: error, preferences: previousPrefs));
       },
       (updatedPreferences) {
         AppLogger.success('Notification preferences updated: ${updatedPreferences.toJson()}');

@@ -2,7 +2,6 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
-
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/data/models/device_model/device_flow_model.dart';
@@ -11,7 +10,6 @@ import 'package:elios_app/presentation/logic/device_detail/device_detail_state.d
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:graphite/graphite.dart';
-
 import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/widgets/spider_view/no_data_flow_diagram.dart';
 

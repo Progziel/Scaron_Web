@@ -1,7 +1,5 @@
 import 'package:elios_app/presentation/view/devicemanagement/device_detail_overview.dart';
-
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

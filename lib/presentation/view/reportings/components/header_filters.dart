@@ -40,18 +40,16 @@ class ReportingHeaderFilters extends StatelessWidget {
         // Calendar/Date Icon
         IconButton(
           onPressed: () async {
-            // Parse current selectedDate to set initial date
             DateTime initialDate = DateTime.now();
             try {
-              // If selectedDate is in YYYY-MM format, add day 1 for parsing
               String dateToParse = state.selectedDate;
-              if (dateToParse.length == 7 && dateToParse.contains('-')) {
-                // Format: YYYY-MM, add -01 for parsing
+              if (state.selectedType == 'month' && dateToParse.length == 7) {
                 dateToParse = '$dateToParse-01';
+              } else if (state.selectedType == 'year' && dateToParse.length == 4) {
+                dateToParse = '$dateToParse-01-01';
               }
               initialDate = DateTime.parse(dateToParse);
-            } catch (e) {
-              // If parsing fails, use current date
+            } catch (_) {
               initialDate = DateTime.now();
             }
 
@@ -62,9 +60,19 @@ class ReportingHeaderFilters extends StatelessWidget {
               lastDate: DateTime.now(),
             );
             if (date != null) {
-              // Format as YYYY-MM for monthly reports
-              final formattedDate =
-                  '${date.year}-${date.month.toString().padLeft(2, '0')}';
+              String formattedDate;
+              switch (state.selectedType) {
+                case 'month':
+                  formattedDate = '${date.year}-${date.month.toString().padLeft(2, '0')}';
+                  break;
+                case 'year':
+                  formattedDate = '${date.year}';
+                  break;
+                case 'day':
+                default:
+                  formattedDate = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+                  break;
+              }
               cubit.selectDate(formattedDate);
             }
           },

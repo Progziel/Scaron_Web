@@ -263,7 +263,8 @@ class ReportingCubit extends Cubit<ReportingState> {
 
   /// Change report type (day/month/year)
   void selectType(String type) {
-    emit(state.copyWith(selectedType: type));
+    final normalizedDate = _formatDateForType(state.selectedDate, type);
+    emit(state.copyWith(selectedType: type, selectedDate: normalizedDate));
     fetchDeviceReport();
   }
   void loadDailyReports() {

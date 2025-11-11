@@ -68,7 +68,11 @@ class PaginationWidget extends StatelessWidget {
                     child: _PageNumberButton(
                       page: page,
                       isActive: currentPage == page,
-                      onTap: () => onPageChanged(page),
+                      onTap: () {
+                        if (page != currentPage) {
+                          onPageChanged(page);
+                        }
+                      },
                     ),
                   );
                 })
@@ -101,7 +105,11 @@ class PaginationWidget extends StatelessWidget {
       pages.add(_PageNumberButton(
         page: 1,
         isActive: currentPage == 1,
-        onTap: () => onPageChanged(1),
+        onTap: () {
+          if (currentPage != 1) {
+            onPageChanged(1);
+          }
+        },
       ));
       if (startPage > 2) {
         pages.add(Padding(
@@ -136,7 +144,11 @@ class PaginationWidget extends StatelessWidget {
         child: _PageNumberButton(
           page: totalPages,
           isActive: currentPage == totalPages,
-          onTap: () => onPageChanged(totalPages),
+          onTap: () {
+            if (currentPage != totalPages) {
+              onPageChanged(totalPages);
+            }
+          },
         ),
       ));
     }

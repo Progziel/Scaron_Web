@@ -1,4 +1,3 @@
-import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -69,7 +68,6 @@ class _EditAccountTabWebState extends State<EditAccountTabWeb> {
                   FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
                   LengthLimitingTextInputFormatter(16),
                 ],
-                
               ),
               const SizedBox(height: 20),
               TextFieldWidget(
@@ -127,7 +125,6 @@ class _EditAccountTabWebState extends State<EditAccountTabWeb> {
                           value: state.user?.isActive ?? true,
                           onChanged: (value) {
                             context.read<UpdateUserCubit>().setActiveStatus(value);
-                  
                           },
                           activeColor: AppColors.primary,
                           activeTrackColor: AppColors.primary.withOpacity(0.5),

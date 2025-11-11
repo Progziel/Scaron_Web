@@ -84,7 +84,7 @@ class ReportingRepository {
             final reportList = reportData
                 .map((item) {
                    AppLogger.info('📄 Parsing entry: $item');
-                  return DeviceReportModel.fromJson(item as Map<String, dynamic>);
+                  return DeviceReportModel.fromJson(item as Map<String, dynamic>, type);
                 })
                 .toList();
             
