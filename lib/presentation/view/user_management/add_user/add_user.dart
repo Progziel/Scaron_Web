@@ -3,6 +3,7 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
+import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/view/settings/components/profile_settings/components/settings_text_field.dart';
@@ -17,6 +18,8 @@ import 'package:elios_app/core/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/widgets/text_field_widget.dart';
 
 class AddUserPage extends StatelessWidget {
   const AddUserPage({super.key});
@@ -247,18 +250,20 @@ class AddUserPage extends StatelessWidget {
                         ),
                       ),
                     const SizedBox(height: 16),
-                    SettingsTextField(
-                      label: 'Password',
+                    TextFieldWidget(
+                      labelText: 'Password',
                       onChanged: cubit.updatePassword,
                       keyboardType: TextInputType.visiblePassword,
-                      obscureText: true,
+                      isPasswordField: true,
                     ),
                     const SizedBox(height: 16),
-                    SettingsTextField(
-                      label: 'Confirm Password',
+                    TextFieldWidget(
+                     
+                      labelText: 'Confirm Password',
                       onChanged: cubit.updateConfirmPassword,
                       keyboardType: TextInputType.visiblePassword,
-                      obscureText: true,
+                      
+                      isPasswordField: true,
                     ),
                     const SizedBox(height: 24),
                     // Register Button
@@ -275,221 +280,218 @@ class AddUserPage extends StatelessWidget {
             ),
           ),
         ),
-        desktop: Padding(
-          padding: const EdgeInsets.only(bottom: 200),
-          child: Container(
-            padding: const EdgeInsets.all(16.0),
-            decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(10)),
-            child: BlocBuilder<AddUserCubit, AddUserState>(
-              builder: (context, state) {
-                final cubit = context.read<AddUserCubit>();
-
-                // Compute effective selected items
-                final String? effectiveUserRole =
-                    state.selectedUserRole != null &&
-                            userRoleItems.contains(state.selectedUserRole!)
-                        ? state.selectedUserRole
-                        : null;
-
-                final String? effectiveAssignUnderRole =
-                    state.selectedAssignUnderRole != null &&
-                            state.availableAssignUnderRoles.contains(
-                              state.selectedAssignUnderRole!,
-                            )
-                        ? state.selectedAssignUnderRole
-                        : null;
-
-                final String? effectiveAssignUnderNameId =
-                    state.selectedAssignUnderNameId != null &&
-                            state.availableAssignUnderNames.any(
-                              (u) => u.id == state.selectedAssignUnderNameId,
-                            )
-                        ? state.selectedAssignUnderNameId
-                        : null;
-
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Image.asset(AppImages.assignusericon),
-                        const SizedBox(width: 4),
-                        const Text(
-                          'Add New User',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.orange,
-                          ),
+        desktop: EliosCommonCard(
+          child: BlocBuilder<AddUserCubit, AddUserState>(
+            builder: (context, state) {
+              final cubit = context.read<AddUserCubit>();
+          
+              // Compute effective selected items
+              final String? effectiveUserRole =
+                  state.selectedUserRole != null &&
+                          userRoleItems.contains(state.selectedUserRole!)
+                      ? state.selectedUserRole
+                      : null;
+          
+              final String? effectiveAssignUnderRole =
+                  state.selectedAssignUnderRole != null &&
+                          state.availableAssignUnderRoles.contains(
+                            state.selectedAssignUnderRole!,
+                          )
+                      ? state.selectedAssignUnderRole
+                      : null;
+          
+              final String? effectiveAssignUnderNameId =
+                  state.selectedAssignUnderNameId != null &&
+                          state.availableAssignUnderNames.any(
+                            (u) => u.id == state.selectedAssignUnderNameId,
+                          )
+                      ? state.selectedAssignUnderNameId
+                      : null;
+          
+              return Column(
+                           
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Image.asset(AppImages.assignusericon),
+                      const SizedBox(width: 4),
+                      const Text(
+                        'Add New User',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.orange,
                         ),
-                      ],
-                    ),
-                    const Divider(),
-                    const SizedBox(height: 16),
-                    Center(
-                      child: UploadProfileWidget(
-                        onTap: () => context
-                            .read<UploadImageCubit>()
-                            .showImagePicker(
-                              context: context,
-                              uploadType: UploadType.profile,
-                              onImagePicked: () {
-                                // Handled inside UploadImageCubit
-                              },
-                            ),
                       ),
+                    ],
+                  ),
+                  const Divider(),
+                  const SizedBox(height: 16),
+                  Center(
+                    child: UploadProfileWidget(
+                      onTap: () => context
+                          .read<UploadImageCubit>()
+                          .showImagePicker(
+                            context: context,
+                            uploadType: UploadType.profile,
+                            onImagePicked: () {
+                              // Handled inside UploadImageCubit
+                            },
+                          ),
                     ),
-                    const SizedBox(height: 24),
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SettingsTextField(
+                          maxLength: 30,
+                          label: 'Name',
+                          onChanged: cubit.updateFullName,
+                          keyboardType: TextInputType.name,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            SettingsTextField(
+                              label: 'Email',
+                              onChanged: cubit.updateEmail,
+                              keyboardType: TextInputType.emailAddress,
+                            ),
+                            SpaceH16()
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SettingsTextField(
+                          label: 'Phone',
+                          onChanged: cubit.updatePhone,
+                          keyboardType: TextInputType.phone,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                            LengthLimitingTextInputFormatter(16),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: _buildDropdownField(
+                          'User Role',
+                          effectiveUserRole,
+                          userRoleItems,
+                          (item) {
+                            if (item != null) {
+                              cubit.updateUserRole(item);
+                            }
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  // Assign Under Role Dropdown
+                  if (state.selectedUserRole != null &&
+                      state.availableAssignUnderRoles.isNotEmpty)
                     Row(
                       children: [
-                        Expanded(
-                          child: SettingsTextField(
-                            maxLength: 30,
-                            label: 'Name',
-                            onChanged: cubit.updateFullName,
-                            keyboardType: TextInputType.name,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              SettingsTextField(
-                                label: 'Email',
-                                onChanged: cubit.updateEmail,
-                                keyboardType: TextInputType.emailAddress,
-                              ),
-                              SpaceH16()
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: SettingsTextField(
-                            label: 'Phone',
-                            onChanged: cubit.updatePhone,
-                            keyboardType: TextInputType.phone,
-                            inputFormatters: [
-                              FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
-                              LengthLimitingTextInputFormatter(16),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 16),
                         Expanded(
                           child: _buildDropdownField(
-                            'User Role',
-                            effectiveUserRole,
-                            userRoleItems,
+                            'Assign Under Role',
+                            effectiveAssignUnderRole,
+                            state.availableAssignUnderRoles,
                             (item) {
                               if (item != null) {
-                                cubit.updateUserRole(item);
+                                cubit.updateAssignUnderRole(item);
                               }
                             },
                           ),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    // Assign Under Role Dropdown
-                    if (state.selectedUserRole != null &&
-                        state.availableAssignUnderRoles.isNotEmpty)
-                      Row(
-                        children: [
+                        // Only show Assign Under Name if role is selected and names are available
+                        if (state.selectedAssignUnderRole != null &&
+                            !state.isLoading &&
+                            state.availableAssignUnderNames.isNotEmpty) ...[
+                          const SizedBox(width: 16),
                           Expanded(
                             child: _buildDropdownField(
-                              'Assign Under Role',
-                              effectiveAssignUnderRole,
-                              state.availableAssignUnderRoles,
-                              (item) {
-                                if (item != null) {
-                                  cubit.updateAssignUnderRole(item);
+                              'Assign Under Name',
+                              effectiveAssignUnderNameId != null
+                                  ? state.availableAssignUnderNames
+                                      .firstWhere((u) => u.id == effectiveAssignUnderNameId)
+                                      .fullName ?? ''
+                                  : null,
+                              state.availableAssignUnderNames
+                                  .map((user) => user.fullName ?? '')
+                                  .toList(),
+                              (name) {
+                                if (name != null) {
+                                  final user = state.availableAssignUnderNames
+                                      .firstWhere((u) => u.fullName == name);
+                                  cubit.updateAssignUnderName(
+                                    user.id!,
+                                    user.fullName ?? '',
+                                  );
                                 }
                               },
                             ),
                           ),
-                          // Only show Assign Under Name if role is selected and names are available
-                          if (state.selectedAssignUnderRole != null &&
-                              !state.isLoading &&
-                              state.availableAssignUnderNames.isNotEmpty) ...[
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: _buildDropdownField(
-                                'Assign Under Name',
-                                effectiveAssignUnderNameId != null
-                                    ? state.availableAssignUnderNames
-                                        .firstWhere((u) => u.id == effectiveAssignUnderNameId)
-                                        .fullName ?? ''
-                                    : null,
-                                state.availableAssignUnderNames
-                                    .map((user) => user.fullName ?? '')
-                                    .toList(),
-                                (name) {
-                                  if (name != null) {
-                                    final user = state.availableAssignUnderNames
-                                        .firstWhere((u) => u.fullName == name);
-                                    cubit.updateAssignUnderName(
-                                      user.id!,
-                                      user.fullName ?? '',
-                                    );
-                                  }
-                                },
-                              ),
-                            ),
-                          ],
                         ],
-                      ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: SettingsTextField(
-                            label: 'Password',
-                            onChanged: cubit.updatePassword,
-                            keyboardType: TextInputType.visiblePassword,
-                            obscureText: true,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: SettingsTextField(
-                            label: 'Confirm Password',
-                            onChanged: cubit.updateConfirmPassword,
-                            keyboardType: TextInputType.visiblePassword,
-                            obscureText: true,
-                          ),
-                        ),
                       ],
                     ),
-                    const SizedBox(height: 16),
-                    // Show error message if API fails
-                    if (state.selectedAssignUnderRole != null &&
-                        !state.isLoading &&
-                        state.errorMessage != null)
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          state.errorMessage!,
-                          style: TextStyle(color: AppColors.errors),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextFieldWidget(
+                          labelText: 'Password',
+                          hintText: 'Password',
+                          onChanged: cubit.updatePassword,
+                          keyboardType: TextInputType.visiblePassword,
+                          isPasswordField: true,
                         ),
                       ),
-                    const SizedBox(height: 16),
-                    if (userRoleItems.isNotEmpty)
-                      CustomButton(
-                        width: 220,
-                        title: "Create User",
-                        onTap: () => cubit.onRegister(context),
-                        backgroundColor: AppColors.primary,
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: TextFieldWidget(
+                          labelText: 'Confirm Password',
+                          hintText:'Confirm Password',
+                          onChanged: cubit.updateConfirmPassword,
+                          keyboardType: TextInputType.visiblePassword,
+                         isPasswordField: true,
+                        ),
                       ),
-                  ],
-                );
-              },
-            ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  // Show error message if API fails
+                  if (state.selectedAssignUnderRole != null &&
+                      !state.isLoading &&
+                      state.errorMessage != null)
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(
+                        state.errorMessage!,
+                        style: TextStyle(color: AppColors.errors),
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+                  if (userRoleItems.isNotEmpty)
+                    CustomButton(
+                      width: 220,
+                      title: "Create User",
+                      onTap: () => cubit.onRegister(context),
+                      backgroundColor: AppColors.primary,
+                    ),
+                ],
+              );
+            },
           ),
         ),
       ),

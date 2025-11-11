@@ -56,13 +56,13 @@ class AuthOverlay extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  Icons.person_outline,
+                  Icons.settings_outlined,
                   size: 16,
                   color: isDark ? Colors.white : const Color(0xff667085),
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "Profile",
+                  StringKeys.settings,
                   style: TextStyle(
                     color: isDark ? Colors.white : const Color(0xff667085),
                     fontSize: 13,

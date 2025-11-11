@@ -61,84 +61,84 @@ class MonthlyReportTable extends StatelessWidget {
                                   headerColor: const Color(0xffFAFAFA),
                                   columns: [
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.timeStamp)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.sn)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.production)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.powerGrid)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.powerBattery)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.epsLoad)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.couplePower)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.directConsumed)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.consumption)),
                                     ListingColumn(
-                                        title: TableTitleWidget(
+                                        title: _title(
                                             title: StringKeys.soc)),
                                   ],
                                   rows: deviceReports.map((report) {
                                     return ListingRow(cells: [
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle: report.inTime ?? '-',
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle: report.sn ?? '-',
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle: report.production.toString(),
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle: ConversionUtils.formatPower(
                                             report.powerGrid),
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle: ConversionUtils.formatPower(
                                             report.powerBattery),
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle: conversionUtils
                                             .formatReportValue(report.epsload),
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle: conversionUtils
                                             .formatReportValue(report.couple),
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle:
                                             conversionUtils.formatReportValue(
                                                 report.consumedDirectly),
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle:
                                             conversionUtils.formatReportValue(
                                                 report.consumption),
                                       )),
                                       ListingCell(
-                                          child: TableSubTitleWidget(
+                                          child: _subTitle(
                                         subTitle: (report.soc ?? 0).toString(),
                                       )),
                                     ]);
@@ -164,4 +164,16 @@ class MonthlyReportTable extends StatelessWidget {
       },
     );
   }
+    Text _title({required String title}) => Text(
+        title,
+        style: AppStyles.body2(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      );
+          Text _subTitle({required String subTitle}) => Text(
+        subTitle,
+        style: AppStyles.body3(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      );
 }

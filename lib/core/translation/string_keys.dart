@@ -165,6 +165,7 @@ class StringKeys {
   static const String dns = 'DNS';
 
   // Inverter Grid Settings
+  static const settings = "Settings";
   static const gridSettingsTitle = "Grid Settings";
   static const standardCode = "Standard Code";
   static const firstConnectDelay = "First Connect Delay Time(s)";
@@ -736,10 +737,10 @@ static const selectDeviceSn = "Please select a device SN to view reports";
 static const String timeStamp = "TimeStamp";
 
   static const String production = "Production";
-  static const String powerGrid = "Power Grid";
-  static const String powerBattery = "Power Battery";
+  static const String powerGrid = "Grid";
+  static const String powerBattery = "Battery";
   static const String epsLoad = "EPS Load";
-  static const String couplePower = "Couple Power";
+  static const String couplePower = "Power";
   static const String directConsumed = "Direct Consumed";
 
   static const String soc = "SOC";

@@ -92,6 +92,7 @@ class OtherUserModel {
       'phoneNumber': phoneNumber,
       'address': address,
       'parentId': parentId,
+       "IsActive": isActive,
       'TFA_enabled': tfaEnabled,
       'allowDeviceCreation': allowDeviceCreation,
       'allowUserCreation': allowUserCreation,

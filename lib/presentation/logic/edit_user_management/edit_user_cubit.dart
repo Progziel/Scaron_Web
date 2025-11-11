@@ -110,14 +110,7 @@ class UpdateUserCubit extends Cubit<UpdateUserState> {
     bool? allowUserCreation,
     bool? allowPlantCreation,
   }) {
-    AppLogger.info('[updatePermissions] Current permissions: '
-          'Device: ${state.user?.allowDeviceCreation}, '
-          'User: ${state.user?.allowUserCreation}, '
-          'Plant: ${state.user?.allowPlantCreation}');
-    AppLogger.info('[updatePermissions] Changing: '
-          '${allowDeviceCreation != null ? 'Device=$allowDeviceCreation' : ''} '
-          '${allowUserCreation != null ? 'User=$allowUserCreation' : ''} '
-          '${allowPlantCreation != null ? 'Plant=$allowPlantCreation' : ''}');
+
 
     final newState = state.copyWithPermissions(
       allowDeviceCreation: allowDeviceCreation,
@@ -176,6 +169,7 @@ Future<void> toggleTFA(BuildContext context, bool value) async {
       phoneNumber: phoneNumberController.text.trim().isNotEmpty ? phoneNumberController.text.trim() : null,
       address: addressController.text.trim().isNotEmpty ? addressController.text.trim() : null,
       parentId: state.user?.parentId,
+      isActive: state.user?.isActive,
       
       // ✅ Permissions
       tfaEnabled: state.user?.tfaEnabled,
@@ -206,7 +200,9 @@ Future<void> toggleTFA(BuildContext context, bool value) async {
   void setActiveStatus(bool value) {
     emit(state.copyWith(
       user: state.user?.copyWith(isActive: value),
+      
     ));
+
   }
 
   @override

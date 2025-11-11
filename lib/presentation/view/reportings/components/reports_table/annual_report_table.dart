@@ -1,4 +1,3 @@
-
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/conversion_utils.dart';
 
@@ -40,9 +39,12 @@ class AnnualReportTable extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-           ReportingHeaderFilters(state: state, cubit: cubit,   ),
+              ReportingHeaderFilters(
+                state: state,
+                cubit: cubit,
+              ),
               const SizedBox(height: 16),
-              
+
               // Table Content
               Expanded(
                 child: state.isLoadingDeviceReports
@@ -50,11 +52,10 @@ class AnnualReportTable extends StatelessWidget {
                     : (state.selectedSN == null || deviceReports.isEmpty)
                         ? Center(
                             child: Text(
-                              state.selectedSN == null 
-                                  ? StringKeys.selectDeviceSn
-                                  : StringKeys.noDataFound,
-                              style: AppStyles.body()
-                            ),
+                                state.selectedSN == null
+                                    ? StringKeys.selectDeviceSn
+                                    : StringKeys.noDataFound,
+                                style: AppStyles.body()),
                           )
                         : Column(
                             children: [
@@ -62,46 +63,117 @@ class AnnualReportTable extends StatelessWidget {
                                 child: ListingTable(
                                   scrollController: cubit.scrollController,
                                   headerColor: const Color(0xffFAFAFA),
-                                  columns:  [
-                                ListingColumn(title: TableTitleWidget(title: StringKeys.timeStamp)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.sn)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.production)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.powerGrid)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.powerBattery)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.epsLoad)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.couplePower)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.directConsumed)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.consumption)),
-ListingColumn(title: TableTitleWidget(title: StringKeys.soc)),
+                                  columns: [
+                                    ListingColumn(title: _title(title: StringKeys.timeStamp)),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.sn,
+                                  
+                                    )),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.production,
+                                      
+                                    )),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.powerGrid,
+                                    
+                                    )),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.powerBattery,
+                                    
+                                    )),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.epsLoad,
+                                    
+                                    )),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.couplePower,
+                                     
+                                    )),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.directConsumed,
+                                     
+                                    )),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.consumption,
+                                   
+                                    )),
+                                    ListingColumn(
+                                        title: _title(
+                                      title: StringKeys.soc,
+                                      
+                                    )),
                                   ],
                                   rows: deviceReports.map((report) {
                                     return ListingRow(cells: [
-                                      ListingCell(child: TableSubTitleWidget(subTitle:  report.inTime ?? '-', )),
-                                      ListingCell(child: TableSubTitleWidget(subTitle:  report.sn ?? '-', )),
-                                      ListingCell(child: TableSubTitleWidget(subTitle:  report.production.toString(), )),
-                                      ListingCell(child: TableSubTitleWidget(subTitle: ConversionUtils.formatPower(report.powerGrid), )),
-                                      ListingCell(child: TableSubTitleWidget(subTitle:  ConversionUtils.formatPower(report.powerBattery), )),
-                                      ListingCell(child: TableSubTitleWidget(subTitle:   conversionUtils.formatReportValue(report.epsload),)),
-                                      ListingCell(child: TableSubTitleWidget(subTitle:   conversionUtils.formatReportValue(report.couple), )), 
-                                      ListingCell(child: TableSubTitleWidget(subTitle:  conversionUtils.formatReportValue(report.consumedDirectly), )),
-                                      ListingCell(child: TableSubTitleWidget(subTitle:   conversionUtils.formatReportValue(report.consumption), )), 
-                                    
-                                      ListingCell(child: TableSubTitleWidget(subTitle:   (report.soc ?? 0).toString(),  )), 
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle: report.inTime ?? '-',
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle: report.sn ?? '-',
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle: report.production.toString(),
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle: ConversionUtils.formatPower(
+                                            report.powerGrid),
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle: ConversionUtils.formatPower(
+                                            report.powerBattery),
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle: conversionUtils
+                                            .formatReportValue(report.epsload),
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle: conversionUtils
+                                            .formatReportValue(report.couple),
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle:
+                                            conversionUtils.formatReportValue(
+                                                report.consumedDirectly),
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle:
+                                            conversionUtils.formatReportValue(
+                                                report.consumption),
+                                      )),
+                                      ListingCell(
+                                          child: _subTitle(
+                                        subTitle: (report.soc ?? 0).toString(),
+                                      )),
                                     ]);
                                   }).toList(),
                                 ),
                               ),
-                        
                               if (state.isPaginationLoading)
-                               PaginationReportLoaderWidget(),
-                         
-                              if (state.hasReachedMax && deviceReports.isNotEmpty)
+                                PaginationReportLoaderWidget(),
+                              if (state.hasReachedMax &&
+                                  deviceReports.isNotEmpty)
                                 Padding(
                                   padding: const EdgeInsets.all(16.0),
                                   child: Text(
-                                    '${StringKeys.allReportLoaded} (${deviceReports.length} ${StringKeys.total})',
-                                    style: AppStyles.body()
-                                  ),
+                                      '${StringKeys.allReportLoaded} (${deviceReports.length} ${StringKeys.total})',
+                                      style: AppStyles.body()),
                                 ),
                             ],
                           ),
@@ -112,8 +184,17 @@ ListingColumn(title: TableTitleWidget(title: StringKeys.soc)),
       },
     );
   }
-  
 
-
- 
+  Text _title({required String title}) => Text(
+        title,
+        style: AppStyles.body2(),
+           maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      );
+           Text _subTitle({required String subTitle}) => Text(
+        subTitle,
+        style: AppStyles.body3(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      );
 }
