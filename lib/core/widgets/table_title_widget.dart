@@ -7,11 +7,12 @@ import '../styles/theme/app_color.dart';
 
 class TableTitleWidget extends StatelessWidget {
   final String title;
-  const TableTitleWidget({super.key, required this.title});
+  
+  const TableTitleWidget({super.key, required this.title,});
 
   @override
   Widget build(BuildContext context) {
-    return Text(title, style: AppStyles.subHeading(),);
+    return Text(title, style: AppStyles.subHeading());
   }
 }
 

@@ -303,7 +303,7 @@ class _UserListState extends State<UserList> {
                           },
                           onEdit: () {
                             final id = user.id ?? '';
-                            AppNavigation.pushNamed(RouteName.userEditTabView, extra: id);
+                            AppNavigation.pushNamed(RouteName.userEditTabView, extra:{'userId':id, 'userRole': user.role} );
                           },
                           onDelete: () {
                              showDialog(

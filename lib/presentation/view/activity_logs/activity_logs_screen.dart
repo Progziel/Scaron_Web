@@ -59,7 +59,7 @@ class ActivityLogs extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                      flex: 2,
+                 
                       child: SizedBox(
                         height: 350,
                         child: ActivityOverTimeChart(),
@@ -67,6 +67,7 @@ class ActivityLogs extends StatelessWidget {
                     ),
                     const Gap(16),
                     Expanded(
+                 
                       child: SizedBox(
                         height: 350,
                         child: StatesActivityChart(),
