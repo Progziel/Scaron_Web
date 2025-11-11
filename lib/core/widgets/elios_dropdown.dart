@@ -222,7 +222,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                               return DropdownMenuItem<T>(
                                 value: item,
                                 child: SizedBox(
-                                  width: 200,
+                                  width: 150,
                                   child: Text(
                                     widget.getLabel(item),
                                     maxLines: 1,

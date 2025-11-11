@@ -20,7 +20,6 @@ import 'package:elios_app/presentation/logic/alerts/dashboard_alert_cubit.dart';
 import 'package:elios_app/presentation/logic/alerts/dashboard_alert_state.dart';
 import 'package:elios_app/data/models/alerts_model/alert_model.dart';
 
-
 class AlertsTable extends StatefulWidget {
   const AlertsTable({super.key});
 
@@ -62,10 +61,8 @@ class _AlertsTableState extends State<AlertsTable> {
               // Header Row
               Row(
                 children: [
-                  Text(
-                   StringKeys.alertsListText,
-                    style: AppStyles.subHeading()
-                  ),
+                  Text(StringKeys.alertsListText,
+                      style: AppStyles.subHeading()),
                   Spacer(),
                   SizedBox(
                     width: 300,
@@ -76,8 +73,6 @@ class _AlertsTableState extends State<AlertsTable> {
                       },
                     ),
                   ),
-                
-                 
                 ],
               ),
               const SizedBox(height: 12),
@@ -91,89 +86,114 @@ class _AlertsTableState extends State<AlertsTable> {
                           ? const Center(child: CircularProgressIndicator())
                           : filteredAlerts.isEmpty
                               ? Center(
-                                  child: NoDataWidget(showRefresh: false,)
-                                )
+                                  child: NoDataWidget(
+                                  showRefresh: false,
+                                ))
                               : ListingTable(
-                                  scrollController: context.read<DashboardAlertCubit>().scrollController,
+                                  scrollController: context
+                                      .read<DashboardAlertCubit>()
+                                      .scrollController,
                                   headerColor: const Color(0xffFAFAFA),
                                   columns: [
-                    ListingColumn(
-                        title: Text(StringKeys.timeStampText, style: headingStyle)),
-                    ListingColumn(title: Text(StringKeys.sntext, style: headingStyle)),
-                    ListingColumn(
-                        title: Text(StringKeys.deviceTypeText, style: headingStyle)),
-                    ListingColumn(
-                        title: Text(StringKeys.plantNameText, style: headingStyle)),
-                    ListingColumn(
-                        title: Text(StringKeys.userNameText, style: headingStyle)),
-                     ListingColumn(
-                        title: Text(StringKeys.alarmDetailsText, style: headingStyle)),
-                  
-                    ListingColumn(
-                        title: Text(StringKeys.statusText, style: headingStyle)),
-                    ListingColumn(title: Text(StringKeys.actionsText, style: headingStyle)),
-                  ],
-                  rows: filteredAlerts.map((alert) {
-
-                    return ListingRow(
-                      onTap: () {
-                        AppNavigation.pushNamed(RouteName.alertDetail);
-                      },
-                      cells: [
-                        ListingCell(
-                            child: Text(alert.time, style: cellStyle)),
-                        ListingCell(child: Text(alert.goodsID, style: cellStyle)),
-                        ListingCell(
-                            child: Text(alert.modelName, style: cellStyle)),
-                        ListingCell(
-                            child: Text(alert.plantName ?? 'N/A', style: cellStyle)),
-                        ListingCell(
-                          child: Row(
-                            children: [
-                              CircleAvatar(
-                                radius: 14,
-                                backgroundImage: AssetImage(AppImages.dummyUser),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  alert.memberID,
-                                  style: cellStyle,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        ListingCell(
-                            child: Text(alert.errorCode, style: cellStyle)),
-                        ListingCell(
-                          child: EliosStatusChip(
-                            title: alert.status,
-                            color: alert.status.toLowerCase() == 'active'
-                                ? Colors.red
-                                : Colors.green,
-                          ),
-                        ),
-                        ListingCell(
-                          child: FittedBox(
-                            child: CustomButton(
-                              onTap: () {
-                                AppNavigation.pushNamed(RouteName.alertDetail);
-                              },
-                              title: StringKeys.viewText,
-                              borderRadius: 8,
-                              backgroundColor:
-                                  const Color(0xffEF7B00).withOpacity(0.15),
-                              textColor: AppColors.primary,
-                              trailing: EliosPngAsset(
-                                  image: AppImages.arrowRight, height: 12),
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  }).toList(),
+                                    ListingColumn(
+                                        title: Text(StringKeys.timeStampText,
+                                            style: headingStyle)),
+                                    ListingColumn(
+                                        title: Text(StringKeys.sntext,
+                                            style: headingStyle)),
+                                    ListingColumn(
+                                        title: Text(StringKeys.deviceTypeText,
+                                            style: headingStyle)),
+                                    ListingColumn(
+                                        title: Text(StringKeys.plantNameText,
+                                            style: headingStyle)),
+                                    ListingColumn(
+                                        title: Text(StringKeys.userNameText,
+                                            style: headingStyle)),
+                                    ListingColumn(
+                                        title: Text(StringKeys.alarmDetailsText,
+                                            style: headingStyle)),
+                                    ListingColumn(
+                                        title: Text(StringKeys.statusText,
+                                            style: headingStyle)),
+                                    ListingColumn(
+                                        title: Text(StringKeys.actionsText,
+                                            style: headingStyle)),
+                                  ],
+                                  rows: filteredAlerts.map((alert) {
+                                    return ListingRow(
+                                      onTap: () {
+                                        AppNavigation.pushNamed(
+                                            RouteName.alertDetail);
+                                      },
+                                      cells: [
+                                        ListingCell(
+                                            child: Text(alert.time,
+                                                style: cellStyle)),
+                                        ListingCell(
+                                            child: Text(alert.goodsID,
+                                                style: cellStyle)),
+                                        ListingCell(
+                                            child: Text(alert.modelName,
+                                                style: cellStyle)),
+                                        ListingCell(
+                                            child: Text(
+                                                alert.plantName ?? 'N/A',
+                                                style: cellStyle)),
+                                        ListingCell(
+                                          child: Row(
+                                            children: [
+                                              CircleAvatar(
+                                                radius: 14,
+                                                backgroundImage: AssetImage(
+                                                    AppImages.dummyUser),
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Expanded(
+                                                child: Text(
+                                                  alert.memberID,
+                                                  style: cellStyle,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        ListingCell(
+                                            child: Text(alert.errorCode,
+                                                style: cellStyle)),
+                                        ListingCell(
+                                          child: EliosStatusChip(
+                                            title: alert.status,
+                                            color: alert.status.toLowerCase() ==
+                                                    'active'
+                                                ? Colors.red
+                                                : Colors.green,
+                                          ),
+                                        ),
+                                        ListingCell(
+                                          child: FittedBox(
+                                            child: CustomButton(
+                                              onTap: () {
+                                                AppNavigation.pushNamed(
+                                                    RouteName.alertDetail);
+                                              },
+                                              title: StringKeys.viewText,
+                                              borderRadius: 8,
+                                              backgroundColor:
+                                                  const Color(0xffEF7B00)
+                                                      .withOpacity(0.15),
+                                              textColor: AppColors.primary,
+                                              trailing: EliosPngAsset(
+                                                  image: AppImages.arrowRight,
+                                                  height: 12),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  }).toList(),
                                 ),
                     ),
                     // Pagination loading indicator

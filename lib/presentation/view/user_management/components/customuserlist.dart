@@ -101,6 +101,15 @@ class _UserListState extends State<UserList> {
             break;
         }
 
+        // Ensure dropdown selection is valid for the current user's visible roles
+        if (roleItems.isNotEmpty && !roleItems.contains(selectedRoleLabel)) {
+          selectedRoleLabel = roleItems.first;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            final fallbackRole = visibleRoles.first;
+            userMgmtCubit.filterByStatus(fallbackRole);
+          });
+        }
+
         return EliosCommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

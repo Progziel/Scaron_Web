@@ -2,13 +2,10 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/presentation/logic/settings/change_password/change_pass_cubit.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-
 import '../../../../../../core/translation/string_keys.dart';
-
 import '../../../../../../core/widgets/text_field_widget.dart';
 import '../../../../../logic/settings/change_password/change_pass_state.dart';
 

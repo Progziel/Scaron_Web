@@ -23,7 +23,6 @@ import 'package:elios_app/initializer.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/presentation/view/auth/forget_password/forget_password.dart';
 import 'package:elios_app/presentation/view/auth/new_password/new_password.dart';
-import '../data/models/plant_model/plant_api_model.dart';
 import '../presentation/view/alerts/alerts_screen.dart';
 import '../presentation/view/alerts/components/alerts_detail/alerts_detail_screen.dart';
 import '../presentation/view/app_orchestrator/app_orchestrator.dart';
@@ -223,16 +222,27 @@ class AppRouter {
               path: '/plantDetail/:plantId',
               name: RouteName.plantDetail,
               pageBuilder: (context, state) {
-                final plantId = state.pathParameters['plantId']!;
+                final plantId = state.pathParameters['plantId'] ?? '';
 
-                // 2. Get the extra object you passed with pushNamed
-                final args = state.extra as PlantOverviewArgs;
+                final extra = state.extra;
+                String plantName = '';
+                String autoId = '';
+                String email = '';
+                String sign = '';
+
+                if (extra is Map) {
+                  plantName = extra['plantName']?.toString() ?? '';
+                  autoId = extra['autoId']?.toString() ?? '';
+                  email = extra['email']?.toString() ?? '';
+                  sign = extra['sign']?.toString() ?? '';
+                }
+
                 return PlantDetailsScreen(
                   plantId: plantId,
-                  plantName: args.plantName,
-                  autoId: args.autoId,
-                  email: args.email,
-                  sign: args.sign,
+                  plantName: plantName,
+                  autoId: autoId,
+                  email: email,
+                  sign: sign,
                 );
               }),
           troute.TransitionRoute.fadeTransitionRoute(

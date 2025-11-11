@@ -10,7 +10,6 @@ import 'package:elios_app/presentation/logic/upload_images/upload_images_cubit.d
 import '../../../../core/styles/app_images.dart';
 import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/utils/utils.dart';
-import '../../../../data/models/plant_model/plant_api_model.dart';
 import '../../../view/devicemanagement/components/dynamic_popup.dart';
 import 'add_plant_state.dart';
 
@@ -184,21 +183,22 @@ class AddPlantCubit extends Cubit<AddPlantState> {
             context: ctx,
             message: StringKeys.addPlantSuccess,
             type: SnackbarType.success);
+        final createdPlant = resp;
         showDialog(
           context: ctx,
           barrierDismissible: false,
-          builder: (_) => DynamicPopup(
+          builder: (dialogContext) => DynamicPopup(
             onButtonPressed: () async {
+              Navigator.of(dialogContext).pop();
               AppNavigation.pushNamed(
                 RouteName.plantDetail,
-                pathParameters: {'plantId': model.id ?? ''},
-                extra: PlantOverviewArgs(
-                  plantId: model.id ?? '',
-                  autoId: model.autoID ?? '',
-                  email: customerEmail,
-                  plantName: model.name ?? '',
-                  sign: '43656afe813682cdb2b3569928181521',
-                ),
+                pathParameters: {'plantId': createdPlant.id ?? ''},
+                extra: {
+                  'plantName': createdPlant.name ?? '',
+                  'autoId': createdPlant.autoID ?? '',
+                  'email': customerEmail,
+                  'sign': '43656afe813682cdb2b3569928181521',
+                },
               );
             },
 
@@ -206,10 +206,11 @@ class AddPlantCubit extends Cubit<AddPlantState> {
             imageAsset: AppImages.success,
             title: StringKeys.plantSuccessfully,
             details: {
-              StringKeys.plantName: model.name ?? '',
-              StringKeys.plantType: model.plantType ?? '',
-              StringKeys.gridConnectionType: model.gridConnectionType ?? '',
-              StringKeys.capacity: model.capacity?.toString() ?? '',
+              StringKeys.plantName: createdPlant.name ?? '',
+              StringKeys.plantType: createdPlant.plantType ?? '',
+              StringKeys.gridConnectionType:
+                  createdPlant.gridConnectionType ?? '',
+              StringKeys.capacity: createdPlant.capacity?.toString() ?? '',
             },
             buttonText: StringKeys.viewPlant,
             secondButtonBgColor: AppColors.white,
@@ -217,10 +218,10 @@ class AddPlantCubit extends Cubit<AddPlantState> {
             secondButtonText: '',
             secondButtonTextColor: AppColors.darkGrey,
             onClose: () {
-              Navigator.pop(ctx);
+              Navigator.of(dialogContext).pop();
               AppNavigation.popUntil(RouteName.dashboard);
             },
-           
+
             // onButtonPressed: () {
             //   Navigator.pop(context);
             //   AppNavigation.pushNamed(RouteName.addDevice);

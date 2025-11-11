@@ -30,7 +30,6 @@ class LoginView extends StatelessWidget {
             subTitle: "",
             buttonText: "Sign in",
             onPressed: () {
-
               if (formKey.currentState!.validate()) {
                 cubit.onLogin(context);
               }
@@ -70,9 +69,10 @@ class LoginView extends StatelessWidget {
                       size: 18,
                     ),
                     onChanged: (value) => cubit.updatePassword(value),
-                      validator: (value) => Validators.isValidEmptyPassword(value ?? '')
-                        ? null
-                        : StringKeys.passwordEmptyError,
+                    validator: (value) =>
+                        Validators.isValidEmptyPassword(value ?? '')
+                            ? null
+                            : StringKeys.passwordEmptyError,
                     onFieldSubmitted: (value) {
                       if (formKey.currentState!.validate()) {
                         cubit.onLogin(context);
@@ -85,46 +85,41 @@ class LoginView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
-                            children: [
-                              SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: Checkbox(
-                                  shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadiusGeometry.circular(4)
-                                  
-                                  ),
-                                 checkColor: AppColors.white,
-                              
-                                  value: state.isRemember,
-                                  onChanged: (_) => cubit.toggleRememberMe(),
-                                  activeColor: Theme.of(context).primaryColor,
-                                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                               Text(
-                                StringKeys.rememberMe,
-                                style: AppStyles.body2()
-                              ),
-                            ],
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              AppNavigation.pushNamed(RouteName.forgetPassword);
-                            },
-                            child: const Text(
-                              StringKeys.forgotYourPassword,
-                              style: TextStyle(
-                                color: Color(0xff4A4A68),
-                                fontWeight: FontWeight.w700,
-                                fontSize: 14,
-                              ),
+                        children: [
+                          SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: Checkbox(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadiusGeometry.circular(4)),
+                              checkColor: AppColors.white,
+                              value: state.isRemember,
+                              onChanged: (_) => cubit.toggleRememberMe(),
+                              activeColor: Theme.of(context).primaryColor,
+                              materialTapTargetSize:
+                                  MaterialTapTargetSize.shrinkWrap,
                             ),
                           ),
+                          const SizedBox(width: 8),
+                          Text(StringKeys.rememberMe, style: AppStyles.body2()),
+                        ],
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          AppNavigation.pushNamed(RouteName.forgetPassword);
+                        },
+                        child: const Text(
+                          StringKeys.forgotYourPassword,
+                          style: TextStyle(
+                            color: Color(0xff4A4A68),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
-                  
                 ],
               ),
             ),

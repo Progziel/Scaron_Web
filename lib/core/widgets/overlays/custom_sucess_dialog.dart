@@ -10,6 +10,7 @@ class CustomSucessDialog extends StatelessWidget {
   final String? plantType;
   final String? plantOwner;
   final String? capacity;
+  final String? plantId;
   final String? deviceName;
   final String? deviceType;
   final String? serialNumber;
@@ -22,6 +23,7 @@ class CustomSucessDialog extends StatelessWidget {
     this.plantType,
     this.plantOwner,
     this.capacity,
+    this.plantId,
     this.deviceName,
     this.deviceType,
     this.serialNumber,
@@ -134,7 +136,12 @@ class CustomSucessDialog extends StatelessWidget {
                 onPressed: () {
                   AppNavigation.pop();
                   if (isPlantSuccess) {
-                    AppNavigation.pushNamed(RouteName.plantDetail);
+                    AppNavigation.pushNamed(
+                      RouteName.plantDetail,
+                      pathParameters: {
+                        'id': plantId ?? '',
+                      },
+                    );
                   } else if (isDeviceSuccess) {
                     AppNavigation.pushNamed(
                         RouteName.dashboard); // Adjust route if different
@@ -190,6 +197,7 @@ void showPlantSuccessDialog(
   required String plantType,
   required String plantOwner,
   required String capacity,
+  required String plantId,
 }) {
   showDialog(
     context: context,
@@ -199,6 +207,7 @@ void showPlantSuccessDialog(
       plantType: plantType,
       plantOwner: plantOwner,
       capacity: capacity,
+      plantId: plantId,
     ),
   );
 }

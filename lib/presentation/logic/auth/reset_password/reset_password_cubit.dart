@@ -3,7 +3,6 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show Cubit;
-
 import '../../../../core/utils/utils.dart';
 import '../../../../core/utils/validation_util.dart';
 import '../../../../data/repositories/auth_repository/auth_repository.dart';
