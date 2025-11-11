@@ -9,8 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 
-
-
 enum DeviceType { total, inverter, battery }
 
 class DevicemanagementScreen extends StatefulWidget {
@@ -64,35 +62,38 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                       DeviceChartCustom(),
                 
                     SizedBox(
-                      height: context.height * 0.8,
+                      height: context.height * 1.2,
                       child: DeviceList(),
                     ),
                   ],
                 ),
               ),
-              desktop: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DeviceOverviewSection(
-                    selectedDeviceType: selectedDeviceType,
-                    onDeviceSelected: (type) {
-                      setState(() {
-                        selectedDeviceType = type;
-                      });
-                      // Filter devices by type
-                      context.read<DeviceListCubit>().filterByDeviceType(
-                        _mapDeviceTypeToString(type),
-                      );
-                    },
-                  ),
-          
-                  if (selectedDeviceType == DeviceType.total)
-                    DeviceChartCustom(),
-          
-                  Expanded(
-                    child: DeviceList(),
-                  ),
-                ],
+              desktop: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DeviceOverviewSection(
+                      selectedDeviceType: selectedDeviceType,
+                      onDeviceSelected: (type) {
+                        setState(() {
+                          selectedDeviceType = type;
+                        });
+                        // Filter devices by type
+                        context.read<DeviceListCubit>().filterByDeviceType(
+                          _mapDeviceTypeToString(type),
+                        );
+                      },
+                    ),
+
+                    if (selectedDeviceType == DeviceType.total)
+                      DeviceChartCustom(),
+
+                    SizedBox(
+                      height: context.height *1.2,
+                      child: DeviceList(),
+                    ),
+                  ],
+                ),
               ),
             );
           },

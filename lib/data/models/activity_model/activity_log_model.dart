@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:elios_app/data/models/paginate/paginate.dart';
+
 ActivityLogResponse activityLogResponseFromJson(String str) => ActivityLogResponse.fromJson(json.decode(str));
 
 String activityLogResponseToJson(ActivityLogResponse data) => json.encode(data.toJson());

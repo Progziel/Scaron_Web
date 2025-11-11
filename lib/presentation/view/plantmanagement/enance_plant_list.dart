@@ -134,6 +134,9 @@ class _PlantListState extends State<PlantList> {
                 height: 1,
                 color: const Color.fromARGB(255, 193, 193, 193),
               ),
+               SizedBox(
+                height: 12,
+              ),
               Row(
                 children: [
                   Plantstatuschip(

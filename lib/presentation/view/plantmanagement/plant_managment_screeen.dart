@@ -64,7 +64,8 @@ class PlantmanagmentScreeen extends StatelessWidget {
                   ],
                 ),
               ),
-              desktop: Column(
+              desktop: SingleChildScrollView(
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
@@ -107,13 +108,13 @@ class PlantmanagmentScreeen extends StatelessWidget {
                   
                   Gap(10),
                   SizedBox(
-                    height: context.height * 0.7,
+                     height: context.height *1.2,
                     child: PlantList(),
                   ),
                 ],
               ),
-            );
-          
+            ));
+
         
       }
     ));
