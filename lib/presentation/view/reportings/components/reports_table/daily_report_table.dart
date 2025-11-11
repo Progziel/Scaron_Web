@@ -61,16 +61,17 @@ class DailyReportTable extends StatelessWidget {
                                   scrollController: cubit.scrollController,
                                   headerColor: const Color(0xffFAFAFA),
                                   columns: [
-                                    ListingColumn(title: _title(title: StringKeys.timeStamp)),
-                                    ListingColumn(title: _title(title: StringKeys.sntext)),
+                                    ListingColumn(title: _title(title: 'inTime')),
+
                                     ListingColumn(title: _title(title: StringKeys.production)),
-                                    ListingColumn(title: _title(title: StringKeys.powerGrid)),
-                                    ListingColumn(title: _title(title: StringKeys.powerBattery)),
-                                    ListingColumn(title: _title(title: StringKeys.epsLoad)),
-                                    ListingColumn(title: _title(title: StringKeys.couplePower)),
-                                    ListingColumn(title: _title(title: StringKeys.directConsumed)),
-                                    ListingColumn(title: _title(title: StringKeys.consumption)),
+                                    ListingColumn(title: _title(title: 'Power Grid')),
+                                    ListingColumn(title: _title(title: 'Power Battery')),
+                                    ListingColumn(title: _title(title: 'Epsload')),
+                                    ListingColumn(title: _title(title: 'Couple')),
+                                    ListingColumn(title: _title(title: 'Consumed Directly')),
+                                    ListingColumn(title: _title(title: 'Consumption')),
                                     ListingColumn(title: _title(title: StringKeys.soc)),
+                                  ListingColumn(title: _title(title: StringKeys.sntext)),
                                   ],
                                   rows: deviceReports.map((report) {
                                     return ListingRow(cells: [
@@ -79,11 +80,7 @@ class DailyReportTable extends StatelessWidget {
                                           subTitle: report.inTime ?? report.periodLabel,
                                         ),
                                       ),
-                                      ListingCell(
-                                        child: _subTitle(
-                                          subTitle: report.sn ?? '-',
-                                        ),
-                                      ),
+                                     
                                       ListingCell(
                                         child: _subTitle(
                                           subTitle: _formatNumber(report.production),
@@ -122,6 +119,11 @@ class DailyReportTable extends StatelessWidget {
                                       ListingCell(
                                         child: _subTitle(
                                           subTitle: report.soc.toStringAsFixed(0),
+                                        ),
+                                      ),
+                                       ListingCell(
+                                        child: _subTitle(
+                                          subTitle: report.sn ?? '-',
                                         ),
                                       ),
                                     ]);

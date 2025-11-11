@@ -23,7 +23,7 @@ class ReportingHeaderFilters extends StatelessWidget {
 
         // Device Selector Dropdown
         SizedBox(
-          width: 200,
+          width: 250,
           child: EliosDropdown<String>(
             items: state.deviceSNList,
             selectedItem: state.selectedSN,

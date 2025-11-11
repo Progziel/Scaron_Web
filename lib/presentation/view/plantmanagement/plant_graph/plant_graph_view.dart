@@ -1,5 +1,4 @@
-
-
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -12,6 +11,7 @@ import '../../../../core/widgets/app_indicator.dart';
 import '../../../../data/models/plant_model/plant_over_view_graph_model.dart';
 import '../../../logic/plant_management/plant_graph/plant_graph_cubit.dart';
 import '../../../logic/plant_management/plant_graph/plant_graph_state.dart';
+import '../../devicemanagement/device_graph/zoom_button.dart';
 
 class PlantOverViewGraph extends StatelessWidget {
   final void Function(int) updateSelectedTab;
@@ -19,23 +19,21 @@ class PlantOverViewGraph extends StatelessWidget {
   final String memberId;
   final String autoGroupId;
 
-
   const PlantOverViewGraph({
     super.key,
     required this.updateSelectedTab,
     required this.isSelectedTab,
     required this.memberId,
     required this.autoGroupId,
-  
   });
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PlantGraphCubit, PlantGraphState>(
       builder: (context, state) {
-         AppLogger.info('PlantOverViewGraph state: $state');
+        AppLogger.info('PlantOverViewGraph state: $state');
         final selectedTimePeriod = state is PlantOverviewLoaded ? state.selectedTimePeriod : 'day';
-         AppLogger.info('Selected time period in build: $selectedTimePeriod');
+        AppLogger.info('Selected time period in build: $selectedTimePeriod');
         return Container(
           padding: const EdgeInsets.all(20),
           margin: const EdgeInsets.all(10),
@@ -63,7 +61,7 @@ class PlantOverViewGraph extends StatelessWidget {
                   IconButton(
                     icon: const Icon(Icons.refresh, size: 20, color: Color(0xFF666666)),
                     onPressed: () {
-                     context.read<PlantGraphCubit>().init();
+                      context.read<PlantGraphCubit>().init();
                     },
                   ),
                 ],
@@ -72,7 +70,7 @@ class PlantOverViewGraph extends StatelessWidget {
               TimePeriodTabs(
                 selectedTimePeriod: selectedTimePeriod,
                 onTimePeriodChanged: (timePeriod, date) {
-                   AppLogger.info('Time period changed: $timePeriod, date: $date');
+                  AppLogger.info('Time period changed: $timePeriod, date: $date');
                   context.read<PlantGraphCubit>().updateTimePeriod(timePeriod, date);
                 },
               ),
@@ -80,14 +78,14 @@ class PlantOverViewGraph extends StatelessWidget {
               if (state is PlantOverviewLoaded)
                 _buildDataIndicators(state.totals)
               else if (state is PlantOverviewLoading)
-                Center(child: const AppIndicator())
+                const Center(child: AppIndicator())
               else
-                const SizedBox.shrink(), 
+                const SizedBox.shrink(),
               const SizedBox(height: 20),
               if (state is PlantOverviewLoaded)
-                _buildChart(state.data, state.selectedTimePeriod)
+                _ZoomableChart(data: state.data, timePeriod: state.selectedTimePeriod)
               else
-                _buildChart([], selectedTimePeriod), 
+                _ZoomableChart(data: [], timePeriod: selectedTimePeriod),
               const SizedBox(height: 16),
               _buildDateSelector(context, state),
             ],
@@ -97,6 +95,9 @@ class PlantOverViewGraph extends StatelessWidget {
     );
   }
 
+  // -----------------------------------------------------------------------
+  //  All your original helper widgets (TimePeriodTabs, _buildTabButton, …)
+  // -----------------------------------------------------------------------
   Widget TimePeriodTabs({
     required String selectedTimePeriod,
     required Function(String, String) onTimePeriodChanged,
@@ -112,7 +113,7 @@ class PlantOverViewGraph extends StatelessWidget {
     return Row(
       children: List.generate(tabs.length, (index) {
         final isSelected = timePeriods[index] == selectedTimePeriod.toLowerCase();
-         AppLogger.info('Tab $index: ${tabs[index]}, isSelected: $isSelected, selectedTimePeriod: $selectedTimePeriod');
+        AppLogger.info('Tab $index: ${tabs[index]}, isSelected: $isSelected, selectedTimePeriod: $selectedTimePeriod');
         return GestureDetector(
           onTap: () {
             updateSelectedTab(index);
@@ -243,7 +244,52 @@ class PlantOverViewGraph extends StatelessWidget {
     );
   }
 
-  Widget _buildChart(List<PlantOverviewGraphModel> data, String timePeriod) {
+  // -----------------------------------------------------------------------
+  //  NEW STATEFUL CHART (keeps the same ZoomPanBehavior instance)
+  // -----------------------------------------------------------------------
+  Widget _ZoomableChart({
+    required List<PlantOverviewGraphModel> data,
+    required String timePeriod,
+  }) {
+    return _ZoomableChartStateful(data: data, timePeriod: timePeriod);
+  }
+}
+
+// ---------------------------------------------------------------------------
+//  Stateful part – **do not rename** any of the original helpers below
+// ---------------------------------------------------------------------------
+class _ZoomableChartStateful extends StatefulWidget {
+  final List<PlantOverviewGraphModel> data;
+  final String timePeriod;
+
+  const _ZoomableChartStateful({
+    required this.data,
+    required this.timePeriod,
+  });
+
+  @override
+  State<_ZoomableChartStateful> createState() => _ZoomableChartState();
+}
+
+class _ZoomableChartState extends State<_ZoomableChartStateful> {
+  late final ZoomPanBehavior _zoomPanBehavior;
+
+  @override
+  void initState() {
+    super.initState();
+    _zoomPanBehavior = ZoomPanBehavior(
+      enablePinching: true,
+      enablePanning: true,
+      zoomMode: ZoomMode.x,
+      enableDoubleTapZooming: true,
+      enableSelectionZooming: true,
+      enableMouseWheelZooming: true,
+      enableDirectionalZooming: true,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final types = [
       {'type': 'EPDay', 'name': StringKeys.pvText, 'color': const Color(0xFFFF9500)},
       {'type': 'ETDay', 'name': StringKeys.gridText, 'color': const Color(0xFF2196F3)},
@@ -253,22 +299,20 @@ class PlantOverViewGraph extends StatelessWidget {
     ];
 
     List<CartesianSeries<PlantOverviewGraphDate, String>> series = [];
-    if (data.isNotEmpty) {
+    if (widget.data.isNotEmpty) {
       series = types.map((typeInfo) {
-        final overview = data.firstWhere(
+        final overview = widget.data.firstWhere(
           (item) => item.type == typeInfo['type'],
           orElse: () => PlantOverviewGraphModel(date: []),
         );
 
-        // Filter out items with null or empty dates
-        final validDates = (overview.date ?? []).where((item) => 
-          item.inDate != null && item.inDate!.isNotEmpty
-        ).toList();
-        
+        final validDates = (overview.date ?? []).where((item) =>
+            item.inDate != null && item.inDate!.isNotEmpty).toList();
+
         return LineSeries<PlantOverviewGraphDate, String>(
           dataSource: validDates,
-          xValueMapper: (PlantOverviewGraphDate data, _) => data.inDate ?? '',
-          yValueMapper: (PlantOverviewGraphDate data, _) => data.pac?.toDouble() ?? 0,
+          xValueMapper: (data, _) => data.inDate ?? '',
+          yValueMapper: (data, _) => data.pac?.toDouble() ?? 0,
           name: typeInfo['name'] as String,
           color: typeInfo['color'] as Color,
           width: 2,
@@ -283,13 +327,13 @@ class PlantOverViewGraph extends StatelessWidget {
     }
 
     String Function(String) labelFormatter;
-    switch (timePeriod.toLowerCase()) {
+    switch (widget.timePeriod.toLowerCase()) {
       case 'day':
         labelFormatter = (String date) {
           if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse(date);
-            return DateFormat('MM/dd HH:mm').format(parsedDate); // e.g., 10/11 14:00
+            return DateFormat('MM/dd HH:mm').format(parsedDate);
           } catch (e) {
             AppLogger.info('Error parsing date in day formatter: $date, error: $e');
             return date;
@@ -301,7 +345,7 @@ class PlantOverViewGraph extends StatelessWidget {
           if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse('$date-01');
-            return DateFormat('MMM d').format(parsedDate); // e.g., Oct 1
+            return DateFormat('MMM d').format(parsedDate);
           } catch (e) {
             AppLogger.info('Error parsing date in month formatter: $date, error: $e');
             return date;
@@ -313,7 +357,7 @@ class PlantOverViewGraph extends StatelessWidget {
           if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse('$date-01-01');
-            return DateFormat('yyyy').format(parsedDate); // e.g., 2025
+            return DateFormat('yyyy').format(parsedDate);
           } catch (e) {
             AppLogger.info('Error parsing date in year formatter: $date, error: $e');
             return date;
@@ -324,55 +368,119 @@ class PlantOverViewGraph extends StatelessWidget {
         labelFormatter = (String date) => date.isEmpty ? '' : date;
     }
 
-    return SizedBox(
-      height: 300, // Increased height for better interaction with zoom/pan
-      child: SfCartesianChart(
-        primaryXAxis: CategoryAxis(
-          axisLine: const AxisLine(width: 0),
-          majorTickLines: const MajorTickLines(size: 0),
-          labelStyle: const TextStyle(fontSize: 10, color: Color(0xFF666666)),
-          labelRotation: 45,
-          labelIntersectAction: AxisLabelIntersectAction.rotate45,
-          maximumLabels: 6,
-          axisLabelFormatter: (AxisLabelRenderDetails details) {
-            return ChartAxisLabel(labelFormatter(details.text), details.textStyle);
-          },
-        ),
-        primaryYAxis: NumericAxis(
-          axisLine: const AxisLine(width: 0),
-          majorTickLines: const MajorTickLines(size: 0),
-          majorGridLines: MajorGridLines(
-            width: 1,
-            color: Colors.grey.withOpacity(0.2),
-            dashArray: <double>[3, 3],
-          ),
-          labelStyle: const TextStyle(fontSize: 10, color: Color(0xFF666666)),
-        ),
-        plotAreaBorderWidth: 0,
-        series: series,
-        zoomPanBehavior: ZoomPanBehavior(
-          enablePinching: true,
-          enablePanning: true,
-          zoomMode: ZoomMode.x,
-          enableDoubleTapZooming: true,
-          enableSelectionZooming: true,
-          enableMouseWheelZooming: true,
-          enableDirectionalZooming: true
-        ),
-        trackballBehavior: TrackballBehavior(
-          enable: true,
-          activationMode: ActivationMode.singleTap,
-          tooltipDisplayMode: TrackballDisplayMode.groupAllPoints,
-          tooltipSettings: const InteractiveTooltip(
-            enable: true,
-            borderWidth: 0,
-            color: AppColors.white
+    if (widget.data.isEmpty || series.isEmpty) {
+      return const SizedBox(
+        height: 300,
+        child: Center(
+          child: Text(
+            StringKeys.noChartsDataAvailable,
+            style: TextStyle(color: Color(0xFF666666)),
           ),
         ),
-      ),
+      );
+    }
+
+    return Column(
+      children: [
+        // === ZOOM BUTTONS ===
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              ZoomButton(
+                icon: Icons.add,
+                tooltip: "Zoom In",
+                onTap: () {
+                  AppLogger.info('Plant Graph: Zoom In tapped');
+                  _zoomPanBehavior.zoomIn();
+                },
+              ),
+              const SizedBox(width: 8),
+              ZoomButton(
+                icon: Icons.remove,
+                tooltip: "Zoom Out",
+                onTap: () {
+                  AppLogger.info('Plant Graph: Zoom Out tapped');
+                  _zoomPanBehavior.zoomOut();
+                },
+              ),
+              const SizedBox(width: 8),
+              ZoomButton(
+                icon: Icons.center_focus_strong_outlined,
+                tooltip: "Reset Zoom",
+                onTap: () {
+                  AppLogger.info('Plant Graph: Reset Zoom tapped');
+                  _zoomPanBehavior.reset();
+                },
+              ),
+            ],
+          ),
+        ),
+
+        // === CHART WITH MOUSE WHEEL ZOOM ===
+        SizedBox(
+          height: 300,
+          child: Listener(
+            onPointerSignal: (PointerSignalEvent event) {
+              if (event is PointerScrollEvent) {
+                final delta = event.scrollDelta.dy;
+                if (delta > 0) {
+                  _zoomPanBehavior.zoomOut();
+                } else if (delta < 0) {
+                  _zoomPanBehavior.zoomIn();
+                }
+              }
+            },
+            child: SfCartesianChart(
+              primaryXAxis: CategoryAxis(
+                axisLine: const AxisLine(width: 0),
+                majorTickLines: const MajorTickLines(size: 0),
+                labelStyle: const TextStyle(fontSize: 10, color: Color(0xFF666666)),
+                labelRotation: 45,
+                labelIntersectAction: AxisLabelIntersectAction.rotate45,
+                maximumLabels: 6,
+                axisLabelFormatter: (AxisLabelRenderDetails details) {
+                  return ChartAxisLabel(
+                    labelFormatter(details.text),
+                    details.textStyle,
+                  );
+                },
+              ),
+              primaryYAxis: NumericAxis(
+                axisLine: const AxisLine(width: 0),
+                majorTickLines: const MajorTickLines(size: 0),
+                majorGridLines: MajorGridLines(
+                  width: 1,
+                  color: Colors.grey.withOpacity(0.2),
+                  dashArray: const <double>[3, 3],
+                ),
+                labelStyle: const TextStyle(fontSize: 10, color: Color(0xFF666666)),
+              ),
+              plotAreaBorderWidth: 0,
+              series: series,
+              zoomPanBehavior: _zoomPanBehavior,
+              trackballBehavior: TrackballBehavior(
+                enable: true,
+                activationMode: ActivationMode.singleTap,
+                tooltipDisplayMode: TrackballDisplayMode.groupAllPoints,
+                tooltipSettings: const InteractiveTooltip(
+                  enable: true,
+                  borderWidth: 0,
+                  color: AppColors.white,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
+}
 
+// -----------------------------------------------------------------------
+//  ORIGINAL _buildDateSelector (unchanged)
+// -----------------------------------------------------------------------
   Widget _buildDateSelector(BuildContext context, PlantGraphState state) {
     final now = DateTime.now();
     List<String> items;
@@ -389,7 +497,7 @@ class PlantOverViewGraph extends StatelessWidget {
           if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse(date);
-            return DateFormat('MM/dd').format(parsedDate); // e.g., 10/11
+            return DateFormat('MM/dd').format(parsedDate);
           } catch (e) {
             AppLogger.info('Error parsing date in date selector (day): $date, error: $e');
             return date;
@@ -405,7 +513,7 @@ class PlantOverViewGraph extends StatelessWidget {
           if (date.isEmpty || date.trim().isEmpty) return '';
           try {
             final parsedDate = DateTime.parse('$date-01');
-            return DateFormat('MMM yy').format(parsedDate); // e.g., Oct 2025
+            return DateFormat('MMM yy').format(parsedDate);
           } catch (e) {
             AppLogger.info('Error parsing date in date selector (month): $date, error: $e');
             return date;
@@ -414,7 +522,7 @@ class PlantOverViewGraph extends StatelessWidget {
         selectedItem = state.selectedDate;
       } else {
         items = List.generate(5, (index) => "${now.year - index}");
-        labelFormatter = (String date) => date; // e.g., 2025
+        labelFormatter = (String date) => date;
         selectedItem = state.selectedDate;
       }
     } else {
@@ -423,7 +531,7 @@ class PlantOverViewGraph extends StatelessWidget {
         if (date.isEmpty || date.trim().isEmpty) return '';
         try {
           final parsedDate = DateTime.parse(date);
-          return DateFormat('MM/dd').format(parsedDate); // e.g., 10/11
+          return DateFormat('MM/dd').format(parsedDate);
         } catch (e) {
           AppLogger.info('Error parsing date in date selector (default): $date, error: $e');
           return date;
@@ -433,7 +541,7 @@ class PlantOverViewGraph extends StatelessWidget {
     }
 
     return SizedBox(
-      height: 40, // Fixed height for scrollable area
+      height: 40,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
@@ -445,7 +553,7 @@ class PlantOverViewGraph extends StatelessWidget {
               child: GestureDetector(
                 onTap: () {
                   if (state is PlantOverviewLoaded) {
-                     AppLogger.info('Date selected: $item');
+                    AppLogger.info('Date selected: $item');
                     context.read<PlantGraphCubit>().updateTimePeriod(
                           state.selectedTimePeriod,
                           item,
@@ -480,4 +588,3 @@ class PlantOverViewGraph extends StatelessWidget {
       ),
     );
   }
-}

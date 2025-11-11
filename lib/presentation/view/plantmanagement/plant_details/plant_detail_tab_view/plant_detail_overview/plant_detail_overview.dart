@@ -47,10 +47,32 @@ class PlantDetailOverview extends StatelessWidget {
                 SizedBox(height: context.height * 0.6, child: PlantInformation()),
                 // SizedBox(
                 //     height: context.height * 0.4, child: ToFromGridAndGenerator()),
-                SizedBox(
-                    height: context.height * 0.6, child: OperatingDataComponent()),
-                SizedBox(
-                    height: context.height * 0.6, child: PowerStatisticsGraph()),
+                 SizedBox(
+                      height: 650,
+                      width: double.maxFinite,
+                      child: BlocBuilder<PlantGraphCubit, PlantGraphState>(
+                        builder: (context, state) {
+                          return PlantOverViewGraph(
+                            memberId: email,
+                            autoGroupId: autoId,
+                     
+                            updateSelectedTab: (index) {},
+                            isSelectedTab: (index) {
+                              if (state is PlantOverviewLoaded) {
+                                const periods = ['day', 'month', 'year'];
+                                return periods[index] ==
+                                    state.selectedTimePeriod.toLowerCase();
+                              }
+                              return index == 0;
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                // SizedBox(
+                //     height: context.height * 0.6, child: OperatingDataComponent()),
+                // SizedBox(
+                //     height: context.height * 0.6, child: PowerStatisticsGraph()),
               ],
             ),
           ),
@@ -92,7 +114,7 @@ class PlantDetailOverview extends StatelessWidget {
                 ),
                 Gap(10),
                  SizedBox(
-                      height: 650,
+                      height: 700,
                       width: double.maxFinite,
                       child: BlocBuilder<PlantGraphCubit, PlantGraphState>(
                         builder: (context, state) {

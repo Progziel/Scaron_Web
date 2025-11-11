@@ -65,15 +65,16 @@ class AnnualReportTable extends StatelessWidget {
                                   headerColor: const Color(0xffFAFAFA),
                                   columns: [
                                     ListingColumn(title: _title(title: 'Month')),
-                                    ListingColumn(title: _title(title: StringKeys.sntext)),
+
                                     ListingColumn(title: _title(title: StringKeys.production)),
                                     ListingColumn(title: _title(title: 'Power To Grid')),
                                     ListingColumn(title: _title(title: 'Power From Grid')),
                                     ListingColumn(title: _title(title: 'Power To Battery')),
                                     ListingColumn(title: _title(title: 'Power From Battery')),
-                                    ListingColumn(title: _title(title: StringKeys.epsLoad)),
-                                    ListingColumn(title: _title(title: 'Direct Consumption')),
-                                    ListingColumn(title: _title(title: StringKeys.consumption)),
+                                    ListingColumn(title: _title(title: 'Epsload')),
+                                    ListingColumn(title: _title(title: 'Consumed Directly')),
+                                    ListingColumn(title: _title(title: 'Consumption')),
+                                                                      ListingColumn(title: _title(title: StringKeys.sntext)),
                                   ],
                                   rows: deviceReports.map((report) {
                                     return ListingRow(cells: [
@@ -82,11 +83,7 @@ class AnnualReportTable extends StatelessWidget {
                                           subTitle: report.periodLabel,
                                         ),
                                       ),
-                                      ListingCell(
-                                        child: _subTitle(
-                                          subTitle: report.sn ?? '-',
-                                        ),
-                                      ),
+                                    
                                       ListingCell(
                                         child: _subTitle(
                                           subTitle: _formatNumber(report.production),
@@ -125,6 +122,11 @@ class AnnualReportTable extends StatelessWidget {
                                       ListingCell(
                                         child: _subTitle(
                                           subTitle: _formatNumber(report.consumption),
+                                        ),
+                                      ),
+                                        ListingCell(
+                                        child: _subTitle(
+                                          subTitle: report.sn ?? '-',
                                         ),
                                       ),
                                     ]);
