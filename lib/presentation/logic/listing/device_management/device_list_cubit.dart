@@ -3,7 +3,6 @@ import 'dart:developer' as developer;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
 import 'package:elios_app/presentation/logic/reporting/device_repository.dart/device_repo.dart';
-import 'package:elios_app/data/models/device_model/device_list_model.dart';
 import 'package:elios_app/initializer.dart';
 
 
@@ -168,6 +167,10 @@ Future<void> deleteDevice(String sn) async {
             currentPage: currentPage,
             totalPages: totalPages,
           ));
+        }
+
+        if (scrollController.hasClients) {
+          scrollController.jumpTo(0);
         }
       },
     );
