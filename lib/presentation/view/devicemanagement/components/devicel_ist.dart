@@ -29,12 +29,23 @@ import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 
+import '../../../../core/widgets/overlays/column_selector.dart';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table Column Model
+// ─────────────────────────────────────────────────────────────────────────────
+class TableColumn {
+  final String id;
+  final String titleKey;
+  final double? fixedWidth;
+
+  TableColumn({required this.id, required this.titleKey, this.fixedWidth});
+}
+
 enum DevicelistStatus { total, online, offline, faults }
 
 class DeviceList extends StatefulWidget {
-  const DeviceList({
-    super.key,
-  });
+  const DeviceList({super.key});
 
   @override
   State<DeviceList> createState() => _DeviceListState();
@@ -44,7 +55,28 @@ class _DeviceListState extends State<DeviceList> {
   DevicelistStatus selectedStatus = DevicelistStatus.total;
   TextEditingController searchController = TextEditingController();
 
-  @override 
+  // ───── Column Selector State ─────
+  late Set<String> selectedColumnIds;
+
+  // ───── All Table Columns ─────
+  final List<TableColumn> allColumns = [
+    TableColumn(id: 'sn', titleKey: StringKeys.sntext, fixedWidth: 40),
+    TableColumn(id: 'status', titleKey: StringKeys.statusText),
+    TableColumn(id: 'owner', titleKey: StringKeys.deviceOwnerText),
+    TableColumn(id: 'type', titleKey: StringKeys.deviceTypeText),
+    TableColumn(id: 'goodsId', titleKey: StringKeys.sntext),
+    TableColumn(id: 'capacity', titleKey: StringKeys.capacityText),
+    TableColumn(id: 'location', titleKey: StringKeys.locationText),
+    TableColumn(id: 'actions', titleKey: StringKeys.actionsText),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
+  }
+
+  @override
   void dispose() {
     searchController.dispose();
     super.dispose();
@@ -52,11 +84,7 @@ class _DeviceListState extends State<DeviceList> {
 
   List<dynamic> get filteredDevices {
     final cubit = context.read<DeviceListCubit>();
-    List<dynamic> filtered = cubit.state.devices;
-    
-    // The API already handles status filtering, so we just return the devices
-    // Search filtering is also handled by the API
-    return filtered;
+    return cubit.state.devices;
   }
 
   @override
@@ -71,46 +99,84 @@ class _DeviceListState extends State<DeviceList> {
             children: [
               Row(
                 children: [
-                  Text(
-                    StringKeys.devicelistText,
-                    style: AppStyles.subHeading()
-                  ),
-                  Spacer(),
+                  Text(StringKeys.devicelistText, style: AppStyles.subHeading()),
+                  const Spacer(),
                   Expanded(
                     child: EliosSearchField(
                       controller: searchController,
-                      onChanged: (value) {
-                        cubit.search(value);
-                      },
+                      onChanged: (value) => cubit.search(value),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  // ✅ SHOW BUTTON ONLY IF allowDeviceCreation IS TRUE AND ROLE IS NOT END USER
-                  if ((localStorage.getUser()?.allowDeviceCreation ?? false) && 
+                  if ((localStorage.getUser()?.allowDeviceCreation ?? false) &&
                       localStorage.getUser()?.role != UserRole.endUser)
                     CustomButton(
                       height: 50,
                       title: StringKeys.adddeviceText,
                       backgroundColor: AppColors.primary,
-                   
                       onTap: () {
                         showAddDeviceDialog(context, parentContext: context);
-                        // Device list will be refreshed automatically via parentContext when device is added
                       },
                     ),
-                  // ✅ ADD SPACING ONLY IF BUTTON IS SHOWN
-                  if ((localStorage.getUser()?.allowDeviceCreation ?? false) && 
+                  if ((localStorage.getUser()?.allowDeviceCreation ?? false) &&
                       localStorage.getUser()?.role != UserRole.endUser)
                     const SizedBox(width: 12),
-          
-                 
+                  // ───── COLUMN SELECTOR ─────
+                         ColumnSelector(
+  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
+  selectedIds: selectedColumnIds,
+  onToggle: (value) {
+    setState(() {
+      if (selectedColumnIds.contains(value)) {
+        selectedColumnIds.remove(value);
+      } else {
+        selectedColumnIds.add(value);
+      }
+    });
+  },
+),
+                  // PopupMenuButton<String>(
+                  //   color: AppColors.white,
+                  //   icon: const Icon(Icons.view_column, color: AppColors.primary),
+                  //   tooltip: "Select Columns",
+                  //   offset: const Offset(0, 50),
+                  //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  //   itemBuilder: (context) => allColumns.map((col) {
+                  //     return PopupMenuItem(
+                  //       value: col.id,
+                  //       height: 40,
+                  //       child: Row(
+                  //         children: [
+                  //           Checkbox(
+                  //             value: selectedColumnIds.contains(col.id),
+                  //             onChanged: null,
+                  //           ),
+                  //           const SizedBox(width: 8),
+                  //           Expanded(
+                  //             child: Text(
+                  //               col.titleKey,
+                  //               style: const TextStyle(fontSize: 14),
+                  //               overflow: TextOverflow.ellipsis,
+                  //             ),
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     );
+                  //   }).toList(),
+                  //   onSelected: (value) {
+                  //     setState(() {
+                  //       if (selectedColumnIds.contains(value)) {
+                  //         selectedColumnIds.remove(value);
+                  //       } else {
+                  //         selectedColumnIds.add(value);
+                  //       }
+                  //     });
+                  //   },
+                  // ),
                 ],
               ),
-              SizedBox(height: 12),
-              Divider(
-                height: 1,
-                color: const Color.fromARGB(255, 193, 193, 193),
-              ),
+              const SizedBox(height: 12),
+              const Divider(height: 1, color: Color.fromARGB(255, 193, 193, 193)),
               const SizedBox(height: 16),
               Row(
                 children: [
@@ -169,228 +235,169 @@ class _DeviceListState extends State<DeviceList> {
                   children: [
                     Expanded(
                       child: state.isLoading && filteredDevices.isEmpty
-                          ? TableShimmer(
-                              rowCount: 5,
-                              columnCount: 10,
-                              height: 400,
-                            )
+                          ? const TableShimmer(rowCount: 5, columnCount: 10, height: 400)
                           : filteredDevices.isEmpty
                               ? Center(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(
-                                        Icons.devices_outlined,
-                                        size: 64,
-                                        color: Colors.grey[400],
-                                      ),
+                                      Icon(Icons.devices_outlined, size: 64, color: Colors.grey[400]),
                                       const SizedBox(height: 16),
                                       Text(
                                         "No devices found",
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.grey[600],
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                        style: TextStyle(fontSize: 16, color: Colors.grey[600], fontWeight: FontWeight.w500),
                                       ),
                                     ],
                                   ),
                                 )
                               : ListingTable(
                                   scrollController: cubit.scrollController,
-                                  columns: [
-                    ListingColumn(
-                      title: TableTitleWidget(title:  StringKeys.sntext,
-                    
-                              ),
-                    ),
-                    ListingColumn(
-                      title: TableTitleWidget(title:  StringKeys.statusText,
-                     
-                              ),
-                    ),
-                    ListingColumn(
-                      title: TableTitleWidget(title:  StringKeys.deviceOwnerText,
-                    
-                              ),
-                    ),
-                    ListingColumn(
-                      title: TableTitleWidget(title:  StringKeys.deviceTypeText,
-                  
-                              ),
-                    ),
-                    
-                    ListingColumn(
-                      title: TableTitleWidget(title:  StringKeys.sntext,
-                       
-                              ),
-                    ),
-                    ListingColumn(
-                      title: TableTitleWidget(title:  StringKeys.capacityText,
-                         
-                              ),
-                    ),
-                    ListingColumn(
-                      title: TableTitleWidget(title:  StringKeys.locationText,
-                       
-                              ),
-                    ),
-                    // ListingColumn(
-                    //   title: TableTitleWidget(title:  StringKeys.wifiText,
-             
-                    //           ),
-                    // ),
-                    ListingColumn(
-                      title: TableTitleWidget(title:  StringKeys.actionsText,
-                      
-                              ),
-                    ),
-                  ],
-                  rows: filteredDevices.asMap().entries.map((entry) {
-                    int index = entry.key;
-                    var device = entry.value;
-                    // Calculate SN based on current page: page 1 = 1-10, page 2 = 11-20, etc.
-                    final cubit = context.read<DeviceListCubit>();
-                    final currentPage = cubit.state.currentPage;
-                    final itemsPerPage = 10;
-                    final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
-          
-                    return ListingRow(cells: [
-                      ListingCell(
-                        child: TableSubTitleWidget(
-                            subTitle: "$sn",),
-                      ),
-                      ListingCell(
-                        child: PlantIndicator(status: device.status ?? 'Unknown'),
-                      ),
-                      ListingCell(
-                        child:TableSubTitleWidget(
-                            subTitle: device.customerName?? 'Unknown',), 
-                       
-                      ),
-                      ListingCell(
-                        child: TableSubTitleWidget(
-                            subTitle: device.deviceType ?? '',),
-                      ),
-                     
-                      ListingCell(
-                        child: TableSubTitleWidget(subTitle:  device.goodsId ?? '',
-                           ),
-                      ),
-                      ListingCell(
-                        child: TableSubTitleWidget(subTitle: ConversionUtils.formatPower(device.capacity),
-                            ),
-                      ),
-                      ListingCell(
-                        child: TableSubTitleWidget(subTitle:  device.address ?? 'Unknown',
-                 
-                           ),
-                      ),
-                      // ListingCell(
-                      //   child: Icon(Icons.wifi, size: 16, color: Colors.blue),
-                      // ),
-                      ListingCell(
-                        child: CrudPopUpMenu(
-                          showDeleteIcon: true,
-                          showEditIcon: true,
-                          showViewIcon: true,
-                          editText: StringKeys.remoteSetting,
-                          editIcon: Icons.wifi_outlined,
-                          onView: () {
-                            if (device.goodsId != null && device.customerEmail != null) {
-                              AppNavigation.pushNamed(
-                                RouteName.deviceOverview,
-                                extra: {
-                                  'goodsId': device.goodsId!,
-                                  'email': device.customerEmail!,
-                                },
-                              );
-                            }
-                           },
-                          onEdit: () {
-                            if (device.goodsId != null && device.customerEmail != null) {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => RemoteSettingsScreen(
-                                    serialNumber: device.goodsId ?? '',
-                                    memberId: device.customerEmail ?? '',
-                                  ),
-                                ),
-                              );
-                            } else {
-                              showCustomSnackbar(context: context, message: 'Device information missing');
-                              // ScaffoldMessenger.of(context).showSnackBar(
-                              //   const SnackBar(
-                              //     content: Text('Device information missing'),
-                              //   ),
-                              // );
-                            }
-                          },
-                          onDelete: () {
-                            showDialog(
-                              context: context,
-                              builder: (context) {
-                                return EliosAlertDialog(
-                                  asset: AppImages.bin,
-                                  title: StringKeys.deleteDevice,
-                                  buttonText: StringKeys.deleteButtonText,
-                                  subTitle: StringKeys.deleteDevicecontext,
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                    // Call delete device API
-                                    if (device.goodsId != null) {
-                                      cubit.deleteDevice(device.goodsId!);
+                                  headerColor: const Color(0xffFAFAFA),
+                                  // ───── DYNAMIC COLUMNS ─────
+                                  columns: allColumns
+                                      .where((col) => selectedColumnIds.contains(col.id))
+                                      .map((col) => ListingColumn(
+                                            fixedWidth: col.fixedWidth,
+                                            title: TableTitleWidget(title: col.titleKey),
+                                          ))
+                                      .toList(),
+                                  // ───── DYNAMIC ROWS ─────
+                                  rows: filteredDevices.asMap().entries.map((entry) {
+                                    int index = entry.key;
+                                    var device = entry.value;
+                                    final currentPage = cubit.state.currentPage;
+                                    final itemsPerPage = 10;
+                                    final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
+
+                                    List<ListingCell> cells = [];
+
+                                    for (var col in allColumns) {
+                                      if (!selectedColumnIds.contains(col.id)) continue;
+
+                                      switch (col.id) {
+                                        case 'sn':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(subTitle: "$sn"),
+                                          ));
+                                          break;
+                                        case 'status':
+                                          cells.add(ListingCell(
+                                            child: PlantIndicator(status: device.status ?? 'Unknown'),
+                                          ));
+                                          break;
+                                        case 'owner':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(subTitle: device.customerName ?? 'Unknown'),
+                                          ));
+                                          break;
+                                        case 'type':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(subTitle: device.deviceType ?? ''),
+                                          ));
+                                          break;
+                                        case 'goodsId':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(subTitle: device.goodsId ?? ''),
+                                          ));
+                                          break;
+                                        case 'capacity':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(subTitle: ConversionUtils.formatPower(device.capacity)),
+                                          ));
+                                          break;
+                                        case 'location':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(subTitle: device.address ?? 'Unknown'),
+                                          ));
+                                          break;
+                                        case 'actions':
+                                          cells.add(ListingCell(
+                                            child: CrudPopUpMenu(
+                                              showDeleteIcon: true,
+                                              showEditIcon: true,
+                                              showViewIcon: true,
+                                              editText: StringKeys.remoteSetting,
+                                              editIcon: Icons.wifi_outlined,
+                                              onView: () {
+                                                if (device.goodsId != null && device.customerEmail != null) {
+                                                  AppNavigation.pushNamed(
+                                                    RouteName.deviceOverview,
+                                                    extra: {
+                                                      'goodsId': device.goodsId!,
+                                                      'email': device.customerEmail!,
+                                                    },
+                                                  );
+                                                }
+                                              },
+                                              onEdit: () {
+                                                if (device.goodsId != null && device.customerEmail != null) {
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) => RemoteSettingsScreen(
+                                                        serialNumber: device.goodsId ?? '',
+                                                        memberId: device.customerEmail ?? '',
+                                                      ),
+                                                    ),
+                                                  );
+                                                } else {
+                                                  showCustomSnackbar(context: context, message: 'Device information missing');
+                                                }
+                                              },
+                                              onDelete: () {
+                                                showDialog(
+                                                  context: context,
+                                                  builder: (context) {
+                                                    return EliosAlertDialog(
+                                                      asset: AppImages.bin,
+                                                      title: StringKeys.deleteDevice,
+                                                      buttonText: StringKeys.deleteButtonText,
+                                                      subTitle: StringKeys.deleteDevicecontext,
+                                                      onTap: () {
+                                                        Navigator.pop(context);
+                                                        if (device.goodsId != null) {
+                                                          cubit.deleteDevice(device.goodsId!);
+                                                        }
+                                                      },
+                                                    );
+                                                  },
+                                                );
+                                              },
+                                            ),
+                                          ));
+                                          break;
+                                      }
                                     }
-                                  },
-                                );
-                              },
-                            );
-                          },
-                        ),
-                      ),
-                    ]);
-                  }).toList(),
+
+                                    return ListingRow(cells: cells);
+                                  }).toList(),
                                 ),
                     ),
-                    // Pagination loading indicator
+                    // Pagination loading
                     if (state.isLoading && filteredDevices.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            SizedBox(
+                            const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  AppColors.primary,
-                                ),
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary)),
                             ),
                             const SizedBox(width: 12),
-                            Text(
-                              'Loading more devices...',
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey[600],
-                              ),
-                            ),
+                            Text('Loading more devices...', style: TextStyle(fontSize: 14, color: Colors.grey[600])),
                           ],
                         ),
                       ),
-                    // Pagination widget at bottom
+                    // Pagination widget
                     if (state.recordsCount > 0)
                       PaginationWidget(
                         currentPage: state.currentPage,
                         totalPages: state.totalPages > 0 ? state.totalPages : 1,
                         totalItems: state.recordsCount,
                         itemsPerPage: 10,
-                        onPageChanged: (page) {
-                          cubit.goToPage(page);
-                        },
+                        onPageChanged: (page) => cubit.goToPage(page),
                       ),
                   ],
                 ),
@@ -401,7 +408,4 @@ class _DeviceListState extends State<DeviceList> {
       },
     );
   }
-
- 
 }
-

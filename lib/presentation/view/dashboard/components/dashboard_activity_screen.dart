@@ -19,9 +19,21 @@ import '../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../core/widgets/listing_table/listing_table.dart';
+import '../../../../core/widgets/overlays/column_selector.dart';
 import '../../../../core/widgets/pagination_widget.dart';
 import '../../../../navigation/route_name.dart';
 import '../../../../core/widgets/shimmer/table_shimmer.dart';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table Column Model
+// ─────────────────────────────────────────────────────────────────────────────
+class TableColumn {
+  final String id;
+  final String titleKey;
+  final double? fixedWidth;
+
+  TableColumn({required this.id, required this.titleKey, this.fixedWidth});
+}
 
 class DashboardActivityScreen extends StatefulWidget {
   final bool showViewBn;
@@ -36,6 +48,17 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
   late final TextEditingController _searchController;
   DateTime? _selectedDate;
   String? _selectedRole;
+
+  // ───── Column Selector State ─────
+  late Set<String> selectedColumnIds;
+
+  // ───── All Table Columns ─────
+  final List<TableColumn> allColumns = [
+    TableColumn(id: 'user', titleKey: StringKeys.userName, fixedWidth: 200),
+    TableColumn(id: 'role', titleKey: StringKeys.roles),
+    TableColumn(id: 'action', titleKey: StringKeys.actions),
+    TableColumn(id: 'timestamp', titleKey: StringKeys.timeStampText),
+  ];
 
   static const List<_RoleOption> _roleOptions = [
     _RoleOption(label: 'All Roles', value: ''),
@@ -55,6 +78,9 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
       _selectedDate = DateTime.tryParse(state.dateFilter);
     }
     _selectedRole = state.logsFilters != null ? state.logsFilters!['role'] as String? : null;
+
+    // Initialize column selection
+    selectedColumnIds = allColumns.map((c) => c.id).toSet();
   }
 
   @override
@@ -83,8 +109,7 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
 
   void _handleRoleSelection(_RoleOption option) {
     final cubit = context.read<ActivityLogCubit>();
-    final newValue =
-        (option.value == null || option.value!.isEmpty) ? null : option.value;
+    final newValue = (option.value == null || option.value!.isEmpty) ? null : option.value;
 
     setState(() {
       _selectedRole = newValue;
@@ -126,8 +151,7 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
         final hasNoData = cachedLogs.isEmpty;
 
         if (!state.isLoading || hasNoData) {
-          final blocDate =
-              state.dateFilter.isNotEmpty ? DateTime.tryParse(state.dateFilter) : null;
+          final blocDate = state.dateFilter.isNotEmpty ? DateTime.tryParse(state.dateFilter) : null;
           if ((blocDate?.millisecondsSinceEpoch ?? 0) != (_selectedDate?.millisecondsSinceEpoch ?? 0)) {
             _selectedDate = blocDate;
           }
@@ -148,7 +172,7 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
 
         Widget tableContent() {
           if (isInitialLoad) {
-            return const TableShimmer(rowCount: 5, columnCount: 5);
+            return const TableShimmer(rowCount: 5, columnCount: 4);
           }
 
           if (state.errorMessage != null) {
@@ -161,33 +185,56 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
             return const Center(child: Text('No activity logs found'));
           }
 
+          // ───── DYNAMIC COLUMNS ─────
+          final columns = allColumns
+              .where((col) => selectedColumnIds.contains(col.id))
+              .map((col) => ListingColumn(
+                    title: TableTitleWidget(title: col.titleKey),
+                    fixedWidth: col.fixedWidth,
+                  ))
+              .toList();
+
+          // ───── DYNAMIC ROWS ─────
+          final rows = cachedLogs.map((log) {
+            List<ListingCell> cells = [];
+
+            for (var col in allColumns) {
+              if (!selectedColumnIds.contains(col.id)) continue;
+
+              switch (col.id) {
+                case 'user':
+                  cells.add(ListingCell(child: _userCell(log.fullName ?? '', log.imageUrl ?? '')));
+                  break;
+                case 'role':
+                  cells.add(ListingCell(child: TableSubTitleWidget(subTitle: log.role ?? '')));
+                  break;
+                case 'action':
+                  cells.add(ListingCell(
+                    child: TableSubTitleWidget(
+                      subTitle: log.action ?? '',
+                      textAlign: TextAlign.center,
+                    ),
+                  ));
+                  break;
+                case 'timestamp':
+                  cells.add(ListingCell(
+                    child: TableSubTitleWidget(
+                      subTitle: log.createdAt != null
+                          ? DateHelpers.formatDate(log.createdAt ?? DateTime.now())
+                          : '',
+                    ),
+                  ));
+                  break;
+              }
+            }
+
+            return ListingRow(cells: cells);
+          }).toList();
+
           final listing = ListingTable(
             headerColor: const Color(0xffFAFAFA),
-            columns: [
-              ListingColumn(title: TableTitleWidget(title:  StringKeys.userName), fixedWidth: 200),
-              ListingColumn(title: TableTitleWidget(title:  StringKeys.roles)),
-              ListingColumn(title: TableTitleWidget(title:  StringKeys.actions)),
-              ListingColumn(title: TableTitleWidget(title:  StringKeys.timeStampText)),
-            ],
-            rows: cachedLogs.map((log) {
-              return ListingRow(cells: [
-                ListingCell(child: _userCell(log.fullName ?? '', log.imageUrl ?? '')),
-                ListingCell(child: TableSubTitleWidget(subTitle: log.role ?? '')),
-                ListingCell(
-                  child: TableSubTitleWidget(
-                    subTitle: log.action ?? '',
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                ListingCell(
-                  child: TableSubTitleWidget(
-                    subTitle: log.createdAt != null
-                        ? DateHelpers.formatDate(log.createdAt ?? DateTime.now())
-                        : '',
-                  ),
-                ),
-              ]);
-            }).toList(),
+            columns: columns,
+            rows: rows,
           );
 
           if (!state.isLoading) {
@@ -248,12 +295,64 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
                                 },
                               ),
                             ),
-                            SizedBox(width: 180, child: _buildRoleDropdown()),
+                            SizedBox(width: 200, child: _buildRoleDropdown()),
                             _DateChip(
                               selectedDate: _selectedDate,
                               onTap: _pickDate,
                               onClear: _clearDateFilter,
                             ),
+                            // ───── COLUMN SELECTOR ─────
+                                   ColumnSelector(
+  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
+  selectedIds: selectedColumnIds,
+  onToggle: (value) {
+    setState(() {
+      if (selectedColumnIds.contains(value)) {
+        selectedColumnIds.remove(value);
+      } else {
+        selectedColumnIds.add(value);
+      }
+    });
+  },
+),
+                            // PopupMenuButton<String>(
+                            //   color: AppColors.white,
+                            //   icon: const Icon(Icons.view_column, color: AppColors.primary),
+                            //   tooltip: "Select Columns",
+                            //   offset: const Offset(0, 50),
+                            //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            //   itemBuilder: (context) => allColumns.map((col) {
+                            //     return PopupMenuItem(
+                            //       value: col.id,
+                            //       height: 40,
+                            //       child: Row(
+                            //         children: [
+                            //           Checkbox(
+                            //             value: selectedColumnIds.contains(col.id),
+                            //             onChanged: null,
+                            //           ),
+                            //           const SizedBox(width: 8),
+                            //           Expanded(
+                            //             child: Text(
+                            //               col.titleKey,
+                            //               style: const TextStyle(fontSize: 14),
+                            //               overflow: TextOverflow.ellipsis,
+                            //             ),
+                            //           ),
+                            //         ],
+                            //       ),
+                            //     );
+                            //   }).toList(),
+                            //   onSelected: (value) {
+                            //     setState(() {
+                            //       if (selectedColumnIds.contains(value)) {
+                            //         selectedColumnIds.remove(value);
+                            //       } else {
+                            //         selectedColumnIds.add(value);
+                            //       }
+                            //     });
+                            //   },
+                            // ),
                           ],
                         ),
                       ),
@@ -309,18 +408,17 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
   Widget _userCell(String name, String avatarPath) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-  
       children: [
-        CustomCircularImage( 
+        CustomCircularImage(
           height: 35,
           width: 35,
-          isBorder: true,path: avatarPath,),
+          isBorder: true,
+          path: avatarPath,
+        ),
         const SizedBox(width: 8),
         TableSubTitleWidget(
-         subTitle:  name,
-         maxLines: 2,
-         
-          
+          subTitle: name,
+          maxLines: 2,
         ),
       ],
     );
@@ -375,43 +473,43 @@ class _DateChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
         child: Container(
-        height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: hasSelection ? AppColors.primary.withOpacity(0.5) : Colors.grey.withOpacity(0.3),
-            width: hasSelection ? 1.3 : 1,
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: hasSelection ? AppColors.primary.withOpacity(0.5) : Colors.grey.withOpacity(0.3),
+              width: hasSelection ? 1.3 : 1,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.calendar_today_outlined,
+                color: hasSelection ? AppColors.primary : Colors.grey[500],
+                size: 18,
+              ),
+              const SizedBox(width: 12),
+              Text(
+                label,
+                style: AppStyles.body1(
+                  fontSize: 14,
+                  color: hasSelection ? AppColors.themeTextDark : Colors.grey[500]!,
+                  fontWeight: hasSelection ? FontWeight.w600 : FontWeight.w400,
+                ),
+              ),
+              if (hasSelection) ...[
+                const SizedBox(width: 12),
+                InkWell(
+                  onTap: onClear,
+                  child: const Icon(Icons.close, size: 16, color: Colors.grey),
+                ),
+              ],
+            ],
           ),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.calendar_today_outlined,
-              color: hasSelection ? AppColors.primary : Colors.grey[500],
-              size: 18,
-            ),
-            const SizedBox(width: 12),
-            Text(
-              label,
-              style: AppStyles.body1(
-                fontSize: 14,
-                color: hasSelection ? AppColors.themeTextDark : Colors.grey[500]!,
-                fontWeight: hasSelection ? FontWeight.w600 : FontWeight.w400,
-              ),
-            ),
-            if (hasSelection) ...[
-              const SizedBox(width: 12),
-              InkWell(
-                onTap: onClear,
-                child: const Icon(Icons.close, size: 16, color: Colors.grey),
-              ),
-            ],
-          ],
-        ),
-      ),
       ),
     );
   }

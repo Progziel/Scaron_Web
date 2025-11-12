@@ -22,15 +22,52 @@ import '../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../core/widgets/listing_table/listing_table.dart';
+import '../../../../core/widgets/overlays/column_selector.dart';
 import '../../../../core/widgets/pagination_widget.dart';
 import '../../../../data/enums/filter_enums.dart';
 import '../../../../navigation/app_navigation.dart';
 import 'package:elios_app/core/widgets/overlays/elios_alert_dialog.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
- 
-class DashboardPlantList extends StatelessWidget {
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table Column Model
+// ─────────────────────────────────────────────────────────────────────────────
+class TableColumn {
+  final String id;
+  final String titleKey;
+  final double? fixedWidth;
+
+  TableColumn({required this.id, required this.titleKey, this.fixedWidth});
+}
+
+class DashboardPlantList extends StatefulWidget {
   const DashboardPlantList({super.key});
+
+  @override
+  State<DashboardPlantList> createState() => _DashboardPlantListState();
+}
+
+class _DashboardPlantListState extends State<DashboardPlantList> {
+  // ───── Column Selector State ─────
+  late Set<String> selectedColumnIds;
+
+  // ───── All Table Columns ─────
+  final List<TableColumn> allColumns = [
+    TableColumn(id: 'sno', titleKey: StringKeys.sNo, fixedWidth: 40),
+    TableColumn(id: 'status', titleKey: StringKeys.plantstatus),
+    TableColumn(id: 'name', titleKey: StringKeys.plantNameText),
+    TableColumn(id: 'owner', titleKey: StringKeys.plantownerText),
+    TableColumn(id: 'location', titleKey: StringKeys.location),
+    TableColumn(id: 'capacity', titleKey: StringKeys.capacity),
+    TableColumn(id: 'actions', titleKey: StringKeys.actions),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +75,6 @@ class DashboardPlantList extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<PlantListCubit>();
         final plants = state.plants;
-        
-        // Show shimmer only when loading and no cached data
         final bool showShimmer = state.isLoading && plants.isEmpty;
 
         return Container(
@@ -47,9 +82,7 @@ class DashboardPlantList extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: Colors.grey.withOpacity(0.3),
-            ),
+            border: Border.all(color: Colors.grey.withOpacity(0.3)),
           ),
           child: Column(
             children: [
@@ -59,13 +92,13 @@ class DashboardPlantList extends StatelessWidget {
                     StringKeys.recentPlatnList,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: Color(0xff4A4A68),
+                          color: const Color(0xff4A4A68),
                           fontSize: 20,
                         ),
                   ),
-                  Spacer(),
-                  // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE AND ROLE IS NOT END USER
-                  if ((localStorage.getUser()?.allowPlantCreation ?? false) && 
+                  const Spacer(),
+                  // Add Plant Button (conditional)
+                  if ((localStorage.getUser()?.allowPlantCreation ?? false) &&
                       localStorage.getUser()?.role != UserRole.endUser)
                     CustomButton(
                       height: 45,
@@ -77,9 +110,10 @@ class DashboardPlantList extends StatelessWidget {
                         AppNavigation.pushReplacementNamed(RouteName.addplant);
                       },
                     ),
-                  if ((localStorage.getUser()?.allowPlantCreation ?? false) && 
+                  if ((localStorage.getUser()?.allowPlantCreation ?? false) &&
                       localStorage.getUser()?.role != UserRole.endUser)
-                    Gap(10),
+                    const Gap(10),
+                  // Filter Icon
                   ImageShellComponent(
                     onTap: () {
                       showFilterDialog(
@@ -95,6 +129,59 @@ class DashboardPlantList extends StatelessWidget {
                     },
                     image: AppImages.filter,
                   ),
+                  const SizedBox(width: 12),
+                  // ───── COLUMN SELECTOR ─────
+         ColumnSelector(
+  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
+  selectedIds: selectedColumnIds,
+  onToggle: (value) {
+    setState(() {
+      if (selectedColumnIds.contains(value)) {
+        selectedColumnIds.remove(value);
+      } else {
+        selectedColumnIds.add(value);
+      }
+    });
+  },
+),
+                  // PopupMenuButton<String>(
+                  //   color: AppColors.white,
+                  //   icon: const Icon(Icons.view_column, color: AppColors.primary),
+                  //   tooltip: "Select Columns",
+                  //   offset: const Offset(0, 50),
+                  //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  //   itemBuilder: (context) => allColumns.map((col) {
+                  //     return PopupMenuItem(
+                  //       value: col.id,
+                  //       height: 40,
+                  //       child: Row(
+                  //         children: [
+                  //           Checkbox(
+                  //             value: selectedColumnIds.contains(col.id),
+                  //             onChanged: null,
+                  //           ),
+                  //           const SizedBox(width: 8),
+                  //           Expanded(
+                  //             child: Text(
+                  //               col.titleKey,
+                  //               style: const TextStyle(fontSize: 14),
+                  //               overflow: TextOverflow.ellipsis,
+                  //             ),
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     );
+                  //   }).toList(),
+                  //   onSelected: (value) {
+                  //     setState(() {
+                  //       if (selectedColumnIds.contains(value)) {
+                  //         selectedColumnIds.remove(value);
+                  //       } else {
+                  //         selectedColumnIds.add(value);
+                  //       }
+                  //     });
+                  //   },
+                  // ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -103,170 +190,148 @@ class DashboardPlantList extends StatelessWidget {
                   children: [
                     Expanded(
                       child: showShimmer
-                          ? TableShimmer(
-                              rowCount: 5,
-                              columnCount: 9,
-                              height: 400,
-                            )
+                          ? const TableShimmer(rowCount: 5, columnCount: 7, height: 400)
                           : plants.isEmpty
-                              ? Center(
-                                  child: NoDataWidget(showRefresh: false,)
-                                )
+                              ? Center(child: NoDataWidget(showRefresh: false))
                               : ListingTable(
                                   scrollController: cubit.scrollController,
-                                  headerColor: Color(0xffF5F5F5),
-                            columns: [
-                              ListingColumn(
-                                fixedWidth: 40,
-                                  title: const TableTitleWidget(
-                             title:    StringKeys.sNo,
-                              )),
-                              ListingColumn(
-                                  title: const TableTitleWidget(
-                               title:  StringKeys.plantstatus,
-                              )),
-                              ListingColumn(
-                                  title: const TableTitleWidget(
-                              title:   StringKeys.plantNameText,
-                              )),
-                              ListingColumn(
-                                  title: const TableTitleWidget(
-                               title:  StringKeys.plantownerText,
-                              )),
-                              ListingColumn(
-                                  title: const TableTitleWidget(
-                               title:  StringKeys.location,
-                              )),
-                             
-                              ListingColumn(
-                                  title: const TableTitleWidget(
-                               title:  StringKeys.capacity,
-                              )),
-                             
-                              ListingColumn(
-                                  title: const TableTitleWidget(
-                              title:   StringKeys.actions,
-                              )),
-                            ],
-                            rows: plants.asMap().entries.map((entry) {
-                              int index = entry.key;
-                              var plant = entry.value;
-                              // Calculate SN based on current page: page 1 = 1-10, page 2 = 11-20, etc.
-                              final currentPage = cubit.state.plantsPaginate.currentPage;
-                              final itemsPerPage = 10;
-                              final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
-                              final text = plant.status ?? 'Unknown';
-                              final dotColor = text.toLowerCase() == 'online'
-                                  ? Color(0xff17B26A)
-                                  : Color(0xff4A4A68);
-                              final bgColor = text.toLowerCase() == 'online'
-                                  ? Color(0xffE0FFDD)
-                                  : Color(0xffE4E4E4);
+                                  headerColor: const Color(0xffF5F5F5),
+                                  // ───── DYNAMIC COLUMNS ─────
+                                  columns: allColumns
+                                      .where((col) => selectedColumnIds.contains(col.id))
+                                      .map((col) => ListingColumn(
+                                            fixedWidth: col.fixedWidth,
+                                            title: TableTitleWidget(title: col.titleKey),
+                                          ))
+                                      .toList(),
+                                  // ───── DYNAMIC ROWS ─────
+                                  rows: plants.asMap().entries.map((entry) {
+                                    int index = entry.key;
+                                    var plant = entry.value;
+                                    final currentPage = cubit.state.plantsPaginate.currentPage;
+                                    final itemsPerPage = 10;
+                                    final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
+                                    final text = plant.status ?? 'Unknown';
+                                    final dotColor = text.toLowerCase() == 'online'
+                                        ? const Color(0xff17B26A)
+                                        : const Color(0xff4A4A68);
+                                    final bgColor = text.toLowerCase() == 'online'
+                                        ? const Color(0xffE0FFDD)
+                                        : const Color(0xffE4E4E4);
 
-                              return ListingRow(cells: [
-                                ListingCell(child: TableSubTitleWidget(subTitle:  "$sn")),
-                                ListingCell(
-                                  alignment: Alignment.center,
-                                  child: Row(
-                                    children: [
-                                      Spacer(),
-                                      StatusIndicator(
-                                        label: text,
-                                        dotColor: dotColor,
-                                        bgColor: bgColor,
-                                      ),
-                                      Spacer(),
-                                    ],
-                                  ),
-                                ),
-                                ListingCell(
-                                  child: TableSubTitleWidget(
-                                  subTitle:   plant.name ?? 'Unknown',
-                                  maxLines: 1,
-                                   
-                                  ),
-                                ),
-                                ListingCell(
-                                  child: TableSubTitleWidget(
-                                  subTitle:   plant.customerName ?? 'Unknown',
-                                  maxLines: 1,
-                                   
-                                  ),
-                                ),
-                                ListingCell(
-                                  child: TableSubTitleWidget(
-                                   subTitle:  plant.address ?? 'Unknown',
-                                   maxLines: 1,
-                                  
-                                  ),
-                                ),
-                                
-                                ListingCell(
-                                  child: TableSubTitleWidget(
-                                  subTitle: ConversionUtils.formatPower(plant.capacity)  
-                                    
-                                  ),
-                                ),
-                               
-                                ListingCell(
-                                  child: CrudPopUpMenu(
-                                    onView: () {
-                                    AppNavigation.pushNamed(
-                                      RouteName.plantDetail,
-                                      pathParameters: {
-                                        'plantId': plant.id ?? ''
-                                      }, // <-- URL param
-                                      extra: PlantOverviewArgs(
-                                        plantId: plant.id ?? '',
-                                        autoId: plant.autoID ?? '',
-                                        email: plant.customerEmail ?? '',
-                                        plantName: plant.name ?? '',
-                                        sign:
-                                            '43656afe813682cdb2b3569928181521',
-                                      ),
-                                    );
-                                    },
-                                    onEdit: () {
-                                   AppNavigation.pushNamed(
-                                        RouteName.updatePlant,
-                                        pathParameters: {'id': plant.name ?? ''});
-                                    },
-                                    onDelete: () {
-                                      showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          return EliosAlertDialog(
-                                            asset: AppImages.bin,
-                                            title: StringKeys.deletePlatnText,
-                                            buttonText:
-                                                StringKeys.deleteButtonTextPlant,
-                                            subTitle: StringKeys
-                                                .deletePlatntsubtitleText,
-                                            onTap: () {
-                                              Navigator.pop(context);
-                                              // Call delete plant API
-                                              if (plant.autoID != null &&
-                                                  plant.customerEmail != null) {
-                                                context
-                                                    .read<PlantListCubit>()
-                                                    .deletePlant(
-                                                      autoId: plant.autoID!,
-                                                      memberId:
-                                                          plant.customerEmail!,
+                                    List<ListingCell> cells = [];
+
+                                    for (var col in allColumns) {
+                                      if (!selectedColumnIds.contains(col.id)) continue;
+
+                                      switch (col.id) {
+                                        case 'sno':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(subTitle: "$sn"),
+                                          ));
+                                          break;
+                                        case 'status':
+                                          cells.add(ListingCell(
+                                            alignment: Alignment.center,
+                                            child: Row(
+                                              children: [
+                                                const Spacer(),
+                                                StatusIndicator(
+                                                  label: text,
+                                                  dotColor: dotColor,
+                                                  bgColor: bgColor,
+                                                ),
+                                                const Spacer(),
+                                              ],
+                                            ),
+                                          ));
+                                          break;
+                                        case 'name':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(
+                                              subTitle: plant.name ?? 'Unknown',
+                                              maxLines: 1,
+                                            ),
+                                          ));
+                                          break;
+                                        case 'owner':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(
+                                              subTitle: plant.customerName ?? 'Unknown',
+                                              maxLines: 1,
+                                            ),
+                                          ));
+                                          break;
+                                        case 'location':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(
+                                              subTitle: plant.address ?? 'Unknown',
+                                              maxLines: 1,
+                                            ),
+                                          ));
+                                          break;
+                                        case 'capacity':
+                                          cells.add(ListingCell(
+                                            child: TableSubTitleWidget(
+                                              subTitle: ConversionUtils.formatPower(plant.capacity),
+                                            ),
+                                          ));
+                                          break;
+                                        case 'actions':
+                                          cells.add(ListingCell(
+                                            child: CrudPopUpMenu(
+                                              onView: () {
+                                                AppNavigation.pushNamed(
+                                                  RouteName.plantDetail,
+                                                  pathParameters: {'plantId': plant.id ?? ''},
+                                                  extra: PlantOverviewArgs(
+                                                    plantId: plant.id ?? '',
+                                                    autoId: plant.autoID ?? '',
+                                                    email: plant.customerEmail ?? '',
+                                                    plantName: plant.name ?? '',
+                                                    sign: '43656afe813682cdb2b3569928181521',
+                                                  ),
+                                                );
+                                              },
+                                              onEdit: () {
+                                                AppNavigation.pushNamed(
+                                                  RouteName.updatePlant,
+                                                  pathParameters: {'id': plant.name ?? ''},
+                                                );
+                                              },
+                                              onDelete: () {
+                                                showDialog(
+                                                  context: context,
+                                                  builder: (context) {
+                                                    return EliosAlertDialog(
+                                                      asset: AppImages.bin,
+                                                      title: StringKeys.deletePlatnText,
+                                                      buttonText: StringKeys.deleteButtonTextPlant,
+                                                      subTitle: StringKeys.deletePlatntsubtitleText,
+                                                      onTap: () {
+                                                        Navigator.pop(context);
+                                                        if (plant.autoID != null && plant.customerEmail != null) {
+                                                          context.read<PlantListCubit>().deletePlant(
+                                                                autoId: plant.autoID!,
+                                                                memberId: plant.customerEmail!,
+                                                              );
+                                                        }
+                                                      },
                                                     );
-                                              }
-                                            },
-                                          );
-                                        },
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ]);
-                            }).toList(),
+                                                  },
+                                                );
+                                              },
+                                            ),
+                                          ));
+                                          break;
+                                      }
+                                    }
+
+                                    return ListingRow(cells: cells);
+                                  }).toList(),
                                 ),
                     ),
-                    // Pagination loading indicator
+                    // Pagination loading
                     if (state.isLoading && plants.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.all(16.0),
@@ -278,32 +343,25 @@ class DashboardPlantList extends StatelessWidget {
                               height: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  AppColors.primary,
-                                ),
+                                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
                               ),
                             ),
                             const SizedBox(width: 12),
                             Text(
                               'Loading more plants...',
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey[600],
-                              ),
+                              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                             ),
                           ],
                         ),
                       ),
-                    // Pagination widget at bottom - show always when there are items
+                    // Pagination widget
                     if (state.plantsPaginate.totalCount > 0)
                       PaginationWidget(
                         currentPage: state.plantsPaginate.currentPage,
                         totalPages: state.plantsPaginate.totalPages > 0 ? state.plantsPaginate.totalPages : 1,
                         totalItems: state.plantsPaginate.totalCount,
                         itemsPerPage: 10,
-                        onPageChanged: (page) {
-                          cubit.goToPage(page);
-                        },
+                        onPageChanged: (page) => cubit.goToPage(page),
                       ),
                   ],
                 ),
@@ -312,20 +370,6 @@ class DashboardPlantList extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-
-  Widget _userCell(String name, String avatarPath) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-       CustomCircularImage(isBorder: true,path: avatarPath,),
-        const SizedBox(width: 8),
-        TableSubTitleWidget(
-         subTitle:  name,
-         
-        ),
-      ],
     );
   }
 }

@@ -20,6 +20,19 @@ import 'package:elios_app/presentation/logic/alerts/dashboard_alert_cubit.dart';
 import 'package:elios_app/presentation/logic/alerts/dashboard_alert_state.dart';
 import 'package:elios_app/data/models/alerts_model/alert_model.dart';
 
+import '../../../../core/widgets/overlays/column_selector.dart';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Table Column Model
+// ─────────────────────────────────────────────────────────────────────────────
+class TableColumn {
+  final String id;
+  final String titleKey;
+  final double? fixedWidth;
+
+  TableColumn({required this.id, required this.titleKey, this.fixedWidth});
+}
+
 class AlertsTable extends StatefulWidget {
   const AlertsTable({super.key});
 
@@ -30,18 +43,30 @@ class AlertsTable extends StatefulWidget {
 class _AlertsTableState extends State<AlertsTable> {
   TextEditingController searchController = TextEditingController();
 
+  // ───── Column Selector State ─────
+  late Set<String> selectedColumnIds;
+
+  // ───── All Table Columns ─────
+  final List<TableColumn> allColumns = [
+    TableColumn(id: 'time', titleKey: StringKeys.timeStampText),
+    TableColumn(id: 'sn', titleKey: StringKeys.sntext),
+    TableColumn(id: 'deviceType', titleKey: StringKeys.deviceTypeText),
+    TableColumn(id: 'plantName', titleKey: StringKeys.plantNameText),
+    TableColumn(id: 'userName', titleKey: StringKeys.userNameText),
+    TableColumn(id: 'alarmDetails', titleKey: StringKeys.alarmDetailsText),
+    TableColumn(id: 'status', titleKey: StringKeys.statusText),
+    TableColumn(id: 'actions', titleKey: StringKeys.actionsText),
+  ];
+
   @override
   void initState() {
     super.initState();
-    // DashboardAlertCubit automatically loads alerts in constructor
+    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
   }
 
   List<AlertModel> get filteredAlerts {
     final state = context.read<DashboardAlertCubit>().state;
-    List<AlertModel> filtered = state.alerts;
-
-    // Search is handled by the API, so we just return the alerts
-    return filtered;
+    return state.alerts;
   }
 
   @override
@@ -61,9 +86,8 @@ class _AlertsTableState extends State<AlertsTable> {
               // Header Row
               Row(
                 children: [
-                  Text(StringKeys.alertsListText,
-                      style: AppStyles.subHeading()),
-                  Spacer(),
+                  Text(StringKeys.alertsListText, style: AppStyles.subHeading()),
+                  const Spacer(),
                   SizedBox(
                     width: 300,
                     child: EliosSearchField(
@@ -73,6 +97,59 @@ class _AlertsTableState extends State<AlertsTable> {
                       },
                     ),
                   ),
+                  const SizedBox(width: 12),
+                  // ───── COLUMN SELECTOR ─────
+                         ColumnSelector(
+  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
+  selectedIds: selectedColumnIds,
+  onToggle: (value) {
+    setState(() {
+      if (selectedColumnIds.contains(value)) {
+        selectedColumnIds.remove(value);
+      } else {
+        selectedColumnIds.add(value);
+      }
+    });
+  },
+),
+                  // PopupMenuButton<String>(
+                  //   color: AppColors.white,
+                  //   icon: const Icon(Icons.view_column, color: AppColors.primary),
+                  //   tooltip: "Select Columns",
+                  //   offset: const Offset(0, 50),
+                  //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  //   itemBuilder: (context) => allColumns.map((col) {
+                  //     return PopupMenuItem(
+                  //       value: col.id,
+                  //       height: 40,
+                  //       child: Row(
+                  //         children: [
+                  //           Checkbox(
+                  //             value: selectedColumnIds.contains(col.id),
+                  //             onChanged: null,
+                  //           ),
+                  //           const SizedBox(width: 8),
+                  //           Expanded(
+                  //             child: Text(
+                  //               col.titleKey,
+                  //               style: const TextStyle(fontSize: 14),
+                  //               overflow: TextOverflow.ellipsis,
+                  //             ),
+                  //           ),
+                  //         ],
+                  //       ),
+                  //     );
+                  //   }).toList(),
+                  //   onSelected: (value) {
+                  //     setState(() {
+                  //       if (selectedColumnIds.contains(value)) {
+                  //         selectedColumnIds.remove(value);
+                  //       } else {
+                  //         selectedColumnIds.add(value);
+                  //       }
+                  //     });
+                  //   },
+                  // ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -86,112 +163,105 @@ class _AlertsTableState extends State<AlertsTable> {
                           ? const Center(child: CircularProgressIndicator())
                           : filteredAlerts.isEmpty
                               ? Center(
-                                  child: NoDataWidget(
-                                  showRefresh: false,
-                                ))
+                                  child: NoDataWidget(showRefresh: false),
+                                )
                               : ListingTable(
-                                  scrollController: context
-                                      .read<DashboardAlertCubit>()
-                                      .scrollController,
+                                  scrollController: context.read<DashboardAlertCubit>().scrollController,
                                   headerColor: const Color(0xffFAFAFA),
-                                  columns: [
-                                    ListingColumn(
-                                        title: Text(StringKeys.timeStampText,
-                                            style: headingStyle)),
-                                    ListingColumn(
-                                        title: Text(StringKeys.sntext,
-                                            style: headingStyle)),
-                                    ListingColumn(
-                                        title: Text(StringKeys.deviceTypeText,
-                                            style: headingStyle)),
-                                    ListingColumn(
-                                        title: Text(StringKeys.plantNameText,
-                                            style: headingStyle)),
-                                    ListingColumn(
-                                        title: Text(StringKeys.userNameText,
-                                            style: headingStyle)),
-                                    ListingColumn(
-                                        title: Text(StringKeys.alarmDetailsText,
-                                            style: headingStyle)),
-                                    ListingColumn(
-                                        title: Text(StringKeys.statusText,
-                                            style: headingStyle)),
-                                    ListingColumn(
-                                        title: Text(StringKeys.actionsText,
-                                            style: headingStyle)),
-                                  ],
+                                  // ───── DYNAMIC COLUMNS ─────
+                                  columns: allColumns
+                                      .where((col) => selectedColumnIds.contains(col.id))
+                                      .map((col) => ListingColumn(
+                                            title: Text(col.titleKey, style: headingStyle),
+                                          ))
+                                      .toList(),
+                                  // ───── DYNAMIC ROWS ─────
                                   rows: filteredAlerts.map((alert) {
+                                    List<ListingCell> cells = [];
+
+                                    for (var col in allColumns) {
+                                      if (!selectedColumnIds.contains(col.id)) continue;
+
+                                      switch (col.id) {
+                                        case 'time':
+                                          cells.add(ListingCell(
+                                            child: Text(alert.time, style: cellStyle),
+                                          ));
+                                          break;
+                                        case 'sn':
+                                          cells.add(ListingCell(
+                                            child: Text(alert.goodsID, style: cellStyle),
+                                          ));
+                                          break;
+                                        case 'deviceType':
+                                          cells.add(ListingCell(
+                                            child: Text(alert.modelName, style: cellStyle),
+                                          ));
+                                          break;
+                                        case 'plantName':
+                                          cells.add(ListingCell(
+                                            child: Text(alert.plantName ?? 'N/A', style: cellStyle),
+                                          ));
+                                          break;
+                                        case 'userName':
+                                          cells.add(ListingCell(
+                                            child: Row(
+                                              children: [
+                                                CircleAvatar(
+                                                  radius: 14,
+                                                  backgroundImage: AssetImage(AppImages.dummyUser),
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Expanded(
+                                                  child: Text(
+                                                    alert.memberID,
+                                                    style: cellStyle,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ));
+                                          break;
+                                        case 'alarmDetails':
+                                          cells.add(ListingCell(
+                                            child: Text(alert.errorCode, style: cellStyle),
+                                          ));
+                                          break;
+                                        case 'status':
+                                          cells.add(ListingCell(
+                                            child: EliosStatusChip(
+                                              title: alert.status,
+                                              color: alert.status.toLowerCase() == 'active'
+                                                  ? Colors.red
+                                                  : Colors.green,
+                                            ),
+                                          ));
+                                          break;
+                                        case 'actions':
+                                          cells.add(ListingCell(
+                                            child: FittedBox(
+                                              child: CustomButton(
+                                                onTap: () {
+                                                  AppNavigation.pushNamed(RouteName.alertDetail);
+                                                },
+                                                title: StringKeys.viewText,
+                                                borderRadius: 8,
+                                                backgroundColor: const Color(0xffEF7B00).withOpacity(0.15),
+                                                textColor: AppColors.primary,
+                                                trailing: EliosPngAsset(image: AppImages.arrowRight, height: 12),
+                                              ),
+                                            ),
+                                          ));
+                                          break;
+                                      }
+                                    }
+
                                     return ListingRow(
                                       onTap: () {
-                                        AppNavigation.pushNamed(
-                                            RouteName.alertDetail);
+                                        AppNavigation.pushNamed(RouteName.alertDetail);
                                       },
-                                      cells: [
-                                        ListingCell(
-                                            child: Text(alert.time,
-                                                style: cellStyle)),
-                                        ListingCell(
-                                            child: Text(alert.goodsID,
-                                                style: cellStyle)),
-                                        ListingCell(
-                                            child: Text(alert.modelName,
-                                                style: cellStyle)),
-                                        ListingCell(
-                                            child: Text(
-                                                alert.plantName ?? 'N/A',
-                                                style: cellStyle)),
-                                        ListingCell(
-                                          child: Row(
-                                            children: [
-                                              CircleAvatar(
-                                                radius: 14,
-                                                backgroundImage: AssetImage(
-                                                    AppImages.dummyUser),
-                                              ),
-                                              const SizedBox(width: 8),
-                                              Expanded(
-                                                child: Text(
-                                                  alert.memberID,
-                                                  style: cellStyle,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        ListingCell(
-                                            child: Text(alert.errorCode,
-                                                style: cellStyle)),
-                                        ListingCell(
-                                          child: EliosStatusChip(
-                                            title: alert.status,
-                                            color: alert.status.toLowerCase() ==
-                                                    'active'
-                                                ? Colors.red
-                                                : Colors.green,
-                                          ),
-                                        ),
-                                        ListingCell(
-                                          child: FittedBox(
-                                            child: CustomButton(
-                                              onTap: () {
-                                                AppNavigation.pushNamed(
-                                                    RouteName.alertDetail);
-                                              },
-                                              title: StringKeys.viewText,
-                                              borderRadius: 8,
-                                              backgroundColor:
-                                                  const Color(0xffEF7B00)
-                                                      .withOpacity(0.15),
-                                              textColor: AppColors.primary,
-                                              trailing: EliosPngAsset(
-                                                  image: AppImages.arrowRight,
-                                                  height: 12),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                      cells: cells,
                                     );
                                   }).toList(),
                                 ),
@@ -208,32 +278,24 @@ class _AlertsTableState extends State<AlertsTable> {
                               height: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  AppColors.primary,
-                                ),
+                                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
                               ),
                             ),
                             const SizedBox(width: 12),
                             Text(
                               'Loading more alerts...',
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey[600],
-                              ),
+                              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                             ),
                           ],
                         ),
                       ),
-                    // Show "No more alerts" when reached max
+                    // Show "All alerts loaded"
                     if (state.hasReachedMax && filteredAlerts.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Text(
                           'All alerts loaded',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[600],
-                          ),
+                          style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                         ),
                       ),
                   ],
@@ -246,6 +308,10 @@ class _AlertsTableState extends State<AlertsTable> {
     );
   }
 }
+
+// Reusable styles
+final TextStyle headingStyle = AppStyles.body2();
+final TextStyle cellStyle = AppStyles.body3();
 
 // Alias for backward compatibility
 class AlertTable extends AlertsTable {
