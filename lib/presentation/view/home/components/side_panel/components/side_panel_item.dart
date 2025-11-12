@@ -26,6 +26,7 @@ class SidePanelItemList {
     final userRole = localStorage.getUser()?.role;
     
     return [
+         if (userRole != UserRole.endUser)
       SidePanelItem(
         title: 'Dashboard',
         image: AppImages.dashboard,
@@ -39,7 +40,7 @@ class SidePanelItemList {
           routeName: RouteName.users,
         ),
       SidePanelItem(
-        title: 'Plant Management',
+        title:userRole != UserRole.endUser ? 'Plant Management' : 'Dashboard',
         image: AppImages.plant,
         routeName: RouteName.plantManagement,
       ),
@@ -58,6 +59,7 @@ class SidePanelItemList {
         image: AppImages.reporting,
         routeName: RouteName.reporting,
       ),
+       if (userRole != UserRole.endUser)
       SidePanelItem(
         title: 'Activity Logs',
         image: AppImages.logs,

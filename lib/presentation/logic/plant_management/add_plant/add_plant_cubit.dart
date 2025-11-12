@@ -194,10 +194,10 @@ class AddPlantCubit extends Cubit<AddPlantState> {
                 RouteName.plantDetail,
                 pathParameters: {'plantId': createdPlant.id ?? ''},
                 extra: {
-                  'plantName': createdPlant.name ?? '',
                   'autoId': createdPlant.autoID ?? '',
-                  'email': customerEmail,
-                  'sign': '43656afe813682cdb2b3569928181521',
+                  'email': createdPlant.customerEmail ?? '',
+                  'plantName': createdPlant.name ?? '',
+                  'sign': '',
                 },
               );
             },

@@ -13,6 +13,9 @@ class CrudPopUpMenu extends StatelessWidget {
   final bool showViewIcon;
   final bool showEditIcon;
   final bool showDeleteIcon;
+  final bool showViewBn;
+  final bool showEditBn;
+  final bool showDeleteBn;
   final IconData? editIcon;
 
   const CrudPopUpMenu({
@@ -26,7 +29,10 @@ class CrudPopUpMenu extends StatelessWidget {
     this.viewText = "View",
     this.editText = "Edit",
     this.deleteText = "Delete",
-    this.editIcon ,
+    this.editIcon,
+     this.showViewBn = true,
+     this.showEditBn = true,
+     this.showDeleteBn = true,
   });
 
   @override
@@ -47,64 +53,61 @@ class CrudPopUpMenu extends StatelessWidget {
         }
       },
       itemBuilder: (context) => [
-        PopupMenuItem(
-          value: 0,
-          child: Row(
-            children: [
-              Visibility(
-                visible: showViewIcon,
-                child: const Icon(
-                  Icons.visibility_outlined,
-                  color: Color(0xff6C6C6C),
-                  size: 18,
-                ),
-              ),
-              SizedBox(width: 10),
-              Text(viewText,
-                  style: AppStyles.body2()
+        if (showViewBn)
+          PopupMenuItem(
+            value: 0,
+            child: Row(
+              children: [
+                Visibility(
+                  visible: showViewIcon,
+                  child: const Icon(
+                    Icons.visibility_outlined,
+                    color: Color(0xff6C6C6C),
+                    size: 18,
                   ),
-            ],
-          ),
-        ),
-        PopupMenuItem(
-          value: 1,
-          child: Row(
-            children: [
-              Visibility(
-                visible: showEditIcon,
-                child: Icon(
-                editIcon ??  Icons.edit_outlined,
-                  color: Color(0xff6C6C6C),
-                  size: 18,
                 ),
-              ),
-              SizedBox(width: 10),
-              Text(editText,
-                    style: AppStyles.body2()
-                  ),
-            ],
+                SizedBox(width: 10),
+                Text(viewText, style: AppStyles.body2()),
+              ],
+            ),
           ),
-        ),
-        PopupMenuItem(
-          value: 2,
-          child: Row(
-            children: [
-              Visibility(
-                visible: showDeleteIcon,
-                child: Icon(
-                  Icons.delete_outline,
-                  color: AppColors.errors,
-                  size: 18,
+        if (showEditBn)
+          PopupMenuItem(
+            value: 1,
+            child: Row(
+              children: [
+                Visibility(
+                  visible: showEditIcon,
+                  child: Icon(
+                    editIcon ?? Icons.edit_outlined,
+                    color: Color(0xff6C6C6C),
+                    size: 18,
+                  ),
                 ),
-              ),
-              SizedBox(width: 10),
-              Text(deleteText,
-                  style:    AppStyles.body2(color: AppColors.errors) 
-                
-                  ),
-            ],
+                SizedBox(width: 10),
+                Text(editText, style: AppStyles.body2()),
+              ],
+            ),
           ),
-        ),
+        if (showDeleteBn)
+          PopupMenuItem(
+            value: 2,
+            child: Row(
+              children: [
+                Visibility(
+                  visible: showDeleteIcon,
+                  child: Icon(
+                    Icons.delete_outline,
+                    color: AppColors.errors,
+                    size: 18,
+                  ),
+                ),
+                SizedBox(width: 10),
+                Text(deleteText,
+                    style: AppStyles.body2(color: AppColors.errors)),
+              ],
+            ),
+          ),
       ],
     );
   }

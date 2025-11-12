@@ -137,15 +137,22 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
                     const Spacer(),
                     TextButton(
                       onPressed: () {
-                        context.read<SidePanelCubit>().setSelectedChildIndex(
+                    
+                         context.read<SidePanelCubit>().setSelectedIndex(
                               1,
-                              0,
+                              context,
                               RouteName.users,
-                              arguments: {
-                                'role': UserRole.admin,
-                              },
-                              toggle: true,
+                           
                             );
+                        // context.read<SidePanelCubit>().setSelectedChildIndex(
+                        //       0,
+                        //       1,
+                        //       RouteName.users,
+                        //       arguments: {
+                        //         'role': UserRole.admin,
+                        //       },
+                        //       toggle: true,
+                        //     );
                       },
                       child: Row(
                         children: [
@@ -194,15 +201,21 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
                     const Spacer(),
                     TextButton(
                       onPressed: () {
-                        context.read<SidePanelCubit>().setSelectedChildIndex(
+                         context.read<SidePanelCubit>().setSelectedIndex(
                               1,
-                              0,
+                              context,
                               RouteName.users,
-                              arguments: {
-                                'role': UserRole.admin,
-                              },
-                              toggle: true,
+                           
                             );
+                        // context.read<SidePanelCubit>().setSelectedChildIndex(
+                        //       0,
+                        //       1,
+                        //       RouteName.users,
+                        //       arguments: {
+                        //         'role': UserRole.admin,
+                        //       },
+                        //       toggle: true,
+                        //     );
                       },
                       child: Row(
                         children: [

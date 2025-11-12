@@ -144,44 +144,7 @@ class _DashboardPlantListState extends State<DashboardPlantList> {
     });
   },
 ),
-                  // PopupMenuButton<String>(
-                  //   color: AppColors.white,
-                  //   icon: const Icon(Icons.view_column, color: AppColors.primary),
-                  //   tooltip: "Select Columns",
-                  //   offset: const Offset(0, 50),
-                  //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  //   itemBuilder: (context) => allColumns.map((col) {
-                  //     return PopupMenuItem(
-                  //       value: col.id,
-                  //       height: 40,
-                  //       child: Row(
-                  //         children: [
-                  //           Checkbox(
-                  //             value: selectedColumnIds.contains(col.id),
-                  //             onChanged: null,
-                  //           ),
-                  //           const SizedBox(width: 8),
-                  //           Expanded(
-                  //             child: Text(
-                  //               col.titleKey,
-                  //               style: const TextStyle(fontSize: 14),
-                  //               overflow: TextOverflow.ellipsis,
-                  //             ),
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     );
-                  //   }).toList(),
-                  //   onSelected: (value) {
-                  //     setState(() {
-                  //       if (selectedColumnIds.contains(value)) {
-                  //         selectedColumnIds.remove(value);
-                  //       } else {
-                  //         selectedColumnIds.add(value);
-                  //       }
-                  //     });
-                  //   },
-                  // ),
+                 
                 ],
               ),
               const SizedBox(height: 12),
@@ -280,18 +243,25 @@ class _DashboardPlantListState extends State<DashboardPlantList> {
                                         case 'actions':
                                           cells.add(ListingCell(
                                             child: CrudPopUpMenu(
+                                              showEditBn:  ((localStorage.getUser()?.allowPlantCreation ?? false) &&
+                      localStorage.getUser()?.role != UserRole.endUser),
+                                              showDeleteBn:   ((localStorage.getUser()?.allowPlantCreation ?? false) &&
+                      localStorage.getUser()?.role != UserRole.endUser),
                                               onView: () {
-                                                AppNavigation.pushNamed(
-                                                  RouteName.plantDetail,
-                                                  pathParameters: {'plantId': plant.id ?? ''},
-                                                  extra: PlantOverviewArgs(
-                                                    plantId: plant.id ?? '',
-                                                    autoId: plant.autoID ?? '',
-                                                    email: plant.customerEmail ?? '',
-                                                    plantName: plant.name ?? '',
-                                                    sign: '43656afe813682cdb2b3569928181521',
-                                                  ),
-                                                );
+                                                   AppNavigation.pushNamed(
+                                            RouteName.plantDetail,
+                                            pathParameters: {
+                                              'plantId': plant.id ?? ''
+                                            },
+                                            extra: {
+                                              'autoId': plant.autoID ?? '',
+                                              'email':
+                                                  plant.customerEmail ?? '',
+                                              'plantName': plant.name ?? '',
+                                              'sign':
+                                                  '',
+                                            },
+                                          );
                                               },
                                               onEdit: () {
                                                 AppNavigation.pushNamed(
@@ -327,7 +297,22 @@ class _DashboardPlantListState extends State<DashboardPlantList> {
                                       }
                                     }
 
-                                    return ListingRow(cells: cells);
+                                    return ListingRow(cells: cells,onTap: (){
+                                           AppNavigation.pushNamed(
+                                            RouteName.plantDetail,
+                                            pathParameters: {
+                                              'plantId': plant.id ?? ''
+                                            },
+                                            extra: {
+                                              'autoId': plant.autoID ?? '',
+                                              'email':
+                                                  plant.customerEmail ?? '',
+                                              'plantName': plant.name ?? '',
+                                              'sign':
+                                                  '',
+                                            },
+                                          );
+                                    });
                                   }).toList(),
                                 ),
                     ),

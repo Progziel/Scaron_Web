@@ -72,7 +72,8 @@ class _PlantListState extends State<PlantList> {
   @override
   void initState() {
     super.initState();
-    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
+    selectedColumnIds =
+        allColumns.map((c) => c.id).toSet(); // All selected by default
   }
 
   @override
@@ -105,7 +106,8 @@ class _PlantListState extends State<PlantList> {
                 children: [
                   Text(
                     StringKeys.plantList,
-                    style: AppStyles.subHeading(color: AppColors.themeTextDark2),
+                    style:
+                        AppStyles.subHeading(color: AppColors.themeTextDark2),
                   ),
                   const Spacer(),
                   Expanded(
@@ -149,63 +151,26 @@ class _PlantListState extends State<PlantList> {
                   ),
                   const SizedBox(width: 12),
                   // Column Selector Dropdown
-                         ColumnSelector(
-  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
-  selectedIds: selectedColumnIds,
-  onToggle: (value) {
-    setState(() {
-      if (selectedColumnIds.contains(value)) {
-        selectedColumnIds.remove(value);
-      } else {
-        selectedColumnIds.add(value);
-      }
-    });
-  },
-),
-                  // PopupMenuButton<String>(
-                  //   icon: const Icon(Icons.view_column, color: AppColors.primary),
-                  //   tooltip: "Select Columns",
-                  //   offset: const Offset(0, 50),
-                  //   color: AppColors.white,
-                  //   shape: RoundedRectangleBorder(
-                  //     borderRadius: BorderRadius.circular(12),
-                  //   ),
-                  //   itemBuilder: (context) => allColumns.map((col) {
-                  //     return PopupMenuItem(
-                  //       value: col.id,
-                  //       height: 40,
-                  //       child: Row(
-                  //         children: [
-                  //           Checkbox(
-                  //             value: selectedColumnIds.contains(col.id),
-                  //             onChanged: null,
-                  //           ),
-                  //           const SizedBox(width: 8),
-                  //           Expanded(
-                  //             child: Text(
-                  //               col.titleKey,
-                  //               style: const TextStyle(fontSize: 14),
-                  //               overflow: TextOverflow.ellipsis,
-                  //             ),
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     );
-                  //   }).toList(),
-                  //   onSelected: (value) {
-                  //     setState(() {
-                  //       if (selectedColumnIds.contains(value)) {
-                  //         selectedColumnIds.remove(value);
-                  //       } else {
-                  //         selectedColumnIds.add(value);
-                  //       }
-                  //     });
-                  //   },
-                  // ),
+                  ColumnSelector(
+                    columns: allColumns
+                        .map((c) => ColumnItem(id: c.id, title: c.titleKey))
+                        .toList(),
+                    selectedIds: selectedColumnIds,
+                    onToggle: (value) {
+                      setState(() {
+                        if (selectedColumnIds.contains(value)) {
+                          selectedColumnIds.remove(value);
+                        } else {
+                          selectedColumnIds.add(value);
+                        }
+                      });
+                    },
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
-              const Divider(height: 1, color: Color.fromARGB(255, 193, 193, 193)),
+              const Divider(
+                  height: 1, color: Color.fromARGB(255, 193, 193, 193)),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -272,13 +237,15 @@ class _PlantListState extends State<PlantList> {
                   children: [
                     Expanded(
                       child: state.isLoading && filteredPlants.isEmpty
-                          ? const TableShimmer(rowCount: 5, columnCount: 9, height: 400)
+                          ? const TableShimmer(
+                              rowCount: 5, columnCount: 9, height: 400)
                           : filteredPlants.isEmpty
                               ? Center(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(Icons.eco_outlined, size: 64, color: Colors.grey[400]),
+                                      Icon(Icons.eco_outlined,
+                                          size: 64, color: Colors.grey[400]),
                                       const SizedBox(height: 16),
                                       Text(
                                         "No plants found",
@@ -296,39 +263,54 @@ class _PlantListState extends State<PlantList> {
                                   headerColor: const Color(0xffFAFAFA),
                                   // Dynamically build columns
                                   columns: allColumns
-                                      .where((col) => selectedColumnIds.contains(col.id))
+                                      .where((col) =>
+                                          selectedColumnIds.contains(col.id))
                                       .map((col) => ListingColumn(
                                             fixedWidth: col.fixedWidth,
-                                            title: TableTitleWidget(title: col.titleKey),
+                                            title: TableTitleWidget(
+                                                title: col.titleKey),
                                           ))
                                       .toList(),
                                   // Dynamically build rows
-                                  rows: filteredPlants.asMap().entries.map((entry) {
+                                  rows: filteredPlants
+                                      .asMap()
+                                      .entries
+                                      .map((entry) {
                                     int index = entry.key;
                                     var plant = entry.value;
-                                    final currentPage = cubit.state.plantsPaginate.currentPage;
+                                    final currentPage =
+                                        cubit.state.plantsPaginate.currentPage;
                                     final itemsPerPage = 10;
-                                    final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
+                                    final sn =
+                                        ((currentPage - 1) * itemsPerPage) +
+                                            index +
+                                            1;
 
                                     List<ListingCell> cells = [];
 
                                     for (var col in allColumns) {
-                                      if (!selectedColumnIds.contains(col.id)) continue;
+                                      if (!selectedColumnIds.contains(col.id))
+                                        continue;
 
                                       switch (col.id) {
                                         case 'sn':
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: "$sn"),
+                                            child: TableSubTitleWidget(
+                                                subTitle: "$sn"),
                                           ));
                                           break;
                                         case 'status':
                                           cells.add(ListingCell(
-                                            child: PlantIndicator(status: plant.status ?? 'Unknown'),
+                                            child: PlantIndicator(
+                                                status:
+                                                    plant.status ?? 'Unknown'),
                                           ));
                                           break;
                                         case 'name':
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: plant.name ?? 'Unknown'),
+                                            child: TableSubTitleWidget(
+                                                subTitle:
+                                                    plant.name ?? 'Unknown'),
                                           ));
                                           break;
                                         case 'owner':
@@ -341,50 +323,80 @@ class _PlantListState extends State<PlantList> {
                                           break;
                                         case 'location':
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: plant.address ?? 'Unknown'),
+                                            child: TableSubTitleWidget(
+                                                subTitle:
+                                                    plant.address ?? 'Unknown'),
                                           ));
                                           break;
                                         case 'todayYield':
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                              subTitle: ConversionUtils.formatPower(plant.todayYield),
+                                              subTitle:
+                                                  ConversionUtils.formatPower(
+                                                      plant.todayYield),
                                             ),
                                           ));
                                           break;
                                         case 'totalYield':
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                              subTitle: ConversionUtils.formatPower(plant.totalYield),
+                                              subTitle:
+                                                  ConversionUtils.formatPower(
+                                                      plant.totalYield),
                                             ),
                                           ));
                                           break;
                                         case 'capacity':
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                              subTitle: ConversionUtils.formatPower(plant.capacity),
+                                              subTitle:
+                                                  ConversionUtils.formatPower(
+                                                      plant.capacity),
                                             ),
                                           ));
                                           break;
+
                                         case 'actions':
                                           cells.add(ListingCell(
                                             child: CrudPopUpMenu(
+                                              showDeleteBn: ((localStorage
+                                                          .getUser()
+                                                          ?.allowPlantCreation ??
+                                                      false) &&
+                                                  localStorage
+                                                          .getUser()
+                                                          ?.role !=
+                                                      UserRole.endUser),
+                                              showEditBn: ((localStorage
+                                                          .getUser()
+                                                          ?.allowPlantCreation ??
+                                                      false) &&
+                                                  localStorage
+                                                          .getUser()
+                                                          ?.role !=
+                                                      UserRole.endUser),
                                               onView: () async {
-                                                AppNavigation.pushNamed(
-                                                  RouteName.plantDetail,
-                                                  pathParameters: {'plantId': plant.id ?? ''},
-                                                  extra: PlantOverviewArgs(
-                                                    plantId: plant.id ?? '',
-                                                    autoId: plant.autoID ?? '',
-                                                    email: plant.customerEmail ?? '',
-                                                    plantName: plant.name ?? '',
-                                                    sign: '43656afe813682cdb2b3569928181521',
-                                                  ),
-                                                );
+                                                   AppNavigation.pushNamed(
+                                            RouteName.plantDetail,
+                                            pathParameters: {
+                                              'plantId': plant.id ?? ''
+                                            },
+                                            extra: {
+                                              'autoId': plant.autoID ?? '',
+                                              'email':
+                                                  plant.customerEmail ?? '',
+                                              'plantName': plant.name ?? '',
+                                              'sign':
+                                                  '',
+                                            },
+                                          );
                                               },
                                               onEdit: () {
                                                 AppNavigation.pushNamed(
                                                   RouteName.updatePlant,
-                                                  pathParameters: {'id': plant.name},
+                                                  pathParameters: {
+                                                    'id': plant.name
+                                                  },
                                                 );
                                               },
                                               onDelete: () {
@@ -393,15 +405,23 @@ class _PlantListState extends State<PlantList> {
                                                   builder: (context) {
                                                     return EliosAlertDialog(
                                                       asset: AppImages.bin,
-                                                      title: StringKeys.deletePlatnText,
-                                                      buttonText: StringKeys.deletePlatncontext,
-                                                      subTitle: StringKeys.deletePlatntsubtitleText,
+                                                      title: StringKeys
+                                                          .deletePlatnText,
+                                                      buttonText: StringKeys
+                                                          .deletePlatncontext,
+                                                      subTitle: StringKeys
+                                                          .deletePlatntsubtitleText,
                                                       onTap: () {
                                                         Navigator.pop(context);
-                                                        if (plant.autoID != null && plant.customerEmail != null) {
+                                                        if (plant.autoID !=
+                                                                null &&
+                                                            plant.customerEmail !=
+                                                                null) {
                                                           cubit.deletePlant(
-                                                            autoId: plant.autoID!,
-                                                            memberId: plant.customerEmail!,
+                                                            autoId:
+                                                                plant.autoID!,
+                                                            memberId: plant
+                                                                .customerEmail!,
                                                           );
                                                         }
                                                       },
@@ -415,7 +435,24 @@ class _PlantListState extends State<PlantList> {
                                       }
                                     }
 
-                                    return ListingRow(cells: cells);
+                                    return ListingRow(
+                                        cells: cells,
+                                        onTap: () async {
+                                          AppNavigation.pushNamed(
+                                            RouteName.plantDetail,
+                                            pathParameters: {
+                                              'plantId': plant.id ?? ''
+                                            },
+                                            extra: {
+                                              'autoId': plant.autoID ?? '',
+                                              'email':
+                                                  plant.customerEmail ?? '',
+                                              'plantName': plant.name ?? '',
+                                              'sign':
+                                                  '',
+                                            },
+                                          );
+                                        });
                                   }).toList(),
                                 ),
                     ),
@@ -430,13 +467,15 @@ class _PlantListState extends State<PlantList> {
                               height: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                    AppColors.primary),
                               ),
                             ),
                             SizedBox(width: 12),
                             Text(
                               'Loading more plants...',
-                              style: TextStyle(fontSize: 14, color: Colors.grey),
+                              style:
+                                  TextStyle(fontSize: 14, color: Colors.grey),
                             ),
                           ],
                         ),

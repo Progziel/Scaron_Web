@@ -229,44 +229,7 @@ class _UserListState extends State<UserList> {
     });
   },
 ),
-                  // PopupMenuButton<String>(
-                  //   color: AppColors.white,
-                  //   icon: const Icon(Icons.view_column, color: AppColors.primary),
-                  //   tooltip: "Select Columns",
-                  //   offset: const Offset(0, 50),
-                  //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  //   itemBuilder: (context) => allColumns.map((col) {
-                  //     return PopupMenuItem(
-                  //       value: col.id,
-                  //       height: 40,
-                  //       child: Row(
-                  //         children: [
-                  //           Checkbox(
-                  //             value: selectedColumnIds.contains(col.id),
-                  //             onChanged: null,
-                  //           ),
-                  //           const SizedBox(width: 8),
-                  //           Expanded(
-                  //             child: Text(
-                  //               col.titleKey,
-                  //               style: const TextStyle(fontSize: 14),
-                  //               overflow: TextOverflow.ellipsis,
-                  //             ),
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     );
-                  //   }).toList(),
-                  //   onSelected: (value) {
-                  //     setState(() {
-                  //       if (selectedColumnIds.contains(value)) {
-                  //         selectedColumnIds.remove(value);
-                  //       } else {
-                  //         selectedColumnIds.add(value);
-                  //       }
-                  //     });
-                  //   },
-                  // ),
+                
                 ],
               ),
               const SizedBox(height: 12),
@@ -369,6 +332,10 @@ class _UserListState extends State<UserList> {
                                   case 'actions':
                                     cells.add(ListingCell(
                                       child: CrudPopUpMenu(
+                                            showDeleteBn:          ((localStorage.getUser()?.allowUserCreation ?? false) &&
+                      localStorage.getUser()?.role != UserRole.endUser),
+                                              showEditBn:           ((localStorage.getUser()?.allowUserCreation ?? false) &&
+                      localStorage.getUser()?.role != UserRole.endUser),
                                         onView: () {
                                           final id = user.id ?? '';
                                           AppNavigation.pushNamed(
@@ -406,7 +373,13 @@ class _UserListState extends State<UserList> {
                                 }
                               }
 
-                              return ListingRow(cells: cells);
+                              return ListingRow(cells: cells,onTap: (){
+                                 final id = user.id ?? '';
+                                          AppNavigation.pushNamed(
+                                            RouteName.userOverview,
+                                            extra: {'userId': id, 'userRole': user.role},
+                                          );
+                              });
                             }).toList(),
                           ),
                         ),

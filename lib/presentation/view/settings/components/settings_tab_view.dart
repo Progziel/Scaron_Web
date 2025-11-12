@@ -2,6 +2,8 @@ import 'package:elios_app/presentation/view/settings/components/device_firm_ware
 import 'package:elios_app/presentation/view/settings/components/notification_preferences/notification_preferences.dart';
 import 'package:elios_app/presentation/view/settings/components/settings_security/settings_security.dart';
 import 'package:flutter/material.dart';
+import '../../../../data/models/user_model/user_model.dart';
+import '../../../../initializer.dart';
 import 'profile_settings/profile_settings.dart';
 
 class SettingsTabView extends StatelessWidget {
@@ -15,7 +17,9 @@ class SettingsTabView extends StatelessWidget {
       children: [
         ProfileSettings(),
         SettingsSecurity(),
+
         NotificationPreferencesScreen(),
+                    if (localStorage.getUser()?.role == UserRole.admin)
         DeviceFirmwareUpgrade(),
       ],
     );

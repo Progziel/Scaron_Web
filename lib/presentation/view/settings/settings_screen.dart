@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:elios_app/presentation/view/settings/components/settings_tab_bar.dart';
 import 'package:elios_app/presentation/view/settings/components/settings_tab_view.dart';
 
+import '../../../data/models/user_model/user_model.dart';
+import '../../../initializer.dart';
+
 
 
 class SettingsScreen extends StatefulWidget {
@@ -20,7 +23,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 4, vsync: this);
+    tabController = TabController(length:            (localStorage.getUser()?.role == UserRole.admin) ? 4 :3, vsync: this);
   }
 
   @override

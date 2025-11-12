@@ -112,44 +112,7 @@ class _AlertsTableState extends State<AlertsTable> {
     });
   },
 ),
-                  // PopupMenuButton<String>(
-                  //   color: AppColors.white,
-                  //   icon: const Icon(Icons.view_column, color: AppColors.primary),
-                  //   tooltip: "Select Columns",
-                  //   offset: const Offset(0, 50),
-                  //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  //   itemBuilder: (context) => allColumns.map((col) {
-                  //     return PopupMenuItem(
-                  //       value: col.id,
-                  //       height: 40,
-                  //       child: Row(
-                  //         children: [
-                  //           Checkbox(
-                  //             value: selectedColumnIds.contains(col.id),
-                  //             onChanged: null,
-                  //           ),
-                  //           const SizedBox(width: 8),
-                  //           Expanded(
-                  //             child: Text(
-                  //               col.titleKey,
-                  //               style: const TextStyle(fontSize: 14),
-                  //               overflow: TextOverflow.ellipsis,
-                  //             ),
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     );
-                  //   }).toList(),
-                  //   onSelected: (value) {
-                  //     setState(() {
-                  //       if (selectedColumnIds.contains(value)) {
-                  //         selectedColumnIds.remove(value);
-                  //       } else {
-                  //         selectedColumnIds.add(value);
-                  //       }
-                  //     });
-                  //   },
-                  // ),
+                
                 ],
               ),
               const SizedBox(height: 12),

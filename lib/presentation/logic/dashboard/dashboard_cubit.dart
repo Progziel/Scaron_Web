@@ -208,4 +208,7 @@ class DashboardCubit extends Cubit<DashboardState> {
     _timer?.cancel();
     return super.close();
   }
+
+
+  
 }

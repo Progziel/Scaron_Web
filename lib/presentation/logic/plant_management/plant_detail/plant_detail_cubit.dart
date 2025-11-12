@@ -16,8 +16,9 @@ class PlantDetailCubit extends Cubit<PlantDetailState> {
   }
 
   void _initialize() {
-     fetchPlantById();
+   
      fetchPlantOvervIew();
+       fetchPlantById();
   }
 
   Future<void> fetchPlantById({bool showLoading = true}) async {

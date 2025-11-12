@@ -32,7 +32,7 @@ class _AccessPermissionTabWebState extends State<AccessPermissionTabWeb> {
         children: [
           const SizedBox(height: 30),
           _buildPermissionItem(
-            title: 'Allow Device Creation',
+            title:StringKeys.allowManageDevice,
             value: allowDeviceCreation,
             onChanged: (bool newValue) {
               cubit.updatePermissions(allowDeviceCreation: newValue);
@@ -40,7 +40,7 @@ class _AccessPermissionTabWebState extends State<AccessPermissionTabWeb> {
           ),
           const SizedBox(height: 25),
           _buildPermissionItem(
-            title: 'Allow User Creation',
+            title: StringKeys.allowManageUser,
             value: allowUserCreation,
             onChanged: (bool newValue) {
               cubit.updatePermissions(allowUserCreation: newValue);
@@ -48,21 +48,19 @@ class _AccessPermissionTabWebState extends State<AccessPermissionTabWeb> {
           ),
           const SizedBox(height: 25),
           _buildPermissionItem(
-            title: 'Allow Plant Creation',
+            title: StringKeys.allowManagePlant,
             value: allowPlantCreation,
             onChanged: (bool newValue) {
               cubit.updatePermissions(allowPlantCreation: newValue);
             },
           ),
           const SizedBox(height: 40),
-          SizedBox(
-            width: double.infinity,
-            child: EliosButton(
-              title: StringKeys.updateText,
-              backgroundColor: AppColors.primary,
-              isLoading: state.isUpdateLoading,
-              onTap: () => cubit.onUpdateUser(context),
-            ),
+          EliosButton(
+            width: 420,
+            title: StringKeys.updateText,
+            backgroundColor: AppColors.primary,
+            isLoading: state.isUpdateLoading,
+            onTap: () => cubit.onUpdateUser(context),
           ),
         ],
       ),

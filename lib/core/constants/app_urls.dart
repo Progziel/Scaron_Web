@@ -53,6 +53,7 @@ class AppUrls {
 //session
   static const getActiveSession = '/get-active-sessions';
   static const logOutAllSession = '/logout-all-devices';
+  static const logOutCurrent = '/logout-device';
 
   // Reporting / Device Reports
   static const getDeviceSNList = '/SnList';

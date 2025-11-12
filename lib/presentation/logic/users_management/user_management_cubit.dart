@@ -69,7 +69,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
         roleFilter = '';
         break;
       case UserFilterRole.subAdmin:
-        roleFilter = 'SUBADMIN';
+        roleFilter = 'SUB_ADMIN';
         break;
       case UserFilterRole.distributor:
         roleFilter = 'DISTRIBUTOR';
@@ -84,7 +84,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
 
     final extraQuery = {
       if (state.searchQuery.isNotEmpty) 'search': state.searchQuery,
-      if (roleFilter.isNotEmpty) 'type': roleFilter,
+      if (roleFilter.isNotEmpty) 'role': roleFilter,
       if (state.userFilters != null) ...state.userFilters!,
     };
 

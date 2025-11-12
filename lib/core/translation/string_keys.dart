@@ -567,6 +567,7 @@ class StringKeys {
   static const updatePlantSuccess = "Plant Updated Successfully";
   static const passwordChangedSuccess = "Password has been changed successfully";
   static const oTpResendSuccess = "OTP re-sent successfully";
+  static const userLogOutSuccess = "User Log-out Successfully";
   static const forgotPassword = "Forget Password";
   static const enterYourEmailToReset = "Enter your Email to reset your password";
 
@@ -747,6 +748,10 @@ static const String timeStamp = "TimeStamp";
   static const String soc = "SOC";
   static const String deviceReport = "Device Report";
   static const String pleaseSelectADevice = "Please select a device";
+
+  static const String allowManagePlant = "Allow Manage Plant";
+  static const String allowManageDevice = "Allow Manage Device";
+  static const String allowManageUser = "Allow Manage User";
 
 
 //dialog

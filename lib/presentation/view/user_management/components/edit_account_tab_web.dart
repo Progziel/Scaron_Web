@@ -137,14 +137,12 @@ class _EditAccountTabWebState extends State<EditAccountTabWeb> {
                 ],
               ),
               const SizedBox(height: 40),
-              SizedBox(
-                width: double.infinity,
-                child: EliosButton(
-                  title: StringKeys.updateText,
-                  backgroundColor: AppColors.primary,
-                  isLoading: state.isUpdateLoading,
-                  onTap: () => cubit.onUpdateUser(context),
-                ),
+              EliosButton(
+                width: 420,
+                title: StringKeys.updateText,
+                backgroundColor: AppColors.primary,
+                isLoading: state.isUpdateLoading,
+                onTap: () => cubit.onUpdateUser(context),
               ),
             ],
           ),

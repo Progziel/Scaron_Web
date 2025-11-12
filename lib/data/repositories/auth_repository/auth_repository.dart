@@ -135,7 +135,20 @@ Future<Either<String, LoginStatus>> login({
 
  
 
+  Future<Either<String, bool>> logOut() async {
+    final response = await networkRepository.post(url: AppUrls.logOutCurrent,
+    data: {
+    "refreshToken":localStorage.getRefreshToken()
+}
+    );
+    
+    if (!response.failed) {
+      return right(true);
+    }
+    return left(response.message);
+  }
 
+ 
  
 
 
