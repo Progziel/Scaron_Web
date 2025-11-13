@@ -22,25 +22,25 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
         builder: (context) {
           return Scaffold(
             backgroundColor: Colors.white,
-            appBar: AppBar(
-              backgroundColor: Colors.white,
-              title: const Padding(
-                padding: EdgeInsets.only(bottom: 8.0),
-                child: Text(
-                  'Device Details',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              elevation: 1,
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: () => Navigator.pop(context),
-              ),
+            // appBar: AppBar(
+            //   backgroundColor: Colors.white,
+            //   title: const Padding(
+            //     padding: EdgeInsets.only(bottom: 8.0),
+            //     child: Text(
+            //       'Device Details',
+            //       style: TextStyle(
+            //         fontSize: 20,
+            //         fontWeight: FontWeight.bold,
+            //       ),
+            //     ),
+            //   ),
+            //   elevation: 1,
+            //   leading: IconButton(
+            //     icon: const Icon(Icons.arrow_back),
+            //     onPressed: () => Navigator.pop(context),
+            //   ),
         
-            ),
+            // ),
             body: DeviceDetailOverview(
               goodsId: goodsId,
               email: email,

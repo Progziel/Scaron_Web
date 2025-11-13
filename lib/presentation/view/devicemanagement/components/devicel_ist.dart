@@ -336,7 +336,17 @@ class _DeviceListState extends State<DeviceList> {
                                       }
                                     }
 
-                                    return ListingRow(cells: cells);
+                                    return ListingRow(cells: cells,onTap: (){
+                                      if (device.goodsId != null && device.customerEmail != null) {
+                                                  AppNavigation.pushNamed(
+                                                    RouteName.deviceOverview,
+                                                    extra: {
+                                                      'goodsId': device.goodsId!,
+                                                      'email': device.customerEmail!,
+                                                    },
+                                                  );
+                                                }
+                                    });
                                   }).toList(),
                                 ),
                     ),

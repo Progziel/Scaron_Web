@@ -8,6 +8,7 @@ import 'package:elios_app/core/widgets/listing_table/listing_column.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_row.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_table.dart';
 import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
+import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/core/widgets/overlays/crud_pop_up_menu.dart';
 import 'package:elios_app/data/models/user_model/sub_admin_model.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
@@ -25,6 +26,7 @@ import '../../../../core/widgets/filter_widget.dart';
 import '../../../../core/widgets/image_shell_component.dart';
 import '../../../../core/widgets/overlays/column_selector.dart';
 import '../../../../core/widgets/overlays/elios_alert_dialog.dart';
+import '../../../../core/widgets/shimmer/table_shimmer.dart';
 import '../../../../core/widgets/table_title_widget.dart';
 import '../../../../data/enums/filter_enums.dart';
 import '../../../../initializer.dart';
@@ -248,28 +250,20 @@ class _UserListState extends State<UserList> {
                           (u.role ?? '').toLowerCase().contains(query);
                     }).toList();
 
-                    if (state.isLoading && filtered.isEmpty) {
-                      return const Center(child: CircularProgressIndicator());
+                    if (state.isLoading) {
+                      return const  TableShimmer(
+                              rowCount: 5, columnCount: 9, height: 400);
                     }
 
-                    if (filtered.isEmpty) {
+                    if (state.users.getCachedData().isEmpty) {
                       return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.people_outline, size: 64, color: Colors.grey[400]),
-                            const SizedBox(height: 16),
-                            Text(
-                              "No users found",
-                              style: TextStyle(fontSize: 16, color: Colors.grey[600], fontWeight: FontWeight.w500),
-                            ),
-                          ],
-                        ),
+                        child: NoDataWidget(onTap: (){cubit.refresh();},)
                       );
                     }
 
                     return Column(
                       children: [
+                        
                         Expanded(
                           child: ListingTable(
                             scrollController: cubit.scrollController,
@@ -383,32 +377,19 @@ class _UserListState extends State<UserList> {
                             }).toList(),
                           ),
                         ),
-                        // Pagination Loading
-                        if (state.isPaginationLoading && filtered.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.all(16.0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary)),
-                                ),
-                                const SizedBox(width: 12),
-                                Text('Loading more users...', style: TextStyle(fontSize: 14, color: Colors.grey[600])),
-                              ],
-                            ),
-                          ),
-                        // Pagination Widget
-                        if (state.users.totalCount > 0)
-                          PaginationWidget(
-                            currentPage: state.users.currentPage,
-                            totalPages: state.users.totalPages > 0 ? state.users.totalPages : 1,
-                            totalItems: state.users.totalCount,
-                            itemsPerPage: 10,
-                            onPageChanged: (page) => cubit.goToPage(page),
-                          ),
+                      
+                      PaginationWidget(
+                        currentPage: state.users.currentPage,
+                        totalPages: state.users.totalPages > 0
+                            ? state.users.totalPages
+                            : 1,
+                        totalItems: state.users.getCachedData().length,
+                        itemsPerPage: 10,
+                        onPageChanged: (page) {
+                          cubit.goToPage(page);
+                        },
+                      ),
+                    
                       ],
                     );
                   },

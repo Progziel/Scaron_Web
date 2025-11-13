@@ -98,12 +98,16 @@ class DeviceDetailOverview extends StatelessWidget {
                 children: [
                   Expanded(
                     flex: 7,
-                    child: const DeviceEnergyFlow(isMobile: false),
+                    child: SizedBox(
+                      height: context.height * 0.8,
+                      child: const DeviceEnergyFlow(isMobile: false)),
                   ),
                   const Gap(24),
                   Expanded(
                     flex: 5,
-                    child: DeviceInformation(goodsId: goodsId),
+                    child: SizedBox(
+                      height: context.height * 0.8,
+                      child: DeviceInformation(goodsId: goodsId)),
                   ),
                 ],
               ),

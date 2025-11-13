@@ -6,7 +6,7 @@ import 'package:elios_app/presentation/view/devicemanagement/components/device_c
 import 'package:elios_app/presentation/view/devicemanagement/device_management_screen.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
-import 'package:elios_app/core/widgets/device_card_shimmer.dart';
+import 'package:elios_app/core/widgets/device_card_shimmer.dart';  
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -81,7 +81,7 @@ class DeviceOverviewSection extends StatelessWidget {
                       type: DeviceType.battery,
                       title: StringKeys.batteryText,
                       count: state.deviceOverview?.totalBatteries.toString() ?? '0',
-                      imagePath: AppImages.batteryIcon,
+                      imagePath: AppImages.deviceIcon,
                       color: Colors.orange,
                       selectedDeviceType: selectedDeviceType,
                       onTap: () => onDeviceSelected(DeviceType.battery),

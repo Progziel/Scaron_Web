@@ -57,6 +57,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
     return BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
       builder: (context, state) {
         final deviceFlow = state.deviceFlow;
@@ -108,22 +109,16 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                         ? NoDataFlowDiagram()
                         : _buildFlowDiagram(deviceFlow))
                     : SizedBox(
-                        height: 360,
+                        height: height * 0.58,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: Container(
-                            color: Colors.white,
-                            child: Scrollbar(
-                              thumbVisibility: true,
-                              child: SingleChildScrollView(
-                                padding: const EdgeInsets.all(12),
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(minHeight: 300),
-                                  child: deviceFlow == null
-                                      ? NoDataFlowDiagram()
-                                      : _buildFlowDiagram(deviceFlow),
-                                ),
-                              ),
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(12),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 300),
+                              child: deviceFlow == null
+                                  ? NoDataFlowDiagram()
+                                  : _buildFlowDiagram(deviceFlow),
                             ),
                           ),
                         ),

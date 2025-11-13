@@ -18,10 +18,11 @@ class EnergyFlowComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
     return EliosContainerLayout(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
+          // crossAxisAlignment: CrossAxisAlignment.center,
+          // mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Row(
               children: [
@@ -51,7 +52,7 @@ class EnergyFlowComponent extends StatelessWidget {
              
             Divider(),
             SizedBox(
-              height: 450,
+             height: height * 0.65,
               child:     SpiderView(plantId: plantId),
             ),
           ],
