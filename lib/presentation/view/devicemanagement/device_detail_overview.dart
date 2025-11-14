@@ -5,11 +5,11 @@ import 'package:elios_app/presentation/logic/device_detail/device_detail_state.d
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_detail_shimmer.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_energy_flow.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_information.dart';
-import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_operating_data.dart';
-import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_statistics_graph.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import '../../logic/device_detail/device_generator/device_generator_cubit.dart';
 import '../../logic/device_detail/device_graph/battery_graph_cubit.dart';
 import '../../logic/device_detail/device_graph/device_graph_cubit.dart';
 import 'device_graph/battery_graph_view.dart' show DeviceBatteryGraphCard;
@@ -32,7 +32,8 @@ class DeviceDetailOverview extends StatelessWidget {
         // DeviceDetailCubit is already provided by parent DeviceDetailOverviewScreen
         // Only provide additional cubits needed here
         BlocProvider(create: (context)=> DeviceGraphCubit(goodsId: goodsId, email: email)),
-        BlocProvider(create: (context)=> DeviceBatteryGraphCubit(sn: goodsId, ))
+        BlocProvider(create: (context)=> DeviceBatteryGraphCubit(sn: goodsId, )),
+        BlocProvider(create: (context)=> DeviceGeneratorCubit( goodsId: goodsId, email: email, ))
       ],
 
       child: BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
@@ -53,11 +54,11 @@ class DeviceDetailOverview extends StatelessWidget {
             
               SizedBox(
                 height: 400,
-                child: const 
+                child:  
                 SingleChildScrollView(
                   child: Column(
                     children: [
-                      DeviceEnergyFlow(isMobile: true,),
+                      DeviceEnergyFlow(isMobile: true,goodIds: goodsId,email: email,),
                     ],
                   ),
                 ),
@@ -100,7 +101,7 @@ class DeviceDetailOverview extends StatelessWidget {
                     flex: 7,
                     child: SizedBox(
                       height: context.height * 0.8,
-                      child: const DeviceEnergyFlow(isMobile: false)),
+                      child:  DeviceEnergyFlow(isMobile: false,goodIds: goodsId,email: email,)),
                   ),
                   const Gap(24),
                   Expanded(

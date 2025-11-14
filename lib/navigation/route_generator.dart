@@ -315,9 +315,22 @@ class AppRouter {
           ),
 
           troute.TransitionRoute.fadeTransitionRoute(
-            path: '/generator-info',
+             path: '/generator-info',
+
             name: RouteName.generatorinfo,
-            pageBuilder: (context, state) => const GeneratorinfoScreen(),
+            pageBuilder: (context, state) {
+                final goodsId = state.extra is String
+                  ? state.extra as String
+                  : (state.extra is Map
+                      ? (state.extra as Map)['goodsId'] as String
+                      : '');
+                  final email = state.extra is String
+                  ? state.extra as String
+                  : (state.extra is Map
+                      ? (state.extra as Map)['email'] as String
+                      : '');
+              return  GeneratorinfoScreen(goodsId: goodsId, email: email,);
+            }
           ),
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/plantManagement',

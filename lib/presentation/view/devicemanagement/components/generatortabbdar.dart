@@ -15,7 +15,8 @@ class Generatortabbdar extends StatelessWidget {
         children: [
           EliosTabBar(
             tabController: tabController,
-            tabs: ["Generator Info", "Generator Logs",],
+            // tabs: ["Generator Info", "Generator Logs",],
+            tabs: ["Generator Info"],
           ),
           Spacer(),
          Row(

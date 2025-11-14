@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import '../../../core/widgets/elios_responsiveness.dart';
 
 class GeneratorinfoScreen extends StatefulWidget {
-  const GeneratorinfoScreen({super.key});
+  final String goodsId;
+  final String email;
+  const GeneratorinfoScreen({super.key, required this.goodsId, required this.email});
 
   @override
   State<GeneratorinfoScreen> createState() => _GeneratorinfoScreenState();
@@ -17,7 +19,7 @@ class _GeneratorinfoScreenState extends State<GeneratorinfoScreen>
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 2, vsync: this);
+    tabController = TabController(length: 1, vsync: this);
   }
 
   @override
@@ -27,14 +29,14 @@ class _GeneratorinfoScreenState extends State<GeneratorinfoScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Generatortabbdar(tabController: tabController),
-          Expanded(child: Generatortabbarview(tabController: tabController)),
+          Expanded(child: Generatortabbarview(tabController: tabController, goodsId: widget.goodsId, email: widget.email,)),
         ],
       ),
       desktop: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Generatortabbdar(tabController: tabController),
-          Expanded(child: Generatortabbarview(tabController: tabController)),
+          Expanded(child: Generatortabbarview(tabController: tabController, goodsId: widget.goodsId, email:widget.email,)),
         ],
       ),
     );

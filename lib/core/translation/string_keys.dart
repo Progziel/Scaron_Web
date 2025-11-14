@@ -733,6 +733,7 @@ static const loadingReport = "Loading more reports...";
 static const allReportLoaded = "All reports loaded";
 static const total = "total";
 static const selectDeviceSn = "Please select a device SN to view reports";
+static const basicInformation = "Basic Information";
 
 
 

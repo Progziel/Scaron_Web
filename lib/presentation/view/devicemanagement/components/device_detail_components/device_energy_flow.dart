@@ -5,17 +5,22 @@ import 'package:elios_app/core/utils/date_helpers.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/data/models/device_model/device_flow_model.dart';
+import 'package:elios_app/navigation/app_navigation.dart';
+import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:graphite/graphite.dart';
 import '../../../../../core/styles/theme/app_color.dart';
+import '../../../../../core/utils/app_logger_util.dart';
 import '../../../../../core/widgets/spider_view/no_data_flow_diagram.dart';
 
 class DeviceEnergyFlow extends StatefulWidget {
   final bool isMobile;
-  const DeviceEnergyFlow({super.key, required this.isMobile});
+  final String goodIds;
+  final String email;
+  const DeviceEnergyFlow({super.key, required this.isMobile, required this.goodIds, required this.email});
 
   @override
   State<DeviceEnergyFlow> createState() => _DeviceEnergyFlowState();
@@ -107,7 +112,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                 widget.isMobile
                     ? (deviceFlow == null
                         ? NoDataFlowDiagram()
-                        : _buildFlowDiagram(deviceFlow))
+                        : _buildFlowDiagram(deviceFlow,goodIds: widget.goodIds,email: widget.email))
                     : SizedBox(
                         height: height * 0.58,
                         child: ClipRRect(
@@ -118,7 +123,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                               constraints: const BoxConstraints(minHeight: 300),
                               child: deviceFlow == null
                                   ? NoDataFlowDiagram()
-                                  : _buildFlowDiagram(deviceFlow),
+                                  : _buildFlowDiagram(deviceFlow,goodIds: widget.goodIds,email: widget.email),
                             ),
                           ),
                         ),
@@ -164,7 +169,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
     );
   }
 
-  Widget _buildFlowDiagram(DeviceFlowModel deviceFlow) {
+  Widget _buildFlowDiagram(DeviceFlowModel deviceFlow, {required  String goodIds,required String email}) {
     // Build NodeInput list for DirectGraph
     final nodeInputs = _buildGraphiteNodes(deviceFlow);
     
@@ -207,6 +212,15 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                 return _buildEnergyNodeWidget(
                   deviceNode,
                   isCenter,
+                  (){
+                    AppNavigation.pushNamed(
+                    RouteName.generatorinfo,
+                    extra: {
+                      'goodsId': goodIds,
+                      'email':email,
+                    }
+                    );
+                  }
                 );
               },
             ),
@@ -307,7 +321,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
     }
   }
 
-  Widget _buildEnergyNodeWidget(DeviceFlowNode node, bool isCentral) {
+  Widget _buildEnergyNodeWidget(DeviceFlowNode node, bool isCentral, Function() onTap) {
     final Color nodeColor = _getColorForType(node.deviceType);
     final IconData nodeIcon = _getIconForType(node.deviceType);
 
@@ -316,48 +330,51 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
     final double borderWidth = isCentral ? 2.5 : 1.5;
     final double fontSize = isCentral ? 14.0 : 12.0;
 
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white,
-        border: Border.all(color: nodeColor, width: borderWidth),
-        boxShadow: [
-          BoxShadow(
-            color: nodeColor.withOpacity(0.2),
-            blurRadius: isCentral ? 6 : 3,
-            spreadRadius: isCentral ? 1 : 0.5,
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(nodeIcon, color: nodeColor, size: iconSize),
-          SizedBox(height: isCentral ? 4 : 2),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(
-              node.deviceType.toUpperCase(),
-              style: AppStyles.body(fontSize: fontSize),
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          if (!isCentral && node.value != null) ...[
-            const SizedBox(height: 2),
-            Text(
-              '${node.value!.toStringAsFixed(1)} kW',
-              style: TextStyle(
-                fontSize: fontSize - 2,
-                fontWeight: FontWeight.bold,
-                color: nodeColor,
-              ),
+    return InkWell(
+      onTap:node.deviceType == 'Generator' ?onTap : null,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white,
+          border: Border.all(color: nodeColor, width: borderWidth),
+          boxShadow: [
+            BoxShadow(
+              color: nodeColor.withOpacity(0.2),
+              blurRadius: isCentral ? 6 : 3,
+              spreadRadius: isCentral ? 1 : 0.5,
             ),
           ],
-        ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(nodeIcon, color: nodeColor, size: iconSize),
+            SizedBox(height: isCentral ? 4 : 2),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(
+                node.deviceType.toUpperCase(),
+                style: AppStyles.body(fontSize: fontSize),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            if (!isCentral && node.value != null) ...[
+              const SizedBox(height: 2),
+              Text(
+                '${node.value!.toStringAsFixed(1)} kW',
+                style: TextStyle(
+                  fontSize: fontSize - 2,
+                  fontWeight: FontWeight.bold,
+                  color: nodeColor,
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
