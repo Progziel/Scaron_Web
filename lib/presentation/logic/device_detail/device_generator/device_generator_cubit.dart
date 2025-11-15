@@ -41,4 +41,29 @@ DeviceGeneratorCubit({required this.goodsId, required this.email})
       },
     );
   }
+  Future<void> updateGenForceMode(int mode) async {
+    emit(state.copyWith(isLoading: true));
+
+    final response = await deviceGeneratorRepository.updateGeneratorStatus(
+      goodsId: goodsId,
+      email: email,
+      mode: mode,
+    );
+
+    response.fold(
+      (error) {
+        emit(state.copyWith(
+          isLoading: false,
+          errorMessage: error,
+        ));
+        // Optionally refetch to confirm
+        getDeviceDetailByGoodsId();
+      },
+      (success) {
+        AppLogger.info('GenForce updated to mode: $mode');
+        // Refetch fresh data
+        getDeviceDetailByGoodsId();
+      },
+    );
+  }
 }

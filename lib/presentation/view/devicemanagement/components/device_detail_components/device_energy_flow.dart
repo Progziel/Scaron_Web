@@ -15,6 +15,7 @@ import 'package:graphite/graphite.dart';
 import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/utils/app_logger_util.dart';
 import '../../../../../core/widgets/spider_view/no_data_flow_diagram.dart';
+import 'device_generator_detail_dialog.dart';
 
 class DeviceEnergyFlow extends StatefulWidget {
   final bool isMobile;
@@ -213,13 +214,30 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                   deviceNode,
                   isCenter,
                   (){
-                    AppNavigation.pushNamed(
-                    RouteName.generatorinfo,
-                    extra: {
-                      'goodsId': goodIds,
-                      'email':email,
-                    }
-                    );
+                    showDialog(
+                  context: context,
+                  builder: (_) => GeneratorQuickDetailDialog(
+                    goodsId: widget.goodIds,
+                    email: widget.email,
+                    onViewFull: () {
+                      Navigator.of(context).pop();
+                      AppNavigation.pushNamed(
+                        RouteName.generatorinfo,
+                        extra: {
+                          'goodsId': widget.goodIds,
+                          'email': widget.email,
+                        },
+                      );
+                    },
+                  ),
+                );
+                    // AppNavigation.pushNamed(
+                    // RouteName.generatorinfo,
+                    // extra: {
+                    //   'goodsId': goodIds,
+                    //   'email':email,
+                    // }
+                    // );
                   }
                 );
               },

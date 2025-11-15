@@ -399,6 +399,9 @@ class StringKeys {
   static const String dailyExported = 'Daily Exported';
   static const String dailyBackupLoad = 'Daily Backup Load';
   static const String generator = 'Generator';
+  static const String generatorInfo = 'Generator Info';
+  static const String generatorDetails = 'Generator Details';
+  static const String generatorControl = 'Generator Control';
   static const String frequency = 'Frequency';
   static const String smartLoad = 'Smart Load';
   static const String externalInv = 'External INV';

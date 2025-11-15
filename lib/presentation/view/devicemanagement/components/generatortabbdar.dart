@@ -18,23 +18,23 @@ class Generatortabbdar extends StatelessWidget {
             // tabs: ["Generator Info", "Generator Logs",],
             tabs: ["Generator Info"],
           ),
-          Spacer(),
-         Row(
-            children: [
-              Text(
-                'Generator Control',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(width: 8),
-                EliosSwitch(
-                          value:false,
-                          onChanged: (value) {
+        //   Spacer(),
+        //  Row(
+        //     children: [
+        //       Text(
+        //         'Generator Control',
+        //         style: Theme.of(context).textTheme.bodyMedium,
+        //       ),
+        //       const SizedBox(width: 8),
+        //         EliosSwitch(
+        //                   value:false,
+        //                   onChanged: (value) {
                            
-                          },
-                        ),
+        //                   },
+        //                 ),
         
-            ],
-          ),
+        //     ],
+        //   ),
         ],
       ),
     );

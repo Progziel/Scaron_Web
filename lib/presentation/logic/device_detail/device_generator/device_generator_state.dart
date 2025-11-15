@@ -30,3 +30,9 @@ class DeviceGeneratorState {
 
   factory DeviceGeneratorState.empty() => const DeviceGeneratorState();
 }
+class GenForceOption {
+  final int value;
+  final String label;
+
+  GenForceOption(this.value, this.label);
+}

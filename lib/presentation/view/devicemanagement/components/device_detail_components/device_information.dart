@@ -48,7 +48,7 @@ class DeviceInformation extends StatelessWidget {
                       ),
                     ],
                   ),
-                  _buildStatusBadge(device?.status ?? 'OFFLINE'),
+                  _buildStatusBadge(device?.status ?? 'N/A'),
                 ],
               ),
               const SizedBox(height: 24),
@@ -59,7 +59,7 @@ class DeviceInformation extends StatelessWidget {
                 )
               else
                 SizedBox(
-                  height: 400,
+                   height: context.height * 0.65,
                   child: Scrollbar(
                     thumbVisibility: true,
                     interactive: true,
