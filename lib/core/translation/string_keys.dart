@@ -756,6 +756,7 @@ static const String timeStamp = "TimeStamp";
   static const String allowManagePlant = "Allow Manage Plant";
   static const String allowManageDevice = "Allow Manage Device";
   static const String allowManageUser = "Allow Manage User";
+    static const generatorUpdateSuccess = "Generator mode updated successfully";
 
 
 //dialog

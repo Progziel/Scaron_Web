@@ -2,7 +2,9 @@
 
 import 'package:bloc/bloc.dart';
 
+import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/app_logger_util.dart';
+import '../../../../core/utils/utils.dart';
 import '../../../../initializer.dart';
 import '../../reporting/device_repository.dart/device_generator_repo.dart';
 import 'device_generator_state.dart';
@@ -41,7 +43,7 @@ DeviceGeneratorCubit({required this.goodsId, required this.email})
       },
     );
   }
-  Future<void> updateGenForceMode(int mode) async {
+  Future<void> updateGenForceMode(int mode,context) async {
     emit(state.copyWith(isLoading: true));
 
     final response = await deviceGeneratorRepository.updateGeneratorStatus(
@@ -61,7 +63,7 @@ DeviceGeneratorCubit({required this.goodsId, required this.email})
       },
       (success) {
         AppLogger.info('GenForce updated to mode: $mode');
-        // Refetch fresh data
+           showCustomSnackbar(context: context, message: StringKeys.generatorUpdateSuccess,type: SnackbarType.success);
         getDeviceDetailByGoodsId();
       },
     );

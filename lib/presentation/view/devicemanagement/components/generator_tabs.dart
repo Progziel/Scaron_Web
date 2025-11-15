@@ -115,7 +115,7 @@ class GeneratorInfoTab extends StatelessWidget {
                           getLabel: (item) => item.label,
                           onItemSelected: (value) {
                             if (value != null) {
-                              context.read<DeviceGeneratorCubit>().updateGenForceMode(value.value);
+                              context.read<DeviceGeneratorCubit>().updateGenForceMode(value.value,context);
                             }
                           },
                           hintText: StringKeys.generatorControl,

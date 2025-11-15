@@ -8,7 +8,7 @@ const apiUrl = "$baseUrl/api";
 const thirdPartyBaseUrl = "http://www.cloudinverter.net/dist/server/api/CodeIgniter/index.php";
 const thirdPartyBaseUrl2 = "https://eu.uzenergy-portal.com";
 const defaultUser = AppImages.dummyUser;
-
+const googleMapKey = 'AIzaSyB8HAul4vIiKkXgT7D_7WizIJTU0oWsCF8';
 
 
 //WEB CODE
