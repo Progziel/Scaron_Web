@@ -175,7 +175,7 @@ Future<void> selectPlace(
         'location': '$lat,$lng',
         'timestamp': timestamp,
         'key': _apiKey,
-      });
+      });     
 
       final tzRes = await http.get(tzUrl).timeout(const Duration(seconds: 8));
 
