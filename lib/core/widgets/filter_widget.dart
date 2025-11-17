@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/app_data/user_roles.dart';
 import '../../data/enums/filter_enums.dart';
@@ -14,6 +15,9 @@ import 'date_field_widget.dart';
 import 'elios_button.dart';
 import 'elios_dropdown.dart';
 import 'text_field_widget.dart';
+import '../../core/widgets/google_map_places/places_cubit.dart';
+import '../../core/widgets/google_map_places/places_text_field.dart';
+
 List<String> getRolesForUser() {
   final userRole = localStorage.getUser()?.role;
   AppLogger.info('Current user role for filter: $userRole');
@@ -29,33 +33,39 @@ List<String> getRolesForUser() {
 }
 
 /// ---------------------------------------------------------------------------
-///  NEW: Dialog version of the filter UI
+///  UPDATED: Filter Dialog with Google Places for Location
 /// ---------------------------------------------------------------------------
 void showFilterDialog({
   required BuildContext context,
   required FilterType filterType,
-  required Function(Map<String, dynamic>) onApply,   // Apply callback
-  required Function() onReset,                       // Reset callback
+  required Function(Map<String, dynamic>) onApply,
+  required Function() onReset,
 }) {
   // ───── Controllers / state ─────
   final plantLocationController = TextEditingController();
   final userLocationController = TextEditingController();
 
-  bool? isActive = true;               // default for user filter
+  // Hidden lat/long (not shown in UI, but sent to API)
+  double? plantLat, plantLng;
+  double? userLat, userLng;
+
+  bool? isActive = true;
   String? selectedRole;
   DateTime? startDate;
   DateTime? endDate;
-  RangeValues capacityRange = const RangeValues(0, 1000);
+  RangeValues capacityRange = const RangeValues(0, 40000);
 
   // ───── Helper: clear all fields ─────
   void clearFields() {
     plantLocationController.clear();
     userLocationController.clear();
+    plantLat = plantLng = null;
+    userLat = userLng = null;
     isActive = true;
     selectedRole = null;
     startDate = null;
     endDate = null;
-    capacityRange = const RangeValues(0, 1000);
+    capacityRange = const RangeValues(0, 40000);
   }
 
   // ───── Helper: date validation ─────
@@ -66,28 +76,24 @@ void showFilterDialog({
     return true;
   }
 
-  // ───── Helper: build filter map ─────
+  // ───── Helper: build filter map with REAL lat/long ─────
   Map<String, dynamic> getFilters() {
     switch (filterType) {
       case FilterType.plant:
         return {
           'startCapacity': capacityRange.start,
           'endCapacity': capacityRange.end,
-          'location': plantLocationController.text.isEmpty
-              ? null
-              : plantLocationController.text,
-          'latitude': plantLocationController.text.isEmpty ? null : 40.7128,
-          'longitude': plantLocationController.text.isEmpty ? null : -74.0060,
+          'location': plantLocationController.text.isEmpty ? null : plantLocationController.text,
+          'latitude': plantLat,
+          'longitude': plantLng,
         };
       case FilterType.user:
         return {
           'role': selectedRole,
           'IsActive': isActive,
-          'location': userLocationController.text.isEmpty
-              ? null
-              : userLocationController.text,
-          'latitude': userLocationController.text.isEmpty ? null : 40.7128,
-          'longitude': userLocationController.text.isEmpty ? null : -74.0060,
+          'location': userLocationController.text.isEmpty ? null : userLocationController.text,
+          'latitude': userLat,
+          'longitude': userLng,
         };
       case FilterType.logs:
         return {
@@ -107,7 +113,7 @@ void showFilterDialog({
   // ───── Show the dialog ─────
   showDialog(
     context: context,
-    barrierDismissible: false,               // click outside → do nothing
+    barrierDismissible: false,
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => AlertDialog(
         backgroundColor: Colors.white,
@@ -118,7 +124,6 @@ void showFilterDialog({
         insetPadding: const EdgeInsets.symmetric(horizontal: 16),
         content: SizedBox(
           width: 500,
-          // Height is auto-adjusted by the SingleChildScrollView
           child: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(16.0),
@@ -147,15 +152,13 @@ void showFilterDialog({
                     Text(StringKeys.plantCapacityRange, style: AppStyles.body2()),
                     SliderTheme(
                       data: SliderTheme.of(context).copyWith(
-                        valueIndicatorColor:
-                            AppColors.primary.withValues(alpha: 0.5),
-                        valueIndicatorTextStyle: const TextStyle(
-                            color: AppColors.themeTextDark),
+                        valueIndicatorColor: AppColors.primary.withValues(alpha: 0.5),
+                        valueIndicatorTextStyle: const TextStyle(color: AppColors.themeTextDark),
                       ),
                       child: RangeSlider(
                         values: capacityRange,
                         min: 0,
-                        max: 1000,
+                        max: 40000,
                         divisions: 100,
                         labels: RangeLabels(
                           capacityRange.start.toStringAsFixed(1),
@@ -171,22 +174,31 @@ void showFilterDialog({
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Min: ${capacityRange.start.toStringAsFixed(1)} KW',
-                            style: AppStyles.body2(),
-                          ),
-                          Text(
-                            'Max: ${capacityRange.end.toStringAsFixed(1)} KW',
-                            style: AppStyles.body2(),
-                          ),
+                          Text('Min: ${capacityRange.start.toStringAsFixed(1)} KW', style: AppStyles.body2()),
+                          Text('Max: ${capacityRange.end.toStringAsFixed(1)} KW', style: AppStyles.body2()),
                         ],
                       ),
                     ),
                     const SizedBox(height: 20),
-                    TextFieldWidget(
-                      controller: plantLocationController,
-                      labelText: StringKeys.location,
-                      hintText: StringKeys.enterPlantLocation,
+
+                    // ───── Google Places for Plant Location ─────
+                    Text(StringKeys.location, style: AppStyles.body()),
+                    BlocProvider<GooglePlacesCubit>(
+                      create: (_) => GooglePlacesCubit(),
+                      child: Builder(builder: (context) {
+                        return GooglePlacesSearchFieldWeb(
+                          labelText: StringKeys.location,
+                          hintText: StringKeys.enterPlantLocation,
+                          controller: plantLocationController,
+                          onPlaceSelected: (address, lat, lng, timezone, region) {
+                            setState(() {
+                              plantLocationController.text = address;
+                              plantLat = lat;
+                              plantLng = lng;
+                            });
+                          },
+                        );
+                      }),
                     ),
                   ]
 
@@ -198,10 +210,8 @@ void showFilterDialog({
                           title: 'Active',
                           width: 100,
                           height: 40,
-                          backgroundColor:
-                              isActive == true ? AppColors.primary : AppColors.lightGrey,
-                          textColor:
-                              isActive == true ? AppColors.white : AppColors.themeTextDark,
+                          backgroundColor: isActive == true ? AppColors.primary : AppColors.lightGrey,
+                          textColor: isActive == true ? AppColors.white : AppColors.themeTextDark,
                           onTap: () => setState(() => isActive = true),
                         ),
                         const SizedBox(width: 10),
@@ -209,28 +219,33 @@ void showFilterDialog({
                           title: 'Inactive',
                           width: 100,
                           height: 40,
-                          backgroundColor:
-                              isActive == false ? AppColors.primary : AppColors.lightGrey,
-                          textColor:
-                              isActive == false ? AppColors.white : AppColors.themeTextDark,
+                          backgroundColor: isActive == false ? AppColors.primary : AppColors.lightGrey,
+                          textColor: isActive == false ? AppColors.white : AppColors.themeTextDark,
                           textSize: 14,
                           onTap: () => setState(() => isActive = false),
                         ),
                       ],
                     ),
-                    //   const SizedBox(height: 20),
-                    //    EliosDropdown<String>(
-                    //   items: getRolesForUser(),
-                    //   labelText: StringKeys.role,
-                    //   hintText: StringKeys.selectRole,
-                    //   getLabel: (role) => role,
-                    //   onItemSelected: (role) => setState(() => selectedRole = role),
-                    // ),
                     const SizedBox(height: 20),
-                    TextFieldWidget(
-                      controller: userLocationController,
-                      labelText: StringKeys.location,
-                      hintText: StringKeys.enterPlantLocation,
+
+                    // ───── Google Places for User Location ─────
+                    Text(StringKeys.location, style: AppStyles.body()),
+                    BlocProvider<GooglePlacesCubit>(
+                      create: (_) => GooglePlacesCubit(),
+                      child: Builder(builder: (context) {
+                        return GooglePlacesSearchFieldWeb(
+                          labelText: StringKeys.location,
+                          hintText: StringKeys.enterUserLocation,
+                          controller: userLocationController,
+                          onPlaceSelected: (address, lat, lng, timezone, region) {
+                            setState(() {
+                              userLocationController.text = address;
+                              userLat = lat;
+                              userLng = lng;
+                            });
+                          },
+                        );
+                      }),
                     ),
                   ]
 
@@ -287,10 +302,8 @@ void showFilterDialog({
                       Expanded(
                         child: EliosButton(
                           title: StringKeys.reset,
-                          trailing: const Icon(Icons.refresh_outlined,
-                              color: AppColors.faults),
-                          backgroundColor:
-                              AppColors.faults.withValues(alpha: 0.1),
+                          trailing: const Icon(Icons.refresh_outlined, color: AppColors.faults),
+                          backgroundColor: AppColors.faults.withValues(alpha: 0.1),
                           textColor: AppColors.faults,
                           onTap: () {
                             clearFields();

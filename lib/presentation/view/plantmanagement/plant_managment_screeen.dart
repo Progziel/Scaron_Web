@@ -66,7 +66,7 @@ class PlantmanagmentScreeen extends StatelessWidget {
               ),
               desktop: LayoutBuilder(
                 builder: (context, constraints) {
-                  const double spacing = 12;
+                  const double spacing = 20;
                   final double availableWidth = constraints.maxWidth - (spacing * 3);
                   final double cardWidth = (availableWidth / 4).clamp(220, 360);
 
@@ -74,6 +74,7 @@ class PlantmanagmentScreeen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Wrap(
+                
                         spacing: spacing,
                         runSpacing: spacing,
                         children: [

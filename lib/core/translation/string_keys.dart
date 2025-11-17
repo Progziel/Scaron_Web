@@ -699,6 +699,7 @@ static const notificationPreferences = "Notification Preferences";
   static const installerEmail = 'Installer Email';
     static const noDevicesFound = "No devices found";
      static const enterPlantLocation = 'Enter Plant Location';
+     static const enterUserLocation = 'Enter User Location';
        static const power = 'Power';
   static const powerP = 'Power(P)';
   static const currentC = 'Current(C)';

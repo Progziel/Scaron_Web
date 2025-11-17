@@ -115,54 +115,60 @@ Future<void> selectPlace(
   emit(state.copyWith(isLoading: true));
 
   try {
-    // === 1. NEW Place Details API ===
+    // === 1. Fetch Place Details (NEW GOOGLE PLACES API v1) ===
     final detailUrl = Uri.https('places.googleapis.com', '/v1/places/$placeId');
-    AppLogger.info('Fetching place details: $detailUrl');
 
     final detailRes = await http.get(
       detailUrl,
       headers: {
         'X-Goog-Api-Key': _apiKey,
-        'X-Goog-FieldMask': 'displayName,formattedAddress,location,addressComponents',
+        'X-Goog-FieldMask':
+            'displayName,formattedAddress,location,addressComponents',  
       },
     ).timeout(const Duration(seconds: 10));
 
-    AppLogger.info('Place Details Status: ${detailRes.statusCode}');
-    AppLogger.info('Place Details Body: ${detailRes.body}');
-
     if (detailRes.statusCode != 200) {
-      AppLogger.error('Place Details failed: ${detailRes.statusCode}');
-      throw Exception('HTTP ${detailRes.statusCode}');
+      throw Exception('Place Details failed: ${detailRes.statusCode}');
     }
 
     final detailJson = jsonDecode(detailRes.body);
+
     final address = detailJson['formattedAddress'] ?? 'Unknown Address';
     final lat = detailJson['location']?['latitude'] as double?;
     final lng = detailJson['location']?['longitude'] as double?;
 
     if (lat == null || lng == null) {
-      AppLogger.error('Lat/Lng missing in response');
       throw Exception('Missing coordinates');
     }
 
-    AppLogger.info('Address: $address');
-    AppLogger.info('Lat: $lat, Lng: $lng');
+    AppLogger.info('Address: $address | Lat: $lat, Lng: $lng');
 
-    // === 2. Extract Region ===
+    // === 2. Extract Region (PATCHED) ===
     String region = 'Unknown Region';
     final components = detailJson['addressComponents'] as List<dynamic>? ?? [];
+
+    // Priority: administrative_area_level_1
     for (var comp in components) {
       final types = (comp['types'] as List<dynamic>?)?.cast<String>() ?? [];
       if (types.contains('administrative_area_level_1')) {
-        region = comp['longName']?.toString() ?? region;
+        region = comp['longText']?.toString() ?? region;
         break;
-      } else if (region == 'Unknown Region' && types.contains('locality')) {
-        region = comp['longName']?.toString() ?? region;
       }
     }
 
-    // === 3. Time Zone (Legacy – still works) ===
-    String timezone = 'Asia/Karachi';
+    // Fallback: country (PATCHED)
+    if (region == 'Unknown Region') {
+      for (var comp in components) {
+        final types = (comp['types'] as List<dynamic>?)?.cast<String>() ?? [];
+        if (types.contains('country')) {
+          region = comp['longText']?.toString() ?? region;
+          break;
+        }
+      }
+    }
+
+    // === 3. Time Zone (UNCHANGED — legacy endpoint you're using) ===
+    String timezone = 'Unknown Timezone';
     try {
       final timestamp = (DateTime.now().millisecondsSinceEpoch ~/ 1000).toString();
       final tzUrl = Uri.https('maps.googleapis.com', '/maps/api/timezone/json', {
@@ -172,21 +178,28 @@ Future<void> selectPlace(
       });
 
       final tzRes = await http.get(tzUrl).timeout(const Duration(seconds: 8));
+
+      AppLogger.info('Timezone API Status: ${tzRes.statusCode}');
+      AppLogger.info('Timezone API Body: ${tzRes.body}');
+
       if (tzRes.statusCode == 200) {
         final tzJson = jsonDecode(tzRes.body);
         if (tzJson['status'] == 'OK') {
           timezone = tzJson['timeZoneId'] ?? timezone;
+        } else {
+          AppLogger.info('Timezone API returned: ${tzJson['status']}');
         }
       }
     } catch (e) {
-      AppLogger.info('Timezone fetch failed: $e');
+      AppLogger.error('Timezone fetch failed: $e');
     }
 
-    // === 4. Callback ===
-    AppLogger.info('SELECTED: $address | $lat, $lng | $timezone | $region');
+    // === 4. Final Callback ===
+    AppLogger.info('SELECTED: $address | $lat, $lng | TZ: $timezone | Region: $region');
+
     callback(address, lat, lng, timezone, region);
-  } catch (e, stack) {
-    AppLogger.error('Error in selectPlace: $e',);
+  } catch (e) {
+    AppLogger.error('Error in selectPlace: $e');
   } finally {
     emit(state.copyWith(isLoading: false, predictions: []));
   }

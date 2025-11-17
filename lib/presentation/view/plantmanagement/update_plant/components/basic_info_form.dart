@@ -1,3 +1,4 @@
+// lib/presentation/screens/plant_management/update_plant/update_basic_info_form.dart
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/validation_util.dart';
@@ -8,7 +9,11 @@ import 'package:elios_app/core/widgets/text_field_widget.dart';
 import 'package:elios_app/presentation/logic/plant_management/update_plant/update_plant_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/styles/app_styles.dart';
 import '../../../../../core/utils/common_util.dart';
+import '../../../../../core/utils/spaces_util.dart';
+import '../../../../../core/widgets/google_map_places/places_cubit.dart';
+import '../../../../../core/widgets/google_map_places/places_text_field.dart';
 import '../../../../../data/app_data/currency_list.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
 import '../../../../logic/plant_management/update_plant/update_plant_state.dart';
@@ -57,13 +62,13 @@ class UpdateBasicInfoForm extends StatelessWidget {
                     _header(StringKeys.basicInfoText),
                     const SizedBox(height: 24),
 
+                    // ────── Plant name + type ──────
                     _rowOrColumn(rowLayout, [
                       TextFieldWidget(
                         controller: cubit.plantNameController,
                         onChanged: cubit.updateName,
                         labelText: StringKeys.plantName,
                         hintText: StringKeys.plantName,
-                        
                         maxLength: 25,
                         validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                       ),
@@ -79,6 +84,45 @@ class UpdateBasicInfoForm extends StatelessWidget {
                     ]),
                     const SizedBox(height: 16),
 
+                    // ────── ADDRESS + GOOGLE PLACES ──────
+                    _rowOrColumn(rowLayout, [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(StringKeys.address, style: AppStyles.body()),
+                          BlocProvider<GooglePlacesCubit>(
+                            create: (_) => GooglePlacesCubit(),
+                            child: Builder(builder: (context) {
+                              return GooglePlacesSearchFieldWeb(
+                                labelText: StringKeys.address,
+                                hintText: StringKeys.address,
+                                controller: cubit.addressController,
+                                validator: (v) => v?.isEmpty ?? true ? 'Please enter address' : null,
+                                onPlaceSelected: (address, lat, lng, timezone, region) {
+                                  // UI
+                                  cubit.addressController.text   = address;
+                                  cubit.regionController.text    = region;
+                                  cubit.timeZoneController.text  = timezone;
+                                  cubit.latController.text      = lat.toString();
+                                  cubit.longController.text     = lng.toString();
+
+                                  // Model
+                                  cubit.updateAddress(address);
+                                  cubit.updateRegion(region);
+                                  cubit.updateTimeZone(timezone);
+                                  cubit.updateLatitude(lat.toString());
+                                  cubit.updateLongitude(lng.toString());
+                                },
+                              );
+                            }),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(),
+                    ]),
+                    SpaceH10(),
+
+                    // ────── Capacity + Region ──────
                     _rowOrColumn(rowLayout, [
                       TextFieldWidget(
                         controller: cubit.capacityController,
@@ -96,11 +140,13 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         controller: cubit.regionController,
                         onChanged: cubit.updateRegion,
                         labelText: StringKeys.region,
+                        readOnly: true,
                         validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                       ),
                     ]),
                     const SizedBox(height: 16),
 
+                    // ────── Tariff (traffic) ──────
                     _rowOrColumn(rowLayout, [
                       TextFieldWidget(
                         controller: cubit.traiffController,
@@ -118,43 +164,29 @@ class UpdateBasicInfoForm extends StatelessWidget {
                     ]),
                     const SizedBox(height: 16),
 
+                    // ────── Timezone + Installation Date ──────
                     _rowOrColumn(rowLayout, [
                       TextFieldWidget(
                         controller: cubit.timeZoneController,
                         onChanged: cubit.updateTimeZone,
                         labelText: StringKeys.timezone,
+                        readOnly: true,
                         validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                       ),
                       EliosDateField(
                         labelText: StringKeys.installationDate,
                         hintText: StringKeys.installationDateHint,
-                        preFilledDate:state.plantModel.installationDate !=null &&
-                        DateTime.tryParse(state
-                                                        .plantModel
-                                                        .installationDate!,
-                                                  ) !=
-                                                  null
-                                          ? DateTime.parse(
-                                              state
-                                                  .plantModel
-                                                  .installationDate!,
-                                            )
-                                          : null,
+                        preFilledDate: state.plantModel.installationDate != null &&
+                                DateTime.tryParse(state.plantModel.installationDate!) != null
+                            ? DateTime.parse(state.plantModel.installationDate!)
+                            : null,
                         firstDate: DateTime(2000),
                         onChanged: cubit.updateInstallationDate,
                       ),
                     ]),
                     const SizedBox(height: 16),
 
-                    TextFieldWidget(
-                      controller: cubit.addressController,
-                      onChanged: cubit.updateAddress,
-                      labelText: StringKeys.address,
-                      hintText: StringKeys.enterYourAddress,
-                      validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
-                    ),
-                    const SizedBox(height: 16),
-
+                    // ────── Currency ──────
                     _rowOrColumn(rowLayout, [
                       EliosDropdown<String>(
                         labelText: StringKeys.currency,
@@ -169,6 +201,7 @@ class UpdateBasicInfoForm extends StatelessWidget {
                     ]),
                     const SizedBox(height: 32),
 
+                    // ────── Buttons ──────
                     Row(
                       children: [
                         CustomButton(
@@ -202,6 +235,7 @@ class UpdateBasicInfoForm extends StatelessWidget {
     );
   }
 
+  // ────── Helper widgets ──────
   Widget _header(String title) {
     return Row(
       children: [

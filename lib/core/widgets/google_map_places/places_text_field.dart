@@ -135,7 +135,7 @@ class _GooglePlacesSearchFieldWebState extends State<GooglePlacesSearchFieldWeb>
           controller: widget.controller,
           focusNode: _focusNode,
           decoration: InputDecoration(
-            labelText: widget.labelText,
+            // labelText: widget.labelText,
             hintText: widget.hintText,
             hintStyle: AppStyles.body(fontSize: 14, color: AppColors.grey),
             contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
