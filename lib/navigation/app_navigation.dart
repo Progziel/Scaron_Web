@@ -89,6 +89,31 @@ class AppNavigation {
     buildSidePanel();
   }
 
+  static bool canPop() {
+    return _appContext.canPop();
+  }
+
+  static void safePop({String? fallbackRoute}) {
+    if (_appContext.canPop()) {
+      try {
+        _appContext.pop();
+        buildSidePanel();
+      } catch (e) {
+        // If pop fails, navigate to fallback route
+        if (fallbackRoute != null) {
+          _appContext.goNamed(fallbackRoute);
+          buildSidePanel();
+        }
+      }
+    } else {
+      // If we can't pop, navigate to fallback route
+      if (fallbackRoute != null) {
+        _appContext.goNamed(fallbackRoute);
+        buildSidePanel();
+      }
+    }
+  }
+
   static String getCurrentPathFromBrowser() {
     final location = html.window.location.href;
     final hashedPath = location.split('#');

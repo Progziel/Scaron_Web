@@ -101,8 +101,7 @@ class AssignUserForm extends StatelessWidget {
                            SpaceW10(),
                           GestureDetector(
                             onTap: () {
-                                AppNavigation.pushReplacementNamed(RouteName.adduserpage);
-                              // AppNavigation.pushNamed(RouteName.addUser),
+                                AppNavigation.pushNamed(RouteName.adduserpage);
                             } ,
                             child: Container(
                               padding: const EdgeInsets.all(15),

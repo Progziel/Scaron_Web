@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../logic/plant_management/add_plant/add_plant_state.dart';
 import '../../../logic/upload_images/upload_images_cubit.dart';
+import '../../../logic/users_management/add_user/add_user_event.dart';
 import 'package:elios_app/initializer.dart';
 
 class AddPlantScreen extends StatefulWidget {
@@ -25,14 +26,32 @@ class _AddPlantScreenState extends State<AddPlantScreen>
   late final TabController _tabController;
   final _formKeys = List.generate(3, (_) => GlobalKey<FormState>());
 
+  void _onUserCreated(UserCreatedEvent event) {
+    // Switch to tab index 1 (Assign User tab) when user is created
+    if (mounted) {
+      _tabController.animateTo(1);
+      // Refresh user list in AddPlantCubit after a small delay to ensure context is available
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          final cubit = context.read<AddPlantCubit>();
+          cubit.fetchUserList(showLoading: false);
+        }
+      });
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    // Listen for user creation event
+    EventBus().on<UserCreatedEvent>(_onUserCreated);
   }
 
   @override
   void dispose() {
+    // Remove event listener
+    EventBus().off<UserCreatedEvent>(_onUserCreated);
     _tabController.dispose();
     super.dispose();
   }

@@ -1,7 +1,8 @@
-
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/data/repositories/multi_repository/multi_repo.dart';
 import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
+import 'package:elios_app/navigation/app_navigation.dart';
+import 'package:elios_app/navigation/route_name.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,11 +17,11 @@ class AddUserCubit extends Cubit<AddUserState> {
   final multiUserRepository = MultiUserRepository();
 
   AddUserCubit() : super(AddUserState.initial());
-final nameController = TextEditingController();
-final emailController = TextEditingController();
-final passwordController = TextEditingController();
-final confirmPasswordController = TextEditingController();
-final phoneController = TextEditingController();
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
+  final phoneController = TextEditingController();
   void updateFullName(String value) {
     emit(state.copyWith(fullName: value));
   }
@@ -37,7 +38,7 @@ final phoneController = TextEditingController();
     emit(state.copyWith(password: value));
   }
 
-  void  updateConfirmPassword(String value) {
+  void updateConfirmPassword(String value) {
     emit(state.copyWith(confirmPassword: value));
   }
 
@@ -151,19 +152,18 @@ final phoneController = TextEditingController();
   }
 
   void onRegister(BuildContext context) async {
-     final uploadImageCubit = context.read<UploadImageCubit>();
+    final uploadImageCubit = context.read<UploadImageCubit>();
 
     final String? userImage = uploadImageCubit.state.profileImageUrl;
 
-  
     emit(state.copyWith(isLoading: true));
     final createModel = CreateMultiUserModel(
-      imageUrl:userImage ?? '' ,
-      fullName: state.fullName ,
+      imageUrl: userImage ?? '',
+      fullName: state.fullName,
       email: state.email,
-      phone: state.phone ,
+      phone: state.phone,
       password: state.password,
-      confirmPassword: state.confirmPassword ,
+      confirmPassword: state.confirmPassword,
       role: state.selectedUserRole ?? '',
       parentId: state.selectedAssignUnderNameId ?? '',
     );
@@ -179,13 +179,13 @@ final phoneController = TextEditingController();
       emit(state.copyWith(isLoading: false));
       return;
     }
-  // Call API
+    // Call API
     final response = await multiUserRepository.createMultiUser(
       email: state.email,
       password: state.password,
       fullName: state.fullName,
-      phone: state.phone ,
-         imageUrl:userImage ?? '' ,
+      phone: state.phone,
+      imageUrl: userImage ?? '',
       role: _mapRoleToApiFormat(state.selectedUserRole ?? ''),
       parentId: state.selectedAssignUnderNameId ?? '',
     );
@@ -201,26 +201,39 @@ final phoneController = TextEditingController();
         emit(state.copyWith(isLoading: false));
       },
       (result) {
-       
         emit(state.copyWith(isLoading: false));
         showCustomSnackbar(
           context: context,
           message: 'User created successfully!',
           type: SnackbarType.success,
         );
-      EventBus().fire(UserCreatedEvent(
+        EventBus().fire(UserCreatedEvent(
           userId: result.id ?? '',
           userName: result.fullName ?? '',
           email: result.email ?? '',
         ));
         clearAllFields(context);
+        
+        // Navigate based on context - check current path to determine source
+        final currentPath = AppNavigation.getCurrentPathFromBrowser();
+        
+        // If we came from add plant route (plant management), pop back
+        if (currentPath.contains('/addplant')) {
+          // Came from plant management - pop back (will trigger EventBus listener to switch to tab 1)
+          if (AppNavigation.canPop()) {
+            AppNavigation.pop();
+          }
+        } else {
+          // Came from user management or anywhere else - navigate to users route
+          AppNavigation.popUntil(RouteName.users);
+        }
       },
     );
   }
-    void clearAllFields(BuildContext context) {
+
+  void clearAllFields(BuildContext context) {
     final uploadImageCubit = context.read<UploadImageCubit>();
-    
-  
+
     uploadImageCubit.clearAllImages();
     nameController.clear();
     emailController.clear();
@@ -228,8 +241,7 @@ final phoneController = TextEditingController();
     confirmPasswordController.clear();
     phoneController.clear();
     emit(AddUserState.initial());
-    
+
     developer.log('All fields cleared', name: 'AddUserCubit');
   }
 }
-
