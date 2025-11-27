@@ -121,11 +121,11 @@ class AddDeviceView extends StatelessWidget {
                                     hintText: 'Enter 15 digit serial number',
                                     controller: cubit.serialNumberController,
                                     maxLength: 15,
-                                    keyboardType: TextInputType.number,
-                                    inputFormatters: [
-                                      FilteringTextInputFormatter.digitsOnly,
-                                      LengthLimitingTextInputFormatter(15),
-                                    ],
+                      
+                                    // inputFormatters: [
+                                    //   FilteringTextInputFormatter.digitsOnly,
+                                    //   LengthLimitingTextInputFormatter(15),
+                                    // ],
                                     onChanged: (value) {
                                       cubit.updateSerialNumber(value);
                                     },
@@ -140,9 +140,9 @@ class AddDeviceView extends StatelessWidget {
                                       }
 
                                       // Check if it contains only digits
-                                      if (!RegExp(r'^\d{15}$').hasMatch(value)) {
-                                        return 'Serial number must contain only digits';
-                                      }
+                                      // if (!RegExp(r'^\d{15}$').hasMatch(value)) {
+                                      //   return 'Serial number must contain only digits';
+                                      // }
 
                                       return null;
                                     },
