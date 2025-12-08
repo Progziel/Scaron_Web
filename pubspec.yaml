@@ -54,6 +54,7 @@ dependencies:
   syncfusion_flutter_gauges: ^30.2.7
   flutter_screenutil: ^5.9.3
   flutter_local_notifications: ^19.4.2
+  flutter_dotenv: ^5.1.0
 
 
 dev_dependencies:
@@ -73,6 +74,7 @@ flutter:
     - assets/images/
     - assets/fonts/
     - assets/icons/
+    - .env
 
   fonts:
     - family: Inter

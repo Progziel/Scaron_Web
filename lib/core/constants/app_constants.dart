@@ -1,14 +1,13 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../styles/app_images.dart';
 
-// const baseUrl = 'http://192.168.18.40:5000';
-// const apiUrl = "$baseUrl/api";
-// const baseUrl = "https://4rnbk0qf-5000.uks1.devtunnels.ms";
-const baseUrl = "https://sacron-backend.devstagearea.com";
-const apiUrl = "$baseUrl/api";
-const thirdPartyBaseUrl = "http://www.cloudinverter.net/dist/server/api/CodeIgniter/index.php";
-const thirdPartyBaseUrl2 = "https://eu.uzenergy-portal.com";
+// Lazy getters to ensure dotenv is loaded before accessing values
+String get baseUrl => dotenv.env['BASE_URL'] ?? "https://sacron-backend.devstagearea.com";
+String get apiUrl => dotenv.env['API_URL'] ?? "$baseUrl/api";
+String get thirdPartyBaseUrl => dotenv.env['THIRD_PARTY_BASE_URL'] ?? "http://www.cloudinverter.net/dist/server/api/CodeIgniter/index.php";
+String get thirdPartyBaseUrl2 => dotenv.env['THIRD_PARTY_BASE_URL2'] ?? "https://eu.uzenergy-portal.com";
 const defaultUser = AppImages.dummyUser;
-const googleMapKey = 'AIzaSyB8HAul4vIiKkXgT7D_7WizIJTU0oWsCF8';
+String get googleMapKey => dotenv.env['GOOGLE_MAP_KEY'] ?? 'AIzaSyB8HAul4vIiKkXgT7D_7WizIJTU0oWsCF8';
 
 
 //WEB CODE

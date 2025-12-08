@@ -2,12 +2,23 @@ import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:elios_app/services/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/presentation/view/elios_app.dart';
 import 'package:universal_html/html.dart' as html;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Load environment variables first
+  try {
+    await dotenv.load(fileName: ".env");
+    debugPrint('Environment variables loaded from .env');
+  } catch (e) {
+    debugPrint('Warning: Could not load .env file. Using default values.');
+    debugPrint('Error: $e');
+    // Continue with default values from app_constants.dart
+  }
   
   try {
     // Initialize with timeout to prevent hanging
