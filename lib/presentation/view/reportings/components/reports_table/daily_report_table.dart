@@ -3,7 +3,6 @@ import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/styles/app_styles.dart';
-import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/widgets/app_indicator.dart';
 import '../../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../../core/widgets/listing_table/listing_column.dart';

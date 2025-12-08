@@ -136,35 +136,6 @@ class PlantInformation extends StatelessWidget {
     child: child);
   }
 
-  Widget _infoRow({
-    required String leftIcon,
-    required String leftTitle,
-    required String leftValue,
-    required String rightIcon,
-    required String rightTitle,
-    required String rightValue,
-  }) {
-    return Row(
-      children: [
-        Expanded(
-          child: _infoTile(
-            icon: leftIcon,
-            title: leftTitle,
-            value: leftValue,
-          ),
-        ),
-        Container(width: 1, height: 40, color: Colors.grey.shade300),
-        Expanded(
-          child: _infoTile(
-            icon: rightIcon,
-            title: rightTitle,
-            value: rightValue,
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _singleInfoRow({
     required String icon,
     required String title,
@@ -188,31 +159,6 @@ class PlantInformation extends StatelessWidget {
                   ),
             ],
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _infoTile({
-    required String icon,
-    required String title,
-    required String value,
-  }) {
-    return Row(
-      children: [
-        EliosPngAsset(image: icon),
-        const SizedBox(width: 8),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title,
-                style: AppStyles.subHeading2()
-                ),
-            const SizedBox(height: 4),
-            Text(value,
-                style: AppStyles.body()
-                ),
-          ],
         ),
       ],
     );

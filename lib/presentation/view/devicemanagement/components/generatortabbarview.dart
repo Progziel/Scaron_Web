@@ -1,9 +1,7 @@
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
-import 'package:elios_app/presentation/view/devicemanagement/components/generator_logs_tab.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/generator_tabs.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 
 class Generatortabbarview extends StatelessWidget {

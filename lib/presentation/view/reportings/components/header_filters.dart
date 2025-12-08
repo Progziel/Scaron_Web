@@ -37,58 +37,58 @@ class ReportingHeaderFilters extends StatelessWidget {
         ),
         const SizedBox(width: 8),
 
-        // Calendar/Date Icon
-        IconButton(
-          onPressed: () async {
-            DateTime initialDate = DateTime.now();
-            try {
-              String dateToParse = state.selectedDate;
-              if (state.selectedType == 'month' && dateToParse.length == 7) {
-                dateToParse = '$dateToParse-01';
-              } else if (state.selectedType == 'year' && dateToParse.length == 4) {
-                dateToParse = '$dateToParse-01-01';
-              }
-              initialDate = DateTime.parse(dateToParse);
-            } catch (_) {
-              initialDate = DateTime.now();
-            }
+        // // Calendar/Date Icon
+        // IconButton(
+        //   onPressed: () async {
+        //     DateTime initialDate = DateTime.now();
+        //     try {
+        //       String dateToParse = state.selectedDate;
+        //       if (state.selectedType == 'month' && dateToParse.length == 7) {
+        //         dateToParse = '$dateToParse-01';
+        //       } else if (state.selectedType == 'year' && dateToParse.length == 4) {
+        //         dateToParse = '$dateToParse-01-01';
+        //       }
+        //       initialDate = DateTime.parse(dateToParse);
+        //     } catch (_) {
+        //       initialDate = DateTime.now();
+        //     }
 
-            final date = await showDatePicker(
-              context: context,
-              initialDate: initialDate,
-              firstDate: DateTime(2020),
-              lastDate: DateTime.now(),
-            );
-            if (date != null) {
-              String formattedDate;
-              switch (state.selectedType) {
-                case 'month':
-                  formattedDate = '${date.year}-${date.month.toString().padLeft(2, '0')}';
-                  break;
-                case 'year':
-                  formattedDate = '${date.year}';
-                  break;
-                case 'day':
-                default:
-                  formattedDate = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-                  break;
-              }
-              cubit.selectDate(formattedDate);
-            }
-          },
-          icon: const Icon(Icons.calendar_today, size: 20),
-          tooltip: 'Select Date: ${state.selectedDate}',
-        ),
-        const SizedBox(width: 8),
+        //     final date = await showDatePicker(
+        //       context: context,
+        //       initialDate: initialDate,
+        //       firstDate: DateTime(2020),
+        //       lastDate: DateTime.now(),
+        //     );
+        //     if (date != null) {
+        //       String formattedDate;
+        //       switch (state.selectedType) {
+        //         case 'month':
+        //           formattedDate = '${date.year}-${date.month.toString().padLeft(2, '0')}';
+        //           break;
+        //         case 'year':
+        //           formattedDate = '${date.year}';
+        //           break;
+        //         case 'day':
+        //         default:
+        //           formattedDate = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+        //           break;
+        //       }
+        //       cubit.selectDate(formattedDate);
+        //     }
+        //   },
+        //   icon: const Icon(Icons.calendar_today, size: 20),
+        //   tooltip: 'Select Date: ${state.selectedDate}',
+        // ),
+        // const SizedBox(width: 8),
 
-        // Filter Icon
-        IconButton(
-          onPressed: () {
-            _showFilterDialog(context, state, cubit);
-          },
-          icon: const Icon(Icons.tune, size: 20),
-          tooltip: 'Filter',
-        ),
+        // // Filter Icon
+        // IconButton(
+        //   onPressed: () {
+        //     _showFilterDialog(context, state, cubit);
+        //   },
+        //   icon: const Icon(Icons.tune, size: 20),
+        //   tooltip: 'Filter',
+        // ),
       ],
     );
   }

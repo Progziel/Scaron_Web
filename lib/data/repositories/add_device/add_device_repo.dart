@@ -19,12 +19,38 @@ class AddDeviceRepo {
       },
     );
 
-    if (!response.failed) {
-      AppLogger.success('Add Device Response: ${response.data}');
-     return right(DeviceViewModel.fromJson(response.data['data']));
-      // return right(true);
+    // Check both HTTP status code (200/201) and status field in response data
+    if (!response.failed && response.data != null) {
+      // Check status field in response data
+      final responseData = response.data;
+      final status = responseData is Map ? responseData['status'] : null;
+      final statusCode = responseData is Map ? responseData['statusCode'] : null;
+      
+      AppLogger.info('Add Device Response - HTTP Status Code: 200, Response Status Code: $statusCode, Status: $status');
+      AppLogger.info('Add Device Response Data: $responseData');
+      
+      // Check if status field is "failed" or "failure"
+      final isStatusFailed = status == 'failed' || status == 'failure' || status == false;
+      
+      // If HTTP status code is 200 but status field is "failed", treat as error
+      if (isStatusFailed) {
+        String errorMessage = 'Device addition failed';
+        if (responseData is Map && responseData['message'] != null) {
+          errorMessage = responseData['message'].toString();
+        } else if (response.message.isNotEmpty) {
+          errorMessage = response.message;
+        }
+        AppLogger.error('Add Device Failed - HTTP Status: 200, but Response Status: $status, Message: $errorMessage');
+        return left(errorMessage);
+      }
+      
+      // Both HTTP status code is 200 and status field is not "failed" - success
+      AppLogger.success('Add Device Success - Status: $status');
+      return right(DeviceViewModel.fromJson(responseData['data']));
     }
-    AppLogger.error('Add Device Failed: ${response.message}');
+    
+    // Handle case where response.failed is true (HTTP status code is not 200/201)
+    AppLogger.error('Add Device Failed - HTTP Status not 200/201: ${response.message}');
     return left(response.message);
   }
 

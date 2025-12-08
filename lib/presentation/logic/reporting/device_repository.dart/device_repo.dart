@@ -7,6 +7,7 @@ import 'package:elios_app/data/models/device_model/device_overview_model.dart';
 import 'package:elios_app/data/models/device_model/device_chart_model.dart';
 import 'package:elios_app/data/models/device_model/device_flow_model.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_detail_model.dart';
+
 class DeviceRepository {
   DeviceRepository();
 

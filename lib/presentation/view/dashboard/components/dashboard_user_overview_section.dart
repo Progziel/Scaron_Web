@@ -1,7 +1,6 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/no_data_widget.dart';
-import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';

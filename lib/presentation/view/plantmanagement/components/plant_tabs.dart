@@ -113,7 +113,7 @@ class UserIndicator extends StatelessWidget {
           ),
           const SizedBox(width: 6),
           Text(
-            statusText ?? '',
+            statusText,
             style: AppStyles.body1(
               color: textColor,
               

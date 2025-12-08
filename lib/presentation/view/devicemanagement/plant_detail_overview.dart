@@ -32,8 +32,11 @@ class PlantDetailOverview extends StatelessWidget {
               ),
             ),
             SizedBox(
-                height: context.height * 0.4, child: EnergyFlowComponent(plantId: plantId,)),
-            
+                height: context.height * 0.4,
+                child: EnergyFlowComponent(
+                  plantId: plantId,
+                )),
+
             SizedBox(height: context.height * 0.6, child: PlantInformation()),
             // SizedBox(
             //     height: context.height * 0.4, child: ToFromGridAndGenerator()),
@@ -63,7 +66,9 @@ class PlantDetailOverview extends StatelessWidget {
                 Expanded(
                   child: SizedBox(
                       height: context.height * 0.6,
-                      child: EnergyFlowComponent(plantId: plantId,)),
+                      child: EnergyFlowComponent(
+                        plantId: plantId,
+                      )),
                 ),
                 SpaceW20(),
                 Expanded(

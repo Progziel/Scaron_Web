@@ -17,6 +17,17 @@ class AddUserCubit extends Cubit<AddUserState> {
   final multiUserRepository = MultiUserRepository();
 
   AddUserCubit() : super(AddUserState.initial());
+
+  // Method to initialize with Customer role when coming from add plant
+  void initializeForAddPlant() {
+    updateUserRole('Customer');
+  }
+
+  // Method to set fromAddPlant flag
+  void setFromAddPlant(bool value) {
+    emit(state.copyWith(fromAddPlant: value));
+  }
+
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -212,19 +223,32 @@ class AddUserCubit extends Cubit<AddUserState> {
           userName: result.fullName ?? '',
           email: result.email ?? '',
         ));
+        
+        // Store fromAddPlant flag before clearing fields (since clearAllFields resets state)
+        final wasFromAddPlant = state.fromAddPlant;
+        
         clearAllFields(context);
         
-        // Navigate based on context - check current path to determine source
-        final currentPath = AppNavigation.getCurrentPathFromBrowser();
+        // Navigate based on fromAddPlant flag (use stored value since state was cleared)
+        developer.log('Navigating after user creation. fromAddPlant: $wasFromAddPlant', name: 'AddUserCubit');
         
-        // If we came from add plant route (plant management), pop back
-        if (currentPath.contains('/addplant')) {
-          // Came from plant management - pop back (will trigger EventBus listener to switch to tab 1)
+        if (wasFromAddPlant) {
+          // Case 1: Came from add plant page
+          // Pop back to add plant screen
+          // EventBus listener in AddPlantScreen will automatically switch to tab 1 (Assign User tab)
+          developer.log('Popping back to add plant screen', name: 'AddUserCubit');
           if (AppNavigation.canPop()) {
-            AppNavigation.pop();
+            AppNavigation.pop(true); // Return true to indicate user was created
+          } else {
+            // If can't pop, navigate to add plant route
+            developer.log('Cannot pop, navigating to addplant route', name: 'AddUserCubit');
+            AppNavigation.popUntil(RouteName.addplant);
           }
         } else {
-          // Came from user management or anywhere else - navigate to users route
+          // Case 2: Came from users route (user management page)
+          // Navigate to users route to show the users list
+          // popUntil uses goNamed internally, so it works even if route was replaced with pushReplacementNamed
+          developer.log('Navigating to users route', name: 'AddUserCubit');
           AppNavigation.popUntil(RouteName.users);
         }
       },
@@ -233,6 +257,9 @@ class AddUserCubit extends Cubit<AddUserState> {
 
   void clearAllFields(BuildContext context) {
     final uploadImageCubit = context.read<UploadImageCubit>();
+    
+    // Preserve fromAddPlant flag when clearing fields
+    final preservedFromAddPlant = state.fromAddPlant;
 
     uploadImageCubit.clearAllImages();
     nameController.clear();
@@ -240,7 +267,9 @@ class AddUserCubit extends Cubit<AddUserState> {
     passwordController.clear();
     confirmPasswordController.clear();
     phoneController.clear();
-    emit(AddUserState.initial());
+    
+    // Clear all fields but preserve fromAddPlant flag
+    emit(AddUserState.initial().copyWith(fromAddPlant: preservedFromAddPlant));
 
     developer.log('All fields cleared', name: 'AddUserCubit');
   }

@@ -2,7 +2,6 @@ import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';

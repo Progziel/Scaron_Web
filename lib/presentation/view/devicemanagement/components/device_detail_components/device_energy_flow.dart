@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:graphite/graphite.dart';
 import '../../../../../core/styles/theme/app_color.dart';
-import '../../../../../core/utils/app_logger_util.dart';
 import '../../../../../core/widgets/spider_view/no_data_flow_diagram.dart';
 import 'device_generator_detail_dialog.dart';
 

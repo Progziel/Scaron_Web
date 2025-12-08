@@ -144,23 +144,13 @@ class ActivityLogSection extends StatelessWidget {
   }
 
   Widget _userCell(String name, String avatarPath) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        CircleAvatar(
-          radius: 14,
-          backgroundImage: AssetImage(avatarPath),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          name,
-          style: TextStyle(
-            fontWeight: FontWeight.w500,
-            fontSize: 15,
-            color: Color(0xffA3A3A3),
-          ),
-        ),
-      ],
+    return Text(
+      name,
+      style: TextStyle(
+        fontWeight: FontWeight.w500,
+        fontSize: 15,
+        color: Color(0xffA3A3A3),
+      ),
     );
   }
 }

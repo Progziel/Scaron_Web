@@ -55,7 +55,7 @@ class PlantDetailDevicesInverterTabView extends StatelessWidget {
                   child: TableSubTitleWidget(subTitle:  device.autoId ?? ''),
                 ),
                 ListingCell(
-                  child:TableSubTitleWidget(subTitle:device.displayName ?? ''),
+                  child:TableSubTitleWidget(subTitle:device.displayName),
                 ),
                 ListingCell(
                   child: TableSubTitleWidget(subTitle:device.deviceType ?? ''),

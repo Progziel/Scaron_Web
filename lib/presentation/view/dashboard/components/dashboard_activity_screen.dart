@@ -6,7 +6,6 @@ import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/core/widgets/elios_search_field.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
-import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/presentation/logic/activity_log_cubit/activity_state.dart';
@@ -406,21 +405,9 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
   }
 
   Widget _userCell(String name, String avatarPath) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        CustomCircularImage(
-          height: 35,
-          width: 35,
-          isBorder: true,
-          path: avatarPath,
-        ),
-        const SizedBox(width: 8),
-        TableSubTitleWidget(
-          subTitle: name,
-          maxLines: 2,
-        ),
-      ],
+    return TableSubTitleWidget(
+      subTitle: name,
+      maxLines: 2,
     );
   }
 

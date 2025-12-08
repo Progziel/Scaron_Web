@@ -1,4 +1,3 @@
-// lib/presentation/logic/plant_management/update_plant/update_plant_cubit.dart
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';

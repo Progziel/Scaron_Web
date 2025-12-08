@@ -1,5 +1,4 @@
 
-import 'package:elios_app/core/widgets/elios_switch.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/widgets/elios_tab_bar.dart';
 

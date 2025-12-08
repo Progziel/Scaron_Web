@@ -4,7 +4,6 @@ import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../../core/widgets/listing_table/listing_row.dart';
@@ -97,44 +96,7 @@ class _MonthlyReportTableState extends State<MonthlyReportTable> {
     });
   },
 ),
-                  // PopupMenuButton<String>(
-                  //   color: AppColors.white,
-                  //   icon: const Icon(Icons.view_column, color: Colors.blue),
-                  //   tooltip: "Select Columns",
-                  //   offset: const Offset(0, 50),
-                  //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  //   itemBuilder: (context) => allColumns.map((col) {
-                  //     return PopupMenuItem(
-                  //       value: col.id,
-                  //       height: 40,
-                  //       child: Row(
-                  //         children: [
-                  //           Checkbox(
-                  //             value: selectedColumnIds.contains(col.id),
-                  //             onChanged: null,
-                  //           ),
-                  //           const SizedBox(width: 8),
-                  //           Expanded(
-                  //             child: Text(
-                  //               col.titleKey,
-                  //               style: const TextStyle(fontSize: 14),
-                  //               overflow: TextOverflow.ellipsis,
-                  //             ),
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     );
-                  //   }).toList(),
-                  //   onSelected: (value) {
-                  //     setState(() {
-                  //       if (selectedColumnIds.contains(value)) {
-                  //         selectedColumnIds.remove(value);
-                  //       } else {
-                  //         selectedColumnIds.add(value);
-                  //       }
-                  //     });
-                  //   },
-                  // ),
+                 
                 ],
               ),
               const SizedBox(height: 16),

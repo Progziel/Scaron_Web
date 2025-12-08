@@ -7,7 +7,6 @@ class UserListModel {
   final String? imageUrl;
   final bool? isActive;
   final ParentModel? parent;
-  // Aggregate counts (if API returns them alongside list)
   final int? active;     // maps from "Active"
   final int? inactive;   // maps from "InActive"
 

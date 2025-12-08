@@ -248,7 +248,18 @@ class AppRouter {
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/adduserpage',
             name: RouteName.adduserpage,
-            pageBuilder: (context, state) => const AddUserPage(),
+            pageBuilder: (context, state) {
+              // Extract fromAddPlant flag from state.extra
+              bool fromAddPlant = false;
+              if (state.extra is Map) {
+                final extraMap = state.extra as Map;
+                final value = extraMap['fromAddPlant'];
+                if (value != null && value is bool) {
+                  fromAddPlant = value;
+                }
+              }
+              return AddUserPage(fromAddPlant: fromAddPlant);
+            },
           ),
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/userEditTabView',

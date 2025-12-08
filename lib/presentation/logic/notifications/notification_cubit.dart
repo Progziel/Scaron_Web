@@ -80,7 +80,7 @@ class NotificationCubit extends Cubit<NotificationState> {
           mergedPaginate = paginateData;
         } else {
           final existingData = state.notificationsPaginate.data;
-          final newNotifications = paginateData.getPageData(currentPage) ?? [];
+          final newNotifications = paginateData.getPageData(currentPage);
           
           final allExistingNotifications = state.notificationsPaginate.getCachedData();
           final existingIds = allExistingNotifications.map((n) => n.id).toSet();

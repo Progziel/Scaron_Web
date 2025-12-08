@@ -11,7 +11,6 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_widget_text_field.dart';
-import 'package:flutter/services.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_device/plant_device_cubit.dart';
 

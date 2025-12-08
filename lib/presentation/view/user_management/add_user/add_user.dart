@@ -22,7 +22,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/widgets/text_field_widget.dart';
 
 class AddUserPage extends StatelessWidget {
-  const AddUserPage({super.key});
+  const AddUserPage({super.key, this.fromAddPlant = false});
+  
+  final bool fromAddPlant;
 
   // Helper method to get available roles based on current user's role
   List<String> _getAvailableRoles(UserRole? currentRole) {
@@ -67,11 +69,28 @@ class AddUserPage extends StatelessWidget {
     final currentRole = currentUser?.role;
 
     // Get available roles based on current user's role
-    final List<String> userRoleItems = _getAvailableRoles(currentRole);
+    List<String> userRoleItems = _getAvailableRoles(currentRole);
+    
+    // If coming from add plant, restrict to only Customer
+    if (fromAddPlant) {
+      userRoleItems = userRoleItems.where((role) => role == 'Customer').toList();
+    }
 
     return MultiBlocProvider(
       providers: [
-        BlocProvider<AddUserCubit>(create: (context) => AddUserCubit()),
+        BlocProvider<AddUserCubit>(
+          create: (context) {
+            final cubit = AddUserCubit();
+            // Set fromAddPlant flag and initialize with Customer role if coming from add plant
+            cubit.setFromAddPlant(fromAddPlant);
+            if (fromAddPlant) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                cubit.initializeForAddPlant();
+              });
+            }
+            return cubit;
+          },
+        ),
         BlocProvider<UploadImageCubit>(
           create: (context) => UploadImageCubit(),
         ),
@@ -172,16 +191,24 @@ class AddUserPage extends StatelessWidget {
                     const SizedBox(height: 16),
                     // Show user role dropdown only if there are available roles
                     if (userRoleItems.isNotEmpty)
-                      EliosDropdown<String>(
-                        items: userRoleItems,
-                        selectedItem: effectiveUserRole,
-                        onItemSelected: (item) {
-                          if (item != null) {
-                            cubit.updateUserRole(item);
-                          }
-                        },
-                        getLabel: (label) => label,
-                        labelText: 'User Role',
+                      IgnorePointer(
+                        ignoring: fromAddPlant,
+                        child: Opacity(
+                          opacity: fromAddPlant ? 0.6 : 1.0,
+                          child: EliosDropdown<String>(
+                            items: userRoleItems,
+                            selectedItem: effectiveUserRole,
+                            onItemSelected: fromAddPlant
+                                ? (_) {} // No-op when coming from add plant
+                                : (item) {
+                                    if (item != null) {
+                                      cubit.updateUserRole(item);
+                                    }
+                                  },
+                            getLabel: (label) => label,
+                            labelText: 'User Role',
+                          ),
+                        ),
                       )
                     else
                       Padding(
@@ -272,6 +299,7 @@ class AddUserPage extends StatelessWidget {
                         width: 220,
                         title: "Create User",
                         onTap: () => cubit.onRegister(context),
+                        isLoading: state.isLoading,
                         backgroundColor: AppColors.primary,
                       ),
                   ],
@@ -387,11 +415,13 @@ class AddUserPage extends StatelessWidget {
                           'User Role',
                           effectiveUserRole,
                           userRoleItems,
-                          (item) {
-                            if (item != null) {
-                              cubit.updateUserRole(item);
-                            }
-                          },
+                          fromAddPlant
+                              ? null // Disable selection when coming from add plant
+                              : (item) {
+                                  if (item != null) {
+                                    cubit.updateUserRole(item);
+                                  }
+                                },
                         ),
                       ),
                     ],
@@ -499,7 +529,8 @@ class AddUserPage extends StatelessWidget {
   }
 
   Widget _buildDropdownField(
-      String label, String? selectedValue, List<String> items, Function(String?) onChanged) {
+      String label, String? selectedValue, List<String> items, Function(String?)? onChanged) {
+    final bool isDisabled = onChanged == null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -512,12 +543,18 @@ class AddUserPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        EliosDropdown<String>(
-          height: 50,
-          items: items,
-          selectedItem: selectedValue,
-          onItemSelected: onChanged,
-          getLabel: (label) => label,
+        IgnorePointer(
+          ignoring: isDisabled,
+          child: Opacity(
+            opacity: isDisabled ? 0.6 : 1.0,
+            child: EliosDropdown<String>(
+              height: 50,
+              items: items,
+              selectedItem: selectedValue,
+              onItemSelected: onChanged ?? (_) {}, // No-op function when disabled
+              getLabel: (label) => label,
+            ),
+          ),
         ),
       ],
     );

@@ -29,7 +29,6 @@ import '../../../core/widgets/image_shell_component.dart';
 import '../../../core/widgets/overlays/column_selector.dart';
 import '../../../core/widgets/overlays/crud_pop_up_menu.dart';
 import '../../../data/enums/filter_enums.dart';
-import '../../../data/models/plant_model/plant_api_model.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 

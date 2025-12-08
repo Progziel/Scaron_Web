@@ -4,11 +4,9 @@ import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
-
 import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plant_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../core/widgets/elios_assets.dart';
 import '../../../../../navigation/app_navigation.dart' show AppNavigation;
 import '../../../../../navigation/route_name.dart';
@@ -100,8 +98,17 @@ class AssignUserForm extends StatelessWidget {
                           ),
                            SpaceW10(),
                           GestureDetector(
-                            onTap: () {
-                                AppNavigation.pushNamed(RouteName.adduserpage);
+                            onTap: () async {
+                                // Navigate to add user page and wait for return
+                                await AppNavigation.pushNamedWithResult(
+                                  RouteName.adduserpage,
+                                  extra: {'fromAddPlant': true},
+                                );
+                                // Refresh user list when returning from add user page
+                                if (context.mounted) {
+                                  final cubit = context.read<AddPlantCubit>();
+                                  cubit.fetchUserList(showLoading: false);
+                                }
                             } ,
                             child: Container(
                               padding: const EdgeInsets.all(15),

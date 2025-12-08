@@ -1,6 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
-import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/table_title_widget.dart';
@@ -16,7 +15,6 @@ import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import '../../../../core/widgets/overlays/column_selector.dart';
 import '../../../../data/app_data/user_roles.dart';
-import '../../../../data/models/plant_model/plant_api_model.dart';
 import '../../../../navigation/app_navigation.dart';
 import '../../../../navigation/route_name.dart';
 import '../../../logic/users_management/user_overview/user_overview_cubit.dart';

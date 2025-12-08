@@ -28,7 +28,7 @@ class AddPlantCubit extends Cubit<AddPlantState> {
   final timeZoneController = TextEditingController();
   final addressController = TextEditingController();
   final notesController = TextEditingController();
-    final latController = TextEditingController();
+  final latController = TextEditingController();
   final longController = TextEditingController();
 
   // ────── Updates ──────
@@ -46,7 +46,7 @@ class AddPlantCubit extends Cubit<AddPlantState> {
         latitude: 24.8607,
         longitude: 67.0011,
       ));
-    void updateLatitude(String value) {
+  void updateLatitude(String value) {
     final lat = double.tryParse(value);
     final updatedModel = state.plantModel.copyWith(latitude: lat);
     emit(
@@ -67,6 +67,7 @@ class AddPlantCubit extends Cubit<AddPlantState> {
       ),
     );
   }
+
   void updatePlantType(String? value) {
     final updatedModel = state.plantModel.copyWith(plantType: value ?? '');
     emit(state.copyWith(
@@ -187,7 +188,7 @@ class AddPlantCubit extends Cubit<AddPlantState> {
     );
 
     AppLogger.info('Submitting: ${model.toJson()}');
-    final customerEmail = state.plantModel.customerEmail ?? '';
+
     final result = await _repo.addPlant(plantModel: model);
 
     result.fold(

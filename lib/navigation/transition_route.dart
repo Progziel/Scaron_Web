@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:elios_app/core/utils/extension.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 class TransitionRoute {

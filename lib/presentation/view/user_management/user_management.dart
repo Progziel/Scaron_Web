@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/logic/users_management/user_management_cubit.dart';
+import 'package:elios_app/presentation/logic/users_management/add_user/add_user_event.dart';
 import 'package:gap/gap.dart';
 import 'package:elios_app/presentation/logic/dashboard/dashboard_cubit.dart';
 
@@ -26,15 +27,31 @@ class _UserManagementState extends State<UserManagement> {
   late Timer _timer;
   String _currentTime = _formatDateTime(DateTime.now());
 
+  void _onUserCreated(UserCreatedEvent event) {
+    // Refresh user list when a user is created
+    if (mounted) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          final cubit = context.read<UserManagementCubit>();
+          cubit.refresh();
+        }
+      });
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     _startTimer();
+    // Listen for user creation event
+    EventBus().on<UserCreatedEvent>(_onUserCreated);
   }
 
   @override
   void dispose() {
     _timer.cancel();
+    // Remove event listener
+    EventBus().off<UserCreatedEvent>(_onUserCreated);
     super.dispose();
   }
 

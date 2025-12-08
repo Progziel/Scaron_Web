@@ -1,4 +1,5 @@
 import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';
+
 class AddUserState {
   final String fullName;
   final String email;
@@ -14,6 +15,7 @@ class AddUserState {
   final bool isLoading;
   final bool showErrors;
   final String? errorMessage;
+  final bool fromAddPlant;
 
   const AddUserState({
     this.fullName = '',
@@ -30,6 +32,7 @@ class AddUserState {
     this.isLoading = false,
     this.showErrors = false,
     this.errorMessage,
+    this.fromAddPlant = false,
   });
 
   factory AddUserState.initial() {
@@ -51,6 +54,7 @@ class AddUserState {
     bool? isLoading,
     bool? showErrors,
     String? errorMessage,
+    bool? fromAddPlant,
   }) {
     return AddUserState(
       fullName: fullName ?? this.fullName,
@@ -67,6 +71,7 @@ class AddUserState {
       isLoading: isLoading ?? this.isLoading,
       showErrors: showErrors ?? this.showErrors,
       errorMessage: errorMessage ?? this.errorMessage,
+      fromAddPlant: fromAddPlant ?? this.fromAddPlant,
     );
   }
 }
