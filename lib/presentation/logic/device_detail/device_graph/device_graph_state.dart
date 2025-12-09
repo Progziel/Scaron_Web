@@ -11,6 +11,7 @@ class DeviceGraphState extends Equatable {
   final String selectedTimePeriod;
   final String selectedDate;
   final String? errorMessage;
+  final Set<String> visibleSeries; // Track which series are visible
 
   const DeviceGraphState({
     required this.status,
@@ -19,6 +20,7 @@ class DeviceGraphState extends Equatable {
     required this.selectedTimePeriod,
     required this.selectedDate,
     this.errorMessage,
+    this.visibleSeries = const {'Production', 'powerGrid', 'Consumption', 'ConsumedDirectly'}, // All visible by default
   });
 
   factory DeviceGraphState.empty() {
@@ -36,6 +38,7 @@ class DeviceGraphState extends Equatable {
     String? selectedTimePeriod,
     String? selectedDate,
     String? errorMessage,
+    Set<String>? visibleSeries,
   }) {
     return DeviceGraphState(
       status: status ?? this.status,
@@ -44,9 +47,10 @@ class DeviceGraphState extends Equatable {
       selectedTimePeriod: selectedTimePeriod ?? this.selectedTimePeriod,
       selectedDate: selectedDate ?? this.selectedDate,
       errorMessage: errorMessage ?? this.errorMessage,
+      visibleSeries: visibleSeries ?? this.visibleSeries,
     );
   }
 
   @override
-  List<Object?> get props => [status, data, totals, selectedTimePeriod, selectedDate, errorMessage];
+  List<Object?> get props => [status, data, totals, selectedTimePeriod, selectedDate, errorMessage, visibleSeries];
 }

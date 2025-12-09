@@ -17,7 +17,6 @@ class SettingsTabView extends StatelessWidget {
       children: [
         ProfileSettings(),
         SettingsSecurity(),
-
         NotificationPreferencesScreen(),
                     if (localStorage.getUser()?.role == UserRole.admin)
         DeviceFirmwareUpgrade(),

@@ -12,7 +12,6 @@ import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/widgets/elios_button.dart';
 import 'package:elios_app/core/utils/utils.dart';
-import 'package:flutter/services.dart';
 import 'package:elios_app/initializer.dart';
 
 class AddDeviceView extends StatelessWidget {

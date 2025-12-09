@@ -1,3 +1,4 @@
+import 'dart:developer' as developer;
 import 'package:dartz/dartz.dart';
 import 'package:elios_app/core/constants/app_urls.dart';
 import 'package:elios_app/initializer.dart';
@@ -67,21 +68,54 @@ class DeviceRepository {
       extraQuery: queryParams,
     );
 
+    developer.log('DeviceRepository.getDeviceListByType: response.failed=${response.failed}', name: 'DeviceRepository');
+    developer.log('DeviceRepository.getDeviceListByType: response.data=${response.data}', name: 'DeviceRepository');
+
     if (!response.failed) {
-      final dataMap = response.data["data"] as Map<String, dynamic>;
-      final devicesList = dataMap["devices"] as List<dynamic>? ?? [];
-      final devices = devicesList
-          .map((json) => Device.fromJson(json as Map<String, dynamic>))
-          .toList();
-      final totalPages = (dataMap["totalPages"] as num?)?.toInt() ?? 0;
-      final recordsCount = (dataMap["recordsCount"] as num?)?.toInt() ?? 
-                          (dataMap["totalCount"] as num?)?.toInt() ?? 
-                          (dataMap["total"] as num?)?.toInt() ?? 
-                          (totalPages * 10); // Fallback: estimate from totalPages
-      final onlineCount = (dataMap["online"] as num?)?.toInt() ?? 0;
-      final offlineCount = (dataMap["offline"] as num?)?.toInt() ?? 0;
-      final faultCount = (dataMap["fault"] as num?)?.toInt() ?? 0;
-      return right((totalPages, recordsCount, onlineCount, offlineCount, faultCount, devices.length, devices));
+      try {
+        // Handle different response structures
+        Map<String, dynamic> dataMap;
+        if (response.data is Map<String, dynamic> && response.data.containsKey("data")) {
+          dataMap = response.data["data"] as Map<String, dynamic>;
+        } else if (response.data is Map<String, dynamic>) {
+          dataMap = response.data as Map<String, dynamic>;
+        } else {
+          return left('Invalid response format: ${response.data.runtimeType}');
+        }
+
+        final devicesList = dataMap["devices"] as List<dynamic>? ?? [];
+        
+        // Parse devices with error handling
+        final List<Device> devices = [];
+        for (var item in devicesList) {
+          try {
+            if (item is Map<String, dynamic>) {
+              devices.add(Device.fromJson(item));
+            }
+          } catch (e) {
+            print('Error parsing device: $e, item: $item');
+            // Continue parsing other devices
+          }
+        }
+        
+        final totalPages = (dataMap["totalPages"] as num?)?.toInt() ?? 0;
+        final recordsCount = (dataMap["recordsCount"] as num?)?.toInt() ?? 
+                            (dataMap["totalCount"] as num?)?.toInt() ?? 
+                            (dataMap["total"] as num?)?.toInt() ?? 
+                            (totalPages * 10); // Fallback: estimate from totalPages
+        final onlineCount = (dataMap["online"] as num?)?.toInt() ?? 0;
+        final offlineCount = (dataMap["offline"] as num?)?.toInt() ?? 0;
+        final faultCount = (dataMap["fault"] as num?)?.toInt() ?? 0;
+        
+        print('DeviceRepository: Parsed ${devices.length} devices, totalPages: $totalPages, recordsCount: $recordsCount');
+        
+        return right((totalPages, recordsCount, onlineCount, offlineCount, faultCount, devices.length, devices));
+      } catch (e, stackTrace) {
+        print('Error parsing device list response: $e');
+        print('Stack trace: $stackTrace');
+        print('Response data: ${response.data}');
+        return left('Error parsing response: $e');
+      }
     }
     return left(response.message);
   }

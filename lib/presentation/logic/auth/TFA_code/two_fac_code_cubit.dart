@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/conversion_utils.dart';
 import '../../../../core/utils/utils.dart';

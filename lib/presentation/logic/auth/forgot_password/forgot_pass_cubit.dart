@@ -10,7 +10,7 @@ import '../../../../navigation/route_name.dart';
 import 'forgot_pass_state.dart';
 
 
-class   ForgotPassCubit extends Cubit<ForgotPassState> {
+class ForgotPassCubit extends Cubit<ForgotPassState> {
 
   final authRepository = sl<AuthRepository>();
   ForgotPassCubit() : super(ForgotPassState.initial());

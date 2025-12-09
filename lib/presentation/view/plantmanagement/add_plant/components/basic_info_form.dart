@@ -10,7 +10,6 @@ import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plant_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../core/styles/app_styles.dart';
 import '../../../../../core/utils/common_util.dart';
 import '../../../../../core/utils/spaces_util.dart';
@@ -19,244 +18,240 @@ import '../../../../../core/widgets/google_map_places/places_text_field.dart';
 import '../../../../../data/app_data/currency_list.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
 
-
 class BasicInfoForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final VoidCallback nextTab;
   final bool rowLayout;
 
-
   const BasicInfoForm({
     super.key,
     required this.formKey,
     required this.nextTab,
-    this.rowLayout = false, 
+    this.rowLayout = false,
   });
 
   @override
   Widget build(BuildContext context) {
-
-
-    return Builder(
-      builder: (context) {
-        final cubit = context.read<AddPlantCubit>();
-        final state = context.read<AddPlantCubit>().state;
-        return  Form(
-          key: formKey,
-          child: Container(
-            color: Colors.grey[50],
-            child: Center(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 24),
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.1),
-                      spreadRadius: 2,
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                   Row(
-                      children: [
-                        Container(width: 4, height: 24, color: Colors.orange),
-                        const SizedBox(width: 8),
-                         Text(
-                          StringKeys.basicInfoText,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.orange,
-                          ),
+    return Builder(builder: (context) {
+      final cubit = context.read<AddPlantCubit>();
+      final state = context.read<AddPlantCubit>().state;
+      return Form(
+        key: formKey,
+        child: Container(
+          color: Colors.grey[50],
+          child: Center(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 24),
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.1),
+                    spreadRadius: 2,
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(width: 4, height: 24, color: Colors.orange),
+                      const SizedBox(width: 8),
+                      Text(
+                        StringKeys.basicInfoText,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.orange,
                         ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+
+                  // ────── Row / Column helper ──────
+                  _rowOrColumn(rowLayout, [
+                    TextFieldWidget(
+                      controller: cubit.plantNameController,
+                      onChanged: cubit.updateName,
+                      labelText: StringKeys.plantName,
+                      hintText: StringKeys.plantName,
+                      maxLength: 25,
+                      validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                    ),
+                    EliosDropdown<String>(
+                      labelText: StringKeys.selectType,
+                      hintText: StringKeys.selectType,
+                      selectedItem: state.plantModel.plantType,
+                      items: plantTypeList,
+                      onItemSelected: cubit.updatePlantType,
+                      getLabel: (l) => l,
+                      validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                    ),
+                  ]),
+                  const SizedBox(height: 16),
+                  _rowOrColumn(rowLayout, [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          StringKeys.address,
+                          style: AppStyles.body(),
+                        ),
+                        BlocProvider<GooglePlacesCubit>(
+                          create: (_) => GooglePlacesCubit(),
+                          child: Builder(builder: (context) {
+                            final cubit = context.read<AddPlantCubit>();
+
+                            return GooglePlacesSearchFieldWeb(
+                              labelText: StringKeys.address,
+                              hintText: StringKeys.address,
+                              controller: cubit.addressController,
+                              validator: (v) => v?.isEmpty ?? true
+                                  ? 'Please enter address'
+                                  : null,
+                              onPlaceSelected:
+                                  (address, lat, lng, timezone, region) {
+                                // Fill all fields
+                                cubit.addressController.text = address;
+                                cubit.regionController.text = region;
+                                cubit.timeZoneController.text = timezone;
+                                cubit.latController.text = lat.toString();
+                                cubit.longController.text = lng.toString();
+
+                                // Update model
+                                cubit.updateAddress(address);
+                                cubit.updateRegion(region);
+                                cubit.updateTimeZone(timezone);
+                                cubit.updateLatitude(lat.toString());
+                                cubit.updateLongitude(lng.toString());
+                              },
+                            );
+                          }),
+                        )
                       ],
                     ),
-                    const SizedBox(height: 24),
-        
-                    // ────── Row / Column helper ──────
-                    _rowOrColumn(rowLayout, [
-                      TextFieldWidget(
-                        controller: cubit.plantNameController,
-                        onChanged: cubit.updateName,
-                        labelText: StringKeys.plantName,
-                        hintText: StringKeys.plantName,
-                        maxLength: 25,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
-                      ),
-                      EliosDropdown<String>(
-                        labelText:StringKeys.selectType,
-                        hintText: StringKeys.selectType,
-                        selectedItem: state.plantModel.plantType,
-                        items: plantTypeList,
-                        
-                        onItemSelected: cubit.updatePlantType,
-                        getLabel: (l) => l,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
-                      ),
-                    ]),
-                    const SizedBox(height: 16),
-                      _rowOrColumn(rowLayout, [
-                       Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                               Text(
-                                 StringKeys.address,
-                                          style: AppStyles.body(),
-                               ),
-                           BlocProvider<GooglePlacesCubit>(
-  create: (_) => GooglePlacesCubit(),
-  child: Builder(builder: (context) {
-    final cubit = context.read<AddPlantCubit>();
+                    const SizedBox(), // placeholder – you had a SettingsTextField that is not used
+                  ]),
 
-    return GooglePlacesSearchFieldWeb(
-      labelText: StringKeys.address,
-      hintText: StringKeys.address,
-      controller: cubit.addressController,
-      validator: (v) => v?.isEmpty ?? true ? 'Please enter address' : null,
-      onPlaceSelected: (address, lat, lng, timezone, region) {
-        // Fill all fields
-        cubit.addressController.text = address;
-        cubit.regionController.text = region;
-        cubit.timeZoneController.text = timezone;
-        cubit.latController.text = lat.toString();
-        cubit.longController.text = lng.toString();
-
-        // Update model
-        cubit.updateAddress(address);
-        cubit.updateRegion(region);
-        cubit.updateTimeZone(timezone);
-        cubit.updateLatitude(lat.toString());
-        cubit.updateLongitude(lng.toString());
-      },
-    );
-  }),
-)
-                        ],
-                       ),
-                      const SizedBox(), // placeholder – you had a SettingsTextField that is not used
-                    ]),
-                         
-                          SpaceH10(),
-                    _rowOrColumn(rowLayout, [
-                      TextFieldWidget(
-                        controller: cubit.capacityController,
-                        onChanged: cubit.updateCapacity,
-                        labelText: StringKeys.capacity,
-                        hintText:StringKeys.capacity,
-                        keyboardType: TextInputType.number,
-                        validator: (v) {
-                          if (v?.isEmpty ?? true) return 'Required';
-                          if (!Validators.isValidNumber(v!)) return 'Invalid number';
-                          return null;
-                        },
-                        inputFormatters: CommonUtil.decimalNumberFormatter,
-                      ),
-                       
-                      TextFieldWidget(
-                        controller: cubit.regionController,
-                        onChanged: cubit.updateRegion,
-                        labelText: StringKeys.region,
-                        hintText: StringKeys.region,
-                        readOnly: true,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
-                      ),
-                    ]),
-                    const SizedBox(height: 16),
-        
-                    _rowOrColumn(rowLayout, [
-                      TextFieldWidget(
-                        controller: cubit.traiffController,
-                        onChanged: cubit.updateTariff,
-                        labelText: StringKeys.traffic,
-                         hintText: StringKeys.traffic,
-                        keyboardType: TextInputType.number,
-                        validator: (v) {
-                          if (v?.isEmpty ?? true) return 'Required';
-                          if (!Validators.isValidNumber(v!)) return 'Invalid number';
-                          return null;
-                        },
-                        inputFormatters: CommonUtil.decimalNumberFormatter,
-                      ),
-                      const SizedBox(), // placeholder – you had a SettingsTextField that is not used
-                    ]),
-                    const SizedBox(height: 16),
-        
-                    _rowOrColumn(rowLayout, [
-                      TextFieldWidget(
-                        controller: cubit.timeZoneController,
-                        onChanged: cubit.updateTimeZone,
-                        labelText: StringKeys.timezone,
-                           hintText: StringKeys.timezone,
-                                readOnly: true,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
-                      ),
-                      EliosDateField(
-                        onChanged: cubit.updateInstallationDate,
-                        hintText: StringKeys.installationDateHint,
-                        labelText: StringKeys.installationDate,
-                        allowPast: true,
-                        // validator: (d) => d == null ? 'Required' : null,
-                      ),
-                    ]),
-                    // const SizedBox(height: 16),a
-        
-               
-                    const SizedBox(height: 16),
-        
-                    _rowOrColumn(rowLayout, [
-                      EliosDropdown<String>(
-                        labelText: StringKeys.currency,
-                        selectedItem: state.plantModel.currency,
-                        items: currencyList,
-                        onItemSelected: cubit.updateCurrency,
-                        getLabel: (l) => l,
-                        hintText: StringKeys.selectCurrency,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
-                      ),
-                      const SizedBox(),
-                    ]),
-                    const SizedBox(height: 32),
-        
-                    Row(
-                      children: [
-                        CustomButton(
-                          width: 160,
-                          height: 50,
-                          title: StringKeys.back,
-                          textColor: AppColors.black,
-                          borderColor: AppColors.grey,
-                          backgroundColor: AppColors.white,
-                          borderRadius: 10,
-                          onTap: () {
-                            AppNavigation.popUntil(RouteName.plantManagement);
-                          },
-                        ),
-                        const SizedBox(width: 16),
-                        CustomButton(
-                          width: 160,
-                          height: 50,
-                          title: StringKeys.next,
-                          backgroundColor: AppColors.primary,
-                          borderRadius: 10,
-                          onTap: nextTab,
-                        ),
-                      ],
+                  SpaceH10(),
+                  _rowOrColumn(rowLayout, [
+                    TextFieldWidget(
+                      controller: cubit.capacityController,
+                      onChanged: cubit.updateCapacity,
+                      labelText: StringKeys.capacity,
+                      hintText: StringKeys.capacity,
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        if (v?.isEmpty ?? true) return 'Required';
+                        if (!Validators.isValidNumber(v!))
+                          return 'Invalid number';
+                        return null;
+                      },
+                      inputFormatters: CommonUtil.decimalNumberFormatter,
                     ),
-                  ],
-                ),
+                    TextFieldWidget(
+                      controller: cubit.regionController,
+                      onChanged: cubit.updateRegion,
+                      labelText: StringKeys.region,
+                      hintText: StringKeys.region,
+                      readOnly: true,
+                      validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                    ),
+                  ]),
+                  const SizedBox(height: 16),
+
+                  _rowOrColumn(rowLayout, [
+                    TextFieldWidget(
+                      controller: cubit.traiffController,
+                      onChanged: cubit.updateTariff,
+                      labelText: StringKeys.traffic,
+                      hintText: StringKeys.traffic,
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        if (v?.isEmpty ?? true) return 'Required';
+                        if (!Validators.isValidNumber(v!))
+                          return 'Invalid number';
+                        return null;
+                      },
+                      inputFormatters: CommonUtil.decimalNumberFormatter,
+                    ),
+                    const SizedBox(), // placeholder – you had a SettingsTextField that is not used
+                  ]),
+                  const SizedBox(height: 16),
+
+                  _rowOrColumn(rowLayout, [
+                    TextFieldWidget(
+                      controller: cubit.timeZoneController,
+                      onChanged: cubit.updateTimeZone,
+                      labelText: StringKeys.timezone,
+                      hintText: StringKeys.timezone,
+                      readOnly: true,
+                      validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                    ),
+                    EliosDateField(
+                      onChanged: cubit.updateInstallationDate,
+                      hintText: StringKeys.installationDateHint,
+                      labelText: StringKeys.installationDate,
+                      allowPast: true,
+                      // validator: (d) => d == null ? 'Required' : null,
+                    ),
+                  ]),
+                  // const SizedBox(height: 16),a
+
+                  const SizedBox(height: 16),
+
+                  _rowOrColumn(rowLayout, [
+                    EliosDropdown<String>(
+                      labelText: StringKeys.currency,
+                      selectedItem: state.plantModel.currency,
+                      items: currencyList,
+                      onItemSelected: cubit.updateCurrency,
+                      getLabel: (l) => l,
+                      hintText: StringKeys.selectCurrency,
+                      validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                    ),
+                    const SizedBox(),
+                  ]),
+                  const SizedBox(height: 32),
+
+                  Row(
+                    children: [
+                      CustomButton(
+                        width: 160,
+                        height: 50,
+                        title: StringKeys.back,
+                        textColor: AppColors.black,
+                        borderColor: AppColors.grey,
+                        backgroundColor: AppColors.white,
+                        borderRadius: 10,
+                        onTap: () {
+                          AppNavigation.popUntil(RouteName.plantManagement);
+                        },
+                      ),
+                      const SizedBox(width: 16),
+                      CustomButton(
+                        width: 160,
+                        height: 50,
+                        title: StringKeys.next,
+                        backgroundColor: AppColors.primary,
+                        borderRadius: 10,
+                        onTap: nextTab,
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
-        );
-      }
-    );
+        ),
+      );
+    });
   }
 
   Widget _rowOrColumn(bool row, List<Widget> children) {
@@ -270,12 +265,8 @@ class BasicInfoForm extends StatelessWidget {
       );
     }
     return Column(
-      children: filtered
-          .expand((w) => [w, const SizedBox(height: 16)])
-          .toList()
+      children: filtered.expand((w) => [w, const SizedBox(height: 16)]).toList()
         ..removeLast(),
     );
   }
 }
-
-

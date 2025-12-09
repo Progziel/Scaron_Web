@@ -1,15 +1,13 @@
 
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/utils.dart';
-
 import 'package:elios_app/data/repositories/auth_repository/auth_repository.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/utils/validation_util.dart';
 import '../../../../initializer.dart';
 import 'change_pass_state.dart';
+
 class ChangePasswordCubit extends Cubit<ChangePasswordState> {
   final  authRepository = sl<AuthRepository>();
 

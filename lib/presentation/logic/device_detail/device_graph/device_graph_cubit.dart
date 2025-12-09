@@ -17,6 +17,7 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
           status: DeviceGraphStatus.initial,
           selectedTimePeriod: 'day',
           selectedDate: '2025-10-16',
+          visibleSeries: {'Production', 'powerGrid', 'Consumption', 'ConsumedDirectly'}, // All visible by default
         )) {
     init();
   }
@@ -71,7 +72,7 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
         emit(state.copyWith(status: DeviceGraphStatus.error, errorMessage: error));
       },
       (data) {
-        final totals = _calculateTotals(data);
+        final totals = _calculateTotals(data, timePeriod);
         AppLogger.info('Device graph loaded: data=$data, totals=$totals');
         emit(state.copyWith(
           status: DeviceGraphStatus.loaded,
@@ -79,12 +80,13 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
           totals: totals,
           selectedTimePeriod: timePeriod,
           selectedDate: date,
+          visibleSeries: state.visibleSeries, // Preserve visible series
         ));
       },
     );
   }
 
-  Map<String, double> _calculateTotals(List<DeviceGraphModel> data) {
+  Map<String, double> _calculateTotals(List<DeviceGraphModel> data, [String? timePeriod]) {
     final totals = <String, double>{
       'Production': 0.0,
       'powerGrid': 0.0,
@@ -95,8 +97,25 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
 
     for (var item in data) {
       totals['Production'] = (totals['Production'] ?? 0) + (item.production?.toDouble() ?? 0.0);
-      totals['powerGrid'] = (totals['powerGrid'] ?? 0) + (item.powerGrid?.toDouble() ?? 0.0);
-      totals['powerBattery'] = (totals['powerBattery'] ?? 0) + (item.powerBattery?.toDouble() ?? 0.0);
+      
+      // Grid: Use powerGrid for day data, otherwise calculate from powerToGrid - powerFromGrid
+      if (timePeriod == 'day' && item.powerGrid != null) {
+        totals['powerGrid'] = (totals['powerGrid'] ?? 0) + (item.powerGrid!.toDouble().abs());
+      } else if (item.powerToGrid != null || item.powerFromGrid != null) {
+        final toGrid = (item.powerToGrid?.toDouble() ?? 0.0);
+        final fromGrid = (item.powerFromGrid?.toDouble() ?? 0.0);
+        totals['powerGrid'] = (totals['powerGrid'] ?? 0) + (toGrid - fromGrid).abs();
+      }
+      
+      // Battery: Use powerBattery if available, otherwise calculate from powerToBattery - powerFromBattery
+      if (item.powerBattery != null) {
+        totals['powerBattery'] = (totals['powerBattery'] ?? 0) + (item.powerBattery!.toDouble().abs());
+      } else if (item.powerToBattery != null || item.powerFromBattery != null) {
+        final toBattery = (item.powerToBattery?.toDouble() ?? 0.0);
+        final fromBattery = (item.powerFromBattery?.toDouble() ?? 0.0);
+        totals['powerBattery'] = (totals['powerBattery'] ?? 0) + (toBattery - fromBattery).abs();
+      }
+      
       totals['Consumption'] = (totals['Consumption'] ?? 0) + (item.consumption?.toDouble() ?? 0.0);
       totals['ConsumedDirectly'] = (totals['ConsumedDirectly'] ?? 0) + (item.consumedDirectly?.toDouble() ?? 0.0);
     }
@@ -110,5 +129,23 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
       timePeriod: timePeriod,
       date: date,
     );
+  }
+
+  void toggleSeriesVisibility(String seriesKey) {
+    final currentVisible = Set<String>.from(state.visibleSeries);
+    if (currentVisible.contains(seriesKey)) {
+      // If clicking on the only visible series, don't hide it
+      if (currentVisible.length == 1) {
+        return;
+      }
+      currentVisible.remove(seriesKey);
+    } else {
+      currentVisible.add(seriesKey);
+    }
+    emit(state.copyWith(visibleSeries: currentVisible));
+  }
+
+  void showOnlySeries(String seriesKey) {
+    emit(state.copyWith(visibleSeries: {seriesKey}));
   }
 }

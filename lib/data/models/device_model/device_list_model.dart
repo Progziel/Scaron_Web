@@ -65,21 +65,21 @@ class Device {
   });
 
   factory Device.fromJson(Map<String, dynamic> json) => Device(
-    currentPower: json["currentPower"],
-    autoId: json["AutoID"],
-    status: json["status"],
-    goodsId: json["GoodsID"],
-    modelName: json["ModelName"],
-    goodsName: json["GoodsName"],
-    todayYield: json["todayYield"],
-    totalYield: json["totalYield"],
-    generationTime: json["generationTime"],
-    dataTime: json["DataTime"],
-    capacity: json["capacity"],
-    deviceType: json["deviceType"],
-    customerEmail: json["customerEmail"],
-    customerName: json["customerName"],
-    address: json["address"],
+    currentPower: json["currentPower"] is int ? json["currentPower"] : (json["currentPower"] is String ? int.tryParse(json["currentPower"]) : null),
+    autoId: json["AutoID"]?.toString(),
+    status: json["status"]?.toString(),
+    goodsId: json["GoodsID"]?.toString(),
+    modelName: json["ModelName"]?.toString(),
+    goodsName: json["GoodsName"]?.toString(),
+    todayYield: json["todayYield"] is int ? json["todayYield"] : (json["todayYield"] is String ? int.tryParse(json["todayYield"]) : null),
+    totalYield: json["totalYield"] is int ? json["totalYield"] : (json["totalYield"] is String ? int.tryParse(json["totalYield"]) : null),
+    generationTime: json["generationTime"]?.toString(), // Convert int to String if needed
+    dataTime: json["DataTime"]?.toString(),
+    capacity: json["capacity"] is int ? json["capacity"] : (json["capacity"] is String ? int.tryParse(json["capacity"]) : null),
+    deviceType: json["deviceType"]?.toString(),
+    customerEmail: json["customerEmail"]?.toString(),
+    customerName: json["customerName"]?.toString(),
+    address: json["address"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {

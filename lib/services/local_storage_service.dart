@@ -64,8 +64,30 @@ class LocalStorageService {
   }
   bool getIsRemember() {
     final isRemember = storage.read('isRemember');
-    return isRemember;
+    return isRemember ?? false;
   }
+
+  String? getRememberedEmail() {
+    return getString('rememberedEmail');
+  }
+
+  String? getRememberedPassword() {
+    return getString('rememberedPassword');
+  }
+
+  void setRememberedEmail(String email) {
+    setString('rememberedEmail', email);
+  }
+
+  void setRememberedPassword(String password) {
+    setString('rememberedPassword', password);
+  }
+
+  void clearRememberedCredentials() {
+    remove('rememberedEmail');
+    remove('rememberedPassword');
+  }
+
   //third party
   String getSignatureToken() {
     final signatureToken = storage.read('signatureToken');

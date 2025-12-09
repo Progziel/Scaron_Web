@@ -13,7 +13,26 @@ class LoginCubit extends Cubit<LoginState> {
   String email = "";
   String password = "";
 
-  LoginCubit() : super(LoginState.initial());
+  LoginCubit() : super(LoginState.initial()) {
+    _loadRememberedCredentials();
+  }
+
+  void _loadRememberedCredentials() {
+    final isRemember = localStorage.getIsRemember();
+    if (isRemember) {
+      final savedEmail = localStorage.getRememberedEmail();
+      final savedPassword = localStorage.getRememberedPassword();
+      
+      if (savedEmail != null && savedEmail.isNotEmpty) {
+        email = savedEmail;
+      }
+      if (savedPassword != null && savedPassword.isNotEmpty) {
+        password = savedPassword;
+      }
+      
+      emit(state.copyWith(isRemember: true));
+    }
+  }
 
   void updateEmail(String email) {
     this.email = email;
@@ -30,6 +49,12 @@ class LoginCubit extends Cubit<LoginState> {
   void toggleRememberMe() {
     final newValue = !state.isRemember;
     localStorage.setRemember(newValue);
+    
+    // If unchecking remember me, clear saved credentials
+    if (!newValue) {
+      localStorage.clearRememberedCredentials();
+    }
+    
     emit(state.copyWith(isRemember: newValue));
   }
 
@@ -69,6 +94,15 @@ class LoginCubit extends Cubit<LoginState> {
                   pathParameters: {'email': email},
                 );
               } else {
+                // Save email and password if remember me is checked
+                if (state.isRemember) {
+                  localStorage.setRememberedEmail(email);
+                  localStorage.setRememberedPassword(password);
+                } else {
+                  // Clear saved credentials if remember me is unchecked
+                  localStorage.clearRememberedCredentials();
+                }
+
                 showCustomSnackbar(
                   context: context,
                   message: StringKeys.loginSuccess,

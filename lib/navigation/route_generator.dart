@@ -55,9 +55,7 @@ class AppRouter {
           final isRemember = localStorage.getIsRemember();
           if (isRemember == true) return '/dashboard';
           return '/login';
-          // final token = localStorage.getString("token");
-          // if (token != null && token.isNotEmpty) return '/dashboard';
-          // return '/login';
+         
         },
         name: RouteName.appOrchestrator,
         pageBuilder: (context, state) => const AppOrchestrator(),

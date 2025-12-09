@@ -1,13 +1,14 @@
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
-
 import '../../../../core/styles/app_styles.dart';
 import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/app_logger_util.dart';
+import '../../../../core/utils/conversion_utils.dart';
 import '../../../../core/widgets/app_indicator.dart';
 import '../../../../data/models/device_model/device_graph_model.dart';
 import '../../../logic/device_detail/device_graph/device_graph_cubit.dart';
@@ -75,12 +76,12 @@ class DeviceGraphCard extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 20),
-              if (state.status == DeviceGraphStatus.loaded)
-                _buildDataIndicators(state.totals)
-              else if (state.status == DeviceGraphStatus.loading)
-                const Center(child: AppIndicator())
-              else
-                const SizedBox.shrink(),
+                          if (state.status == DeviceGraphStatus.loaded)
+                            _buildDataIndicators(state.totals, state)
+                          else if (state.status == DeviceGraphStatus.loading)
+                            const Center(child: AppIndicator())
+                          else
+                            const SizedBox.shrink(),
               const SizedBox(height: 20),
               _buildChart(state),
               const SizedBox(height: 16),
@@ -162,7 +163,7 @@ class DeviceGraphCard extends StatelessWidget {
   // --------------------------------------------------------------
   // Data indicators (PV, Grid, Load …)
   // --------------------------------------------------------------
-  Widget _buildDataIndicators(Map<String, double> totals) {
+  Widget _buildDataIndicators(Map<String, double> totals, DeviceGraphState state) {
     return Column(
       children: [
         Row(
@@ -170,15 +171,25 @@ class DeviceGraphCard extends StatelessWidget {
             Expanded(
               child: _buildDataIndicator(
                 StringKeys.pvText,
-                '${totals['Production']?.toStringAsFixed(2) ?? 0}kW',
+                ConversionUtils.formatPower(totals['Production']),
                 const Color(0xFFFF9500),
+                'Production',
+                state.visibleSeries.contains('Production'),
+                (context) {
+                  context.read<DeviceGraphCubit>().showOnlySeries('Production');
+                },
               ),
             ),
             Expanded(
               child: _buildDataIndicator(
                 StringKeys.gridText,
-                '${totals['powerGrid']?.toStringAsFixed(2) ?? 0}kW',
+                ConversionUtils.formatPower(totals['powerGrid']),
                 const Color(0xFF2196F3),
+                'powerGrid',
+                state.visibleSeries.contains('powerGrid'),
+                (context) {
+                  context.read<DeviceGraphCubit>().showOnlySeries('powerGrid');
+                },
               ),
             ),
           ],
@@ -189,26 +200,30 @@ class DeviceGraphCard extends StatelessWidget {
             Expanded(
               child: _buildDataIndicator(
                 StringKeys.load,
-                '${totals['Consumption']?.toStringAsFixed(2) ?? 0}kW',
+                ConversionUtils.formatPower(totals['Consumption']),
                 const Color(0xFFE53935),
-              ),
+                'Consumption',
+                state.visibleSeries.contains('Consumption'),
+                (context) {
+                  context.read<DeviceGraphCubit>().showOnlySeries('Consumption');
+                },
+              ), 
             ),
             Expanded(
               child: _buildDataIndicator(
                 StringKeys.generation,
-                '${totals['ConsumedDirectly']?.toStringAsFixed(2) ?? 0}kW',
+                ConversionUtils.formatPower(totals['ConsumedDirectly']),
                 const Color(0xFF4CAF50),
+                'ConsumedDirectly',
+                state.visibleSeries.contains('ConsumedDirectly'),
+                (context) {
+                  context.read<DeviceGraphCubit>().showOnlySeries('ConsumedDirectly');
+                },
               ),
             ),
           ],
         ),
-        const SizedBox(height: 12),
-        _buildDataIndicator(
-          StringKeys.battery,
-          '${totals['powerBattery']?.toStringAsFixed(2) ?? 0}kW',
-          const Color(0xFF9C27B0),
-          isFullWidth: true,
-        ),
+        // Battery indicator removed
       ],
     );
   }
@@ -216,23 +231,33 @@ class DeviceGraphCard extends StatelessWidget {
   Widget _buildDataIndicator(
     String label,
     String value,
-    Color color, {
-    bool isFullWidth = false,
-  }) {
-    return Row(
-      children: [
-        Container(
-          width: 15,
-          height: 15,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    Color color,
+    String seriesKey,
+    bool isVisible,
+    Function(BuildContext) onTap,
+  ) {
+    return Builder(
+      builder: (context) => InkWell(
+        onTap: () => onTap(context),
+        child: Opacity(
+          opacity: isVisible ? 1.0 : 0.4,
+          child: Row(
+            children: [
+              Container(
+                width: 15,
+                height: 15,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 8),
+              Text('$label: ', style: AppStyles.body()),
+              Text(
+                value,
+                style: AppStyles.body(color: AppColors.textBlack),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(width: 8),
-        Text('$label: ', style: AppStyles.body()),
-        Text(
-          value,
-          style: AppStyles.body(color: AppColors.textBlack),
-        ),
-      ],
+      ),
     );
   }
 
@@ -242,52 +267,77 @@ class DeviceGraphCard extends StatelessWidget {
   Widget _buildChart(DeviceGraphState state) {
     final data = state.data ?? [];
     final timePeriod = state.selectedTimePeriod;
+    final visibleSeries = state.visibleSeries;
 
     // ---------- Series definition ----------
     final types = <Map<String, dynamic>>[
       {
         'name': StringKeys.pvText,
+        'key': 'Production',
         'color': const Color(0xFFFF9500),
         'yMapper': (DeviceGraphModel d) => d.production?.toDouble() ?? 0.0,
       },
       {
         'name': StringKeys.gridText,
+        'key': 'powerGrid',
         'color': const Color(0xFF2196F3),
-        'yMapper': (DeviceGraphModel d) => d.powerGrid?.toDouble() ?? 0.0,
+        'yMapper': (DeviceGraphModel d) {
+          if (timePeriod == 'day') {
+            return d.powerGrid?.toDouble() ?? 0.0;
+          } else {
+            return (d.powerToGrid?.toDouble() ?? 0.0) - (d.powerFromGrid?.toDouble() ?? 0.0);
+          }
+        },
       },
       {
         'name': StringKeys.load,
+        'key': 'Consumption',
         'color': const Color(0xFFE53935),
         'yMapper': (DeviceGraphModel d) => d.consumption?.toDouble() ?? 0.0,
       },
       {
         'name': StringKeys.generation,
+        'key': 'ConsumedDirectly',
         'color': const Color(0xFF4CAF50),
         'yMapper': (DeviceGraphModel d) => d.consumedDirectly?.toDouble() ?? 0.0,
       },
-      {
-        'name': StringKeys.battery,
-        'color': const Color(0xFF9C27B0),
-        'yMapper': (DeviceGraphModel d) => d.powerBattery?.toDouble() ?? 0.0,
-      },
+      // Battery (purple) line removed - hidden
     ];
 
-    final series = types.map((typeInfo) {
-      return LineSeries<DeviceGraphModel, String>(
-        dataSource: data,
-        xValueMapper: (d, _) => d.inTime ?? '',
-        yValueMapper: (d, _) =>
-            (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
-        name: typeInfo['name'] as String,
-        color: typeInfo['color'] as Color,
-        width: 2,
-        markerSettings: MarkerSettings(
-          isVisible: true,
-          height: 4,
-          width: 4,
+    // Filter series based on visibleSeries
+    final filteredTypes = types.where((typeInfo) {
+      return visibleSeries.contains(typeInfo['key'] as String);
+    }).toList();
+
+    // Use BarSeries for month/year, LineSeries for day
+    final isBarChart = timePeriod.toLowerCase() == 'month' || timePeriod.toLowerCase() == 'year';
+    
+    final series = filteredTypes.map((typeInfo) {
+      if (isBarChart) {
+        return ColumnSeries<DeviceGraphModel, String>(
+          dataSource: data,
+          xValueMapper: (d, _) => d.timeLabel,
+          yValueMapper: (d, _) =>
+              (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
+          name: typeInfo['name'] as String,
           color: typeInfo['color'] as Color,
-        ),
-      );
+          width: 0.6,
+          spacing: 0.1,
+        );
+      } else {
+        return LineSeries<DeviceGraphModel, String>(
+          dataSource: data,
+          xValueMapper: (d, _) => d.timeLabel,
+          yValueMapper: (d, _) =>
+              (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
+          name: typeInfo['name'] as String,
+          color: typeInfo['color'] as Color,
+          width: 2,
+          markerSettings: const MarkerSettings(
+            isVisible: false,
+          ),
+        );
+      }
     }).toList();
 
     // ---------- X-axis label formatter ----------
@@ -306,8 +356,12 @@ class DeviceGraphCard extends StatelessWidget {
       case 'month':
         labelFormatter = (date) {
           try {
-            final parsed = DateTime.parse('$date-01');
-            return DateFormat('MMM d').format(parsed);
+            // For month view, date is the day number (1-31)
+            final dayNum = int.tryParse(date) ?? 0;
+            if (dayNum > 0 && dayNum <= 31) {
+              return 'Day $dayNum';
+            }
+            return date;
           } catch (_) {
             return date;
           }
@@ -316,8 +370,13 @@ class DeviceGraphCard extends StatelessWidget {
       case 'year':
         labelFormatter = (date) {
           try {
-            final parsed = DateTime.parse('$date-01-01');
-            return DateFormat('MMM yyyy').format(parsed);
+            // For year view, date is the month number (1-12)
+            final monthNum = int.tryParse(date) ?? 0;
+            if (monthNum > 0 && monthNum <= 12) {
+              final monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+              return monthNames[monthNum - 1];
+            }
+            return date;
           } catch (_) {
             return date;
           }

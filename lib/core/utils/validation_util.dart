@@ -24,14 +24,13 @@ class Validators {
   }
 
   static bool isValidNumber(String value) {
-    
     if (value.trim().isEmpty) return false;
     final parsed = double.tryParse(value.trim());
     return parsed != null && parsed > 0;
   }
 
 //password
-static PasswordValidationResult validate(String password) {
+  static PasswordValidationResult validate(String password) {
     if (password.isEmpty) {
       return PasswordValidationResult(
         isValid: false,
@@ -46,15 +45,10 @@ static PasswordValidationResult validate(String password) {
       );
     }
 
-
     return PasswordValidationResult(isValid: true, errorMessage: null);
   }
-
-
-
-
-
 }
+
 class PasswordValidationResult {
   final bool isValid;
   final String? errorMessage;
@@ -62,10 +56,8 @@ class PasswordValidationResult {
   PasswordValidationResult({required this.isValid, this.errorMessage});
 }
 
-
 /// utils/phone_validator.dart
 class PhoneValidator {
-
   static const int maxLength = 16;
   static final RegExp _phoneRegExp = RegExp(r'^\+?\d{1,15}$');
 
@@ -84,6 +76,6 @@ class PhoneValidator {
       return 'Enter a valid phone number (e.g. +1234567890)';
     }
 
-    return null; 
+    return null;
   }
 }

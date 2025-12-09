@@ -148,6 +148,9 @@ Future<void> deleteDevice(String sn) async {
         final (totalPagesResult, recordsCountResult, onlineCountResult, offlineCountResult, faultCountResult, currentPageDevicesCount, devicesResult) = result;
         totalPages = totalPagesResult;
         
+        developer.log('DeviceListCubit: Received ${devicesResult.length} devices', name: 'DeviceListCubit');
+        developer.log('DeviceListCubit: totalPages=$totalPagesResult, recordsCount=$recordsCountResult', name: 'DeviceListCubit');
+        
         // Always show only current page data (no infinite scroll)
         final finalDevices = devicesResult;
         isPageNavigation = false; // Reset flag
@@ -155,6 +158,7 @@ Future<void> deleteDevice(String sn) async {
         hasReachedMax = currentPage >= totalPages;
 
         if (!isClosed) {
+          developer.log('DeviceListCubit: Emitting state with ${finalDevices.length} devices', name: 'DeviceListCubit');
           emit(state.copyWith(
             devices: finalDevices,
             isLoading: false,
@@ -168,6 +172,9 @@ Future<void> deleteDevice(String sn) async {
             currentPage: currentPage,
             totalPages: totalPages,
           ));
+          developer.log('DeviceListCubit: State emitted successfully. Current state devices: ${state.devices.length}', name: 'DeviceListCubit');
+        } else {
+          developer.log('DeviceListCubit: Cubit is closed, not emitting', name: 'DeviceListCubit');
         }
 
         if (scrollController.hasClients) {

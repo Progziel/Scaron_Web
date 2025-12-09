@@ -21,8 +21,7 @@ class EnergyFlowComponent extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
     return EliosContainerLayout(
         child: Column(
-          // crossAxisAlignment: CrossAxisAlignment.center,
-          // mainAxisAlignment: MainAxisAlignment.center,
+        
           children: [
             Row(
               children: [

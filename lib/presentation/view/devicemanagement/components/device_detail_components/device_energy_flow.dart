@@ -16,6 +16,7 @@ import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/widgets/spider_view/no_data_flow_diagram.dart';
 import 'device_generator_detail_dialog.dart';
 
+
 class DeviceEnergyFlow extends StatefulWidget {
   final bool isMobile;
   final String goodIds;

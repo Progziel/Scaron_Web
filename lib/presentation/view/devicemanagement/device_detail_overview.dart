@@ -5,7 +5,6 @@ import 'package:elios_app/presentation/logic/device_detail/device_detail_state.d
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_detail_shimmer.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_energy_flow.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_detail_components/device_information.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -29,8 +28,6 @@ class DeviceDetailOverview extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        // DeviceDetailCubit is already provided by parent DeviceDetailOverviewScreen
-        // Only provide additional cubits needed here
         BlocProvider(create: (context)=> DeviceGraphCubit(goodsId: goodsId, email: email)),
         BlocProvider(create: (context)=> DeviceBatteryGraphCubit(sn: goodsId, )),
         BlocProvider(create: (context)=> DeviceGeneratorCubit( goodsId: goodsId, email: email, ))
@@ -50,8 +47,10 @@ class DeviceDetailOverview extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-           
-            
+              // Device Information
+              DeviceInformation(goodsId: goodsId, email: email),
+              const SizedBox(height: 16),
+              // Energy Flow Diagram
               SizedBox(
                 height: 400,
                 child:  
@@ -65,12 +64,6 @@ class DeviceDetailOverview extends StatelessWidget {
                 
               ),
               const SizedBox(height: 16),
-              // Device Information
-              SizedBox(
-                height: context.height * 0.8,
-                child: DeviceInformation(goodsId: goodsId),
-              ),
-              const SizedBox(height: 16),
               // Operating Data
               SizedBox(
                 height: context.height * 0.6,
@@ -78,12 +71,7 @@ class DeviceDetailOverview extends StatelessWidget {
                       ? DeviceGraphCard()
                       : DeviceBatteryGraphCard(sn: goodsId),
               ),
-              // const SizedBox(height: 16),
-              // // Statistics Graph
-              // SizedBox(
-              //   height: context.height * 0.6,
-              //   child: DeviceStatisticsGraph(goodsId: goodsId),
-              // ),
+            
             ],
           ),
         ),
@@ -91,33 +79,19 @@ class DeviceDetailOverview extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              // Top Row - Power Generation, Revenue, Yield/Capacity, Weather
-
-              // Energy Flow & Device Information
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 7,
-                    child: SizedBox(
-                      height: context.height * 0.8,
-                      child:  DeviceEnergyFlow(isMobile: false,goodIds: goodsId,email: email,)),
-                  ),
-                  const Gap(24),
-                  Expanded(
-                    flex: 5,
-                    child: SizedBox(
-                      height: context.height * 0.8,
-                      child: DeviceInformation(goodsId: goodsId)),
-                  ),
-                ],
+              // Device Information - Full Width
+              DeviceInformation(goodsId: goodsId, email: email),
+              const Gap(20),
+              // Energy Flow - Full Width
+              SizedBox(
+                height: context.height * 0.8,
+                child: DeviceEnergyFlow(isMobile: false, goodIds: goodsId, email: email),
               ),
               const Gap(20),
               // Operating Data
-                 state.deviceDetail?.deviceType == 'INVERTER'
-                      ? DeviceGraphCard()
-                      : DeviceBatteryGraphCard(sn: goodsId),
-          
+              state.deviceDetail?.deviceType == 'INVERTER'
+                  ? DeviceGraphCard()
+                  : DeviceBatteryGraphCard(sn: goodsId),
               const Gap(20),
             ],
           ),

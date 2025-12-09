@@ -1,27 +1,131 @@
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
-import 'package:elios_app/core/utils/extension.dart';
+import 'package:elios_app/data/models/remote_settings/remote_settings_model.dart';
+import 'package:elios_app/data/repositories/remote_settings_repository/remote_settings_repository.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class DeviceInformation extends StatelessWidget {
+class DeviceInformation extends StatefulWidget {
   final String goodsId;
+  final String? email;
   
   const DeviceInformation({
     super.key,
     required this.goodsId,
+    this.email,
   });
+
+  @override
+  State<DeviceInformation> createState() => _DeviceInformationState();
+}
+
+class _DeviceInformationState extends State<DeviceInformation> {
+  final RemoteSettingsRepository _remoteSettingsRepo = RemoteSettingsRepository();
+  RemoteSettingsModel? _registerData;
+  bool _isLoadingRegisters = false;
+  
+  // Specific registers to fetch
+  final List<String> _targetRegisters = ['0003', '000F', '0010', '0011', '0013', '001B'];
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchRegisters();
+  }
+
+  Future<void> _fetchRegisters() async {
+    if (widget.email == null || widget.email!.isEmpty) return;
+    
+    setState(() {
+      _isLoadingRegisters = true;
+    });
+
+    try {
+      final registersParam = _targetRegisters.join(',');
+      final response = await _remoteSettingsRepo.getRemoteSettingsValues(
+        serialNumber: widget.goodsId,
+        memberId: widget.email!,
+        registers: registersParam,
+      );
+
+      response.fold(
+        (error) {
+          if (mounted) {
+            setState(() {
+              _isLoadingRegisters = false;
+            });
+          }
+        },
+        (data) {
+          if (mounted) {
+            setState(() {
+              _registerData = data;
+              _isLoadingRegisters = false;
+            });
+          }
+        },
+      );
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isLoadingRegisters = false;
+        });
+      }
+    }
+  }
+
+  String _normalizeRegister(String register) {
+    // Normalize register to uppercase and ensure 4 digits with leading zeros
+    String normalized = register.toUpperCase().trim();
+    // Remove any prefix like "0x" if present
+    if (normalized.startsWith('0X')) {
+      normalized = normalized.substring(2);
+    }
+    // Pad with leading zeros to make it 4 characters
+    while (normalized.length < 4) {
+      normalized = '0$normalized';
+    }
+    return normalized;
+  }
+
+  Map<String, Map<String, dynamic>>? _getRegisterValues() {
+    if (_registerData == null) return null;
+    
+    final Map<String, Map<String, dynamic>> registerMap = {};
+    final normalizedTargetRegisters = _targetRegisters.map((r) => _normalizeRegister(r)).toList();
+    
+    // Extract register values from all sections
+    _registerData!.sections.forEach((sectionName, fields) {
+      for (var field in fields) {
+        final normalizedRegister = _normalizeRegister(field.register);
+        if (normalizedTargetRegisters.contains(normalizedRegister)) {
+          // Use the original target register as key for consistency
+          final targetKey = _targetRegisters.firstWhere(
+            (r) => _normalizeRegister(r) == normalizedRegister,
+            orElse: () => normalizedRegister,
+          );
+          registerMap[targetKey] = {
+            'value': field.value != null ? field.value : (field.raw ?? 'N/A'),
+            'unit': field.unit,
+            'field': field.field,
+          };
+        }
+      }
+    });
+    
+    return registerMap.isEmpty ? null : registerMap;
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
       builder: (context, state) {
         final device = state.deviceDetail;
+        final registerValues = _getRegisterValues();
         
         return Container(
-          height: context.height * 0.75,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: Colors.white,
@@ -58,17 +162,15 @@ class DeviceInformation extends StatelessWidget {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else
-                SizedBox(
-                   height: context.height * 0.65,
-                  child: Scrollbar(
-                    thumbVisibility: true,
-                    interactive: true,
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(right: 12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _buildSection(
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Row 1: Device Details and Plant Information
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: _buildSection(
                             'Device Details',
                             [
                               _buildInfoRow('Device Name', device?.deviceName ?? 'N/A'),
@@ -77,8 +179,10 @@ class DeviceInformation extends StatelessWidget {
                               _buildInfoRow('Status', device?.status ?? 'N/A'),
                             ],
                           ),
-                          const SizedBox(height: 16),
-                          _buildSection(
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: _buildSection(
                             'Plant Information',
                             [
                               _buildInfoRow('Plant Name', device?.plantName ?? 'N/A'),
@@ -87,8 +191,59 @@ class DeviceInformation extends StatelessWidget {
                               _buildInfoRow('Location', '${device?.plantLat ?? 'N/A'}, ${device?.plantLong ?? 'N/A'}'),
                             ],
                           ),
-                          const SizedBox(height: 16),
-                          _buildSection(
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    // Row 2: Register Values and Customer Information
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: registerValues != null && registerValues.isNotEmpty
+                              ? _buildSection(
+                                  'Register Values',
+                                  _targetRegisters.map((register) {
+                                    final registerData = registerValues[register] ?? 
+                                                       registerValues[register.toUpperCase()];
+                                    if (registerData == null) {
+                                      return _buildInfoRow(register, 'N/A');
+                                    }
+                                    final value = registerData['value'] ?? 'N/A';
+                                    final unit = registerData['unit'] as String? ?? '';
+                                    final fieldName = registerData['field'] as String? ?? register;
+                                    final displayValue = unit.isNotEmpty 
+                                        ? '$value $unit'
+                                        : value.toString();
+                                    return _buildInfoRow(fieldName, displayValue);
+                                  }).toList(),
+                                )
+                              : _isLoadingRegisters
+                                  ? _buildSection(
+                                      'Register Values',
+                                      [
+                                        const Padding(
+                                          padding: EdgeInsets.symmetric(vertical: 20),
+                                          child: Center(
+                                            child: SizedBox(
+                                              width: 20,
+                                              height: 20,
+                                              child: CircularProgressIndicator(strokeWidth: 2),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : _buildSection(
+                                      'Register Values',
+                                      [
+                                        _buildInfoRow('No Data', 'N/A'),
+                                      ],
+                                    ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: _buildSection(
                             'Customer Information',
                             [
                               _buildInfoRow('Customer Name', device?.customerName ?? 'N/A'),
@@ -96,10 +251,10 @@ class DeviceInformation extends StatelessWidget {
                               _buildInfoRow('Phone', device?.customerPhone ?? 'N/A'),
                             ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ),
+                  ],
                 ),
             ],
           ),
