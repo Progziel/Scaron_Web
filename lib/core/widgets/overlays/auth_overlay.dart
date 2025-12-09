@@ -4,7 +4,6 @@ import 'package:elios_app/core/utils/extension.dart';
 
 import 'package:elios_app/presentation/logic/home/side_panel/side_panel_cubit.dart';
 import 'package:flutter/material.dart';
-import '../../../initializer.dart';
 import '../../../navigation/route_name.dart';
 import '../../styles/app_images.dart';
 import '../../styles/theme/app_color.dart';

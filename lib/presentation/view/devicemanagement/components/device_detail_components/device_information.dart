@@ -27,7 +27,7 @@ class _DeviceInformationState extends State<DeviceInformation> {
   bool _isLoadingRegisters = false;
   
   // Specific registers to fetch
-  final List<String> _targetRegisters = ['0003', '000F', '0010', '0011', '0013', '001B'];
+  final List<String> _targetRegisters = ['0003', '000F', '0011', '001B'];
 
   @override
   void initState() {

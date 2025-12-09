@@ -10,10 +10,10 @@ import 'package:elios_app/presentation/logic/plant_management/plant_device/plant
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../../../../core/widgets/listing_table/listing_column.dart';
-
 import '../../../../../../../../../navigation/app_navigation.dart';
 import '../../../../../../../../../navigation/route_name.dart';
 import '../../../../../../../../logic/plant_management/plant_device/plant_device_state.dart';
+
 class PlantDetailDevicesBatteryTabView extends StatelessWidget {
   const PlantDetailDevicesBatteryTabView({super.key});
 

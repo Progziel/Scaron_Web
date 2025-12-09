@@ -47,8 +47,7 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
 
   bool _validateConfirmPassword(String password, String confirmPassword) {
     return password == confirmPassword && confirmPassword.isNotEmpty;
-  }
-
+  } 
   Future<void> resetPassword(BuildContext context) async {
     if (!state.isPasswordValid || !state.isConfirmPasswordValid) {
       showCustomSnackbar(

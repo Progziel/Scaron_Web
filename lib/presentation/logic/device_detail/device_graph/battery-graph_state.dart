@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-
 import '../../../../data/models/device_model/device_battery_graph_model.dart';
 
 enum DeviceBatteryGraphStatus { initial, loading, loaded, error }

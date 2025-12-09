@@ -1,4 +1,3 @@
-// lib/presentation/screens/plant_management/update_plant/update_basic_info_form.dart
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/validation_util.dart';

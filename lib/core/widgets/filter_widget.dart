@@ -14,7 +14,6 @@ import '../utils/spaces_util.dart';
 import 'date_field_widget.dart';
 import 'elios_button.dart';
 import 'elios_dropdown.dart';
-import 'text_field_widget.dart';
 import '../../core/widgets/google_map_places/places_cubit.dart';
 import '../../core/widgets/google_map_places/places_text_field.dart';
 
@@ -32,9 +31,6 @@ List<String> getRolesForUser() {
                   : customerRoles;
 }
 
-/// ---------------------------------------------------------------------------
-///  UPDATED: Filter Dialog with Google Places for Location
-/// ---------------------------------------------------------------------------
 void showFilterDialog({
   required BuildContext context,
   required FilterType filterType,
