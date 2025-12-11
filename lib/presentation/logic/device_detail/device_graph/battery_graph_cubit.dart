@@ -1,24 +1,25 @@
-
 import 'package:bloc/bloc.dart';
 import '../../../../core/utils/app_logger_util.dart';
 
 import '../../../../data/repositories/third_party_repository/device_repository/battery_graph_repo.dart';
 import 'battery-graph_state.dart';
 
-
 class DeviceBatteryGraphCubit extends Cubit<DeviceBatteryGraphState> {
-  final  batteryThirdPartyRepository = BatteryThirdPartyRepository();
+  final batteryThirdPartyRepository = BatteryThirdPartyRepository();
   final String sn;
 
-
-  DeviceBatteryGraphCubit({required this.sn,  }) : super(DeviceBatteryGraphState.initial()) {
+  DeviceBatteryGraphCubit({
+    required this.sn,
+  }) : super(DeviceBatteryGraphState.initial()) {
     init();
   }
 
   void init() {
     final now = DateTime.now();
-    final currentDate = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
-    AppLogger.info('DeviceBatteryGraphCubit initialized, fetching initial data with date: $currentDate');
+    final currentDate =
+        "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+    AppLogger.info(
+        'DeviceBatteryGraphCubit initialized, fetching initial data with date: $currentDate');
     fetchBatteryGraph(date: currentDate);
   }
 
@@ -33,13 +34,13 @@ class DeviceBatteryGraphCubit extends Cubit<DeviceBatteryGraphState> {
       date: date,
       pageNo: 1,
       pageSize: 50,
-    
     );
 
     result.fold(
       (error) {
         AppLogger.error('Error fetching battery graph: $error');
-        emit(state.copyWith(status: DeviceBatteryGraphStatus.error, errorMessage: error));
+        emit(state.copyWith(
+            status: DeviceBatteryGraphStatus.error, errorMessage: error));
       },
       (data) {
         AppLogger.info('Battery graph loaded: data length=${data.length}');

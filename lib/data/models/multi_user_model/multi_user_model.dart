@@ -73,6 +73,10 @@ class CreateMultiUserModel {
       return (false, 'Please enter phone number');
     }
 
+    if (!Validators.isValidPhone(phone)) {
+      return (false, 'Phone number must be at least 10 characters');
+    }
+
     if (role.trim().isEmpty) {
       return (false, 'Please select user role');
     }

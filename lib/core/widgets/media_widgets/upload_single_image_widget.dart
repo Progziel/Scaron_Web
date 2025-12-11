@@ -40,7 +40,7 @@ class UploadSingleImageWidget extends StatelessWidget {
                 height: 150,
                 width: double.maxFinite,
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color:  AppColors.white,
                   borderRadius: BorderRadius.circular(15),
                   border: Border.all(width: 1, color: AppColors.primary),
                 ),

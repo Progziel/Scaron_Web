@@ -35,23 +35,7 @@ class _PlantDetailDevicesState extends State<PlantDetailDevices>
     return EliosContainerLayout(
         child: Column(
       children: [
-        // Row(
-        //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        //   children: [
-        //     Text(
-        //       StringKeys.deviceuserText
-        //     ),
-        //     Spacer(),
-        //     SizedBox(
-        //       width: 200,
-        //       child: EliosSearchField(
-        //         onChanged: (val) {},
-        //       ),
-        //     ),
-            
-        //     Gap(10),
-        //   ],
-        // ),
+       
         SizedBox(
           height: context.height * 0.8,
           child: BlocBuilder<PlantDeviceCubit, PlantDeviceState>(

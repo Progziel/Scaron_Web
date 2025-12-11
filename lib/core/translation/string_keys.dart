@@ -282,7 +282,7 @@ class StringKeys {
       "Your new plant has been added to the system.";
   static const devicesucesscontext =
       "Your new device has been added to the system.";
-  static const deletePlatncontext = "Yes, Delete Plant";
+  static const deletePlatncontext = "Delete Plant";
   static const deleteUserContext = "Yes, Delete User";
   static const deletePlatntsubtitleText = "This action will remove all linked data including devices, logs, and performance history from the system. This operation is irreversible. Are you sure you want to proceed?";
 

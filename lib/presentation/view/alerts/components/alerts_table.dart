@@ -60,7 +60,8 @@ class _AlertsTableState extends State<AlertsTable> {
   @override
   void initState() {
     super.initState();
-    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
+    selectedColumnIds =
+        allColumns.map((c) => c.id).toSet(); // All selected by default
   }
 
   List<AlertModel> get filteredAlerts {
@@ -85,7 +86,8 @@ class _AlertsTableState extends State<AlertsTable> {
               // Header Row
               Row(
                 children: [
-                  Text(StringKeys.alertsListText, style: AppStyles.subHeading()),
+                  Text(StringKeys.alertsListText,
+                      style: AppStyles.subHeading()),
                   const Spacer(),
                   SizedBox(
                     width: 300,
@@ -98,20 +100,21 @@ class _AlertsTableState extends State<AlertsTable> {
                   ),
                   const SizedBox(width: 12),
                   // ───── COLUMN SELECTOR ─────
-                         ColumnSelector(
-  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
-  selectedIds: selectedColumnIds,
-  onToggle: (value) {
-    setState(() {
-      if (selectedColumnIds.contains(value)) {
-        selectedColumnIds.remove(value);
-      } else {
-        selectedColumnIds.add(value);
-      }
-    });
-  },
-),
-                
+                  ColumnSelector(
+                    columns: allColumns
+                        .map((c) => ColumnItem(id: c.id, title: c.titleKey))
+                        .toList(),
+                    selectedIds: selectedColumnIds,
+                    onToggle: (value) {
+                      setState(() {
+                        if (selectedColumnIds.contains(value)) {
+                          selectedColumnIds.remove(value);
+                        } else {
+                          selectedColumnIds.add(value);
+                        }
+                      });
+                    },
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -128,13 +131,17 @@ class _AlertsTableState extends State<AlertsTable> {
                                   child: NoDataWidget(showRefresh: false),
                                 )
                               : ListingTable(
-                                  scrollController: context.read<DashboardAlertCubit>().scrollController,
+                                  scrollController: context
+                                      .read<DashboardAlertCubit>()
+                                      .scrollController,
                                   headerColor: const Color(0xffFAFAFA),
                                   // ───── DYNAMIC COLUMNS ─────
                                   columns: allColumns
-                                      .where((col) => selectedColumnIds.contains(col.id))
+                                      .where((col) =>
+                                          selectedColumnIds.contains(col.id))
                                       .map((col) => ListingColumn(
-                                            title: Text(col.titleKey, style: headingStyle),
+                                            title: Text(col.titleKey,
+                                                style: headingStyle),
                                           ))
                                       .toList(),
                                   // ───── DYNAMIC ROWS ─────
@@ -142,27 +149,33 @@ class _AlertsTableState extends State<AlertsTable> {
                                     List<ListingCell> cells = [];
 
                                     for (var col in allColumns) {
-                                      if (!selectedColumnIds.contains(col.id)) continue;
+                                      if (!selectedColumnIds.contains(col.id))
+                                        continue;
 
                                       switch (col.id) {
                                         case 'time':
                                           cells.add(ListingCell(
-                                            child: Text(alert.time, style: cellStyle),
+                                            child: Text(alert.time,
+                                                style: cellStyle),
                                           ));
                                           break;
                                         case 'sn':
                                           cells.add(ListingCell(
-                                            child: Text(alert.goodsID, style: cellStyle),
+                                            child: Text(alert.goodsID,
+                                                style: cellStyle),
                                           ));
                                           break;
                                         case 'deviceType':
                                           cells.add(ListingCell(
-                                            child: Text(alert.modelName, style: cellStyle),
+                                            child: Text(alert.modelName,
+                                                style: cellStyle),
                                           ));
                                           break;
                                         case 'plantName':
                                           cells.add(ListingCell(
-                                            child: Text(alert.plantName ?? 'N/A', style: cellStyle),
+                                            child: Text(
+                                                alert.plantName ?? 'N/A',
+                                                style: cellStyle),
                                           ));
                                           break;
                                         case 'userName':
@@ -171,14 +184,16 @@ class _AlertsTableState extends State<AlertsTable> {
                                               children: [
                                                 CircleAvatar(
                                                   radius: 14,
-                                                  backgroundImage: AssetImage(AppImages.dummyUser),
+                                                  backgroundImage: AssetImage(
+                                                      AppImages.dummyUser),
                                                 ),
                                                 const SizedBox(width: 8),
                                                 Expanded(
                                                   child: Text(
                                                     alert.memberID,
                                                     style: cellStyle,
-                                                    overflow: TextOverflow.ellipsis,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
                                                   ),
                                                 ),
                                               ],
@@ -187,16 +202,19 @@ class _AlertsTableState extends State<AlertsTable> {
                                           break;
                                         case 'alarmDetails':
                                           cells.add(ListingCell(
-                                            child: Text(alert.errorCode, style: cellStyle),
+                                            child: Text(alert.errorCode,
+                                                style: cellStyle),
                                           ));
                                           break;
                                         case 'status':
                                           cells.add(ListingCell(
                                             child: EliosStatusChip(
                                               title: alert.status,
-                                              color: alert.status.toLowerCase() == 'active'
-                                                  ? Colors.red
-                                                  : Colors.green,
+                                              color:
+                                                  alert.status.toLowerCase() ==
+                                                          'active'
+                                                      ? Colors.red
+                                                      : Colors.green,
                                             ),
                                           ));
                                           break;
@@ -205,13 +223,18 @@ class _AlertsTableState extends State<AlertsTable> {
                                             child: FittedBox(
                                               child: CustomButton(
                                                 onTap: () {
-                                                  AppNavigation.pushNamed(RouteName.alertDetail);
+                                                  AppNavigation.pushNamed(
+                                                      RouteName.alertDetail);
                                                 },
                                                 title: StringKeys.viewText,
                                                 borderRadius: 8,
-                                                backgroundColor: const Color(0xffEF7B00).withOpacity(0.15),
+                                                backgroundColor:
+                                                    const Color(0xffEF7B00)
+                                                        .withOpacity(0.15),
                                                 textColor: AppColors.primary,
-                                                trailing: EliosPngAsset(image: AppImages.arrowRight, height: 12),
+                                                trailing: EliosPngAsset(
+                                                    image: AppImages.arrowRight,
+                                                    height: 12),
                                               ),
                                             ),
                                           ));
@@ -221,7 +244,8 @@ class _AlertsTableState extends State<AlertsTable> {
 
                                     return ListingRow(
                                       onTap: () {
-                                        AppNavigation.pushNamed(RouteName.alertDetail);
+                                        AppNavigation.pushNamed(
+                                            RouteName.alertDetail);
                                       },
                                       cells: cells,
                                     );
@@ -240,13 +264,15 @@ class _AlertsTableState extends State<AlertsTable> {
                               height: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                    AppColors.primary),
                               ),
                             ),
                             const SizedBox(width: 12),
                             Text(
                               'Loading more alerts...',
-                              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                              style: TextStyle(
+                                  fontSize: 14, color: Colors.grey[600]),
                             ),
                           ],
                         ),
@@ -257,7 +283,8 @@ class _AlertsTableState extends State<AlertsTable> {
                         padding: const EdgeInsets.all(16.0),
                         child: Text(
                           'All alerts loaded',
-                          style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                          style:
+                              TextStyle(fontSize: 14, color: Colors.grey[600]),
                         ),
                       ),
                   ],

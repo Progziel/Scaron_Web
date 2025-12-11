@@ -117,13 +117,13 @@ class AddDeviceView extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   EliosWidgetTextField(
                                     labelText: StringKeys.sntext,
-                                    hintText: 'Enter 15 digit serial number',
+                                    hintText: 'Enter serial number (max 20 characters)',
                                     controller: cubit.serialNumberController,
-                                    maxLength: 15,
+                                    maxLength: 20,
                       
                                     // inputFormatters: [
                                     //   FilteringTextInputFormatter.digitsOnly,
-                                    //   LengthLimitingTextInputFormatter(15),
+                                    //   LengthLimitingTextInputFormatter(20),
                                     // ],
                                     onChanged: (value) {
                                       cubit.updateSerialNumber(value);
@@ -133,13 +133,13 @@ class AddDeviceView extends StatelessWidget {
                                         return 'Serial number is required';
                                       }
 
-                                      // Check if it's exactly 15 digits
-                                      if (value.length != 15) {
-                                        return 'Serial number must be exactly 15 digits';
+                                      // Check if it's within max length
+                                      if (value.length > 20) {
+                                        return 'Serial number must be maximum 20 characters';
                                       }
 
                                       // Check if it contains only digits
-                                      // if (!RegExp(r'^\d{15}$').hasMatch(value)) {
+                                      // if (!RegExp(r'^\d{20}$').hasMatch(value)) {
                                       //   return 'Serial number must contain only digits';
                                       // }
 

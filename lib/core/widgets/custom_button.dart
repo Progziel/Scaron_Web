@@ -53,13 +53,17 @@ class CustomButton extends StatelessWidget {
                 : trailing != null
                     ? Row(
                         mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          mainChild,
+                          Flexible(child: mainChild),
                           const SizedBox(width: 10),
                           trailing!,
                         ],
                       )
-                    : mainChild),
+                    : Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: mainChild,
+                      )),
       ),
     );
   }
@@ -67,6 +71,8 @@ class CustomButton extends StatelessWidget {
   Widget get mainChild => Text(
         title,
         textAlign: TextAlign.center,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
           color: textColor ??
               (backgroundColor != null

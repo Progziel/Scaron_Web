@@ -50,18 +50,27 @@ class _EliosSuggestionsFieldState<T> extends State<EliosSuggestionsField<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return TypeAheadField<T>(
-      controller: _searchController,
-      offset: const Offset(0, 4),
-      constraints: const BoxConstraints(maxHeight: 300),
-      itemBuilder: (context, item) {
+    return Theme(
+      data: Theme.of(context).copyWith(
+        cardColor: Colors.white,
+        scaffoldBackgroundColor: Colors.white,
+      ),
+      child: TypeAheadField<T>(
+        controller: _searchController,
+        offset: const Offset(0, 4),
+        constraints: const BoxConstraints(maxHeight: 300),
+        itemBuilder: (context, item) {
         final isSelected =
             widget.isSelected != null ? widget.isSelected!(item) : false;
 
-        return Container(
+        return Material(
           color: Colors.white,
           child: ListTile(
             dense: true,
+            tileColor: Colors.white,
+            hoverColor: Colors.transparent,
+            focusColor: Colors.transparent,
+            splashColor: Colors.transparent,
             leading: CircleAvatar(
               radius: 16,
               backgroundColor: const Color(0xFF354052),
@@ -167,6 +176,7 @@ class _EliosSuggestionsFieldState<T> extends State<EliosSuggestionsField<T>> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

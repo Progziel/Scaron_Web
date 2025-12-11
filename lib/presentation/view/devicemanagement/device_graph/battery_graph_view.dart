@@ -349,17 +349,8 @@ class DeviceBatteryGraphCard extends StatelessWidget {
         // CHART WITH MOUSE WHEEL ZOOM (NO PAGE SCROLL)
         SizedBox(
           height: 300,
-          child: Listener(
-            onPointerSignal: (event) {
-              if (event is PointerScrollEvent) {
-                final delta = event.scrollDelta.dy;
-                if (delta > 0) {
-                  zoomPanBehavior.zoomOut();
-                } else if (delta < 0) {
-                  zoomPanBehavior.zoomIn();
-                }
-              }
-            },
+          child: _ChartZoomWrapper(
+            zoomPanBehavior: zoomPanBehavior,
             child: SfCartesianChart(
               primaryXAxis: CategoryAxis(
                 axisLine: const AxisLine(width: 0),
@@ -515,4 +506,97 @@ class DeviceBatteryGraphCard extends StatelessWidget {
 //       ],
 //     );
 //   }
+}
+
+// Wrapper widget to prevent page zoom when zooming chart
+class _ChartZoomWrapper extends StatefulWidget {
+  final Widget child;
+  final ZoomPanBehavior zoomPanBehavior;
+
+  const _ChartZoomWrapper({
+    required this.child,
+    required this.zoomPanBehavior,
+  });
+
+  @override
+  State<_ChartZoomWrapper> createState() => _ChartZoomWrapperState();
+}
+
+class _ChartZoomWrapperState extends State<_ChartZoomWrapper> {
+  bool _isHovering = false;
+  bool _isInteracting = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) {
+        setState(() {
+          _isHovering = true;
+        });
+      },
+      onExit: (_) {
+        setState(() {
+          _isHovering = false;
+          _isInteracting = false;
+        });
+      },
+      child: GestureDetector(
+        onScaleStart: (_) {
+          setState(() {
+            _isInteracting = true;
+          });
+        },
+        onScaleUpdate: (_) {
+          setState(() {
+            _isInteracting = true;
+          });
+        },
+        onScaleEnd: (_) {
+          Future.delayed(const Duration(milliseconds: 200), () {
+            if (mounted && !_isHovering) {
+              setState(() {
+                _isInteracting = false;
+              });
+            }
+          });
+        },
+        behavior: HitTestBehavior.opaque,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (notification) {
+            // Block page scroll/zoom when hovering or interacting with chart
+            if (_isInteracting || _isHovering) {
+              return true;
+            }
+            return false;
+          },
+          child: Listener(
+            onPointerSignal: (event) {
+              if (_isHovering) {
+                final scrollEvent = event;
+                if (scrollEvent is PointerScrollEvent) {
+                  final delta = scrollEvent.scrollDelta.dy;
+                  if (delta > 0) {
+                    widget.zoomPanBehavior.zoomOut();
+                  } else if (delta < 0) {
+                    widget.zoomPanBehavior.zoomIn();
+                  }
+                  setState(() {
+                    _isInteracting = true;
+                  });
+                  Future.delayed(const Duration(milliseconds: 300), () {
+                    if (mounted && !_isHovering) {
+                      setState(() {
+                        _isInteracting = false;
+                      });
+                    }
+                  });
+                }
+              }
+            },
+            child: widget.child,
+          ),
+        ),
+      ),
+    );
+  }
 }

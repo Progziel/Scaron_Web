@@ -49,7 +49,7 @@ class PlantList extends StatefulWidget {
 }
 
 class _PlantListState extends State<PlantList> {
-  PlantStatus selectedStatus = PlantStatus.all;
+  PlantStatus selectedStatus = PlantStatus.all; 
   TextEditingController searchController = TextEditingController();
 
   // Column selector state

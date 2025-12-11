@@ -1,7 +1,7 @@
-
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/utils/date_helpers.dart';
+import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/data/models/device_model/device_flow_model.dart';
@@ -16,21 +16,30 @@ import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/widgets/spider_view/no_data_flow_diagram.dart';
 import 'device_generator_detail_dialog.dart';
 
-
 class DeviceEnergyFlow extends StatefulWidget {
   final bool isMobile;
   final String goodIds;
   final String email;
-  const DeviceEnergyFlow({super.key, required this.isMobile, required this.goodIds, required this.email});
+  final ValueChanged<bool>? onInteractionChanged;
+  const DeviceEnergyFlow({
+    super.key,
+    required this.isMobile,
+    required this.goodIds,
+    required this.email,
+    this.onInteractionChanged,
+  });
 
   @override
   State<DeviceEnergyFlow> createState() => _DeviceEnergyFlowState();
 }
 
 class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
-  final TransformationController _transformationController = TransformationController();
+  final TransformationController _transformationController =
+      TransformationController();
   double _scale = 1.0;
   bool _hasAutoScaled = false;
+  bool _isInteracting = false;
+  bool _isHovering = false;
 
   @override
   void dispose() {
@@ -67,7 +76,10 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
     return BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
       builder: (context, state) {
         final deviceFlow = state.deviceFlow;
-        
+        final deviceDetail = state.deviceDetail;
+        // Show loading if deviceDetail exists but deviceFlow is still null (being fetched)
+        final bool isLoadingFlow = deviceDetail != null && deviceFlow == null;
+
         return EliosContainerLayout(
           child: Padding(
             padding: const EdgeInsets.all(5),
@@ -77,10 +89,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                     Text(
-                      'Energy Flow',
-                      style: AppStyles.subHeading2()
-                    ),
+                    Text('Energy Flow', style: AppStyles.subHeading2()),
                     Row(
                       children: [
                         EliosPngAsset(image: AppImages.clock),
@@ -88,50 +97,51 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                         BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
                           builder: (context, state) {
                             String time = '';
-                            final lastUpdate = state.deviceDetail?.deviceOverview?.lastUpdate;
+                            final lastUpdate =
+                                state.deviceDetail?.deviceOverview?.lastUpdate;
                             if (lastUpdate != null && lastUpdate != 'null') {
                               try {
                                 time = DateHelpers.formatTime(lastUpdate);
                               } catch (e) {
-                                time = DateHelpers.formatTime(DateTime.now().toString());
+                                time = DateHelpers.formatTime(
+                                    DateTime.now().toString());
                               }
                             } else {
-                              time = DateHelpers.formatTime(DateTime.now().toString());
+                              time = DateHelpers.formatTime(
+                                  DateTime.now().toString());
                             }
-                            return Text(
-                              time,
-                              style: AppStyles.body()
-                            );
+                            return Text(time, style: AppStyles.body());
                           },
                         ),
                       ],
                     ),
                   ],
                 ),
-                 
+
                 const SizedBox(height: 30),
                 widget.isMobile
-                    ? (deviceFlow == null
-                        ? NoDataFlowDiagram()
-                        : _buildFlowDiagram(deviceFlow,goodIds: widget.goodIds,email: widget.email))
+                    ? (isLoadingFlow
+                        ? const Center(child: AppIndicator())
+                        : deviceFlow == null
+                            ? NoDataFlowDiagram()
+                            : _buildFlowDiagram(deviceFlow,
+                                goodIds: widget.goodIds, email: widget.email))
                     : SizedBox(
                         height: height * 0.58,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(12),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 300),
-                              child: deviceFlow == null
+                          child: isLoadingFlow
+                              ? const Center(child: AppIndicator())
+                              : deviceFlow == null
                                   ? NoDataFlowDiagram()
-                                  : _buildFlowDiagram(deviceFlow,goodIds: widget.goodIds,email: widget.email),
-                            ),
-                          ),
+                                  : _buildFlowDiagram(deviceFlow,
+                                      goodIds: widget.goodIds,
+                                      email: widget.email),
                         ),
                       ),
                 const SizedBox(height: 20),
                 // Action buttons
-               Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     InkWell(
@@ -141,12 +151,15 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                     const SizedBox(width: 12),
                     InkWell(
                       onTap: _resetZoom,
-                      child: _buildActionButton(Icons.center_focus_strong_outlined, AppColors.primary),
+                      child: _buildActionButton(
+                          Icons.center_focus_strong_outlined,
+                          AppColors.primary),
                     ),
                     const SizedBox(width: 12),
                     InkWell(
                       onTap: _zoomOut,
-                      child: _buildActionButton(Icons.remove, AppColors.primary),
+                      child:
+                          _buildActionButton(Icons.remove, AppColors.primary),
                     ),
                   ],
                 ),
@@ -170,10 +183,11 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
     );
   }
 
-  Widget _buildFlowDiagram(DeviceFlowModel deviceFlow, {required  String goodIds,required String email}) {
+  Widget _buildFlowDiagram(DeviceFlowModel deviceFlow,
+      {required String goodIds, required String email}) {
     // Build NodeInput list for DirectGraph
     final nodeInputs = _buildGraphiteNodes(deviceFlow);
-    
+
     // Auto-scale on first render
     if (!_hasAutoScaled && nodeInputs.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -182,75 +196,207 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
         }
       });
     }
-    
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        width: double.infinity,
-        color: Colors.white,
-        child: InteractiveViewer(
-          transformationController: _transformationController,
-          boundaryMargin: const EdgeInsets.all(50),
-          minScale: 0.25,
-          maxScale: 2.5,
-          panEnabled: true,
-          scaleEnabled: true,
-          clipBehavior: Clip.hardEdge,
-          constrained: true,
+
+    return MouseRegion(
+      // Track when mouse is over the diagram area
+      onEnter: (_) {
+        setState(() {
+          _isHovering = true;
+        });
+        widget.onInteractionChanged?.call(true);
+      },
+      onExit: (_) {
+        setState(() {
+          _isHovering = false;
+          _isInteracting = false;
+        });
+        widget.onInteractionChanged?.call(false);
+      },
+      child: Listener(
+        // Intercept pointer events to prevent browser/page zoom
+        onPointerDown: (event) {
+          setState(() {
+            _isInteracting = true;
+          });
+          widget.onInteractionChanged?.call(true);
+        },
+        onPointerMove: (event) {
+          if (event.buttons != 0) {
+            // Only if pointer is pressed
+            setState(() {
+              _isInteracting = true;
+            });
+            widget.onInteractionChanged?.call(true);
+          }
+        },
+        onPointerUp: (event) {
+          Future.delayed(const Duration(milliseconds: 200), () {
+            if (mounted && !_isHovering) {
+              setState(() {
+                _isInteracting = false;
+              });
+              widget.onInteractionChanged?.call(false);
+            }
+          });
+        },
+        onPointerCancel: (event) {
+          setState(() {
+            _isInteracting = false;
+          });
+          widget.onInteractionChanged?.call(false);
+        },
+        // Intercept wheel/scroll events to prevent browser zoom
+        onPointerSignal: (event) {
+          // When hovering over diagram, consume all scroll events to prevent page zoom
+          if (_isHovering) {
+            // Mark the event as handled to prevent browser zoom
+            // This prevents Ctrl+Wheel or trackpad pinch from zooming the entire page
+            setState(() {
+              _isInteracting = true;
+            });
+            widget.onInteractionChanged?.call(true);
+            // Reset after a delay
+            Future.delayed(const Duration(milliseconds: 300), () {
+              if (mounted && !_isHovering) {
+                setState(() {
+                  _isInteracting = false;
+                });
+                widget.onInteractionChanged?.call(false);
+              }
+            });
+            // Consume the event to prevent it from propagating to page scroll
+            return;
+          }
+        },
+        child: GestureDetector(
+        // Absorb scale gestures (pinch zoom) to prevent page zoom
+        onScaleStart: (details) {
+          setState(() {
+            _isInteracting = true;
+          });
+          widget.onInteractionChanged?.call(true);
+        },
+        onScaleUpdate: (details) {
+          // Consume scale gestures - prevents browser zoom
+          setState(() {
+            _isInteracting = true;
+          });
+          widget.onInteractionChanged?.call(true);
+        },
+        onScaleEnd: (details) {
+          Future.delayed(const Duration(milliseconds: 200), () {
+            if (mounted) {
+              setState(() {
+                _isInteracting = false;
+              });
+              widget.onInteractionChanged?.call(false);
+            }
+          });
+        },
+        behavior: HitTestBehavior.opaque,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (notification) {
+            // Block scroll notifications when NOT hovering/interacting
+            // This prevents page scroll from affecting the diagram
+            // When hovering/interacting, allow scroll within diagram but consume to prevent page scroll
+            if (!_isHovering && !_isInteracting) {
+              return true; // Block all scrolls when not over diagram
+            }
+            // When hovering/interacting, consume to prevent page scroll but allow diagram zoom
+            return true; // Always consume to prevent page scroll
+          },
+            child: NotificationListener<OverscrollNotification>(
+            onNotification: (notification) {
+              // Block overscroll from outside when not interacting
+              if (!_isHovering && !_isInteracting) {
+                return true;
+              }
+              return true; // Always consume
+            },
+            child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
           child: Container(
-            alignment: Alignment.center,
-            child: DirectGraph(
+            width: double.infinity,
+            color: Colors.white,
+            child: InteractiveViewer(
+              transformationController: _transformationController,
+              boundaryMargin: const EdgeInsets.all(50),
+              minScale: 0.25,
+              maxScale: 2.5,
+              panEnabled: _isHovering || _isInteracting, // Only allow pan when hovering/interacting
+              scaleEnabled: _isHovering || _isInteracting, // Only allow scale when hovering/interacting
+              clipBehavior: Clip.hardEdge,
+              constrained: true,
+              onInteractionStart: (details) {
+                setState(() {
+                  _isInteracting = true;
+                });
+                widget.onInteractionChanged?.call(true);
+              },
+              onInteractionUpdate: (details) {
+                setState(() {
+                  _isInteracting = true;
+                });
+                widget.onInteractionChanged?.call(true);
+              },
+              onInteractionEnd: (details) {
+                Future.delayed(const Duration(milliseconds: 200), () {
+                  if (mounted) {
+                    setState(() {
+                      _isInteracting = false;
+                    });
+                    widget.onInteractionChanged?.call(false);
+                  }
+                });
+              },
+              child: Container(
+                alignment: Alignment.center,
+                child: DirectGraph(
               list: nodeInputs,
               centered: true,
               defaultCellSize: const Size(130.0, 130.0),
               cellPadding: const EdgeInsets.all(35),
-              orientation: MatrixOrientation.Horizontal,
+              orientation: MatrixOrientation.Vertical,
               nodeBuilder: (context, node) {
                 final deviceNode = _findNode(deviceFlow, node.id);
                 if (deviceNode == null) return const SizedBox.shrink();
-                
+
                 final isCenter = node.id == deviceFlow.id;
-                return _buildEnergyNodeWidget(
-                  deviceNode,
-                  isCenter,
-                  (){
-                    showDialog(
-                  context: context,
-                  builder: (_) => GeneratorQuickDetailDialog(
-                    goodsId: widget.goodIds,
-                    email: widget.email,
-                    onViewFull: () {
-                      Navigator.of(context).pop();
-                      AppNavigation.pushNamed(
-                        RouteName.generatorinfo,
-                        extra: {
-                          'goodsId': widget.goodIds,
-                          'email': widget.email,
-                        },
-                      );
-                    },
-                  ),
-                );
-                    // AppNavigation.pushNamed(
-                    // RouteName.generatorinfo,
-                    // extra: {
-                    //   'goodsId': goodIds,
-                    //   'email':email,
-                    // }
-                    // );
-                  }
-                );
+                return _buildEnergyNodeWidget(deviceNode, isCenter, () {
+                  showDialog(
+                    context: context,
+                    builder: (_) => GeneratorQuickDetailDialog(
+                      goodsId: widget.goodIds,
+                      email: widget.email,
+                      onViewFull: () {
+                        Navigator.of(context).pop();
+                        AppNavigation.pushNamed(
+                          RouteName.generatorinfo,
+                          extra: {
+                            'goodsId': widget.goodIds,
+                            'email': widget.email,
+                          },
+                        );
+                      },
+                    ),
+                  );
+                });
               },
+            ),
+                ),
+              ),
             ),
           ),
         ),
       ),
+      ),
+    ),
     );
   }
 
   void _autoScale(int totalNodeCount) {
     if (_hasAutoScaled) return;
-    
+
     double newScale;
     if (totalNodeCount > 10) {
       newScale = 0.75;
@@ -259,7 +405,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
     } else {
       newScale = 1.0;
     }
-    
+
     Future.delayed(const Duration(milliseconds: 100), () {
       if (mounted) {
         _setScale(newScale);
@@ -289,7 +435,8 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
           id: id,
           next: nextIds
               .map(
-                (outcome) => EdgeInput(type: EdgeArrowType.one, outcome: outcome),
+                (outcome) =>
+                    EdgeInput(type: EdgeArrowType.one, outcome: outcome),
               )
               .toList(),
         ),
@@ -307,7 +454,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
         value: null, // Center node doesn't have a value
       );
     }
-    
+
     for (var child in deviceFlow.children) {
       if (child.id == id) {
         return DeviceFlowNode(
@@ -317,7 +464,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
         );
       }
     }
-    
+
     return null;
   }
 
@@ -339,7 +486,8 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
     }
   }
 
-  Widget _buildEnergyNodeWidget(DeviceFlowNode node, bool isCentral, Function() onTap) {
+  Widget _buildEnergyNodeWidget(
+      DeviceFlowNode node, bool isCentral, Function() onTap) {
     final Color nodeColor = _getColorForType(node.deviceType);
     final IconData nodeIcon = _getIconForType(node.deviceType);
 
@@ -349,7 +497,7 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
     final double fontSize = isCentral ? 14.0 : 12.0;
 
     return InkWell(
-      onTap:node.deviceType == 'Generator' ?onTap : null,
+      onTap: node.deviceType == 'Generator' ? onTap : null,
       child: Container(
         width: size,
         height: size,
@@ -428,4 +576,3 @@ class DeviceFlowNode {
     this.value,
   });
 }
-

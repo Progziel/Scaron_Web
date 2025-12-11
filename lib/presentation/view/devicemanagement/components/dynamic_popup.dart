@@ -170,6 +170,7 @@ class DynamicPopup extends StatelessWidget {
                     ),
                   Expanded(
                     child: EliosButton(
+                      height: 70,
                       title: buttonText,
                       backgroundColor: AppColors.primary,
                       onTap: onButtonPressed,

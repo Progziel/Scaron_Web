@@ -194,9 +194,9 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                           // Serial Number Input
                           EliosWidgetTextField(
                             labelText: StringKeys.sntext,
-                            hintText: 'Enter 15 digit serial number',
+                            hintText: 'Enter serial number (max 20 characters)',
                             controller: cubit.serialNumberController,
-                            maxLength: 15,
+                            maxLength: 20,
             
                           
                             onChanged: (value) {
@@ -207,13 +207,13 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                                 return 'Serial number is required';
                               }
 
-                              // Check if it's exactly 15 digits
-                              if (value.length != 15) {
-                                return 'Serial number must be exactly 15 digits';
+                              // Check if it's within max length
+                              if (value.length > 20) {
+                                return 'Serial number must be maximum 20 characters';
                               }
 
                               // // Check if it contains only digits
-                              // if (!RegExp(r'^\d{15}$').hasMatch(value)) {
+                              // if (!RegExp(r'^\d{20}$').hasMatch(value)) {
                               //   return 'Serial number must contain only digits';
                               // }
 

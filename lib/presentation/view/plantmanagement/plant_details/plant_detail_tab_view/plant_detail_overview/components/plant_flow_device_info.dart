@@ -2,11 +2,8 @@
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:flutter/material.dart';
-
 import 'package:elios_app/core/widgets/spider_view/energymodel.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../../../core/styles/app_images.dart';
 import '../../../../../../../core/styles/app_styles.dart';
 import '../../../../../../../core/styles/theme/app_color.dart';

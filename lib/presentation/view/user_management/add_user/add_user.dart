@@ -18,6 +18,8 @@ import 'package:elios_app/core/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:elios_app/core/widgets/elios_suggestions_field.dart';
+import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';
 
 import '../../../../core/widgets/text_field_widget.dart';
 
@@ -120,14 +122,6 @@ class AddUserPage extends StatelessWidget {
                         ? state.selectedAssignUnderRole
                         : null;
 
-                final String? effectiveAssignUnderNameId =
-                    state.selectedAssignUnderNameId != null &&
-                            state.availableAssignUnderNames.any(
-                              (u) => u.id == state.selectedAssignUnderNameId,
-                            )
-                        ? state.selectedAssignUnderNameId
-                        : null;
-
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -180,7 +174,7 @@ class AddUserPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     SettingsTextField(
-                      label: 'Phone',
+                      label: 'Phone (min 10 digits)',
                       onChanged: cubit.updatePhone,
                       keyboardType: TextInputType.phone,
                       inputFormatters: [
@@ -235,34 +229,75 @@ class AddUserPage extends StatelessWidget {
                         labelText: 'Assign Under Role',
                       ),
                     const SizedBox(height: 16),
-                    // Assign Under Name Dropdown (from API)
+                    // Assign Under Name Searchable Field (from API)
                     if (state.selectedAssignUnderRole != null &&
                         !state.isLoading &&
                         state.availableAssignUnderNames.isNotEmpty)
-                      EliosDropdown<String>(
-                        key: ValueKey('assign_name_${state.selectedAssignUnderRole}'),
-                        items: state.availableAssignUnderNames
-                            .map((user) => user.id!)
-                            .toList(),
-                        selectedItem: effectiveAssignUnderNameId,
-                        onItemSelected: (userId) {
-                          if (userId != null) {
-                            final user = state.availableAssignUnderNames
-                                .firstWhere((u) => u.id == userId);
-                            cubit.updateAssignUnderName(
-                              userId,
-                              user.fullName ?? '',
-                            );
-                          }
-                        },
-                        getLabel: (userId) {
-                          final user = state.availableAssignUnderNames.firstWhere(
-                            (u) => u.id == userId,
-                            orElse: () => state.availableAssignUnderNames.first,
-                          );
-                          return user.fullName ?? '';
-                        },
-                        labelText: 'Assign Under Name',
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 8),
+                            child: Text(
+                              'Assign Under Name',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black87,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          EliosSuggestionsField<PlantListModel>(
+                            key: ValueKey('assign_name_${state.selectedAssignUnderRole}'),
+                            hintText: 'Search and select user...',
+                            preFilledValue: state.selectedAssignUnderName,
+                            onChanged: (query) async {
+                              // Filter users based on search query
+                              final queryLower = query.toLowerCase();
+                              return state.availableAssignUnderNames
+                                  .where((user) {
+                                    final name = (user.fullName ?? '').toLowerCase();
+                                    final email = (user.email ?? '').toLowerCase();
+                                    return name.contains(queryLower) || 
+                                           email.contains(queryLower);
+                                  })
+                                  .toList();
+                            },
+                            onItemSelected: (user) {
+                              cubit.updateAssignUnderName(
+                                user.id ?? '',
+                                user.fullName ?? '',
+                              );
+                            },
+                            getLabel: (user) => user.fullName ?? '',
+                            getTitle: (user) => user.fullName ?? '',
+                            getSubTitle: (user) => user.email ?? '',
+                            showSelectedOnField: true,
+                            decoration: InputDecoration(
+                              hintText: 'Search and select user...',
+                              hintStyle: TextStyle(color: Colors.grey[400]),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: BorderSide(color: Colors.grey[300]!),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: BorderSide(color: Colors.grey[300]!),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: const BorderSide(color: Colors.orange),
+                              ),
+                              filled: true,
+                              fillColor: Colors.grey[50],
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     const SizedBox(height: 16),
                     // Show error message if API fails
@@ -326,14 +361,6 @@ class AddUserPage extends StatelessWidget {
                             state.selectedAssignUnderRole!,
                           )
                       ? state.selectedAssignUnderRole
-                      : null;
-          
-              final String? effectiveAssignUnderNameId =
-                  state.selectedAssignUnderNameId != null &&
-                          state.availableAssignUnderNames.any(
-                            (u) => u.id == state.selectedAssignUnderNameId,
-                          )
-                      ? state.selectedAssignUnderNameId
                       : null;
           
               return Column(
@@ -400,7 +427,7 @@ class AddUserPage extends StatelessWidget {
                     children: [
                       Expanded(
                         child: SettingsTextField(
-                          label: 'Phone',
+                          label: 'Phone (min 10 digits)',
                           onChanged: cubit.updatePhone,
                           keyboardType: TextInputType.phone,
                           inputFormatters: [
@@ -450,26 +477,68 @@ class AddUserPage extends StatelessWidget {
                             state.availableAssignUnderNames.isNotEmpty) ...[
                           const SizedBox(width: 16),
                           Expanded(
-                            child: _buildDropdownField(
-                              'Assign Under Name',
-                              effectiveAssignUnderNameId != null
-                                  ? state.availableAssignUnderNames
-                                      .firstWhere((u) => u.id == effectiveAssignUnderNameId)
-                                      .fullName ?? ''
-                                  : null,
-                              state.availableAssignUnderNames
-                                  .map((user) => user.fullName ?? '')
-                                  .toList(),
-                              (name) {
-                                if (name != null) {
-                                  final user = state.availableAssignUnderNames
-                                      .firstWhere((u) => u.fullName == name);
-                                  cubit.updateAssignUnderName(
-                                    user.id!,
-                                    user.fullName ?? '',
-                                  );
-                                }
-                              },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Assign Under Name',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black87,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                EliosSuggestionsField<PlantListModel>(
+                                  key: ValueKey('assign_name_desktop_${state.selectedAssignUnderRole}'),
+                                  hintText: 'Search and select user...',
+                                  preFilledValue: state.selectedAssignUnderName,
+                                  onChanged: (query) async {
+                                    // Filter users based on search query
+                                    final queryLower = query.toLowerCase();
+                                    return state.availableAssignUnderNames
+                                        .where((user) {
+                                          final name = (user.fullName ?? '').toLowerCase();
+                                          final email = (user.email ?? '').toLowerCase();
+                                          return name.contains(queryLower) || 
+                                                 email.contains(queryLower);
+                                        })
+                                        .toList();
+                                  },
+                                  onItemSelected: (user) {
+                                    cubit.updateAssignUnderName(
+                                      user.id ?? '',
+                                      user.fullName ?? '',
+                                    );
+                                  },
+                                  getLabel: (user) => user.fullName ?? '',
+                                  getTitle: (user) => user.fullName ?? '',
+                                  getSubTitle: (user) => user.email ?? '',
+                                  showSelectedOnField: true,
+                                  decoration: InputDecoration(
+                                    hintText: 'Search and select user...',
+                                    hintStyle: TextStyle(color: Colors.grey[400]),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(15),
+                                      borderSide: BorderSide(color: Colors.grey[300]!),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(15),
+                                      borderSide: BorderSide(color: Colors.grey[300]!),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(15),
+                                      borderSide: const BorderSide(color: Colors.orange),
+                                    ),
+                                    filled: true,
+                                    fillColor: Colors.grey[50],
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 12,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],

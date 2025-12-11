@@ -14,9 +14,6 @@ import '../../../../logic/reporting/reportingstate.dart';
 import '../../widgets/pagination_loader_widget.dart';
 import '../header_filters.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Table Column Model
-// ─────────────────────────────────────────────────────────────────────────────
 class TableColumn {
   final String id;
   final String titleKey;
@@ -58,7 +55,8 @@ class _DailyReportTableState extends State<DailyReportTable> {
   @override
   void initState() {
     super.initState();
-    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
+    selectedColumnIds =
+        allColumns.map((c) => c.id).toSet(); // All selected by default
   }
 
   String _formatNumber(double value) {
@@ -84,19 +82,21 @@ class _DailyReportTableState extends State<DailyReportTable> {
                   ),
                   const SizedBox(width: 12),
                   // ───── COLUMN SELECTOR ─────
-                         ColumnSelector(
-  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
-  selectedIds: selectedColumnIds,
-  onToggle: (value) {
-    setState(() {
-      if (selectedColumnIds.contains(value)) {
-        selectedColumnIds.remove(value);
-      } else {
-        selectedColumnIds.add(value);
-      }
-    });
-  },
-),
+                  ColumnSelector(
+                    columns: allColumns
+                        .map((c) => ColumnItem(id: c.id, title: c.titleKey))
+                        .toList(),
+                    selectedIds: selectedColumnIds,
+                    onToggle: (value) {
+                      setState(() {
+                        if (selectedColumnIds.contains(value)) {
+                          selectedColumnIds.remove(value);
+                        } else {
+                          selectedColumnIds.add(value);
+                        }
+                      });
+                    },
+                  ),
                   // PopupMenuButton<String>(
                   //   color: AppColors.white,
                   //   icon: const Icon(Icons.view_column, color: Colors.blue),
@@ -138,7 +138,6 @@ class _DailyReportTableState extends State<DailyReportTable> {
                 ],
               ),
               const SizedBox(height: 16),
-
               Expanded(
                 child: state.isLoadingDeviceReports
                     ? const Center(child: AppIndicator())
@@ -159,7 +158,8 @@ class _DailyReportTableState extends State<DailyReportTable> {
                                   headerColor: const Color(0xffFAFAFA),
                                   // ───── DYNAMIC COLUMNS ─────
                                   columns: allColumns
-                                      .where((col) => selectedColumnIds.contains(col.id))
+                                      .where((col) =>
+                                          selectedColumnIds.contains(col.id))
                                       .map((col) => ListingColumn(
                                             title: _title(title: col.titleKey),
                                           ))
@@ -169,57 +169,77 @@ class _DailyReportTableState extends State<DailyReportTable> {
                                     List<ListingCell> cells = [];
 
                                     for (var col in allColumns) {
-                                      if (!selectedColumnIds.contains(col.id)) continue;
+                                      if (!selectedColumnIds.contains(col.id))
+                                        continue;
 
                                       switch (col.id) {
                                         case 'inTime':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: report.inTime ?? report.periodLabel),
+                                            child: _subTitle(
+                                                subTitle: report.inTime ??
+                                                    report.periodLabel),
                                           ));
                                           break;
                                         case 'production':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.production)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.production)),
                                           ));
                                           break;
                                         case 'powerGrid':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.powerGrid)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.powerGrid)),
                                           ));
                                           break;
                                         case 'powerBattery':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.powerBattery)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.powerBattery)),
                                           ));
                                           break;
                                         case 'epsload':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.epsload)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.epsload)),
                                           ));
                                           break;
                                         case 'couple':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.couple)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.couple)),
                                           ));
                                           break;
                                         case 'consumedDirectly':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.consumedDirectly)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.consumedDirectly)),
                                           ));
                                           break;
                                         case 'consumption':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.consumption)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.consumption)),
                                           ));
                                           break;
                                         case 'soc':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: report.soc.toStringAsFixed(0)),
+                                            child: _subTitle(
+                                                subTitle: report.soc
+                                                    .toStringAsFixed(0)),
                                           ));
                                           break;
                                         case 'sn':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: report.sn ?? '-'),
+                                            child: _subTitle(
+                                                subTitle: report.sn ?? '-'),
                                           ));
                                           break;
                                       }
@@ -231,7 +251,8 @@ class _DailyReportTableState extends State<DailyReportTable> {
                               ),
                               if (state.isPaginationLoading)
                                 const PaginationReportLoaderWidget(),
-                              if (state.hasReachedMax && deviceReports.isNotEmpty)
+                              if (state.hasReachedMax &&
+                                  deviceReports.isNotEmpty)
                                 Padding(
                                   padding: const EdgeInsets.all(16.0),
                                   child: Text(

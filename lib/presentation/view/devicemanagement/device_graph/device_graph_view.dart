@@ -83,7 +83,7 @@ class DeviceGraphCard extends StatelessWidget {
                           else
                             const SizedBox.shrink(),
               const SizedBox(height: 20),
-              _buildChart(state),
+              _buildChart(context, state),
               const SizedBox(height: 16),
               if (state.selectedTimePeriod != 'total')
                 _buildDateSelector(context, state),
@@ -264,10 +264,11 @@ class DeviceGraphCard extends StatelessWidget {
   // --------------------------------------------------------------
   // CHART – **ZOOM FIXED**
   // --------------------------------------------------------------
-  Widget _buildChart(DeviceGraphState state) {
+  Widget _buildChart(BuildContext context, DeviceGraphState state) {
     final data = state.data ?? [];
     final timePeriod = state.selectedTimePeriod;
     final visibleSeries = state.visibleSeries;
+    
 
     // ---------- Series definition ----------
     final types = <Map<String, dynamic>>[
@@ -340,14 +341,15 @@ class DeviceGraphCard extends StatelessWidget {
       }
     }).toList();
 
-    // ---------- X-axis label formatter ----------
+    // ---------- X-axis label formatter (Locale-aware) ----------
+    final locale = Localizations.localeOf(context);
     String Function(String) labelFormatter;
     switch (timePeriod.toLowerCase()) {
       case 'day':
         labelFormatter = (date) {
           try {
-            final parsed = DateFormat('HH:mm').parse(date);
-            return DateFormat('HH:mm').format(parsed);
+            final parsed = DateFormat('HH:mm', locale.toString()).parse(date);
+            return DateFormat('HH:mm', locale.toString()).format(parsed);
           } catch (_) {
             return date;
           }
@@ -359,7 +361,9 @@ class DeviceGraphCard extends StatelessWidget {
             // For month view, date is the day number (1-31)
             final dayNum = int.tryParse(date) ?? 0;
             if (dayNum > 0 && dayNum <= 31) {
-              return 'Day $dayNum';
+              // Use locale-aware day formatting
+              final dateObj = DateTime(DateTime.now().year, DateTime.now().month, dayNum);
+              return DateFormat('d', locale.toString()).format(dateObj);
             }
             return date;
           } catch (_) {
@@ -373,8 +377,9 @@ class DeviceGraphCard extends StatelessWidget {
             // For year view, date is the month number (1-12)
             final monthNum = int.tryParse(date) ?? 0;
             if (monthNum > 0 && monthNum <= 12) {
-              final monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-              return monthNames[monthNum - 1];
+              // Use locale-aware month formatting
+              final dateObj = DateTime(DateTime.now().year, monthNum);
+              return DateFormat('MMM', locale.toString()).format(dateObj);
             }
             return date;
           } catch (_) {
@@ -445,17 +450,8 @@ class DeviceGraphCard extends StatelessWidget {
         // ---- Chart + mouse-wheel handling ----
         SizedBox(
           height: 300,
-          child: Listener(
-            onPointerSignal: (event) {
-              if (event is PointerScrollEvent) {
-                final delta = event.scrollDelta.dy;
-                if (delta > 0) {
-                  zoomPanBehavior.zoomOut();
-                } else if (delta < 0) {
-                  zoomPanBehavior.zoomIn();
-                }
-              }
-            },
+          child: _ChartZoomWrapper(
+            zoomPanBehavior: zoomPanBehavior,
             child: SfCartesianChart(
               primaryXAxis: CategoryAxis(
                 axisLine: const AxisLine(width: 0),
@@ -522,7 +518,8 @@ class DeviceGraphCard extends StatelessWidget {
         });
         labelFormatter = (s) {
           try {
-            return DateFormat('MM/dd').format(DateTime.parse(s));
+            final locale = Localizations.localeOf(context);
+            return DateFormat('MM/dd', locale.toString()).format(DateTime.parse(s));
           } catch (_) {
             return s;
           }
@@ -535,7 +532,8 @@ class DeviceGraphCard extends StatelessWidget {
         });
         labelFormatter = (s) {
           try {
-            return DateFormat('MMM yy').format(DateTime.parse('$s-01'));
+            final locale = Localizations.localeOf(context);
+            return DateFormat('MMM yy', locale.toString()).format(DateTime.parse('$s-01'));
           } catch (_) {
             return s;
           }
@@ -605,6 +603,99 @@ class DeviceGraphCard extends StatelessWidget {
               ),
             );
           }),
+        ),
+      ),
+    );
+  }
+}
+
+// Wrapper widget to prevent page zoom when zooming chart
+class _ChartZoomWrapper extends StatefulWidget {
+  final Widget child;
+  final ZoomPanBehavior zoomPanBehavior;
+
+  const _ChartZoomWrapper({
+    required this.child,
+    required this.zoomPanBehavior,
+  });
+
+  @override
+  State<_ChartZoomWrapper> createState() => _ChartZoomWrapperState();
+}
+
+class _ChartZoomWrapperState extends State<_ChartZoomWrapper> {
+  bool _isHovering = false;
+  bool _isInteracting = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) {
+        setState(() {
+          _isHovering = true;
+        });
+      },
+      onExit: (_) {
+        setState(() {
+          _isHovering = false;
+          _isInteracting = false;
+        });
+      },
+      child: GestureDetector(
+        onScaleStart: (_) {
+          setState(() {
+            _isInteracting = true;
+          });
+        },
+        onScaleUpdate: (_) {
+          setState(() {
+            _isInteracting = true;
+          });
+        },
+        onScaleEnd: (_) {
+          Future.delayed(const Duration(milliseconds: 200), () {
+            if (mounted && !_isHovering) {
+              setState(() {
+                _isInteracting = false;
+              });
+            }
+          });
+        },
+        behavior: HitTestBehavior.opaque,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (notification) {
+            // Block page scroll/zoom when hovering or interacting with chart
+            if (_isInteracting || _isHovering) {
+              return true;
+            }
+            return false;
+          },
+          child: Listener(
+            onPointerSignal: (event) {
+              if (_isHovering) {
+                final scrollEvent = event;
+                if (scrollEvent is PointerScrollEvent) {
+                  final delta = scrollEvent.scrollDelta.dy;
+                  if (delta > 0) {
+                    widget.zoomPanBehavior.zoomOut();
+                  } else if (delta < 0) {
+                    widget.zoomPanBehavior.zoomIn();
+                  }
+                  setState(() {
+                    _isInteracting = true;
+                  });
+                  Future.delayed(const Duration(milliseconds: 300), () {
+                    if (mounted && !_isHovering) {
+                      setState(() {
+                        _isInteracting = false;
+                      });
+                    }
+                  });
+                }
+              }
+            },
+            child: widget.child,
+          ),
         ),
       ),
     );
