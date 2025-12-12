@@ -10,7 +10,7 @@ import 'change_pass_state.dart';
 
 class ChangePasswordCubit extends Cubit<ChangePasswordState> {
   final  authRepository = sl<AuthRepository>();
-
+ 
   ChangePasswordCubit()
       : super(ChangePasswordState.initial());
 
