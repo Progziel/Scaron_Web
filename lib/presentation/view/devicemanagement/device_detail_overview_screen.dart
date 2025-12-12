@@ -18,6 +18,8 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
   });
 
   @override
+
+  
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => DeviceDetailCubit(goodsId: goodsId, email: email)

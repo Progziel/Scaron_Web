@@ -119,7 +119,7 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
                     child: DeviceEnergyFlow(
                       isMobile: false, 
                       goodIds: widget.goodsId, 
-                      email: widget.email,
+                      email: widget.email       ,
                       onInteractionChanged: (isInteracting) {
                         setState(() {
                           _isFlowDiagramInteracting = isInteracting;

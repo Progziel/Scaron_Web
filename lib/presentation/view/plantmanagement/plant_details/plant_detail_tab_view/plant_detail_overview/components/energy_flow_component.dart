@@ -36,7 +36,7 @@ class EnergyFlowComponent extends StatelessWidget {
               BlocBuilder<PlantFlowCubit, PlantFlowState>(
                 builder: (context, state) {
                   String time = '';
-                  if (state is PlantFlowLoaded) {
+                  if (state is PlantFlowLoaded) { 
           
                     time = DateHelpers.formatTime(state.rootNode.lastCallTime ??' ');
                   }

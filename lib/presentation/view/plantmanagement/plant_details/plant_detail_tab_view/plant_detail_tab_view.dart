@@ -16,7 +16,7 @@ class PlantDetailTabView extends StatelessWidget {
   final String autoId;
   final String email;
   final String sign;
-  final String plantId; 
+  final String plantId;
   const PlantDetailTabView(
       {super.key,
       required this.plantName,
