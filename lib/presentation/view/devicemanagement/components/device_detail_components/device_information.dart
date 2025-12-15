@@ -195,65 +195,86 @@ class _DeviceInformationState extends State<DeviceInformation> {
                       ],
                     ),
                     const SizedBox(height: 16),
-                    // Row 2: Register Values and Customer Information
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: registerValues != null && registerValues.isNotEmpty
-                              ? _buildSection(
-                                  'Register Values',
-                                  _targetRegisters.map((register) {
-                                    final registerData = registerValues[register] ?? 
-                                                       registerValues[register.toUpperCase()];
-                                    if (registerData == null) {
-                                      return _buildInfoRow(register, 'N/A');
-                                    }
-                                    final value = registerData['value'] ?? 'N/A';
-                                    final unit = registerData['unit'] as String? ?? '';
-                                    final fieldName = registerData['field'] as String? ?? register;
-                                    final displayValue = unit.isNotEmpty 
-                                        ? '$value $unit'
-                                        : value.toString();
-                                    return _buildInfoRow(fieldName, displayValue);
-                                  }).toList(),
-                                )
-                              : _isLoadingRegisters
-                                  ? _buildSection(
-                                      'Register Values',
-                                      [
-                                        const Padding(
-                                          padding: EdgeInsets.symmetric(vertical: 20),
-                                          child: Center(
-                                            child: SizedBox(
-                                              width: 20,
-                                              height: 20,
-                                              child: CircularProgressIndicator(strokeWidth: 2),
+                    // Row 2: Register Values (hidden for BATTERY) and Customer Information
+                    Builder(builder: (context) {
+                      final isBattery = (device?.deviceType ?? '').toUpperCase() == 'BATTERY';
+                      // If device is battery, hide the Register Values column and let Customer Information take full width
+                      if (isBattery) {
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: _buildSection(
+                                'Customer Information',
+                                [
+                                  _buildInfoRow('Customer Name', device?.customerName ?? 'N/A'),
+                                  _buildInfoRow('Email', device?.customerEmail ?? 'N/A'),
+                                  _buildInfoRow('Phone', device?.customerPhone ?? 'N/A'),
+                                ],
+                              ),
+                            ),
+                          ],
+                        );
+                      }
+
+                      // Non-battery devices: show both Register Values and Customer Information
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: registerValues != null && registerValues.isNotEmpty
+                                ? _buildSection(
+                                    'Register Values',
+                                    _targetRegisters.map((register) {
+                                      final registerData = registerValues[register] ??
+                                          registerValues[register.toUpperCase()];
+                                      if (registerData == null) {
+                                        return _buildInfoRow(register, 'N/A');
+                                      }
+                                      final value = registerData['value'] ?? 'N/A';
+                                      final unit = registerData['unit'] as String? ?? '';
+                                      final fieldName = registerData['field'] as String? ?? register;
+                                      final displayValue = unit.isNotEmpty ? '$value $unit' : value.toString();
+                                      return _buildInfoRow(fieldName, displayValue);
+                                    }).toList(),
+                                  )
+                                : _isLoadingRegisters
+                                    ? _buildSection(
+                                        'Register Values',
+                                        [
+                                          const Padding(
+                                            padding: EdgeInsets.symmetric(vertical: 20),
+                                            child: Center(
+                                              child: SizedBox(
+                                                width: 20,
+                                                height: 20,
+                                                child: CircularProgressIndicator(strokeWidth: 2),
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      ],
-                                    )
-                                  : _buildSection(
-                                      'Register Values',
-                                      [
-                                        _buildInfoRow('No Data', 'N/A'),
-                                      ],
-                                    ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _buildSection(
-                            'Customer Information',
-                            [
-                              _buildInfoRow('Customer Name', device?.customerName ?? 'N/A'),
-                              _buildInfoRow('Email', device?.customerEmail ?? 'N/A'),
-                              _buildInfoRow('Phone', device?.customerPhone ?? 'N/A'),
-                            ],
+                                        ],
+                                      )
+                                    : _buildSection(
+                                        'Register Values',
+                                        [
+                                          _buildInfoRow('No Data', 'N/A'),
+                                        ],
+                                      ),
                           ),
-                        ),
-                      ],
-                    ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: _buildSection(
+                              'Customer Information',
+                              [
+                                _buildInfoRow('Customer Name', device?.customerName ?? 'N/A'),
+                                _buildInfoRow('Email', device?.customerEmail ?? 'N/A'),
+                                _buildInfoRow('Phone', device?.customerPhone ?? 'N/A'),
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    }),
                   ],
                 ),
             ],

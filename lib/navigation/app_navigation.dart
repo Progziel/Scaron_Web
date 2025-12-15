@@ -7,9 +7,11 @@ import '../presentation/logic/home/side_panel/side_panel_cubit.dart';
 
 class AppNavigation {
   static final navigatorKey = GlobalKey<NavigatorState>();
-  static final _appContext = navigatorKey.currentState!.context;
+  static BuildContext? get _maybeContext => navigatorKey.currentContext;
   static void buildSidePanel() {
-    isNotALastRoute.value = _appContext.canPop();
+    final ctx = _maybeContext;
+    if (ctx == null) return;
+    isNotALastRoute.value = Navigator.of(ctx).canPop();
     // Update route index in SidePanelCubit when route changes
     try {
       final context = navigatorKey.currentContext;
@@ -28,10 +30,12 @@ class AppNavigation {
     Map<String, String>? pathParameters,
     Map<String, String>? queryParameters,
   }) {
-    _appContext.pushNamed(routeName,
-        extra: extra,
-        pathParameters: pathParameters ?? {},
-        queryParameters: queryParameters ?? {});
+    final ctx = _maybeContext;
+    if (ctx == null) return;
+    ctx.pushNamed(routeName,
+      extra: extra,
+      pathParameters: pathParameters ?? {},
+      queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
 
@@ -41,7 +45,9 @@ class AppNavigation {
     Map<String, String>? pathParameters,
     Map<String, String>? queryParameters,
   }) async {
-    return _appContext
+    final ctx = _maybeContext;
+    if (ctx == null) return Future.value(null);
+    return ctx
         .pushNamed<T>(
       routeName,
       extra: extra,
@@ -60,10 +66,12 @@ class AppNavigation {
     Map<String, String>? pathParameters,
   }) {
     // Navigate to the route and clear the stack by resetting to the root
-    while (_appContext.canPop()) {
-      _appContext.pop();
+    final ctx = _maybeContext;
+    if (ctx == null) return;
+    while (Navigator.of(ctx).canPop()) {
+      Navigator.of(ctx).pop();
     }
-    _appContext.goNamed(
+    ctx.goNamed(
       routeName,
       extra: extra,
       pathParameters: pathParameters ?? {},
@@ -76,10 +84,12 @@ class AppNavigation {
     Map<String, String>? pathParameters,
     Map<String, String>? queryParameters,
   }) {
-    _appContext.goNamed(routeName,
-        extra: extra,
-        pathParameters: pathParameters ?? {},
-        queryParameters: queryParameters ?? {});
+    final ctx = _maybeContext;
+    if (ctx == null) return;
+    ctx.goNamed(routeName,
+      extra: extra,
+      pathParameters: pathParameters ?? {},
+      queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
 
@@ -89,38 +99,44 @@ class AppNavigation {
     Map<String, String>? pathParameters,
     Map<String, String>? queryParameters,
   }) {
-    _appContext.replaceNamed(routeName,
-        extra: extra,
-        pathParameters: pathParameters ?? {},
-        queryParameters: queryParameters ?? {});
+    final ctx = _maybeContext;
+    if (ctx == null) return;
+    ctx.replaceNamed(routeName,
+      extra: extra,
+      pathParameters: pathParameters ?? {},
+      queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
 
   static void pop<T>([T? result]) {
-    _appContext.pop(result);
+    final ctx = _maybeContext;
+    if (ctx == null) return;
+    Navigator.of(ctx).pop(result);
     buildSidePanel();
   }
 
   static bool canPop() {
-    return _appContext.canPop();
+    final ctx = _maybeContext;
+    if (ctx == null) return false;
+    return Navigator.of(ctx).canPop();
   }
 
   static void safePop({String? fallbackRoute}) {
-    if (_appContext.canPop()) {
+    final ctx = _maybeContext;
+    if (ctx == null) return;
+    if (Navigator.of(ctx).canPop()) {
       try {
-        _appContext.pop();
+        Navigator.of(ctx).pop();
         buildSidePanel();
       } catch (e) {
-        // If pop fails, navigate to fallback route
         if (fallbackRoute != null) {
-          _appContext.goNamed(fallbackRoute);
+          ctx.goNamed(fallbackRoute);
           buildSidePanel();
         }
       }
     } else {
-      // If we can't pop, navigate to fallback route
       if (fallbackRoute != null) {
-        _appContext.goNamed(fallbackRoute);
+        ctx.goNamed(fallbackRoute);
         buildSidePanel();
       }
     }

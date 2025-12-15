@@ -28,7 +28,7 @@ class BatteryThirdPartyRepository {
   }) async {
     try {
       final response = await _dio.get(
-        '$baseUrl${AppUrls.batteryGraphUrl}',
+        '$thirdPartyBaseUrl2${AppUrls.batteryGraphUrl}',
         queryParameters: {
           'pageNo': pageNo,
           'pageSize': pageSize,

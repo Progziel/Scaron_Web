@@ -75,7 +75,12 @@ class DeviceChartCustom extends StatelessWidget {
                       ),
                       axisLine: const AxisLine(width: 0),
                     ),
-                    tooltipBehavior: TooltipBehavior(enable: true),
+                    tooltipBehavior: TooltipBehavior(
+                      enable: true,
+                      color: Colors.white,
+                      borderWidth: 0,
+                      textStyle: const TextStyle(color: Colors.black),
+                    ),
                     legend: Legend(
                       isVisible: true,
                       position: LegendPosition.bottom,

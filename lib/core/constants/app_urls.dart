@@ -38,7 +38,6 @@ class AppUrls {
   static const statesActivity = "/analytics/activity-by-log-type";
   static const uploadImage = '/upload_files';
   static const getPlantOverView = '/plantOverview';
-
   // Remote Settings
   static const getRegisterMap = '/modbus/register-map';
   static const getRemoteSettingsValues = '/modbus/sn'; // append /:memberId/read
@@ -47,25 +46,20 @@ class AppUrls {
   static const allUserList = '/getAllUsers';
   static const deviceOverview = '/analytics/device-overview';
   static const deviceMonthlyGraph = '/analytics/device-monthly-graph';
-
-//firmware
+  //firmware
   static const uploadFirmWare = '/uploadFirmware';
-
-//session
+  //session
   static const getActiveSession = '/get-active-sessions';
   static const logOutAllSession = '/logout-all-devices';
   static const logOutCurrent = '/logout-device';
-
   // Reporting / Device Reports
   static const getDeviceSNList = '/SnList';
   static const getDeviceReport = '/deviceReport';
   static const exportReport = '/deviceReport/export';
-
-
   //third party
   static const signatureUrl = '/OpenAPI/v1/Openapi/getSign';
   static const plantOverViewGraphUrl = '/api/redirection/getV1000Line';
-  static const deviceGraphUrl = '/api/redirection/getHybridLine';
-  static const batteryGraphUrl = '/api/redirection/getBatteryDeviceData';
-  static const getAlertPlantUrl = '/api/redirection/getLogInfo';
+  static const deviceGraphUrl = '/redirection/getHybridLine';
+  static const batteryGraphUrl = '/redirection/getBatteryDeviceData';
+  static const getAlertPlantUrl = '/redirection/getLogInfo';
 }

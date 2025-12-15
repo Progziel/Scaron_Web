@@ -194,11 +194,9 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                           // Serial Number Input
                           EliosWidgetTextField(
                             labelText: StringKeys.sntext,
-                            hintText: 'Enter serial number (max 20 characters)',
+                            hintText: 'Enter serial number (exactly 18 characters)',
                             controller: cubit.serialNumberController,
-                            maxLength: 20,
-            
-                          
+                            maxLength: 18,
                             onChanged: (value) {
                               cubit.updateSerialNumber(value);
                             },
@@ -207,15 +205,15 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                                 return 'Serial number is required';
                               }
 
-                              // Check if it's within max length
-                              if (value.length > 20) {
-                                return 'Serial number must be maximum 20 characters';
+                              // Enforce exact length of 18 characters
+                              if (value.length != 18) {
+                                return 'Serial number must be exactly 18 characters';
                               }
 
-                              // // Check if it contains only digits
-                              // if (!RegExp(r'^\d{20}$').hasMatch(value)) {
-                              //   return 'Serial number must contain only digits';
-                              // }
+                              // Allow only alphanumeric characters
+                              if (!RegExp(r'^[A-Za-z0-9]+').hasMatch(value)) {
+                                return 'Serial number must be alphanumeric (no spaces or symbols)';
+                              }
 
                               return null;
                             },

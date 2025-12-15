@@ -7,6 +7,8 @@ import '../../../../initializer.dart';
 import 'device_graph_state.dart';
 
 class DeviceGraphCubit extends Cubit<DeviceGraphState> {
+
+  
   final  deviceThirdRepository = sl<DeviceThirdRepository>();
   final String goodsId;
 
