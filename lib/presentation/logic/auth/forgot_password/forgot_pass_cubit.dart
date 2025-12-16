@@ -36,7 +36,7 @@ class ForgotPassCubit extends Cubit<ForgotPassState> {
           (response) => response.fold(
             (error) {
               emit(state.copyWith(isLoading: false));
-              showCustomSnackbar(
+              showCustomSnackbar( 
                 context: context,
                 message: StringKeys.forgotPassError,
                 type: SnackbarType.error,

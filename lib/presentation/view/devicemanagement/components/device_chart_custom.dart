@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:elios_app/core/widgets/chart/chart_container.dart';
 
 // Chart Section Widget
 class DeviceChartCustom extends StatelessWidget {
@@ -64,7 +65,7 @@ class DeviceChartCustom extends StatelessWidget {
               else
                 SizedBox(
                   height: 300,
-                  child: SfCartesianChart(
+                  child: ChartContainer(
                     primaryXAxis: CategoryAxis(
                       majorGridLines: const MajorGridLines(width: 0),
                     ),
@@ -74,12 +75,6 @@ class DeviceChartCustom extends StatelessWidget {
                         color: Colors.grey[300],
                       ),
                       axisLine: const AxisLine(width: 0),
-                    ),
-                    tooltipBehavior: TooltipBehavior(
-                      enable: true,
-                      color: Colors.white,
-                      borderWidth: 0,
-                      textStyle: const TextStyle(color: Colors.black),
                     ),
                     legend: Legend(
                       isVisible: true,

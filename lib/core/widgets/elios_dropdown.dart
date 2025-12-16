@@ -46,22 +46,6 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
   ValueNotifier<T?> selectedItemNotifier = ValueNotifier<T?>(null);
   ValueNotifier<bool> isDropdownOpen = ValueNotifier<bool>(false);
 
-  @override
-  void initState() {
-    super.initState();
-    // Initialize with null instead of widget.selectedItem to avoid default selection
-    selectedItemNotifier.value = widget.selectedItem;
-  }
-
-  @override
-  void didUpdateWidget(covariant EliosDropdown<T> oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Update selectedItemNotifier if widget.selectedItem changes
-    if (oldWidget.selectedItem != widget.selectedItem) {
-      selectedItemNotifier.value = widget.selectedItem;
-    }
-  }
-
   InputDecoration _buildDecoration(bool isOpen) {
     return widget.decoration?.copyWith(
           border: OutlineInputBorder(
@@ -208,6 +192,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                                 thumbVisibility: WidgetStateProperty.all<bool>(true),
                               ),
                             ),
+                            // no inline search (original behavior)
                             menuItemStyleData: const MenuItemStyleData(
                               height: 40,
                               padding: EdgeInsets.symmetric(horizontal: 14),

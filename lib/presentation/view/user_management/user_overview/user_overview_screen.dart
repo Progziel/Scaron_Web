@@ -38,7 +38,7 @@ class UserOverviewScreen extends StatefulWidget {
 
 class _UserOverviewScreenState extends State<UserOverviewScreen> {
   UserOverviewTab section = UserOverviewTab.users;
-  PlantStatus plantStatus = PlantStatus.online;
+  PlantStatus plantStatus = PlantStatus.all;
   String userRoleFilter = 'All';
 
   // ───── COLUMN SELECTION STATE (per tab) ─────
@@ -110,15 +110,15 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
                   onTap: () => setState(() => section = UserOverviewTab.users),
                 ),
               ),
-              Expanded(
+                  Expanded(
                 child: UserOverviewKpiBox(
                   title: 'Plants',
                   value: state.plants.totalCount.toString(),
                   color: AppColors.primary,
-                  selected: section == UserOverviewTab.plants,
+                      selected: section == UserOverviewTab.plants,
                   icon: AppImages.plantIcon,
                   scale: 1.5,
-                  onTap: () => setState(() => section = UserOverviewTab.plants),
+                      onTap: () => setState(() { section = UserOverviewTab.plants; plantStatus = PlantStatus.all; }),
                 ),
               ),
               Expanded(

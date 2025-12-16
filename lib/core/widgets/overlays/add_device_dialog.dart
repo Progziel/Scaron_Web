@@ -194,9 +194,9 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                           // Serial Number Input
                           EliosWidgetTextField(
                             labelText: StringKeys.sntext,
-                            hintText: 'Enter serial number (exactly 18 characters)',
+                            hintText: 'Enter serial number (exactly 20 characters)',
                             controller: cubit.serialNumberController,
-                            maxLength: 18,
+                            maxLength: 20,
                             onChanged: (value) {
                               cubit.updateSerialNumber(value);
                             },
@@ -206,7 +206,7 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                               }
 
                               // Enforce exact length of 18 characters
-                              if (value.length != 18) {
+                              if (value.length != 20) {
                                 return 'Serial number must be exactly 18 characters';
                               }
 

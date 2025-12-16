@@ -1,9 +1,9 @@
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:intl/intl.dart';
+import '../../../../core/widgets/chart/chart_container.dart';
 import '../../../../core/styles/app_styles.dart';
 import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/translation/string_keys.dart';
@@ -16,7 +16,10 @@ import '../../../logic/device_detail/device_graph/device_graph_state.dart';
 import 'zoom_button.dart';
 
 class DeviceGraphCard extends StatelessWidget {
-  const DeviceGraphCard({super.key});
+   DeviceGraphCard({super.key});
+
+  // Key to access the actual chart's ZoomPanBehavior
+  final GlobalKey<SfCartesianChartState> _chartKey = GlobalKey<SfCartesianChartState>();
 
   @override
   Widget build(BuildContext context) {
@@ -66,22 +69,17 @@ class DeviceGraphCard extends StatelessWidget {
               TimePeriodTabs(
                 selectedTimePeriod: selectedTimePeriod,
                 onTimePeriodChanged: (timePeriod, date) {
-                  AppLogger.info(
-                    'Time period changed: $timePeriod, date: $date',
-                  );
-                  context.read<DeviceGraphCubit>().updateTimePeriod(
-                        timePeriod,
-                        date,
-                      );
+                  AppLogger.info('Time period changed: $timePeriod, date: $date');
+                  context.read<DeviceGraphCubit>().updateTimePeriod(timePeriod, date);
                 },
               ),
               const SizedBox(height: 20),
-                          if (state.status == DeviceGraphStatus.loaded)
-                            _buildDataIndicators(state.totals, state)
-                          else if (state.status == DeviceGraphStatus.loading)
-                            const Center(child: AppIndicator())
-                          else
-                            const SizedBox.shrink(),
+              if (state.status == DeviceGraphStatus.loaded)
+                _buildDataIndicators(state.totals, state)
+              else if (state.status == DeviceGraphStatus.loading)
+                const Center(child: AppIndicator())
+              else
+                const SizedBox.shrink(),
               const SizedBox(height: 20),
               _buildChart(context, state),
               const SizedBox(height: 16),
@@ -118,8 +116,7 @@ class DeviceGraphCard extends StatelessWidget {
             String date;
             final timePeriod = timePeriods[index];
             if (timePeriod == 'day') {
-              date =
-                  "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+              date = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
             } else if (timePeriod == 'month') {
               date = "${now.year}-${now.month.toString().padLeft(2, '0')}";
             } else if (timePeriod == 'year') {
@@ -142,9 +139,7 @@ class DeviceGraphCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: isSelected
-            ? const Color(0xFFFF9500).withOpacity(0.1)
-            : Colors.transparent,
+        color: isSelected ? const Color(0xFFFF9500).withOpacity(0.1) : Colors.transparent,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: isSelected ? const Color(0xFFFF9500) : const Color(0xFFE0E0E0),
@@ -175,9 +170,7 @@ class DeviceGraphCard extends StatelessWidget {
                 const Color(0xFFFF9500),
                 'Production',
                 state.visibleSeries.contains('Production'),
-                (context) {
-                  context.read<DeviceGraphCubit>().showOnlySeries('Production');
-                },
+                (context) => context.read<DeviceGraphCubit>().showOnlySeries('Production'),
               ),
             ),
             Expanded(
@@ -187,9 +180,7 @@ class DeviceGraphCard extends StatelessWidget {
                 const Color(0xFF2196F3),
                 'powerGrid',
                 state.visibleSeries.contains('powerGrid'),
-                (context) {
-                  context.read<DeviceGraphCubit>().showOnlySeries('powerGrid');
-                },
+                (context) => context.read<DeviceGraphCubit>().showOnlySeries('powerGrid'),
               ),
             ),
           ],
@@ -204,10 +195,8 @@ class DeviceGraphCard extends StatelessWidget {
                 const Color(0xFFE53935),
                 'Consumption',
                 state.visibleSeries.contains('Consumption'),
-                (context) {
-                  context.read<DeviceGraphCubit>().showOnlySeries('Consumption');
-                },
-              ), 
+                (context) => context.read<DeviceGraphCubit>().showOnlySeries('Consumption'),
+              ),
             ),
             Expanded(
               child: _buildDataIndicator(
@@ -216,14 +205,11 @@ class DeviceGraphCard extends StatelessWidget {
                 const Color(0xFF4CAF50),
                 'ConsumedDirectly',
                 state.visibleSeries.contains('ConsumedDirectly'),
-                (context) {
-                  context.read<DeviceGraphCubit>().showOnlySeries('ConsumedDirectly');
-                },
+                (context) => context.read<DeviceGraphCubit>().showOnlySeries('ConsumedDirectly'),
               ),
             ),
           ],
         ),
-        // Battery indicator removed
       ],
     );
   }
@@ -250,10 +236,7 @@ class DeviceGraphCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text('$label: ', style: AppStyles.body()),
-              Text(
-                value,
-                style: AppStyles.body(color: AppColors.textBlack),
-              ),
+              Text(value, style: AppStyles.body(color: AppColors.textBlack)),
             ],
           ),
         ),
@@ -262,13 +245,19 @@ class DeviceGraphCard extends StatelessWidget {
   }
 
   // --------------------------------------------------------------
-  // CHART – **ZOOM FIXED**
+  // CHART – ZOOM FIXED WITH GlobalKey
   // --------------------------------------------------------------
   Widget _buildChart(BuildContext context, DeviceGraphState state) {
     final data = state.data ?? [];
     final timePeriod = state.selectedTimePeriod;
     final visibleSeries = state.visibleSeries;
-    
+
+    if (data.isEmpty) {
+      return const SizedBox(
+        height: 300,
+        child: Center(child: Text(StringKeys.noChartsDataAvailable)),
+      );
+    }
 
     // ---------- Series definition ----------
     final types = <Map<String, dynamic>>[
@@ -302,24 +291,18 @@ class DeviceGraphCard extends StatelessWidget {
         'color': const Color(0xFF4CAF50),
         'yMapper': (DeviceGraphModel d) => d.consumedDirectly?.toDouble() ?? 0.0,
       },
-      // Battery (purple) line removed - hidden
     ];
 
-    // Filter series based on visibleSeries
-    final filteredTypes = types.where((typeInfo) {
-      return visibleSeries.contains(typeInfo['key'] as String);
-    }).toList();
+    final filteredTypes = types.where((type) => visibleSeries.contains(type['key'])).toList();
 
-    // Use BarSeries for month/year, LineSeries for day
     final isBarChart = timePeriod.toLowerCase() == 'month' || timePeriod.toLowerCase() == 'year';
-    
-    final series = filteredTypes.map((typeInfo) {
+
+    final series = filteredTypes.map<CartesianSeries<DeviceGraphModel, String>>((typeInfo) {
       if (isBarChart) {
         return ColumnSeries<DeviceGraphModel, String>(
           dataSource: data,
           xValueMapper: (d, _) => d.timeLabel,
-          yValueMapper: (d, _) =>
-              (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
+          yValueMapper: (d, _) => (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
           name: typeInfo['name'] as String,
           color: typeInfo['color'] as Color,
           width: 0.6,
@@ -329,19 +312,16 @@ class DeviceGraphCard extends StatelessWidget {
         return LineSeries<DeviceGraphModel, String>(
           dataSource: data,
           xValueMapper: (d, _) => d.timeLabel,
-          yValueMapper: (d, _) =>
-              (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
+          yValueMapper: (d, _) => (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
           name: typeInfo['name'] as String,
           color: typeInfo['color'] as Color,
           width: 2,
-          markerSettings: const MarkerSettings(
-            isVisible: false,
-          ),
+          markerSettings: const MarkerSettings(isVisible: false),
         );
       }
     }).toList();
 
-    // ---------- X-axis label formatter (Locale-aware) ----------
+    // ---------- X-axis label formatter ----------
     final locale = Localizations.localeOf(context);
     String Function(String) labelFormatter;
     switch (timePeriod.toLowerCase()) {
@@ -357,61 +337,41 @@ class DeviceGraphCard extends StatelessWidget {
         break;
       case 'month':
         labelFormatter = (date) {
-          try {
-            // For month view, date is the day number (1-31)
-            final dayNum = int.tryParse(date) ?? 0;
-            if (dayNum > 0 && dayNum <= 31) {
-              // Use locale-aware day formatting
-              final dateObj = DateTime(DateTime.now().year, DateTime.now().month, dayNum);
-              return DateFormat('d', locale.toString()).format(dateObj);
-            }
-            return date;
-          } catch (_) {
-            return date;
+          final dayNum = int.tryParse(date) ?? 0;
+          if (dayNum > 0 && dayNum <= 31) {
+            final dateObj = DateTime(DateTime.now().year, DateTime.now().month, dayNum);
+            return DateFormat('d', locale.toString()).format(dateObj);
           }
+          return date;
         };
         break;
       case 'year':
         labelFormatter = (date) {
-          try {
-            // For year view, date is the month number (1-12)
-            final monthNum = int.tryParse(date) ?? 0;
-            if (monthNum > 0 && monthNum <= 12) {
-              // Use locale-aware month formatting
-              final dateObj = DateTime(DateTime.now().year, monthNum);
-              return DateFormat('MMM', locale.toString()).format(dateObj);
-            }
-            return date;
-          } catch (_) {
-            return date;
+          final monthNum = int.tryParse(date) ?? 0;
+          if (monthNum > 0 && monthNum <= 12) {
+            final dateObj = DateTime(DateTime.now().year, monthNum);
+            return DateFormat('MMM', locale.toString()).format(dateObj);
           }
+          return date;
         };
         break;
       default:
-        labelFormatter = (date) => date;
+        labelFormatter = (s) => s;
     }
 
-    // ---------- No data ----------
-    if (data.isEmpty) {
-      return const SizedBox(
-        height: 300,
-        child: Center(child: Text(StringKeys.noChartsDataAvailable)),
-      );
-    }
-
-    // ---------- ZOOM BEHAVIOR (created **once**) ----------
+    // ZoomPanBehavior with mouse wheel support
     final zoomPanBehavior = ZoomPanBehavior(
       enablePinching: true,
       enablePanning: true,
       enableMouseWheelZooming: true,
-      zoomMode: ZoomMode.x,
       enableDoubleTapZooming: true,
       enableSelectionZooming: true,
+      zoomMode: ZoomMode.x,
     );
 
     return Column(
       children: [
-        // ---- Zoom buttons ----
+        // Zoom buttons
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
           child: Row(
@@ -447,52 +407,35 @@ class DeviceGraphCard extends StatelessWidget {
           ),
         ),
 
-        // ---- Chart + mouse-wheel handling ----
+        // Chart
         SizedBox(
           height: 300,
-          child: _ChartZoomWrapper(
-            zoomPanBehavior: zoomPanBehavior,
-            child: SfCartesianChart(
-              primaryXAxis: CategoryAxis(
-                axisLine: const AxisLine(width: 0),
-                majorTickLines: const MajorTickLines(size: 0),
-                labelStyle:
-                    const TextStyle(fontSize: 12, color: Color(0xFF666666)),
-                labelRotation: 45,
-                labelIntersectAction: AxisLabelIntersectAction.rotate45,
-                maximumLabels: 6,
-                axisLabelFormatter: (details) {
-                  return ChartAxisLabel(
-                    labelFormatter(details.text),
-                    details.textStyle,
-                  );
-                },
-              ),
-              primaryYAxis: NumericAxis(
-                axisLine: const AxisLine(width: 0),
-                majorTickLines: const MajorTickLines(size: 0),
-                majorGridLines: MajorGridLines(
-                  width: 1,
-                  color: Colors.grey.withOpacity(0.2),
-                  dashArray: const <double>[3, 3],
-                ),
-                labelStyle:
-                    const TextStyle(fontSize: 14, color: Color(0xFF666666)),
-              ),
-              plotAreaBorderWidth: 0,
-              series: series,
-              zoomPanBehavior: zoomPanBehavior, // <-- same instance
-              trackballBehavior: TrackballBehavior(
-                enable: true,
-                activationMode: ActivationMode.singleTap,
-                tooltipDisplayMode: TrackballDisplayMode.groupAllPoints,
-                tooltipSettings: const InteractiveTooltip(
-                  enable: true,
-                  borderWidth: 0,
-                  color: AppColors.white,
-                ),
+          child: ChartContainer(
+            chartKey: _chartKey, // Critical: allows access to zoomPanBehavior
+            primaryXAxis: CategoryAxis(
+              axisLine: const AxisLine(width: 0),
+              majorTickLines: const MajorTickLines(size: 0),
+              labelStyle: const TextStyle(fontSize: 12, color: Color(0xFF666666)),
+              labelRotation: 45,
+              labelIntersectAction: AxisLabelIntersectAction.rotate45,
+              maximumLabels: 6,
+              axisLabelFormatter: (details) => ChartAxisLabel(
+                labelFormatter(details.text),
+                details.textStyle,
               ),
             ),
+            primaryYAxis: NumericAxis(
+              axisLine: const AxisLine(width: 0),
+              majorTickLines: const MajorTickLines(size: 0),
+              majorGridLines: MajorGridLines(
+                width: 1,
+                color: Colors.grey.withOpacity(0.2),
+                dashArray: const <double>[3, 3],
+              ),
+              labelStyle: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
+            ),
+            series: series,
+            zoomPanBehavior: zoomPanBehavior,
           ),
         ),
       ],
@@ -545,9 +488,7 @@ class DeviceGraphCard extends StatelessWidget {
         selectedItem = state.selectedDate;
       }
     } else {
-      // loading / error – show today
-      final today =
-          "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+      final today = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
       items = [today];
       selectedItem = today;
     }
@@ -565,137 +506,36 @@ class DeviceGraphCard extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.only(right: 8),
               child: GestureDetector(
-                onTap: () {
-                  if (state.status == DeviceGraphStatus.loaded) {
-                    AppLogger.info('Date selected: $item');
-                    context.read<DeviceGraphCubit>().updateTimePeriod(
-                          state.selectedTimePeriod,
-                          item,
-                        );
-                  }
-                },
+                onTap: state.status == DeviceGraphStatus.loaded
+                    ? () {
+                        AppLogger.info('Date selected: $item');
+                        context.read<DeviceGraphCubit>().updateTimePeriod(
+                              state.selectedTimePeriod,
+                              item,
+                            );
+                      }
+                    : null,
                 child: Container(
-                  width: 60,
-                  height: 32,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color:
-                        isSelected ? const Color(0xFFFF9500) : Colors.transparent,
+                    color: isSelected ? const Color(0xFFFF9500) : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: isSelected
-                          ? const Color(0xFFFF9500)
-                          : const Color(0xFFE0E0E0),
+                      color: isSelected ? const Color(0xFFFF9500) : const Color(0xFFE0E0E0),
                     ),
                   ),
-                  child: Center(
-                    child: Text(
-                      labelFormatter(item),
-                      style: AppStyles.body(
-                        fontSize: 14,
-                        color:
-                            isSelected ? Colors.white : const Color(0xFF666666),
-                        fontWeight:
-                            isSelected ? FontWeight.w600 : FontWeight.normal,
-                      ),
+                  child: Text(
+                    labelFormatter(item),
+                    style: TextStyle(
+                      color: isSelected ? Colors.white : const Color(0xFF666666),
+                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                      fontSize: 14,
                     ),
                   ),
                 ),
               ),
             );
           }),
-        ),
-      ),
-    );
-  }
-}
-
-// Wrapper widget to prevent page zoom when zooming chart
-class _ChartZoomWrapper extends StatefulWidget {
-  final Widget child;
-  final ZoomPanBehavior zoomPanBehavior;
-
-  const _ChartZoomWrapper({
-    required this.child,
-    required this.zoomPanBehavior,
-  });
-
-  @override
-  State<_ChartZoomWrapper> createState() => _ChartZoomWrapperState();
-}
-
-class _ChartZoomWrapperState extends State<_ChartZoomWrapper> {
-  bool _isHovering = false;
-  bool _isInteracting = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) {
-        setState(() {
-          _isHovering = true;
-        });
-      },
-      onExit: (_) {
-        setState(() {
-          _isHovering = false;
-          _isInteracting = false;
-        });
-      },
-      child: GestureDetector(
-        onScaleStart: (_) {
-          setState(() {
-            _isInteracting = true;
-          });
-        },
-        onScaleUpdate: (_) {
-          setState(() {
-            _isInteracting = true;
-          });
-        },
-        onScaleEnd: (_) {
-          Future.delayed(const Duration(milliseconds: 200), () {
-            if (mounted && !_isHovering) {
-              setState(() {
-                _isInteracting = false;
-              });
-            }
-          });
-        },
-        behavior: HitTestBehavior.opaque,
-        child: NotificationListener<ScrollNotification>(
-          onNotification: (notification) {
-            // Block page scroll/zoom when hovering or interacting with chart
-            if (_isInteracting || _isHovering) {
-              return true;
-            }
-            return false;
-          },
-          child: Listener(
-            onPointerSignal: (event) {
-              if (_isHovering) {
-                final scrollEvent = event;
-                if (scrollEvent is PointerScrollEvent) {
-                  final delta = scrollEvent.scrollDelta.dy;
-                  if (delta > 0) {
-                    widget.zoomPanBehavior.zoomOut();
-                  } else if (delta < 0) {
-                    widget.zoomPanBehavior.zoomIn();
-                  }
-                  setState(() {
-                    _isInteracting = true;
-                  });
-                  Future.delayed(const Duration(milliseconds: 300), () {
-                    if (mounted && !_isHovering) {
-                      setState(() {
-                        _isInteracting = false;
-                      });
-                    }
-                  });
-                }
-              }
-            },
-            child: widget.child,
-          ),
         ),
       ),
     );

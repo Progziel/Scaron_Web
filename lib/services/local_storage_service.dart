@@ -96,7 +96,7 @@ class LocalStorageService {
 
   //set
   Future<void> setUser(UserModel user) async {
-    final jsonString = jsonEncode(user.toLocalJson());
+    final jsonString = jsonEncode(user.toLocalJson()); 
     await storage.write('user', jsonString);
   }
 

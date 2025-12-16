@@ -75,7 +75,8 @@ class _UserListState extends State<UserList> {
   @override
   void initState() {
     super.initState();
-    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
+    selectedColumnIds =
+        allColumns.map((c) => c.id).toSet(); // All selected by default
   }
 
   @override
@@ -86,7 +87,8 @@ class _UserListState extends State<UserList> {
 
   void onSubAdminsChanged(List<SubAdminModel> updatedSubAdmins) {
     setState(() {
-      selectedSubAdmins = updatedSubAdmins.where((sa) => sa.isSelected).toList();
+      selectedSubAdmins =
+          updatedSubAdmins.where((sa) => sa.isSelected).toList();
     });
   }
 
@@ -95,7 +97,8 @@ class _UserListState extends State<UserList> {
     return BlocBuilder<UserManagementCubit, UserManagementState>(
       builder: (context, state) {
         final userMgmtCubit = context.read<UserManagementCubit>();
-        final visibleRoles = userMgmtCubit.getVisibleRoles(localStorage.getUser()?.role);
+        final visibleRoles =
+            userMgmtCubit.getVisibleRoles(localStorage.getUser()?.role);
         List<String> roleItems = visibleRoles.map((e) {
           switch (e) {
             case UserFilterRole.subAdmin:
@@ -163,16 +166,20 @@ class _UserListState extends State<UserList> {
                             userMgmtCubit.filterByStatus(UserFilterRole.all);
                             break;
                           case 'Sub Admin':
-                            userMgmtCubit.filterByStatus(UserFilterRole.subAdmin);
+                            userMgmtCubit
+                                .filterByStatus(UserFilterRole.subAdmin);
                             break;
                           case 'Distributor':
-                            userMgmtCubit.filterByStatus(UserFilterRole.distributor);
+                            userMgmtCubit
+                                .filterByStatus(UserFilterRole.distributor);
                             break;
                           case 'Installer':
-                            userMgmtCubit.filterByStatus(UserFilterRole.installer);
+                            userMgmtCubit
+                                .filterByStatus(UserFilterRole.installer);
                             break;
                           case 'Customer':
-                            userMgmtCubit.filterByStatus(UserFilterRole.endUser);
+                            userMgmtCubit
+                                .filterByStatus(UserFilterRole.endUser);
                             break;
                         }
                       },
@@ -195,7 +202,8 @@ class _UserListState extends State<UserList> {
                       backgroundColor: AppColors.primary,
                       borderRadius: 10,
                       onTap: () async {
-                        AppNavigation.pushReplacementNamed(RouteName.adduserpage);
+                        AppNavigation.pushReplacementNamed(
+                            RouteName.adduserpage);
                       },
                     ),
                     const SizedBox(width: 12),
@@ -207,10 +215,14 @@ class _UserListState extends State<UserList> {
                         context: context,
                         filterType: FilterType.user,
                         onApply: (filters) {
-                          context.read<UserManagementCubit>().applyUserFilters(filters);
+                          context
+                              .read<UserManagementCubit>()
+                              .applyUserFilters(filters);
                         },
                         onReset: () {
-                          context.read<UserManagementCubit>().resetUserFilters();
+                          context
+                              .read<UserManagementCubit>()
+                              .resetUserFilters();
                         },
                       );
                     },
@@ -218,24 +230,26 @@ class _UserListState extends State<UserList> {
                   ),
                   const SizedBox(width: 12),
                   // ───── COLUMN SELECTOR ─────
-                    ColumnSelector(
-  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
-  selectedIds: selectedColumnIds,
-  onToggle: (value) {
-    setState(() {
-      if (selectedColumnIds.contains(value)) {
-        selectedColumnIds.remove(value);
-      } else {
-        selectedColumnIds.add(value);
-      }
-    });
-  },
-),
-                
+                  ColumnSelector(
+                    columns: allColumns
+                        .map((c) => ColumnItem(id: c.id, title: c.titleKey))
+                        .toList(),
+                    selectedIds: selectedColumnIds,
+                    onToggle: (value) {
+                      setState(() {
+                        if (selectedColumnIds.contains(value)) {
+                          selectedColumnIds.remove(value);
+                        } else {
+                          selectedColumnIds.add(value);
+                        }
+                      });
+                    },
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
-              const Divider(height: 1, color: Color.fromARGB(255, 193, 193, 193)),
+              const Divider(
+                  height: 1, color: Color.fromARGB(255, 193, 193, 193)),
               const SizedBox(height: 16),
               Flexible(
                 fit: FlexFit.loose,
@@ -251,29 +265,32 @@ class _UserListState extends State<UserList> {
                     }).toList();
 
                     if (state.isLoading) {
-                      return const  TableShimmer(
-                              rowCount: 5, columnCount: 9, height: 400);
+                      return const TableShimmer(
+                          rowCount: 5, columnCount: 9, height: 400);
                     }
 
                     if (state.users.getCachedData().isEmpty) {
-                      return Center(
-                        child: NoDataWidget(onTap: (){cubit.refresh();},)
-                      );
+                      return Center(child: NoDataWidget(
+                        onTap: () {
+                          cubit.refresh();
+                        },
+                      ));
                     }
 
                     return Column(
                       children: [
-                        
                         Expanded(
                           child: ListingTable(
                             scrollController: cubit.scrollController,
                             headerColor: const Color(0xffFAFAFA),
                             // ───── DYNAMIC COLUMNS ─────
                             columns: allColumns
-                                .where((col) => selectedColumnIds.contains(col.id))
+                                .where(
+                                    (col) => selectedColumnIds.contains(col.id))
                                 .map((col) => ListingColumn(
                                       fixedWidth: col.fixedWidth,
-                                      title: TableTitleWidget(title: col.titleKey),
+                                      title:
+                                          TableTitleWidget(title: col.titleKey),
                                     ))
                                 .toList(),
                             // ───── DYNAMIC ROWS ─────
@@ -282,66 +299,91 @@ class _UserListState extends State<UserList> {
                               final user = entry.value;
                               final currentPage = state.users.currentPage;
                               final itemsPerPage = 10;
-                              final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
+                              final sn = ((currentPage - 1) * itemsPerPage) +
+                                  index +
+                                  1;
 
                               List<ListingCell> cells = [];
 
                               for (var col in allColumns) {
-                                if (!selectedColumnIds.contains(col.id)) continue;
+                                if (!selectedColumnIds.contains(col.id))
+                                  continue;
 
                                 switch (col.id) {
                                   case 'sn':
                                     cells.add(ListingCell(
-                                      child: TableSubTitleWidget(subTitle: "$sn"),
+                                      child:
+                                          TableSubTitleWidget(subTitle: "$sn"),
                                     ));
                                     break;
                                   case 'name':
                                     cells.add(ListingCell(
-                                      child: _userCell(user.fullName ?? '-', AppImages.dummyUser),
+                                      child: _userCell(user.fullName ?? '-',
+                                          AppImages.dummyUser),
                                     ));
                                     break;
                                   case 'email':
                                     cells.add(ListingCell(
-                                      child: TableSubTitleWidget(subTitle: user.email ?? '-'),
+                                      child: TableSubTitleWidget(
+                                          subTitle: user.email ?? '-'),
                                     ));
                                     break;
                                   case 'role':
                                     cells.add(ListingCell(
-                                      child: TableSubTitleWidget(subTitle: user.role ?? '-'),
+                                      child: TableSubTitleWidget(
+                                          subTitle: user.role ?? '-'),
                                     ));
                                     break;
                                   case 'assignUnder':
                                     cells.add(ListingCell(
-                                      child: TableSubTitleWidget(subTitle: user.parent?.fullName ?? 'N/A'),
+                                      child: TableSubTitleWidget(
+                                          subTitle:
+                                              user.parent?.fullName ?? 'N/A'),
                                     ));
                                     break;
                                   case 'status':
                                     cells.add(ListingCell(
                                       child: UserIndicator(
                                         status: user.isActive ?? false,
-                                        statusText: user.isActive ?? false ? StringKeys.active : StringKeys.inActive,
+                                        statusText: user.isActive ?? false
+                                            ? StringKeys.active
+                                            : StringKeys.inActive,
                                       ),
                                     ));
                                     break;
                                   case 'actions':
                                     cells.add(ListingCell(
                                       child: CrudPopUpMenu(
-                                            showDeleteBn:          ((localStorage.getUser()?.allowUserCreation ?? false) &&
-                      localStorage.getUser()?.role != UserRole.endUser),
-                                              showEditBn:           ((localStorage.getUser()?.allowUserCreation ?? false) &&
-                      localStorage.getUser()?.role != UserRole.endUser),
+                                        showDeleteBn: ((localStorage
+                                                    .getUser()
+                                                    ?.allowUserCreation ??
+                                                false) &&
+                                            localStorage.getUser()?.role !=
+                                                UserRole.endUser),
+                                        showEditBn: ((localStorage
+                                                    .getUser()
+                                                    ?.allowUserCreation ??
+                                                false) &&
+                                            localStorage.getUser()?.role !=
+                                                UserRole.endUser),
                                         onView: () {
                                           final id = user.id ?? '';
                                           AppNavigation.pushNamed(
                                             RouteName.userOverview,
-                                            extra: {'userId': id, 'userRole': user.role},
+                                            extra: {
+                                              'userId': id,
+                                              'userRole': user.role
+                                            },
                                           );
                                         },
                                         onEdit: () {
                                           final id = user.id ?? '';
                                           AppNavigation.pushNamed(
                                             RouteName.userEditTabView,
-                                            extra: {'userId': id, 'userRole': user.role},
+                                            extra: {
+                                              'userId': id,
+                                              'userRole': user.role
+                                            },
                                           );
                                         },
                                         onDelete: () {
@@ -350,12 +392,16 @@ class _UserListState extends State<UserList> {
                                             builder: (context) {
                                               return EliosAlertDialog(
                                                 asset: AppImages.bin,
-                                                title: StringKeys.deleteUserText,
-                                                buttonText: StringKeys.deleteUserContext,
-                                                subTitle: StringKeys.deletePlatntsubtitleText,
+                                                title:
+                                                    StringKeys.deleteUserText,
+                                                buttonText: StringKeys
+                                                    .deleteUserContext,
+                                                subTitle: StringKeys
+                                                    .deletePlatntsubtitleText,
                                                 onTap: () {
                                                   Navigator.pop(context);
-                                                  userMgmtCubit.deleteUser(user.id ?? '', context);
+                                                  userMgmtCubit.deleteUser(
+                                                      user.id ?? '', context);
                                                 },
                                               );
                                             },
@@ -367,29 +413,32 @@ class _UserListState extends State<UserList> {
                                 }
                               }
 
-                              return ListingRow(cells: cells,onTap: (){
-                                 final id = user.id ?? '';
-                                          AppNavigation.pushNamed(
-                                            RouteName.userOverview,
-                                            extra: {'userId': id, 'userRole': user.role},
-                                          );
-                              });
+                              return ListingRow(
+                                  cells: cells,
+                                  onTap: () {
+                                    final id = user.id ?? '';
+                                    AppNavigation.pushNamed(
+                                      RouteName.userOverview,
+                                      extra: {
+                                        'userId': id,
+                                        'userRole': user.role
+                                      },
+                                    );
+                                  });
                             }).toList(),
                           ),
                         ),
-                      
-                      PaginationWidget(
-                        currentPage: state.users.currentPage,
-                        totalPages: state.users.totalPages > 0
-                            ? state.users.totalPages
-                            : 1,
-                        totalItems: state.users.getCachedData().length,
-                        itemsPerPage: 10,
-                        onPageChanged: (page) {
-                          cubit.goToPage(page);
-                        },
-                      ),
-                    
+                        PaginationWidget(
+                          currentPage: state.users.currentPage,
+                          totalPages: state.users.totalPages > 0
+                              ? state.users.totalPages
+                              : 1,
+                          totalItems: state.users.getCachedData().length,
+                          itemsPerPage: 10,
+                          onPageChanged: (page) {
+                            cubit.goToPage(page);
+                          },
+                        ),
                       ],
                     );
                   },

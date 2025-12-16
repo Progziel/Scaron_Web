@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import '../../../../core/widgets/chart/chart_container.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/styles/app_styles.dart';
 import '../../../../core/styles/theme/app_color.dart';
@@ -432,7 +433,7 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
                 }
               }
             },
-            child: SfCartesianChart(
+            child: ChartContainer(
               primaryXAxis: CategoryAxis(
                 axisLine: const AxisLine(width: 0),
                 majorTickLines: const MajorTickLines(size: 0),
@@ -457,19 +458,8 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
                 ),
                 labelStyle: const TextStyle(fontSize: 10, color: Color(0xFF666666)),
               ),
-              plotAreaBorderWidth: 0,
               series: series,
               zoomPanBehavior: _zoomPanBehavior,
-              trackballBehavior: TrackballBehavior(
-                enable: true,
-                activationMode: ActivationMode.singleTap,
-                tooltipDisplayMode: TrackballDisplayMode.groupAllPoints,
-                tooltipSettings: const InteractiveTooltip(
-                  enable: true,
-                  borderWidth: 0,
-                  color: AppColors.white,
-                ),
-              ),
             ),
           ),
         ),
