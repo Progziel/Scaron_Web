@@ -10,11 +10,9 @@ import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plant_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/styles/app_styles.dart';
 import '../../../../../core/utils/common_util.dart';
 import '../../../../../core/utils/spaces_util.dart';
-import '../../../../../core/widgets/google_map_places/places_cubit.dart';
-import '../../../../../core/widgets/google_map_places/places_text_field.dart';
+
 import '../../../../../data/app_data/currency_list.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
 
@@ -99,41 +97,19 @@ class BasicInfoForm extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          StringKeys.address,
-                          style: AppStyles.body(),
+                        // Text(
+                        //   StringKeys.address,
+                        //   style: AppStyles.body(),
+                        // ),
+                        TextFieldWidget(
+                          controller: cubit.addressController,
+                          onChanged: cubit.updateAddress,
+                          labelText: StringKeys.address,
+                          hintText: StringKeys.address,
+                          validator: (v) => v?.isEmpty ?? true
+                              ? 'Please enter address'
+                              : null,
                         ),
-                        BlocProvider<GooglePlacesCubit>(
-                          create: (_) => GooglePlacesCubit(),
-                          child: Builder(builder: (context) {
-                            final cubit = context.read<AddPlantCubit>();
-
-                            return GooglePlacesSearchFieldWeb(
-                              labelText: StringKeys.address,
-                              hintText: StringKeys.address,
-                              controller: cubit.addressController,
-                              validator: (v) => v?.isEmpty ?? true
-                                  ? 'Please enter address'
-                                  : null,
-                              onPlaceSelected:
-                                  (address, lat, lng, timezone, region) {
-                                // Fill all fields
-                                cubit.addressController.text = address;
-                                cubit.regionController.text = region;
-                                cubit.timeZoneController.text = timezone;
-                                cubit.latController.text = lat.toString();
-                                cubit.longController.text = lng.toString();
-
-                                // Update model
-                                cubit.updateAddress(address);
-                                cubit.updateRegion(region);
-                                cubit.updateTimeZone(timezone);
-                                cubit.updateLatitude(lat.toString());
-                                cubit.updateLongitude(lng.toString());
-                              },
-                            );
-                          }),
-                        )
                       ],
                     ),
                     const SizedBox(), // placeholder – you had a SettingsTextField that is not used
@@ -160,7 +136,7 @@ class BasicInfoForm extends StatelessWidget {
                       onChanged: cubit.updateRegion,
                       labelText: StringKeys.region,
                       hintText: StringKeys.region,
-                      readOnly: true,
+                      // region is now editable manually
                       validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                     ),
                   ]),
@@ -191,7 +167,7 @@ class BasicInfoForm extends StatelessWidget {
                       onChanged: cubit.updateTimeZone,
                       labelText: StringKeys.timezone,
                       hintText: StringKeys.timezone,
-                      readOnly: true,
+                      // timezone is now editable manually
                       validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                     ),
                     EliosDateField(
