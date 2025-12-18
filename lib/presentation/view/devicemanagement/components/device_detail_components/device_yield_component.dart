@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
@@ -37,8 +38,8 @@ class DeviceYieldComponent extends StatelessWidget {
                     color: AppColors.primary,
                   ),
                   const SizedBox(width: 8),
-                  const Text(
-                    'Yield & Power',
+                   Text(
+                   StringKeys.yieldPower,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -64,14 +65,14 @@ class DeviceYieldComponent extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     _buildYieldCard(
-                      'Total Yield',
+                      StringKeys.totalYield,
                       '${device?.totalYield ?? '0'} kWh',
                       Icons.trending_up,
                       Colors.green,
                     ),
                     const SizedBox(height: 16),
                     _buildYieldCard(
-                      'Current Power',
+                         StringKeys.currentPowerText,
                       '${device?.currentPower ?? '0'} kW',
                       Icons.flash_on,
                       Colors.orange,

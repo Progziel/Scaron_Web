@@ -1,11 +1,13 @@
 import 'dart:developer';
 
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 class AppImageService {
-  static const fileExtensions = ["pdf", "doc", "docx", "xls", "xlsx"];
+  static const fileExtensions = [StringKeys.pdf, StringKeys.doc, StringKeys.docx, StringKeys.xls
+  , StringKeys.xlsx];
   static const maxFileSize = 1.5 * 1024 * 1024;
 
   Future<Uint8List?> pickSingleFile(

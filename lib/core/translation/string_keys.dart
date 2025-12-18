@@ -1,16 +1,73 @@
-
 class StringKeys {
   static const appName = 'Elios';
   static const welcome = 'Welcome';
-    static const selectDeviceType = 'selectDeviceType';
-    static const addSN = 'addSN';
-    static const deviceSuccess = 'deviceSuccess';
-  
-    static const plantSuccess = 'plantSuccess';
-    static const plantSuccessfully = 'Plant Added Successfully';
+  static const page = 'Page';
+  static const refresh = 'Refresh';
+  static const deviceInfoMissing = 'deviceInfoMissing';
+  static const selectDeviceType = 'selectDeviceType';
+  static const addSN = 'addSN';
+  static const allRoles = 'All Roles';
+  static const noDeviceSerialNumber = 'No Serial Number Found';
+  static const name = 'Name';
+  static const snPopupText = 'Serial number and device type are required';
+  static const loadingPlantsInfo = 'Loading plant info...';
+  static const snRequired = 'Serial number is required';
+  static const noPermissionToAddDevice =
+      'You do not have permission to create devices.';
+  static const alarmCategory = 'Alarm Category';
+  static const unNamedPlantText = 'unNamed Plant';
+  static const powerGenerationChart = 'Power Generation Chart for';
+  static const weekText = 'Week';
+  static const generatorStatus = 'Generator Status';
+  static const monthText = 'Month';
+  static const yearText = 'Year';
+  static const yieldPower = 'Yield Power';
+  static const daysText = '30 Days';
+  static const realTime = 'Real-time';
+  static const operatingDataText = 'Operating Data';
+  static const admin = 'Admin';
+  static const powerGenerationText = 'Power Generation';
+  static const generationTimeText = 'Generation Time';
+  static const installer = 'Installer';
+  static const loadingText = 'Loading more devices...';
+  static const all = 'All';
+  static const inverterHistoryText = 'inverter History Report';
+  static const state = 'State';
+  static const download = 'Downloads';
+  static const inverterReportText = 'Inverter Report';
+  static const downloadSubText =
+      'Download the exported reports in your preferred format.';
+  static const amountOfData = 'amountOfData';
+  static const completionTime = "Completion time";
+  static const creationTime = 'Creation Time';
+  static const fileName = 'File Name';
+  static const downloadExportsText = 'Download Exports';
+  static const userText = 'User';
+  static const coupleText = 'Couple';
+  static const doc = 'Doc';
+  static const powerFromBattery = 'powerFromBattery';
+  static const consumedDirectly = 'Consumed Directly';
+  static const inTime = 'In Time';
+  static const allAlertsLoadedText = 'All alerts loaded';
+  static const loadingMoreText = 'Loading more alerts...';
+  static const alertDetails = 'Alert Details';
+  static const docx = 'Docx';
+  static const xlsx = 'Xlsx';
+  static const xls = 'Xls';
+  static const login = 'Login';
+  static const pdf = 'pdf';
+  static const type = 'Type';
+  static const dateTimeFormat = 'MMM dd, yyyy';
+  static const unKnown = 'unKnown';
+  static const logout = 'logout';
+  static const deviceSuccess = 'deviceSuccess';
+
+  static const plantSuccess = 'plantSuccess';
+  static const plantSuccessfully = 'Plant Added Successfully';
   static const notificationText =
       'Choose the types of notifications you want to receive about system activity, device performance, and user actions';
   static const fullName = 'Full name';
+  static const goodsId = 'Goods ID';
   static const notifications = 'Notifications';
   static const notification = 'Notification';
   static const edit = 'Edit';
@@ -18,7 +75,7 @@ class StringKeys {
   static const fullNameHintText = 'Jack Daniels';
   static const email = 'Email';
   static const enterYourEmail = 'Enter Your Email';
-    static const loginSuccess = "Login successfully";
+  static const loginSuccess = "Login successfully";
   static const selectdevicetext = 'Device Type';
   static const selectedDeviceCategory = 'Device Category';
   static const devicetext =
@@ -31,14 +88,13 @@ class StringKeys {
   static const enterYourName = 'Enter your full Name';
   static const rememberMe = 'Remember me';
 
-
 // Alerts
 
   static const alarmCodeText = 'Alarm Code';
   static const alertInfoText = 'Alert Info';
   static const alertOverviewText = 'Alerts overviews';
   static const overView = 'Overview';
-  static const ciriticalText = 'Critical';
+  static const criticalText = 'Critical';
   static const inActive = 'In-Active';
   static const active = 'Active';
   static const remoteSetting = 'Remote Setting';
@@ -265,16 +321,17 @@ class StringKeys {
   static const recentPlatnList = "Recent Plant List";
   static const plantList = "Plant List";
 // plant managemenet
-  static const currentpowerText = "Plant";
+
   static const plantstatus = "Plant Status";
   static const faulttext = "Faults";
+  static const fault = "Fault";
   static const plantDetails = "Plant Details";
   static const deviceDetails = "Device Details";
   static const addplanttext = "Faults";
   static const selectPlantText = "Select Plant ";
   static const platnsuccesText = "Plant Created Successfully";
   static const devicensuccesText = "Device Created Successfully";
-    static const planttext = "Add Plant";
+  static const planttext = "Add Plant";
   static const serielnumber = "Serial Number";
   static const viewPlantText = "View Plant";
   static const viewDeviceText = "View Device";
@@ -284,7 +341,8 @@ class StringKeys {
       "Your new device has been added to the system.";
   static const deletePlatncontext = "Delete Plant";
   static const deleteUserContext = "Yes, Delete User";
-  static const deletePlatntsubtitleText = "This action will remove all linked data including devices, logs, and performance history from the system. This operation is irreversible. Are you sure you want to proceed?";
+  static const deletePlatntsubtitleText =
+      "This action will remove all linked data including devices, logs, and performance history from the system. This operation is irreversible. Are you sure you want to proceed?";
 
   static const basicInfoText = "Basic Info";
   static const assignUserText = "Assign User";
@@ -370,7 +428,7 @@ class StringKeys {
   static const monthlyReportText = 'Monthly Report';
   static const exportText = 'Export';
   static const timeText = 'Time';
-  static const  totalyield = 'Total Generation (kWh)';
+  static const totalyield = 'Total Generation (kWh)';
   static const errorText = 'Error';
   static const snNumberText = 'SN Number';
   static const workingStateText = 'Working State';
@@ -388,7 +446,7 @@ class StringKeys {
   static const String thisWeek = 'This Week';
   static const String thisMonth = 'This Month';
   static const String thisYear = 'This Year';
-  
+
   static const String pv = 'PV';
   static const String consumption = 'Consumption';
   static const String pvToGrid = 'PV to Grid';
@@ -433,6 +491,7 @@ class StringKeys {
   static const String userRoleOverview = 'User role overview';
   static const String subAdmin = 'Sub admin';
   static const String distributors = 'Distributors';
+  static const String distributor = 'Distributor';
   static const String installers = 'Installers';
   static const String endUsers = 'Customers';
   static const String viewAll = 'View All';
@@ -451,7 +510,7 @@ class StringKeys {
   static const devceStatus = 'Device Status';
   static const devicelocation = 'Device Location';
   static const deviceHealthText = 'Device Health';
-  static const weathertodtext = "Weather today";
+  static const weatherTodayText = "Weather today";
   static const plantlocation = "Weather today";
   static const midRainText = "Weather today";
   static const tuesdayText = "Tuesday 11/6";
@@ -503,7 +562,7 @@ class StringKeys {
   static const statesActivityText = 'States Activity';
   static const totalUserActions = 'Total User Actions';
   static const devicesAdded = 'Devices Added';
-    static const totalUser = 'Total Users';
+  static const totalUser = 'Total Users';
   static const configChanges = 'Config Changes';
   static const firmwareUpdated = 'Firmware Updated';
   static const targetDevice = 'Target (Device/User)';
@@ -545,7 +604,8 @@ class StringKeys {
   static const emailError = 'A valid email required and cannot be left empty.';
   static const passwordEmptyError = 'Password cannot be left empty.';
   static const passwordError = 'Please ';
-  static const conFirmPasswordError = 'A valid email required and cannot be left empty.';
+  static const conFirmPasswordError =
+      'A valid email required and cannot be left empty.';
   static const confirmPassword = "Confirm Password";
   static const confirmPasswordHint = "Enter your confirm password";
   static const passwordDontMatch = "Passwords do not match";
@@ -568,17 +628,19 @@ class StringKeys {
   static const updatedSuccess = "Updated Successfully";
   static const tFAUpdate = "Two-Factor Authentication Updated Successfully";
   static const updatePlantSuccess = "Plant Updated Successfully";
-  static const passwordChangedSuccess = "Password has been changed successfully";
+  static const passwordChangedSuccess =
+      "Password has been changed successfully";
   static const oTpResendSuccess = "OTP re-sent successfully";
   static const userLogOutSuccess = "User Log-out Successfully";
   static const forgotPassword = "Forget Password";
-  static const enterYourEmailToReset = "Enter your Email to reset your password";
+  static const enterYourEmailToReset =
+      "Enter your Email to reset your password";
 
-  static const verifyOtp= "Verify OTP";
+  static const verifyOtp = "Verify OTP";
   static const enterOtpTag = "Enter 6-digit otp sent to";
   static const verifyEmail = "Verify Email";
   static const enterAllDigits = "Please enter all digits";
-    static const otpCodeTag =
+  static const otpCodeTag =
       'Didn’t receive the email? Check your spam folder or try resending the code.';
 
   static const resendOtp = 'Resend OTP';
@@ -588,16 +650,17 @@ class StringKeys {
   static const verifyAccountTag =
       'An email with a verification code has been sent to your registered email address. Please enter the code below to activate your account.';
 
-  static const twofachint = 'You will get a code via email every time you log in';
-  static const twoFacHintOtherUser = 'User will get a code via email every time user loggged in';
+  static const twofachint =
+      'You will get a code via email every time you log in';
+  static const twoFacHintOtherUser =
+      'User will get a code via email every time user loggged in';
   static const didntReceiveCode = 'Didn’t receive the code?';
   static const reSendOTPCode = 'Re-send OTP Code';
   static const resend = 'Re-Send';
   static const resendOTPIn = 'Resend OTP in';
   static const resetPasswordSuccess = 'Password reset successfully';
 
-
-   static const plantName = 'Plant Name';
+  static const plantName = 'Plant Name';
   static const unknownLocation = 'Unknown Location';
   static const sessionLogoutSuccess = 'Successfully logged out all sessions';
   static const signoutAllDevices = "Sign out all devices";
@@ -606,30 +669,31 @@ class StringKeys {
   static const lastActive = 'Last active: Now';
   static const current = 'Current';
   static const activeSessions = 'Active Sessions';
-    static const sessionId = 'Session Id';
+  static const sessionId = 'Session Id';
   static const noDataFound = 'No data found';
-    static const twoFacAuthSubtitle =
+  static const twoFacAuthSubtitle =
       'Enter the 6-digit verification code sent to your email';
   static const verifyContinue = "Verify & Continue";
   static const resetYourPassword = "Reset Your Password?";
-  static const newPassword = "Enter your new password below to\nreset your account access.";
+  static const newPassword =
+      "Enter your new password below to\nreset your account access.";
 
- 
   static const passwordHintText = "Enter your password";
 
   static const newPasswordHint = "Enter your new password";
   static const passwordNew = "New Password";
-    static const twoFacAuth = 'Two-Factor Authentication';
+  static const twoFacAuth = 'Two-Factor Authentication';
   static const twoFacAuth2 = 'Two-Factor Auth';
 
-static const notificationPreferences = "Notification Preferences";
-  static const notificationPreferencesTag = "Choose the types of notifications you want to receive about system activity, device performance, and user actions.";
+  static const notificationPreferences = "Notification Preferences";
+  static const notificationPreferencesTag =
+      "Choose the types of notifications you want to receive about system activity, device performance, and user actions.";
   static const allowLoginAlerts = "Allow Login Alerts";
   static const allowFirmwareAlerts = 'Allow Firmware Alerts';
   static const deviceFaultAlerts = 'Allow Device Alerts';
-    static const upload = 'Upload';
-    static const uploadDeployFirmWare = 'Upload & Deploy Firmware';
-      static const releaseNotesHint =
+  static const upload = 'Upload';
+  static const uploadDeployFirmWare = 'Upload & Deploy Firmware';
+  static const releaseNotesHint =
       'Bug fixes, any calibration improvements, etc.';
   static const releaseNotes = 'Release Notes';
   static const deviceFirmwareUpgrade = "Device Firmware Upgrade";
@@ -637,13 +701,13 @@ static const notificationPreferences = "Notification Preferences";
       "Upload the latest firmware file to upgrade all compatible devices across the platform. The system will automatically detect eligible devices and deploy updates over-the-air.";
   static const inverter = 'INVERTER';
   static const batteryType = 'Battery type';
-    static const firmWareTitle = 'Firmware Title';
+  static const firmWareTitle = 'Firmware Title';
   static const enterFirmWareTitle = 'Enter Firmware Title';
   static const firmWareVersion = 'Firmware Version';
   static const enterFirmWareVersion = 'Enter Firmware Version';
-    static const uploadYourFile = 'Upload Your File';
-      static const powerOutput = 'Power Output';
-  static const  selectedCurrency2 = 'CNY';
+  static const uploadYourFile = 'Upload Your File';
+  static const powerOutput = 'Power Output';
+  static const selectedCurrency2 = 'CNY';
   static const selectedCurrency3 = 'EUR';
   static const moreInfo = 'More Info';
 
@@ -664,7 +728,7 @@ static const notificationPreferences = "Notification Preferences";
   static const generatorData = 'Generator Data';
 
   static const enterPlantCapacity = 'Enter Plant Capacity';
-  static const plantCapacity      = 'Plant Capacity';
+  static const plantCapacity = 'Plant Capacity';
 
   static const voltageOutput = 'Voltage Output';
 
@@ -673,7 +737,7 @@ static const notificationPreferences = "Notification Preferences";
 
   static const assignUnderRole = 'Assigned Under Role';
   static const assignUnderName = 'Assigned Under Name';
-    static const traffic = 'Tariff ';
+  static const traffic = 'Tariff ';
   static const timezone = 'Time Zone';
   static const timezoneSubtitle = '(UTC-04:00) New York';
   static const timezoneItem1 = '(UTC-04:00) New York';
@@ -697,20 +761,21 @@ static const notificationPreferences = "Notification Preferences";
   static const installerDate = 'Installer Date';
   static const customerPhone = 'Customer Phone Number';
   static const installerEmail = 'Installer Email';
-    static const noDevicesFound = "No devices found";
-     static const enterPlantLocation = 'Enter Plant Location';
-     static const enterUserLocation = 'Enter User Location';
-       static const power = 'Power';
+  static const noDevicesFound = "No devices found";
+  static const enterPlantLocation = 'Enter Plant Location';
+  static const enterUserLocation = 'Enter User Location';
+  static const power = 'Power';
   static const powerP = 'Power(P)';
   static const currentC = 'Current(C)';
+  static const noLogFound = 'No activity logs found';
 
   static const retry = 'Retry';
   static const applyFilter = 'Apply Filter';
   static const endDateError = 'End date cannot be earlier than the start date';
   static const plantCapacityRange = 'Plant Capacity Range';
   static const unknownDevice = 'Unknown Device';
-    static const role = "Role";
- static const startDate = "Start Date";
+  static const role = "Role";
+  static const startDate = "Start Date";
   static const selectStartDate = "Select Start Date";
   static const selectRole = "Select Role";
 
@@ -719,29 +784,27 @@ static const notificationPreferences = "Notification Preferences";
 
   static const String emailHintText = 'Enter your email';
   static const String phoneNumberHintText = '+1 123 456 789';
-    static const day = "Day";
-     static const monthly = "Monthly";
-       static const annual = "Annual";
-       static const pvText = "PV";
-         static const gridText = "Grid";
-     
+  static const day = "Day";
+  static const monthly = "Monthly";
+  static const annual = "Annual";
+  static const pvText = "PV";
+  static const gridText = "Grid";
+
   static const load = "Load";
-static const generation = "Generation";
-static const id = "Id";
-static const time = "Time";
-static const errorCode = "Error Code";
-static const modelName = "Model Name";
-static const noChartsDataAvailable = "No chart data available";
-static const exportError = "No device selected for export";
-static const loadingReport = "Loading more reports...";
-static const allReportLoaded = "All reports loaded";
-static const total = "total";
-static const selectDeviceSn = "Please select a device SN to view reports";
-static const basicInformation = "Basic Information";
+  static const generation = "Generation";
+  static const id = "Id";
+  static const time = "Time";
+  static const errorCode = "Error Code";
+  static const modelName = "Model Name";
+  static const noChartsDataAvailable = "No chart data available";
+  static const exportError = "No device selected for export";
+  static const loadingReport = "Loading more reports...";
+  static const allReportLoaded = "All reports loaded";
+  static const total = "total";
+  static const selectDeviceSn = "Please select a device SN to view reports";
+  static const basicInformation = "Basic Information";
 
-
-
-static const String timeStamp = "TimeStamp";
+  static const String timeStamp = "TimeStamp";
 
   static const String production = "Production";
   static const String powerGrid = "Grid";
@@ -753,20 +816,18 @@ static const String timeStamp = "TimeStamp";
   static const String soc = "SOC";
   static const String deviceReport = "Device Report";
   static const String pleaseSelectADevice = "Please select a device";
-
+  static const String pleaseSelectPlant = "Please select a plant";
   static const String allowManagePlant = "Allow Manage Plant";
   static const String allowManageDevice = "Allow Manage Device";
   static const String allowManageUser = "Allow Manage User";
-    static const generatorUpdateSuccess = "Generator mode updated successfully";
-
+  static const generatorUpdateSuccess = "Generator mode updated successfully";
 
 //dialog
-   static const logOutTitle = 'Are you sure you want to sign out?';
-   static const logOutSubTitle = 'Any unsaved information will be lost.';
-
+  static const logOutTitle = 'Are you sure you want to sign out?';
+  static const logOutSubTitle = 'Any unsaved information will be lost.';
 
 //No Data Title
-   static const noDataInverter = 'No inverter has been found. Please add an inverter';
-
+  static const noDataInverter =
+      'No inverter has been found. Please add an inverter';
+      
 }
- 

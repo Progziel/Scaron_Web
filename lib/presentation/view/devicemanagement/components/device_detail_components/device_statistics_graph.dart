@@ -1,32 +1,27 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-
 class DeviceStatisticsGraph extends StatefulWidget {
   final String goodsId;
-  
   const DeviceStatisticsGraph({
     super.key,
     required this.goodsId,
   });
-
   @override
   State<DeviceStatisticsGraph> createState() => _DeviceStatisticsGraphState();
 }
-
 class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
-  String selectedPeriod = 'Day';
-  final List<String> periods = ['Day', 'Week', 'Month', 'Year'];
-
+  String selectedPeriod = StringKeys.day;
+  final List<String> periods = [StringKeys.day, StringKeys.weekText, StringKeys.monthText, StringKeys.yearText];
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
       builder: (context, state) {
         final device = state.deviceDetail;
-        
         return Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
@@ -49,7 +44,7 @@ class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
                       ),
                       const SizedBox(width: 8),
                       const Text(
-                        'Power Statistics',
+                      StringKeys.powerGenerationChart,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -71,7 +66,7 @@ class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
                             const Icon(Icons.calendar_today, size: 12, color: Colors.purple),
                             const SizedBox(width: 4),
                             Text(
-                              DateFormat('MMM dd, yyyy').format(DateTime.now()),
+                              DateFormat(StringKeys.dateTimeFormat,).format(DateTime.now()),
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
@@ -126,7 +121,7 @@ class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'Power generation chart for $selectedPeriod',
+                                  '${StringKeys.powerGenerationChart} $selectedPeriod',
                                   style: TextStyle(
                                     fontSize: 14,
                                     color: Colors.grey[600],
@@ -134,7 +129,7 @@ class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  'Device: ${device?.deviceName ?? 'Unknown'}',
+                                  '${StringKeys.device}: ${device?.deviceName ?? 'Unknown'}',
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.grey[500],
@@ -150,11 +145,11 @@ class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          _buildLegendItem('Power (kW)', Colors.blue),
+                          _buildLegendItem('${StringKeys.power} (kW)', Colors.blue),
                           const SizedBox(width: 24),
-                          _buildLegendItem('Yield (kWh)', Colors.green),
+                          _buildLegendItem('${StringKeys.yieldPower} (kWh)', Colors.green),
                         ],
-                      ),
+                      ),  
                     ],
                   ),
                 ),
@@ -164,7 +159,6 @@ class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
       },
     );
   }
-
   Widget _buildPeriodButton(String period) {
     final isSelected = selectedPeriod == period;
     return InkWell(
@@ -190,7 +184,6 @@ class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
       ),
     );
   }
-
   Widget _buildLegendItem(String label, Color color) {
     return Row(
       children: [
@@ -214,4 +207,3 @@ class _DeviceStatisticsGraphState extends State<DeviceStatisticsGraph> {
     );
   }
 }
-

@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
@@ -32,7 +33,7 @@ class DeviceYieldCapacityCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Today Yield',
+                         StringKeys.todayYield,
                           style: TextStyle(
                             fontSize: 12,
                             color: Color(0xffADADB4),
@@ -60,7 +61,7 @@ class DeviceYieldCapacityCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Total Yield',
+                          StringKeys.todayYield,
                           style: TextStyle(
                             fontSize: 12,
                             color: Color(0xffADADB4),

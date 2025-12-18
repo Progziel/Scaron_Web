@@ -25,14 +25,15 @@ class AddDeviceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // ✅ CHECK PERMISSION FROM LOCALSTORAGE
-    final bool allowDeviceCreation = localStorage.getUser()?.allowDeviceCreation ?? false;
-    
+    final bool allowDeviceCreation =
+        localStorage.getUser()?.allowDeviceCreation ?? false;
+
     // If no permission, show error and pop back
     if (!allowDeviceCreation) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showCustomSnackbar(
           context: context,
-          message: 'You do not have permission to create devices.',
+          message: StringKeys.noPermissionToAddDevice,
           type: SnackbarType.error,
         );
         Navigator.of(context).pop();
@@ -54,7 +55,7 @@ class AddDeviceView extends StatelessWidget {
         builder: (context) {
           final cubit = context.read<AddDeviceCubit>();
           final plantCubit = context.read<PlantListCubit>();
-          
+
           // Load plants only if no preselected plant
           if (!hasPreselectedPlant) {
             cubit.loadPlants(context);
@@ -64,7 +65,7 @@ class AddDeviceView extends StatelessWidget {
             // Still load plants to get the plant name for display
             plantCubit.refresh();
           }
-          
+
           return SafeArea(
             child: Scaffold(
               backgroundColor: const Color(0xFFF8F9FA),
@@ -74,8 +75,11 @@ class AddDeviceView extends StatelessWidget {
               ),
               body: BlocBuilder<AddDeviceCubit, AddDeviceState>(
                 builder: (context, state) {
-                  final List<String> deviceTypes = [StringKeys.inverterText, StringKeys.batteryText];
-            
+                  final List<String> deviceTypes = [
+                    StringKeys.inverterText,
+                    StringKeys.batteryText
+                  ];
+
                   return SingleChildScrollView(
                     child: Padding(
                       padding: const EdgeInsets.all(20),
@@ -89,7 +93,8 @@ class AddDeviceView extends StatelessWidget {
                                 children: [
                                   const SizedBox(height: 20),
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         StringKeys.deviceTypeText,
@@ -109,7 +114,9 @@ class AddDeviceView extends StatelessWidget {
                                         },
                                         hintText: StringKeys.selectDeviceType,
                                         getLabel: (item) => item,
-                                        selectedItem: state.deviceType.isEmpty ? null : state.deviceType,
+                                        selectedItem: state.deviceType.isEmpty
+                                            ? null
+                                            : state.deviceType,
                                         fillColor: Colors.white,
                                       ),
                                     ],
@@ -117,10 +124,11 @@ class AddDeviceView extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   EliosWidgetTextField(
                                     labelText: StringKeys.sntext,
-                                    hintText: 'Enter serial number (max 20 characters)',
+                                    hintText:
+                                        'Enter serial number (max 20 characters)',
                                     controller: cubit.serialNumberController,
                                     maxLength: 20,
-                      
+
                                     // inputFormatters: [
                                     //   FilteringTextInputFormatter.digitsOnly,
                                     //   LengthLimitingTextInputFormatter(20),
@@ -130,7 +138,7 @@ class AddDeviceView extends StatelessWidget {
                                     },
                                     validator: (value) {
                                       if (value == null || value.isEmpty) {
-                                        return 'Serial number is required';
+                                        return StringKeys.snRequired;
                                       }
 
                                       // Check if it's within max length
@@ -147,54 +155,64 @@ class AddDeviceView extends StatelessWidget {
                                     },
                                   ),
                                   const SizedBox(height: 20),
-                                  
+
                                   // Conditionally show plant selection UI
                                   if (hasPreselectedPlant)
                                     // Show plant info (read-only) when plantId is passed
                                     BlocBuilder<PlantListCubit, PlantListState>(
                                       builder: (context, plantState) {
-                                        if (plantState.isLoading && plantState.plants.isEmpty) {
+                                        if (plantState.isLoading &&
+                                            plantState.plants.isEmpty) {
                                           return Container(
                                             padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               color: Colors.white,
-                                              borderRadius: BorderRadius.circular(20),
-                                              border: Border.all(color: Colors.grey.shade300),
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                              border: Border.all(
+                                                  color: Colors.grey.shade300),
                                             ),
                                             child: Row(
                                               children: [
                                                 AppIndicator(size: 25),
                                                 const SizedBox(width: 12),
-                                                Text('Loading plant info...'),
+                                                Text(StringKeys
+                                                    .loadingPlantsInfo),
                                               ],
                                             ),
                                           );
                                         }
-            
-                                        String plantName = 'Selected Plant';
-                                        if (plantState.plants.isNotEmpty) { 
+
+                                        String plantName =
+                                            StringKeys.selectPlantText;
+                                        if (plantState.plants.isNotEmpty) {
                                           try {
-                                            final plant = plantState.plants.firstWhere(
+                                            final plant =
+                                                plantState.plants.firstWhere(
                                               (p) => p.id == plantId,
                                             );
-                                            plantName = plant.name ?? 'Unnamed Plant';
+                                            plantName = plant.name ??
+                                                StringKeys.unNamedPlantText;
                                           } catch (e) {
-                                            AppLogger.info('Plant not found: $plantId');
+                                            AppLogger.info(
+                                                'Plant not found: $plantId');
                                           }
                                         }
-            
+
                                         return EliosWidgetTextField(
                                           labelText: StringKeys.planttext,
                                           hintText: StringKeys.planttext,
-                                          controller: TextEditingController(text: plantName),
+                                          controller: TextEditingController(
+                                              text: plantName),
                                           readOnly: true,
                                         );
                                       },
                                     )
                                   else
                                     // Show searchable plant selection with pagination
-                                    _buildSearchablePlantSelector(context, cubit, plantCubit),
-                                  
+                                    _buildSearchablePlantSelector(
+                                        context, cubit, plantCubit),
+
                                   const SizedBox(height: 50),
                                   SizedBox(
                                     width: double.infinity,
@@ -203,34 +221,38 @@ class AddDeviceView extends StatelessWidget {
                                           ? null
                                           : () async {
                                               // Validate input
-                                              if (state.sn.isEmpty || state.deviceType.isEmpty) {
+                                              if (state.sn.isEmpty ||
+                                                  state.deviceType.isEmpty) {
                                                 showCustomSnackbar(
                                                   context: context,
-                                                  message: 'Serial number and device type are required',
+                                                  message:
+                                                      StringKeys.snPopupText,
                                                   type: SnackbarType.error,
                                                 );
                                                 return;
                                               }
-            
+
                                               // Use plantId from constructor if available, otherwise from state
-                                              final finalPlantId = hasPreselectedPlant 
-                                                  ? plantId 
-                                                  : state.selectedUser;
-            
+                                              final finalPlantId =
+                                                  hasPreselectedPlant
+                                                      ? plantId
+                                                      : state.selectedUser;
+
                                               if (finalPlantId.isEmpty) {
                                                 showCustomSnackbar(
                                                   context: context,
-                                                  message: 'Please select a plant',
+                                                  message: StringKeys
+                                                      .pleaseSelectPlant,
                                                   type: SnackbarType.error,
                                                 );
                                                 return;
                                               }
-            
-                                               AppLogger.info(
+
+                                              AppLogger.info(
                                                 'AddDeviceView adding with sn: ${state.sn}, '
                                                 'deviceType: ${state.deviceType}, plantId: $finalPlantId',
                                               );
-                                              
+
                                               await cubit.onAddDevice(
                                                 context,
                                                 state.sn,
@@ -238,7 +260,9 @@ class AddDeviceView extends StatelessWidget {
                                                 finalPlantId,
                                               );
                                             },
-                                      title: state.isLoading ? 'Adding...' : StringKeys.next,
+                                      title: state.isLoading
+                                          ? 'Adding...'
+                                          : StringKeys.next,
                                       backgroundColor: AppColors.primary,
                                       borderColor: AppColors.lightGrey,
                                     ),
@@ -260,7 +284,6 @@ class AddDeviceView extends StatelessWidget {
       ),
     );
   }
-
 
   Widget _buildSearchablePlantSelector(
     BuildContext context,
@@ -284,19 +307,19 @@ class AddDeviceView extends StatelessWidget {
                 ),
               ),
             ),
-            
+
             // Search Field
-            EliosWidgetTextField(        
-              hintText: 'Search plants...',         
+            EliosWidgetTextField(
+              hintText: 'Search plants...',
               prefixIcon: Icon(Icons.search, color: AppColors.darkGrey),
               onChanged: (value) {
                 plantCubit.search(value);
-              }, 
+              },
               labelText: '',
             ),
-            
+
             const SizedBox(height: 12),
-            
+
             // Plant List Container
             Container(
               height: 250,
@@ -378,7 +401,8 @@ class AddDeviceView extends StatelessWidget {
           child: ListView.builder(
             controller: plantCubit.scrollController,
             padding: const EdgeInsets.symmetric(vertical: 8),
-            itemCount: plantState.plants.length + (plantState.hasReachedMax ? 0 : 1),
+            itemCount:
+                plantState.plants.length + (plantState.hasReachedMax ? 0 : 1),
             itemBuilder: (context, index) {
               // Loading indicator at the end
               if (index >= plantState.plants.length) {
@@ -408,14 +432,13 @@ class AddDeviceView extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected 
+                    color: isSelected
                         ? AppColors.primary.withOpacity(0.1)
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: isSelected 
-                          ? AppColors.primary
-                          : Colors.transparent,
+                      color:
+                          isSelected ? AppColors.primary : Colors.transparent,
                       width: 2,
                     ),
                   ),
@@ -437,7 +460,7 @@ class AddDeviceView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      
+
                       // Plant info
                       Expanded(
                         child: Column(
@@ -448,12 +471,13 @@ class AddDeviceView extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
-                                color: isSelected 
+                                color: isSelected
                                     ? AppColors.primary
                                     : AppColors.black,
                               ),
                             ),
-                            if (plant.address != null && plant.address!.isNotEmpty)
+                            if (plant.address != null &&
+                                plant.address!.isNotEmpty)
                               Text(
                                 plant.address!,
                                 style: TextStyle(
@@ -466,7 +490,7 @@ class AddDeviceView extends StatelessWidget {
                           ],
                         ),
                       ),
-                      
+
                       // Selected indicator
                       if (isSelected)
                         Icon(

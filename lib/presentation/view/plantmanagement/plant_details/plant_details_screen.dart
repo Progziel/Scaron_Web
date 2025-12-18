@@ -1,7 +1,6 @@
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/view/plantmanagement/plant_details/components/plant_detail_tab_bar.dart';
 import 'package:flutter/material.dart';
-
 import 'plant_detail_tab_view/plant_detail_tab_view.dart';
 
 class PlantDetailsScreen extends StatefulWidget {

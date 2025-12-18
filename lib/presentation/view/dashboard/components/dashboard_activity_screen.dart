@@ -37,10 +37,12 @@ class TableColumn {
 class DashboardActivityScreen extends StatefulWidget {
   final bool showViewBn;
   final bool showFilters;
-  const DashboardActivityScreen({super.key, required this.showViewBn, this.showFilters = false});
+  const DashboardActivityScreen(
+      {super.key, required this.showViewBn, this.showFilters = false});
 
   @override
-  State<DashboardActivityScreen> createState() => _DashboardActivityScreenState();
+  State<DashboardActivityScreen> createState() =>
+      _DashboardActivityScreenState();
 }
 
 class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
@@ -60,12 +62,15 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
   ];
 
   static const List<_RoleOption> _roleOptions = [
-    _RoleOption(label: 'All Roles', value: ''),
-    _RoleOption(label: 'Admin', value: 'ADMIN'),
-    _RoleOption(label: 'Sub Admin', value: 'SUB_ADMIN'),
-    _RoleOption(label: 'Installer', value: 'INSTALLER'),
-    _RoleOption(label: 'Distributor', value: 'DISTRIBUTOR'),
-    _RoleOption(label: 'End User', value: 'END_USER'),
+    _RoleOption(label: StringKeys.allRoles, value: ''),
+    _RoleOption(label: StringKeys.admin, value: StringKeys.admin),
+    _RoleOption(
+      label: StringKeys.subAdmin,
+      value: StringKeys.subAdmin,
+    ),
+    _RoleOption(label: StringKeys.installer, value: StringKeys.installer),
+    _RoleOption(label: StringKeys.distributor, value: StringKeys.distributor),
+    _RoleOption(label: StringKeys.endUserText, value: StringKeys.endUserText),
   ];
 
   @override
@@ -76,7 +81,9 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
     if (state.dateFilter.isNotEmpty) {
       _selectedDate = DateTime.tryParse(state.dateFilter);
     }
-    _selectedRole = state.logsFilters != null ? state.logsFilters!['role'] as String? : null;
+    _selectedRole = state.logsFilters != null
+        ? state.logsFilters!['role'] as String?
+        : null;
 
     // Initialize column selection
     selectedColumnIds = allColumns.map((c) => c.id).toSet();
@@ -108,7 +115,8 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
 
   void _handleRoleSelection(_RoleOption option) {
     final cubit = context.read<ActivityLogCubit>();
-    final newValue = (option.value == null || option.value!.isEmpty) ? null : option.value;
+    final newValue =
+        (option.value == null || option.value!.isEmpty) ? null : option.value;
 
     setState(() {
       _selectedRole = newValue;
@@ -119,7 +127,8 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
 
   void _clearRoleFilter() {
     final cubit = context.read<ActivityLogCubit>();
-    if (_selectedRole != null || (cubit.state.logsFilters?.containsKey('role') ?? false)) {
+    if (_selectedRole != null ||
+        (cubit.state.logsFilters?.containsKey('role') ?? false)) {
       setState(() {
         _selectedRole = null;
       });
@@ -142,7 +151,8 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
         if (_searchController.text != state.searchQuery) {
           _searchController.value = _searchController.value.copyWith(
             text: state.searchQuery,
-            selection: TextSelection.collapsed(offset: state.searchQuery.length),
+            selection:
+                TextSelection.collapsed(offset: state.searchQuery.length),
           );
         }
 
@@ -150,11 +160,16 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
         final hasNoData = cachedLogs.isEmpty;
 
         if (!state.isLoading || hasNoData) {
-          final blocDate = state.dateFilter.isNotEmpty ? DateTime.tryParse(state.dateFilter) : null;
-          if ((blocDate?.millisecondsSinceEpoch ?? 0) != (_selectedDate?.millisecondsSinceEpoch ?? 0)) {
+          final blocDate = state.dateFilter.isNotEmpty
+              ? DateTime.tryParse(state.dateFilter)
+              : null;
+          if ((blocDate?.millisecondsSinceEpoch ?? 0) !=
+              (_selectedDate?.millisecondsSinceEpoch ?? 0)) {
             _selectedDate = blocDate;
           }
-          final blocRole = state.logsFilters != null ? state.logsFilters!['role'] as String? : null;
+          final blocRole = state.logsFilters != null
+              ? state.logsFilters!['role'] as String?
+              : null;
           if (blocRole != _selectedRole) {
             _selectedRole = blocRole;
           }
@@ -202,10 +217,13 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
 
               switch (col.id) {
                 case 'user':
-                  cells.add(ListingCell(child: _userCell(log.fullName ?? '', log.imageUrl ?? '')));
+                  cells.add(ListingCell(
+                      child:
+                          _userCell(log.fullName ?? '', log.imageUrl ?? '')));
                   break;
                 case 'role':
-                  cells.add(ListingCell(child: TableSubTitleWidget(subTitle: log.role ?? '')));
+                  cells.add(ListingCell(
+                      child: TableSubTitleWidget(subTitle: log.role ?? '')));
                   break;
                 case 'action':
                   cells.add(ListingCell(
@@ -219,7 +237,8 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
                   cells.add(ListingCell(
                     child: TableSubTitleWidget(
                       subTitle: log.createdAt != null
-                          ? DateHelpers.formatDate(log.createdAt ?? DateTime.now())
+                          ? DateHelpers.formatDate(
+                              log.createdAt ?? DateTime.now())
                           : '',
                     ),
                   ));
@@ -269,7 +288,9 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    widget.showFilters ? 'Users Logs' : StringKeys.activityLogText,
+                    widget.showFilters
+                        ? 'Users Logs'
+                        : StringKeys.activityLogText,
                     style: AppStyles.subHeading(),
                   ),
                   if (widget.showFilters) ...[
@@ -289,7 +310,9 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
                                 controller: _searchController,
                                 onChanged: (value) {
                                   if (value != state.searchQuery) {
-                                    context.read<ActivityLogCubit>().search(value);
+                                    context
+                                        .read<ActivityLogCubit>()
+                                        .search(value);
                                   }
                                 },
                               ),
@@ -301,19 +324,22 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
                               onClear: _clearDateFilter,
                             ),
                             // ───── COLUMN SELECTOR ─────
-                                   ColumnSelector(
-  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
-  selectedIds: selectedColumnIds,
-  onToggle: (value) {
-    setState(() {
-      if (selectedColumnIds.contains(value)) {
-        selectedColumnIds.remove(value);
-      } else {
-        selectedColumnIds.add(value);
-      }
-    });
-  },
-),
+                            ColumnSelector(
+                              columns: allColumns
+                                  .map((c) =>
+                                      ColumnItem(id: c.id, title: c.titleKey))
+                                  .toList(),
+                              selectedIds: selectedColumnIds,
+                              onToggle: (value) {
+                                setState(() {
+                                  if (selectedColumnIds.contains(value)) {
+                                    selectedColumnIds.remove(value);
+                                  } else {
+                                    selectedColumnIds.add(value);
+                                  }
+                                });
+                              },
+                            ),
                             // PopupMenuButton<String>(
                             //   color: AppColors.white,
                             //   icon: const Icon(Icons.view_column, color: AppColors.primary),
@@ -391,10 +417,13 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
                   padding: const EdgeInsets.only(top: 12),
                   child: PaginationWidget(
                     currentPage: state.logsPaginate.currentPage,
-                    totalPages: state.logsPaginate.totalPages > 0 ? state.logsPaginate.totalPages : 1,
+                    totalPages: state.logsPaginate.totalPages > 0
+                        ? state.logsPaginate.totalPages
+                        : 1,
                     totalItems: state.logsPaginate.totalCount,
                     itemsPerPage: state.logsPaginate.pageSize,
-                    onPageChanged: (page) => context.read<ActivityLogCubit>().goToPage(page),
+                    onPageChanged: (page) =>
+                        context.read<ActivityLogCubit>().goToPage(page),
                   ),
                 ),
             ],
@@ -423,7 +452,7 @@ class _DashboardActivityScreenState extends State<DashboardActivityScreen> {
     return EliosDropdown<_RoleOption>(
       items: _roleOptions,
       selectedItem: hasSelection ? selectedOption : _roleOptions.first,
-      hintText: 'User Role',
+      hintText: StringKeys.userRole,
       onItemSelected: (option) {
         if (option == null) {
           _clearRoleFilter();
@@ -451,8 +480,8 @@ class _DateChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasSelection = selectedDate != null;
     final label = hasSelection
-        ? DateHelpers.formatDate(selectedDate!, format: 'MMM dd, yyyy')
-        : 'Select date';
+        ? DateHelpers.formatDate(selectedDate!, format: StringKeys.dateTimeFormat )
+        : StringKeys.selectDate;
 
     return Material(
       color: Colors.transparent,
@@ -466,7 +495,9 @@ class _DateChip extends StatelessWidget {
             color: Colors.white,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: hasSelection ? AppColors.primary.withOpacity(0.5) : Colors.grey.withOpacity(0.3),
+              color: hasSelection
+                  ? AppColors.primary.withOpacity(0.5)
+                  : Colors.grey.withOpacity(0.3),
               width: hasSelection ? 1.3 : 1,
             ),
           ),
@@ -483,7 +514,9 @@ class _DateChip extends StatelessWidget {
                 label,
                 style: AppStyles.body1(
                   fontSize: 14,
-                  color: hasSelection ? AppColors.themeTextDark : Colors.grey[500]!,
+                  color: hasSelection
+                      ? AppColors.themeTextDark
+                      : Colors.grey[500]!,
                   fontWeight: hasSelection ? FontWeight.w600 : FontWeight.w400,
                 ),
               ),

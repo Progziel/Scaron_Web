@@ -105,7 +105,7 @@ class _DialogBody extends StatelessWidget {
                       SpaceH20(),
                       Row(
                         children: [
-                           Text('Generator Status', style: AppStyles.body()),
+                           Text(StringKeys.generatorStatus, style: AppStyles.body()),
                           const Spacer(),
                           Icon(Icons.circle, color: statusColor, size: 20),
                           const SizedBox(width: 6),
@@ -114,11 +114,11 @@ class _DialogBody extends StatelessWidget {
                       ),
                       SpaceH10(),
                       // Data rows
-                      _row('Power Output:', ConversionUtils.formatPower(basic?.powerOutput ?? 0)),
-                      _row('Voltage Output', '${basic?.voltageOutput ?? 0} V'),
+                      _row(StringKeys.powerOutput, ConversionUtils.formatPower(basic?.powerOutput ?? 0)),
+                      _row(StringKeys.voltageOutput, '${basic?.voltageOutput ?? 0} V'),
                          
-                      _row('Capacity:', ConversionUtils.formatPower(basic?.capacity ?? 0)),
-                      _row('Frequency:', '${basic?.frequency ?? 0} Hz'),
+                      _row(StringKeys.capacity, ConversionUtils.formatPower(basic?.capacity ?? 0)),
+                      _row(StringKeys.frequency, '${basic?.frequency ?? 0} Hz'),
                      Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -130,7 +130,7 @@ class _DialogBody extends StatelessWidget {
                           },
                         
                           child:  Text(
-                            'View',
+                          StringKeys.viewAll,
                             style: AppStyles.body2(color: AppColors.primary ),
                           ),
                           style: TextButton.styleFrom(

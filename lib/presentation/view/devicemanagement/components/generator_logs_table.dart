@@ -2,6 +2,7 @@ import 'package:elios_app/presentation/view/devicemanagement/components/generato
 import 'package:elios_app/presentation/view/devicemanagement/components/generator_status_chip.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/generator_table_header.dart';
 import 'package:flutter/material.dart';
+
 class LogsTable extends StatelessWidget {
   final List<GeneratorLog> logs;
 

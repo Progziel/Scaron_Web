@@ -59,7 +59,7 @@ class AlertInfoTable extends StatelessWidget {
             ListingCell(
               child: EliosStatusChip(
                 color: AppColors.primary,
-                title: "Warning",
+                title: StringKeys.warningText,
               ),
             ),
             ListingCell(

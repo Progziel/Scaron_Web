@@ -1,3 +1,4 @@
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:flutter/material.dart';
 
 // Table Header Widget
@@ -20,7 +21,7 @@ class TableHeader extends StatelessWidget {
           Expanded(
             flex: 2,
             child: Text(
-              'Timestamp',
+             StringKeys.timeStamp, 
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: Colors.grey,
@@ -31,7 +32,7 @@ class TableHeader extends StatelessWidget {
           Expanded(
             flex: 2,
             child: Text(
-              'SN',
+           StringKeys.sn,
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: Colors.grey,
@@ -42,7 +43,7 @@ class TableHeader extends StatelessWidget {
           Expanded(
             flex: 1,
             child: Text(
-              'Generator Status',
+              StringKeys.generatorStatus,
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: Colors.grey,
@@ -53,7 +54,7 @@ class TableHeader extends StatelessWidget {
           Expanded(
             flex: 2,
             child: Text(
-              'Alarm Category',
+             StringKeys.alarmCategory,
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: Colors.grey,

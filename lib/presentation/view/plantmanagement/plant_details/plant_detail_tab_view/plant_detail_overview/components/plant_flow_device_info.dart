@@ -1,4 +1,5 @@
 
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +24,7 @@ class PlantDeviceInfoDialog extends StatelessWidget {
         backgroundColor: Colors.white,
         content: const SizedBox(
           height: 200,
-          child: Center(child: Text('No SN available for this device')),
+          child: Center(child: Text(StringKeys.noDeviceSerialNumber)),
         ),
       );
     }

@@ -28,7 +28,6 @@ import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
-
 import '../../../../core/widgets/overlays/column_selector.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -60,20 +59,21 @@ class _DeviceListState extends State<DeviceList> {
 
   // ───── All Table Columns ─────
   final List<TableColumn> allColumns = [
-    TableColumn(id: 'sn', titleKey: StringKeys.sntext, fixedWidth: 40),
-    TableColumn(id: 'status', titleKey: StringKeys.statusText),
-    TableColumn(id: 'owner', titleKey: StringKeys.deviceOwnerText),
-    TableColumn(id: 'type', titleKey: StringKeys.deviceTypeText),
-    TableColumn(id: 'goodsId', titleKey: StringKeys.sntext),
-    TableColumn(id: 'capacity', titleKey: StringKeys.capacityText),
-    TableColumn(id: 'location', titleKey: StringKeys.locationText),
-    TableColumn(id: 'actions', titleKey: StringKeys.actionsText),
+    TableColumn(id: StringKeys.sn, titleKey: StringKeys.sntext, fixedWidth: 40),
+    TableColumn(id: StringKeys.statusText, titleKey: StringKeys.statusText),
+    TableColumn(id: StringKeys.owner, titleKey: StringKeys.deviceOwnerText),
+    TableColumn(id: StringKeys.type, titleKey: StringKeys.deviceTypeText),
+    TableColumn(id: StringKeys.goodsId, titleKey: StringKeys.sntext),
+    TableColumn(id: StringKeys.capacity, titleKey: StringKeys.capacityText),
+    TableColumn(id: StringKeys.location, titleKey: StringKeys.locationText),
+    TableColumn(id: StringKeys.actions, titleKey: StringKeys.actionsText),
   ];
 
   @override
   void initState() {
     super.initState();
-    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
+    selectedColumnIds =
+        allColumns.map((c) => c.id).toSet(); // All selected by default
   }
 
   @override
@@ -99,7 +99,9 @@ class _DeviceListState extends State<DeviceList> {
             children: [
               Row(
                 children: [
-                  Text(StringKeys.devicelistText, style: AppStyles.subHeading()),
+                  Text(StringKeys.devicelistText,
+                  
+                      style: AppStyles.subHeading()),
                   const Spacer(),
                   Expanded(
                     child: EliosSearchField(
@@ -115,31 +117,33 @@ class _DeviceListState extends State<DeviceList> {
                       title: StringKeys.adddeviceText,
                       backgroundColor: AppColors.primary,
                       onTap: () {
-                        showAddDeviceDialog(context, parentContext: context);
+                         showAddDeviceDialog(context, parentContext: context);
                       },
                     ),
                   if ((localStorage.getUser()?.allowDeviceCreation ?? false) &&
                       localStorage.getUser()?.role != UserRole.endUser)
                     const SizedBox(width: 12),
                   // ───── COLUMN SELECTOR ─────
-                         ColumnSelector(
-  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
-  selectedIds: selectedColumnIds,
-  onToggle: (value) {
-    setState(() {
-      if (selectedColumnIds.contains(value)) {
-        selectedColumnIds.remove(value);
-      } else {
-        selectedColumnIds.add(value);
-      }
-    });
-  },
-),
-                
+                  ColumnSelector(
+                    columns: allColumns
+                        .map((c) => ColumnItem(id: c.id, title: c.titleKey))
+                        .toList(),
+                    selectedIds: selectedColumnIds,
+                    onToggle: (value) {
+                      setState(() {
+                        if (selectedColumnIds.contains(value)) {
+                          selectedColumnIds.remove(value);
+                        } else {
+                          selectedColumnIds.add(value);
+                        }
+                      });
+                    },
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
-              const Divider(height: 1, color: Color.fromARGB(255, 193, 193, 193)),
+              const Divider(
+                  height: 1, color: Color.fromARGB(255, 193, 193, 193)),
               const SizedBox(height: 16),
               Row(
                 children: [
@@ -198,17 +202,22 @@ class _DeviceListState extends State<DeviceList> {
                   children: [
                     Expanded(
                       child: state.isLoading && filteredDevices.isEmpty
-                          ? const TableShimmer(rowCount: 5, columnCount: 10, height: 400)
+                          ? const TableShimmer(
+                              rowCount: 5, columnCount: 10, height: 400)
                           : filteredDevices.isEmpty
                               ? Center(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(Icons.devices_outlined, size: 64, color: Colors.grey[400]),
+                                      Icon(Icons.devices_outlined,
+                                          size: 64, color: Colors.grey[400]),
                                       const SizedBox(height: 16),
                                       Text(
-                                        "No devices found",
-                                        style: TextStyle(fontSize: 16, color: Colors.grey[600], fontWeight: FontWeight.w500),
+                                        StringKeys.noDevicesFound,
+                                        style: TextStyle(
+                                            fontSize: 16,
+                                            color: Colors.grey[600],
+                                            fontWeight: FontWeight.w500),
                                       ),
                                     ],
                                   ),
@@ -218,97 +227,146 @@ class _DeviceListState extends State<DeviceList> {
                                   headerColor: const Color(0xffFAFAFA),
                                   // ───── DYNAMIC COLUMNS ─────
                                   columns: allColumns
-                                      .where((col) => selectedColumnIds.contains(col.id))
+                                      .where((col) =>
+                                          selectedColumnIds.contains(col.id))
                                       .map((col) => ListingColumn(
                                             fixedWidth: col.fixedWidth,
-                                            title: TableTitleWidget(title: col.titleKey),
+                                            title: TableTitleWidget(
+                                                title: col.titleKey),
                                           ))
                                       .toList(),
                                   // ───── DYNAMIC ROWS ─────
-                                  rows: filteredDevices.asMap().entries.map((entry) {
+                                  rows: filteredDevices
+                                      .asMap()
+                                      .entries
+                                      .map((entry) {
                                     int index = entry.key;
                                     var device = entry.value;
                                     final currentPage = cubit.state.currentPage;
                                     final itemsPerPage = 10;
-                                    final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
+                                    final sn =
+                                        ((currentPage - 1) * itemsPerPage) +
+                                            index +
+                                            1;
 
                                     List<ListingCell> cells = [];
 
                                     for (var col in allColumns) {
-                                      if (!selectedColumnIds.contains(col.id)) continue;
+                                      if (!selectedColumnIds.contains(col.id))
+                                        continue;
 
                                       switch (col.id) {
-                                        case 'sn':
+                                        case StringKeys.sn:
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: "$sn"),
+                                            child: TableSubTitleWidget(
+                                                subTitle: "$sn"),
                                           ));
                                           break;
-                                        case 'status':
+                                        case StringKeys.status:
                                           cells.add(ListingCell(
-                                            child: PlantIndicator(status: device.status ?? 'Unknown'),
+                                            child: PlantIndicator(
+                                                status:
+                                                    device.status ?? 'Unknown'),
                                           ));
                                           break;
-                                        case 'owner':
+                                        case StringKeys.owner:
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: device.customerName ?? 'Unknown'),
+                                            child: TableSubTitleWidget(
+                                                subTitle: device.customerName ??
+                                                    'Unknown'),
                                           ));
                                           break;
-                                        case 'type':
+                                        case StringKeys.type:
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: device.deviceType ?? ''),
+                                            child: TableSubTitleWidget(
+                                                subTitle:
+                                                    device.deviceType ?? ''),
                                           ));
                                           break;
-                                        case 'goodsId':
+                                        case StringKeys.goodsId:
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: device.goodsId ?? ''),
+                                            child: TableSubTitleWidget(
+                                                subTitle: device.goodsId ?? ''),
                                           ));
                                           break;
-                                        case 'capacity':
+                                        case StringKeys.capacity:
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: ConversionUtils.formatPower(device.capacity)),
+                                            child: TableSubTitleWidget(
+                                                subTitle:
+                                                    ConversionUtils.formatPower(
+                                                        device.capacity)),
                                           ));
                                           break;
-                                        case 'location':
+                                        case StringKeys.location:
                                           cells.add(ListingCell(
-                                            child: TableSubTitleWidget(subTitle: device.address ?? 'Unknown'),
+                                            child: TableSubTitleWidget(
+                                                subTitle: device.address ??
+                                              StringKeys.location),
                                           ));
                                           break;
-                                        case 'actions':
+                                        case StringKeys.actions:
                                           cells.add(ListingCell(
                                             child: CrudPopUpMenu(
                                               showDeleteIcon: true,
                                               showEditIcon: true,
                                               showViewIcon: true,
-                                                showDeleteBn:          ((localStorage.getUser()?.allowDeviceCreation ?? false) &&
-                      localStorage.getUser()?.role != UserRole.endUser),
-                                              showEditBn:           ((localStorage.getUser()?.allowDeviceCreation ?? false) &&
-                      localStorage.getUser()?.role != UserRole.endUser),
-                                              editText: StringKeys.remoteSetting,
+                                              showDeleteBn: ((localStorage
+                                                          .getUser()
+                                                          ?.allowDeviceCreation ??
+                                                      false) &&
+                                                  localStorage
+                                                          .getUser()
+                                                          ?.role !=
+                                                      UserRole.endUser),
+                                              showEditBn: ((localStorage
+                                                          .getUser()
+                                                          ?.allowDeviceCreation ??
+                                                      false) &&
+                                                  localStorage
+                                                          .getUser()
+                                                          ?.role !=
+                                                      UserRole.endUser),
+                                              editText:
+                                                  StringKeys.remoteSetting,
                                               editIcon: Icons.wifi_outlined,
                                               onView: () {
-                                                if (device.goodsId != null && device.customerEmail != null) {
+                                                if (device.goodsId != null &&
+                                                    device.customerEmail !=
+                                                        null) {
                                                   AppNavigation.pushNamed(
                                                     RouteName.deviceOverview,
                                                     extra: {
-                                                      'goodsId': device.goodsId!,
-                                                      'email': device.customerEmail!,
+                                                      StringKeys.goodsId:
+                                                          device.goodsId!,
+                                                     StringKeys.email:
+                                                          device.customerEmail!,
                                                     },
                                                   );
                                                 }
                                               },
                                               onEdit: () {
-                                                if (device.goodsId != null && device.customerEmail != null) {
+                                                if (device.goodsId != null &&
+                                                    device.customerEmail !=
+                                                        null) {
                                                   Navigator.push(
                                                     context,
                                                     MaterialPageRoute(
-                                                      builder: (context) => RemoteSettingsScreen(
-                                                        serialNumber: device.goodsId ?? '',
-                                                        memberId: device.customerEmail ?? '',
+                                                      builder: (context) =>
+                                                          RemoteSettingsScreen(
+                                                        serialNumber:
+                                                            device.goodsId ??
+                                                                '',
+                                                        memberId: device
+                                                                .customerEmail ??
+                                                            '',
                                                       ),
                                                     ),
                                                   );
                                                 } else {
-                                                  showCustomSnackbar(context: context, message: 'Device information missing');
+                                                  showCustomSnackbar(
+                                                      context: context,
+                                                      message:
+                                                          StringKeys.deviceInfoMissing);
                                                 }
                                               },
                                               onDelete: () {
@@ -317,13 +375,18 @@ class _DeviceListState extends State<DeviceList> {
                                                   builder: (context) {
                                                     return EliosAlertDialog(
                                                       asset: AppImages.bin,
-                                                      title: StringKeys.deleteDevice,
-                                                      buttonText: StringKeys.deleteButtonText,
-                                                      subTitle: StringKeys.deleteDevicecontext,
+                                                      title: StringKeys
+                                                          .deleteDevice,
+                                                      buttonText: StringKeys
+                                                          .deleteButtonText,
+                                                      subTitle: StringKeys
+                                                          .deleteDevicecontext,
                                                       onTap: () {
                                                         Navigator.pop(context);
-                                                        if (device.goodsId != null) {
-                                                          cubit.deleteDevice(device.goodsId!);
+                                                        if (device.goodsId !=
+                                                            null) {
+                                                          cubit.deleteDevice(
+                                                              device.goodsId!);
                                                         }
                                                       },
                                                     );
@@ -336,17 +399,20 @@ class _DeviceListState extends State<DeviceList> {
                                       }
                                     }
 
-                                    return ListingRow(cells: cells,onTap: (){
-                                      if (device.goodsId != null && device.customerEmail != null) {
-                                                  AppNavigation.pushNamed(
-                                                    RouteName.deviceOverview,
-                                                    extra: {
-                                                      'goodsId': device.goodsId!,
-                                                      'email': device.customerEmail!,
-                                                    },
-                                                  );
-                                                }
-                                    });
+                                    return ListingRow(
+                                        cells: cells,
+                                        onTap: () {
+                                          if (device.goodsId != null &&
+                                              device.customerEmail != null) {
+                                            AppNavigation.pushNamed(
+                                              RouteName.deviceOverview,
+                                              extra: {
+                                                StringKeys.goodsId: device.goodsId!,
+                                                StringKeys.email: device.customerEmail!,
+                                              },
+                                            );
+                                          }
+                                        });
                                   }).toList(),
                                 ),
                     ),
@@ -360,10 +426,15 @@ class _DeviceListState extends State<DeviceList> {
                             const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary)),
+                              child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      AppColors.primary)),
                             ),
                             const SizedBox(width: 12),
-                            Text('Loading more devices...', style: TextStyle(fontSize: 14, color: Colors.grey[600])),
+                            Text(StringKeys.loadingText,
+                                style: TextStyle(
+                                    fontSize: 14, color: Colors.grey[600])),
                           ],
                         ),
                       ),

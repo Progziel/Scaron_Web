@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
@@ -39,7 +40,7 @@ class DevicePowerGenOverview extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      device?.deviceName ?? 'Device Overview',
+                      device?.deviceName ?? StringKeys.deviceOverviewText,
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -55,7 +56,7 @@ class DevicePowerGenOverview extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      device?.status ?? 'Unknown',
+                      device?.status ??  StringKeys.unKnown,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -85,28 +86,28 @@ class DevicePowerGenOverview extends StatelessWidget {
                 Column(
                   children: [
                     _buildPowerMetric(
-                      'Current Power',
+                       StringKeys.currentPowerText,
                       '${device?.currentPower ?? '0'} kW',
                       Icons.flash_on,
                       Colors.orange,
                     ),
                     const SizedBox(height: 8),
                     _buildPowerMetric(
-                      'Today Yield',
+                      StringKeys.todayYield,
                       '${device?.todayYield ?? '0'} kWh',
                       Icons.wb_sunny,
                       Colors.blue,
                     ),
                     const SizedBox(height: 8),
                     _buildPowerMetric(
-                      'Total Yield',
+                    StringKeys. totalYield,
                       '${device?.totalYield ?? '0'} kWh',
                       Icons.analytics,
                       Colors.green,
                     ),
                     const SizedBox(height: 8),
                     _buildPowerMetric(
-                      'Generation Time',
+                        StringKeys. generationTimeText,
                       '${device?.generationTime ?? '0'} hrs',
                       Icons.access_time,
                       Colors.purple,

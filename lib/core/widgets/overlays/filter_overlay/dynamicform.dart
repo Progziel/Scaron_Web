@@ -50,7 +50,7 @@ class FilterConfigExamples {
               FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),
             ],
           ),
-        ]),
+        ]), 
         
         // Two text fields in one row (time range)
         FormRowConfig(fields: [

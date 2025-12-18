@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ class DeviceOperatingData extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       const Text(
-                        'Operating Data',
+                        StringKeys.operatingDataText,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -60,7 +61,7 @@ class DeviceOperatingData extends StatelessWidget {
                         const Icon(Icons.update, size: 14, color: Colors.blue),
                         const SizedBox(width: 4),
                         Text(
-                          'Real-time',
+                          StringKeys.realTime,
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -84,7 +85,7 @@ class DeviceOperatingData extends StatelessWidget {
                     children: [
                       Expanded(
                         child: _buildLargeDataCard(
-                          'Current Power',
+                           StringKeys.currentPowerText,
                           '${device?.deviceOverview?.currentPower?.toStringAsFixed(2) ?? '0'} kW',
                           Icons.flash_on,
                           Colors.orange.withOpacity(0.1),
@@ -94,7 +95,7 @@ class DeviceOperatingData extends StatelessWidget {
                       const SizedBox(width: 16),
                       Expanded(
                         child: _buildLargeDataCard(
-                          'Today Yield',
+                           StringKeys.todayYield,
                           '${device?.deviceOverview?.todayGeneration?.toStringAsFixed(2) ?? '0'} kWh',
                           Icons.wb_sunny,
                           Colors.blue.withOpacity(0.1),
@@ -104,7 +105,7 @@ class DeviceOperatingData extends StatelessWidget {
                       const SizedBox(width: 16),
                       Expanded(
                         child: _buildLargeDataCard(
-                          'Total Yield',
+                            StringKeys.totalText,
                           '${device?.deviceOverview?.totalGeneration?.toStringAsFixed(2) ?? '0'} kWh',
                           Icons.analytics,
                           Colors.green.withOpacity(0.1),
@@ -114,7 +115,7 @@ class DeviceOperatingData extends StatelessWidget {
                       const SizedBox(width: 16),
                       Expanded(
                         child: _buildLargeDataCard(
-                          'Generation Time',
+                          StringKeys.generationTimeText,
                           '${device?.deviceOverview?.totalHours?.toStringAsFixed(2) ?? '0'} hrs',
                           Icons.access_time,
                           Colors.purple.withOpacity(0.1),

@@ -2,7 +2,6 @@ import 'package:elios_app/core/widgets/no_data_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_cell.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_column.dart';
@@ -55,8 +54,8 @@ class _UserDevicesScreenState extends State<UserDevicesScreen> {
   Widget build(BuildContext context) {
     return BlocBuilder<UserOverviewCubit, UserOverviewState>(
       builder: (context, state) {
-        final inverterCount = state.deviceType == 'INVERTER' ? state.devices.length : 0;
-        final batteryCount = state.deviceType == 'BATTERY' ? state.devices.length : 0;
+        final inverterCount = state.devices.where((d) => d.deviceType == 'INVERTER').length;
+        final batteryCount = state.devices.where((d) => d.deviceType == 'BATTERY').length;
 
         return EliosCommonCard(
           child: Column(
@@ -70,19 +69,14 @@ class _UserDevicesScreenState extends State<UserDevicesScreen> {
                     label: 'Inverter',
                     count: inverterCount,
                     selected: state.deviceType == 'INVERTER',
-                    onTap: () {
-                      AppLogger.info('Switching to Inverter');
-                      context.read<UserOverviewCubit>().changeDeviceType('INVERTER');
-                    },
+                    onTap: () => context.read<UserOverviewCubit>().changeDeviceType('INVERTER'),
                   ),
                   const SizedBox(width: 8),
                   UserOverviewStatusChip(
                     label: 'Battery',
                     count: batteryCount,
                     selected: state.deviceType == 'BATTERY',
-                    onTap: () {
-                      context.read<UserOverviewCubit>().changeDeviceType('BATTERY');
-                    },
+                    onTap: () => context.read<UserOverviewCubit>().changeDeviceType('BATTERY'),
                   ),
                   const SizedBox(width: 12),
                   // ───── COLUMN SELECTOR ─────
@@ -101,52 +95,8 @@ class _UserDevicesScreenState extends State<UserDevicesScreen> {
                     ? Center(child: NoDataWidget(showRefresh: false))
                     : ListingTable(
                         headerColor: const Color(0xffFAFAFA),
-                        // ───── DYNAMIC COLUMNS ─────
-                        columns: deviceColumns
-                            .where((c) => selectedColumnIds.contains(c.id))
-                            .map((c) => ListingColumn(title: TableTitleWidget(title: c.title)))
-                            .toList(),
-                        // ───── DYNAMIC ROWS ─────
-                        rows: state.devices.asMap().entries.map((e) {
-                          final device = e.value;
-                          final index = e.key;
-                          List<ListingCell> cells = [];
-
-                          for (var col in deviceColumns) {
-                            if (!selectedColumnIds.contains(col.id)) continue;
-                            switch (col.id) {
-                              case 'sno':
-                                cells.add(ListingCell(
-                                  child: TableSubTitleWidget(subTitle: '${index + 1}'),
-                                ));
-                                break;
-                              case 'type':
-                                cells.add(ListingCell(
-                                  child: TableSubTitleWidget(subTitle: (device.deviceType ?? '-').toString()),
-                                ));
-                                break;
-                              case 'sn':
-                                cells.add(ListingCell(
-                                  child: TableSubTitleWidget(
-                                    subTitle: (device.goodsId ?? device.sn ?? '-').toString(),
-                                  ),
-                                ));
-                                break;
-                              case 'status':
-                                cells.add(ListingCell(
-                                  child: TableSubTitleWidget(subTitle: (device.status ?? '-').toString()),
-                                ));
-                                break;
-                              case 'owner':
-                                cells.add(ListingCell(
-                                  child: TableSubTitleWidget(subTitle: (device.customerEmail ?? '-').toString()),
-                                ));
-                                break;
-                            }
-                          }
-
-                          return ListingRow(cells: cells);
-                        }).toList(),
+                        columns: _buildColumns(),
+                        rows: _buildRows(state.devices),
                       ),
               ),
             ],
@@ -154,5 +104,44 @@ class _UserDevicesScreenState extends State<UserDevicesScreen> {
         );
       },
     );
+  }
+
+  List<ListingColumn> _buildColumns() {
+    return deviceColumns
+        .where((c) => selectedColumnIds.contains(c.id))
+        .map((c) => ListingColumn(title: TableTitleWidget(title: c.title)))
+        .toList();
+  }
+
+  List<ListingRow> _buildRows(List devices) {
+    return devices.asMap().entries.map((e) {
+      final device = e.value;
+      final index = e.key;
+      final cells = <ListingCell>[];
+
+      for (var col in deviceColumns) {
+        if (!selectedColumnIds.contains(col.id)) continue;
+        cells.add(ListingCell(child: TableSubTitleWidget(subTitle: _cellValueForColumn(col.id, device, index))));
+      }
+
+      return ListingRow(cells: cells);
+    }).toList();
+  }
+
+  String _cellValueForColumn(String colId, dynamic device, int index) {
+    switch (colId) {
+      case 'sno':
+        return '${index + 1}';
+      case 'type':
+        return (device.deviceType ?? '-').toString();
+      case 'sn':
+        return (device.goodsId ?? device.sn ?? '-').toString();
+      case 'status':
+        return (device.status ?? '-').toString();
+      case 'owner':
+        return (device.customerEmail ?? '-').toString();
+      default:
+        return '-';
+    }
   }
 }

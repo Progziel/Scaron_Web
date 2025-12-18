@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/custom_button.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
@@ -24,7 +25,7 @@ class ExportsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Download Exports",
+                StringKeys.downloadExportsText,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -38,43 +39,46 @@ class ExportsScreen extends StatelessWidget {
                 columns: [
                   ListingColumn(
                     title: Text(
-                      "File name",
+                      StringKeys.fileName,
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                      "Creation time",
+                         StringKeys.creationTime,
+                     
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                      "Type",
+                    StringKeys.type,
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                      "Amount Of data",
+                    StringKeys.amountOfData,
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                      "Completion time",
+                      StringKeys.completionTime,
+                      
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                      "State",
+                       StringKeys.state,
+    
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                      "Action",
+                       StringKeys.actionsText,
                       style: headingStyle,
                     ),
                   ),
@@ -84,7 +88,8 @@ class ExportsScreen extends StatelessWidget {
                     cells: [
                       ListingCell(
                           child: Text(
-                        "Inverter History Report",
+                             StringKeys.inverterHistoryText,
+                      
                         style: cellStyle,
                       )),
                       ListingCell(
@@ -94,7 +99,8 @@ class ExportsScreen extends StatelessWidget {
                       )),
                       ListingCell(
                           child: Text(
-                        "Inverter Report",
+                            StringKeys.inverterReportText,
+                      
                         style: cellStyle,
                       )),
                       ListingCell(
@@ -109,12 +115,12 @@ class ExportsScreen extends StatelessWidget {
                       )),
                       ListingCell(
                           child: Text(
-                        "Export complete",
+                        StringKeys.inverterReportText,
                         style: cellStyle,
                       )),
                       ListingCell(
                         child: CustomButton(
-                          title: "Download",
+                          title: StringKeys.download,
                           onTap: () {},
                           trailing: EliosPngAsset(
                             image: AppImages.arrowRight,
@@ -130,7 +136,7 @@ class ExportsScreen extends StatelessWidget {
         ),
         Gap(10),
         Text(
-          "The exported files are temporarily stored after they are generated and automatically deleted after three days.",
+         StringKeys.downloadSubText,
           style: cellStyle,
         ),
         Spacer(),

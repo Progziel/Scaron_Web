@@ -13,7 +13,7 @@ import '../../../../../../../navigation/route_name.dart';
 class ToFromGridAndGenerator extends StatelessWidget {
   const ToFromGridAndGenerator({super.key});
 
-  @override
+  @override 
   Widget build(BuildContext context) {
     return BlocBuilder<PlantDetailCubit, PlantDetailState>(
 

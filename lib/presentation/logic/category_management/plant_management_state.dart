@@ -11,7 +11,7 @@ class PlantManagementState {
   factory PlantManagementState.empty() => PlantManagementState();
 
   PlantManagementState copyWith({
-    bool? isLoading,
+    bool? isLoading,  
     List<Map<String, dynamic>>? plants,
   }) {
     return PlantManagementState(

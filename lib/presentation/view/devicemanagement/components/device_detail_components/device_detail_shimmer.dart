@@ -1,3 +1,4 @@
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -32,7 +33,7 @@ class DeviceDetailShimmer extends StatelessWidget {
               Expanded(
                 child: SizedBox(
                   height: 450,
-                  child: _buildSectionShimmer(title: 'Energy Flow'),
+                  child: _buildSectionShimmer(title: StringKeys.energyFlowText),
                 ),
               ),
               const SizedBox(width: 20),

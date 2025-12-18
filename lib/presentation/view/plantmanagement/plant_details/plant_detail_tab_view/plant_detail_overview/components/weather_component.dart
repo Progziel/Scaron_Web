@@ -30,7 +30,7 @@ class WeatherComponent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                       StringKeys.weathertodtext,
+                       StringKeys.weatherTodayText,
                         style: AppStyles.subHeading2()
                       ),
                       const SizedBox(height: 6),

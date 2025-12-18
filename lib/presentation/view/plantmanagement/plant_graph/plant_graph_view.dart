@@ -5,7 +5,6 @@ import 'package:syncfusion_flutter_charts/charts.dart';
 import '../../../../core/widgets/chart/chart_container.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/styles/app_styles.dart';
-import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/app_logger_util.dart';
 import '../../../../core/widgets/app_indicator.dart';
@@ -108,7 +107,7 @@ class PlantOverViewGraph extends StatelessWidget {
       StringKeys.monthly,
       StringKeys.annual,
     ];
-    final timePeriods = ['day', 'month', 'year'];
+    final timePeriods = [StringKeys.day, StringKeys.monthly, StringKeys.annual];
     final now = DateTime.now();
 
     return Row(
@@ -120,9 +119,9 @@ class PlantOverViewGraph extends StatelessWidget {
             updateSelectedTab(index);
             String date;
             String timePeriod = timePeriods[index];
-            if (timePeriod == 'day') {
+            if (timePeriod == StringKeys.day) {
               date = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
-            } else if (timePeriod == 'month') {
+            } else if (timePeriod == StringKeys.monthText) {
               date = "${now.year}-${now.month.toString().padLeft(2, '0')}";
             } else {
               date = "${now.year}";

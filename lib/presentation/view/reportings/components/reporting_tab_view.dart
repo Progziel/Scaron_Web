@@ -22,13 +22,16 @@ class _ReportingTabViewState extends State<ReportingTabView> {
   @override
   void initState() {
     super.initState();
-    context.read<ReportingCubit>().refreshReports();
-    
     // Add listener to detect tab changes
     widget.tabController.addListener(_onTabChanged);
-    
-    // Fetch initial data for the first tab
-    _fetchDataForTab(widget.tabController.index);
+
+    // Delay refresh/fetch to a post-frame callback so `context` is fully mounted
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final cubit = context.read<ReportingCubit>();
+      cubit.refreshReports();
+      // Fetch initial data for the currently selected tab
+      _fetchDataForTab(widget.tabController.index);
+    });
   }
   
   @override
@@ -45,27 +48,16 @@ class _ReportingTabViewState extends State<ReportingTabView> {
   
   void _fetchDataForTab(int tabIndex) {
     final cubit = context.read<ReportingCubit>();
-    String reportType;
-    
-    switch (tabIndex) {
-      case 0:
-        reportType = 'day';
-         AppLogger.info('📊 Switching to Daily Reports tab');
-        break;
-      case 1:
-        reportType = 'month';
-         AppLogger.info('📊 Switching to Monthly Reports tab');
-        break;
-      case 2:
-        reportType = 'year';
-         AppLogger.info('📊 Switching to Annual Reports tab');
-        break;
-      default:
-        reportType = 'day';
-    }
-    
-     AppLogger.info('🔄 Setting report type to: $reportType');
+    final reportType = _reportTypeForIndex(tabIndex);
+    AppLogger.info('📊 Switching to $reportType Reports tab');
+    AppLogger.info('🔄 Setting report type to: $reportType');
     cubit.selectType(reportType);
+  }
+
+  String _reportTypeForIndex(int index) {
+    const types = ['day', 'month', 'year'];
+    if (index >= 0 && index < types.length) return types[index];
+    return types[0];
   }
 
   @override 

@@ -45,11 +45,11 @@ class _MonthlyReportTableState extends State<MonthlyReportTable> {
   final List<TableColumn> allColumns = [
     TableColumn(id: 'day', titleKey: 'Day'),
     TableColumn(id: 'production', titleKey: StringKeys.production),
-    TableColumn(id: 'powerToGrid', titleKey: 'Power To Grid'),
-    TableColumn(id: 'powerToBattery', titleKey: 'Power To Battery'),
-    TableColumn(id: 'powerFromBattery', titleKey: 'Power From Battery'),
-    TableColumn(id: 'epsload', titleKey: 'Epsload'),
-    TableColumn(id: 'consumedDirectly', titleKey: 'Consumed Directly'),
+    TableColumn(id: 'powerToGrid', titleKey: StringKeys.powerGrid),
+    TableColumn(id: 'powerToBattery', titleKey: StringKeys.powerBattery),
+    TableColumn(id: 'powerFromBattery', titleKey: StringKeys.powerFromBattery),
+    TableColumn(id: 'epsload', titleKey: StringKeys.epsLoad),
+    TableColumn(id: 'consumedDirectly', titleKey: StringKeys.consumedDirectly),
     TableColumn(id: 'consumption', titleKey: StringKeys.consumption),
     TableColumn(id: 'sn', titleKey: StringKeys.sntext),
   ];
@@ -57,7 +57,8 @@ class _MonthlyReportTableState extends State<MonthlyReportTable> {
   @override
   void initState() {
     super.initState();
-    selectedColumnIds = allColumns.map((c) => c.id).toSet(); // All selected by default
+    selectedColumnIds =
+        allColumns.map((c) => c.id).toSet(); // All selected by default
   }
 
   String _formatNumber(double value) {
@@ -83,24 +84,24 @@ class _MonthlyReportTableState extends State<MonthlyReportTable> {
                   ),
                   const SizedBox(width: 12),
                   // ───── COLUMN SELECTOR ─────
-                         ColumnSelector(
-  columns: allColumns.map((c) => ColumnItem(id: c.id, title: c.titleKey)).toList(),
-  selectedIds: selectedColumnIds,
-  onToggle: (value) {
-    setState(() {
-      if (selectedColumnIds.contains(value)) {
-        selectedColumnIds.remove(value);
-      } else {
-        selectedColumnIds.add(value);
-      }
-    });
-  },
-),
-                 
+                  ColumnSelector(
+                    columns: allColumns
+                        .map((c) => ColumnItem(id: c.id, title: c.titleKey))
+                        .toList(),
+                    selectedIds: selectedColumnIds,
+                    onToggle: (value) {
+                      setState(() {
+                        if (selectedColumnIds.contains(value)) {
+                          selectedColumnIds.remove(value);
+                        } else {
+                          selectedColumnIds.add(value);
+                        }
+                      });
+                    },
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
-
               Expanded(
                 child: state.isLoadingDeviceReports
                     ? const Center(child: AppIndicator())
@@ -121,7 +122,8 @@ class _MonthlyReportTableState extends State<MonthlyReportTable> {
                                   headerColor: const Color(0xffFAFAFA),
                                   // ───── DYNAMIC COLUMNS ─────
                                   columns: allColumns
-                                      .where((col) => selectedColumnIds.contains(col.id))
+                                      .where((col) =>
+                                          selectedColumnIds.contains(col.id))
                                       .map((col) => ListingColumn(
                                             title: _title(title: col.titleKey),
                                           ))
@@ -131,52 +133,70 @@ class _MonthlyReportTableState extends State<MonthlyReportTable> {
                                     List<ListingCell> cells = [];
 
                                     for (var col in allColumns) {
-                                      if (!selectedColumnIds.contains(col.id)) continue;
+                                      if (!selectedColumnIds.contains(col.id))
+                                        continue;
 
                                       switch (col.id) {
                                         case 'day':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: report.inTime ?? report.periodLabel),
+                                            child: _subTitle(
+                                                subTitle: report.inTime ??
+                                                    report.periodLabel),
                                           ));
                                           break;
                                         case 'production':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.production)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.production)),
                                           ));
                                           break;
                                         case 'powerToGrid':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.powerToGrid)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.powerToGrid)),
                                           ));
                                           break;
                                         case 'powerToBattery':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.powerToBattery)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.powerToBattery)),
                                           ));
                                           break;
                                         case 'powerFromBattery':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.powerFromBattery)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.powerFromBattery)),
                                           ));
                                           break;
                                         case 'epsload':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.epsload)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.epsload)),
                                           ));
                                           break;
                                         case 'consumedDirectly':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.consumedDirectly)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.consumedDirectly)),
                                           ));
                                           break;
                                         case 'consumption':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: _formatNumber(report.consumption)),
+                                            child: _subTitle(
+                                                subTitle: _formatNumber(
+                                                    report.consumption)),
                                           ));
                                           break;
                                         case 'sn':
                                           cells.add(ListingCell(
-                                            child: _subTitle(subTitle: report.sn ?? '-'),
+                                            child: _subTitle(
+                                                subTitle: report.sn ?? '-'),
                                           ));
                                           break;
                                       }
@@ -188,7 +208,8 @@ class _MonthlyReportTableState extends State<MonthlyReportTable> {
                               ),
                               if (state.isPaginationLoading)
                                 const PaginationReportLoaderWidget(),
-                              if (state.hasReachedMax && deviceReports.isNotEmpty)
+                              if (state.hasReachedMax &&
+                                  deviceReports.isNotEmpty)
                                 Padding(
                                   padding: const EdgeInsets.all(16.0),
                                   child: Text(

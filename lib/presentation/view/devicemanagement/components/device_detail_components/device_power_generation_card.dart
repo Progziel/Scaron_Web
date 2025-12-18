@@ -1,3 +1,4 @@
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
@@ -24,7 +25,7 @@ class DevicePowerGenerationCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Power Generation',
+                  StringKeys.powerGenerationText,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -34,11 +35,11 @@ class DevicePowerGenerationCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    _buildLegend('High', Colors.red),
+                    _buildLegend(StringKeys.high, Colors.red),
                     const SizedBox(width: 8),
-                    _buildLegend('Moderate', Colors.orange),
+                    _buildLegend(StringKeys.moderate, Colors.orange),
                     const SizedBox(width: 8),
-                    _buildLegend('Low', Colors.green),
+                    _buildLegend(StringKeys.low, Colors.green),
                   ],
                 ),
                 const Spacer(),

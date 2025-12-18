@@ -43,16 +43,16 @@ class AlertsSummary extends StatelessWidget {
                         final cubit = context.read<DashboardAlertCubit>();
                         // Map display text to period values
                         String getPeriodValue(String displayText) {
-                          if (displayText == StringKeys.dailyText) return 'daily';
-                          if (displayText == StringKeys.monthlyText) return 'monthly';
-                          if (displayText == StringKeys.yearlyText) return 'yearly';
-                          return 'daily';
+                          if (displayText == StringKeys.dailyText) return StringKeys.dailyText;
+                          if (displayText == StringKeys.monthlyText) return StringKeys.monthlyText;
+                          if (displayText == StringKeys.yearlyText) return StringKeys.yearlyText;
+                          return StringKeys.dailyText;
                         }
                         
                         String getDisplayText(String period) {
-                          if (period == 'daily') return StringKeys.dailyText;
-                          if (period == 'monthly') return StringKeys.monthlyText;
-                          if (period == 'yearly') return StringKeys.yearlyText;
+                          if (period == StringKeys.dailyText) return StringKeys.dailyText;
+                          if (period == StringKeys.monthlyText) return StringKeys.monthlyText;
+                          if (period == StringKeys.yearlyText) return StringKeys.yearlyText;
                           return StringKeys.dailyText;
                         }
                         

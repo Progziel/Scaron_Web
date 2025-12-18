@@ -40,14 +40,14 @@ class _DailyReportTableState extends State<DailyReportTable> {
 
   // ───── All Table Columns ─────
   final List<TableColumn> allColumns = [
-    TableColumn(id: 'inTime', titleKey: 'Time'),
+    TableColumn(id: 'inTime', titleKey: StringKeys.inTime),
     TableColumn(id: 'production', titleKey: StringKeys.production),
-    TableColumn(id: 'powerGrid', titleKey: 'Power Grid'),
-    TableColumn(id: 'powerBattery', titleKey: 'Power Battery'),
-    TableColumn(id: 'epsload', titleKey: 'Epsload'),
-    TableColumn(id: 'couple', titleKey: 'Couple'),
-    TableColumn(id: 'consumedDirectly', titleKey: 'Consumed Directly'),
-    TableColumn(id: 'consumption', titleKey: 'Consumption'),
+    TableColumn(id: 'powerGrid', titleKey: StringKeys.powerGrid),
+    TableColumn(id: 'powerBattery', titleKey: StringKeys.powerBattery),
+    TableColumn(id: 'epsload', titleKey: StringKeys.epsLoad),
+    TableColumn(id: 'couple', titleKey: StringKeys.coupleText),
+    TableColumn(id: 'consumedDirectly', titleKey: StringKeys.consumedDirectly),
+    TableColumn(id: 'consumption', titleKey: StringKeys.consumption),
     TableColumn(id: 'soc', titleKey: StringKeys.soc),
     TableColumn(id: 'sn', titleKey: StringKeys.sntext),
   ];

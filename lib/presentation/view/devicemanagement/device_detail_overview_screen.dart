@@ -41,7 +41,7 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                   builder: (context, state) {
                     final deviceType = state.deviceDetail?.deviceType ?? '';
                     // Show remote settings only when we have an email and device is not a BATTERY
-                    if (email.isNotEmpty && deviceType.toUpperCase() != 'BATTERY') {
+                    if (email.isNotEmpty && deviceType.toUpperCase() != StringKeys.batteryText) {
                       return Padding(
                         padding: const EdgeInsets.only(right: 16.0),
                         child: InkWell(

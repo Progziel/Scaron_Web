@@ -1,3 +1,4 @@
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
@@ -57,7 +58,7 @@ class PlantDetailOverview extends StatelessWidget {
                             updateSelectedTab: (index) {},
                             isSelectedTab: (index) {
                               if (state is PlantOverviewLoaded) {
-                                const periods = ['day', 'month', 'year'];
+                                const periods = [StringKeys.day, StringKeys.monthly, StringKeys.yearlyText];
                                 return periods[index] ==
                                     state.selectedTimePeriod.toLowerCase();
                               }

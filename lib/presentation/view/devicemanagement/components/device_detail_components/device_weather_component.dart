@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
@@ -18,7 +19,7 @@ class DeviceWeatherComponent extends StatelessWidget {
       builder: (context, state) {
         final weather = state.deviceDetail?.deviceOverview?.weather;
         final temperature = weather?.temperature?.toStringAsFixed(0) ?? '--';
-        final description = weather?.weatherDescription ?? 'No data';
+        final description = weather?.weatherDescription ??StringKeys.noDataFound;
         final dayOfWeek = DateFormat('EEEE').format(DateTime.now());
 
         final content = EliosContainerLayout(
@@ -34,7 +35,8 @@ class DeviceWeatherComponent extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       const Text(
-                        'Weather Today',
+                        StringKeys.weatherTodayText,
+                       
                         style: TextStyle(
                           color: Color(0xff4A4A68),
                           fontSize: 16,

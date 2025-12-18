@@ -47,14 +47,14 @@ class _AlertsTableState extends State<AlertsTable> {
 
   // ───── All Table Columns ─────
   final List<TableColumn> allColumns = [
-    TableColumn(id: 'time', titleKey: StringKeys.timeStampText),
-    TableColumn(id: 'sn', titleKey: StringKeys.sntext),
-    TableColumn(id: 'deviceType', titleKey: StringKeys.deviceTypeText),
-    TableColumn(id: 'plantName', titleKey: StringKeys.plantNameText),
-    TableColumn(id: 'userName', titleKey: StringKeys.userNameText),
-    TableColumn(id: 'alarmDetails', titleKey: StringKeys.alarmDetailsText),
-    TableColumn(id: 'status', titleKey: StringKeys.statusText),
-    TableColumn(id: 'actions', titleKey: StringKeys.actionsText),
+    TableColumn(id: StringKeys.time, titleKey: StringKeys.timeStampText),
+    TableColumn(id: StringKeys.sn, titleKey: StringKeys.sntext),
+    TableColumn(id: StringKeys.deviceType, titleKey: StringKeys.deviceTypeText),
+    TableColumn(id: StringKeys.plantName, titleKey: StringKeys.plantNameText),
+    TableColumn(id: StringKeys.userName, titleKey: StringKeys.userNameText),
+    TableColumn(id: StringKeys.alertDetails, titleKey: StringKeys.alertDetails),
+    TableColumn(id: StringKeys.statusText, titleKey: StringKeys.statusText),
+    TableColumn(id: StringKeys.actionsText, titleKey: StringKeys.actionsText),
   ];
 
   @override
@@ -270,7 +270,7 @@ class _AlertsTableState extends State<AlertsTable> {
                             ),
                             const SizedBox(width: 12),
                             Text(
-                              'Loading more alerts...',
+                              StringKeys.loadingMoreText,
                               style: TextStyle(
                                   fontSize: 14, color: Colors.grey[600]),
                             ),
@@ -282,7 +282,8 @@ class _AlertsTableState extends State<AlertsTable> {
                       Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Text(
-                          'All alerts loaded',
+                            StringKeys.allAlertsLoadedText,
+                          
                           style:
                               TextStyle(fontSize: 14, color: Colors.grey[600]),
                         ),

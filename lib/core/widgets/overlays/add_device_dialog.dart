@@ -11,15 +11,15 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_widget_text_field.dart';
+import 'package:flutter/services.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_device/plant_device_cubit.dart';
 
 class AddDeviceDialog extends StatelessWidget {
   final BuildContext? parentContext;
   final String? preselectedPlantId;
-  
-  const AddDeviceDialog({super.key, this.parentContext, this.preselectedPlantId});
-
+  const AddDeviceDialog(
+      {super.key, this.parentContext, this.preselectedPlantId});
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -38,21 +38,15 @@ class AddDeviceDialog extends StatelessWidget {
 class _AddDeviceDialogContent extends StatefulWidget {
   final BuildContext? parentContext;
   final String? preselectedPlantId;
-  
   const _AddDeviceDialogContent({this.parentContext, this.preselectedPlantId});
-
   @override
   State<_AddDeviceDialogContent> createState() =>
       _AddDeviceDialogContentState();
 }
 
 class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
-  final List<String> deviceTypes = [
-    'INVERTER',
-    'BATTERY'
-  ];
+  final List<String> deviceTypes = ['INVERTER', 'BATTERY'];
   late final TextEditingController _plantNameController;
-
   @override
   void initState() {
     super.initState();
@@ -71,17 +65,16 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
   Widget build(BuildContext context) {
     return BlocListener<PlantListCubit, PlantListState>(
       // Listen for when plants are loaded
-      listenWhen: (previous, current) => 
-        previous.isLoading && !current.isLoading && current.plants.isNotEmpty,
+      listenWhen: (previous, current) =>
+          previous.isLoading && !current.isLoading && current.plants.isNotEmpty,
       listener: (context, plantState) {
         // Auto-select the preselected plant when plants are loaded
-        if (widget.preselectedPlantId != null && 
+        if (widget.preselectedPlantId != null &&
             widget.preselectedPlantId!.isNotEmpty &&
             plantState.plants.isNotEmpty) {
           final plantExists = plantState.plants.any(
             (plant) => plant.id == widget.preselectedPlantId,
           );
-          
           if (plantExists) {
             final cubit = context.read<AddDeviceCubit>();
             // Only set if not already selected
@@ -92,8 +85,10 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
         }
       },
       child: BlocListener<AddDeviceCubit, AddDeviceState>(
-        listenWhen: (previous, current) => 
-          previous.isLoading && !current.isLoading && current.errorMessage == null,
+        listenWhen: (previous, current) =>
+            previous.isLoading &&
+            !current.isLoading &&
+            current.errorMessage == null,
         listener: (context, state) {
           // Device added successfully - refresh device lists
           final parentCtx = widget.parentContext;
@@ -105,7 +100,6 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
             } catch (e) {
               // DeviceListCubit not available in parent context
             }
-            
             // Refresh PlantDeviceCubit (for plant detail page)
             try {
               final plantDeviceCubit = parentCtx.read<PlantDeviceCubit>();
@@ -163,7 +157,6 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                             style: TextStyle(fontSize: 14, color: Colors.grey),
                           ),
                           const SizedBox(height: 24),
-
                           // Device Type Selection
                           const Text(
                             StringKeys.deviceTypeText,
@@ -190,13 +183,12 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                             ),
                           ),
                           const SizedBox(height: 16),
-
                           // Serial Number Input
                           EliosWidgetTextField(
                             labelText: StringKeys.sntext,
-                            hintText: 'Enter serial number (exactly 20 characters)',
+                            hintText: 'Enter 15 digit serial number',
                             controller: cubit.serialNumberController,
-                            maxLength: 20,
+                            maxLength: 15,
                             onChanged: (value) {
                               cubit.updateSerialNumber(value);
                             },
@@ -204,39 +196,35 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                               if (value == null || value.isEmpty) {
                                 return 'Serial number is required';
                               }
-
-                              // Enforce exact length of 18 characters
-                              if (value.length != 20) {
-                                return 'Serial number must be exactly 18 characters';
+                              // Check if it's exactly 15 digits
+                              if (value.length != 15) {
+                                return 'Serial number must be exactly 15 digits';
                               }
-
-                              // Allow only alphanumeric characters
-                              if (!RegExp(r'^[A-Za-z0-9]+').hasMatch(value)) {
-                                return 'Serial number must be alphanumeric (no spaces or symbols)';
-                              }
-
+                              // // Check if it contains only digits
+                              // if (!RegExp(r'^\d{15}$').hasMatch(value)) {
+                              //   return 'Serial number must contain only digits';
+                              // }
                               return null;
                             },
                           ),
-                          const SizedBox(height: 16),
-
+                          // const SizedBox(height: 16),
                           // Plant Selection
                           // const Text(
                           //   StringKeys.plantName,
                           //   style: TextStyle(
                           //       fontSize: 14, fontWeight: FontWeight.w500),
                           // ),
-                          // const SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           _buildPlantSelector(context, plantState),
                           const SizedBox(height: 24),
-
                           // Save Button
                           SizedBox(
                             width: double.infinity,
                             child: EliosButton(
                               onTap: addDeviceState.isLoading
                                   ? null
-                                  : () => _onSaveDevice(context, addDeviceState),
+                                  : () =>
+                                      _onSaveDevice(context, addDeviceState),
                               title: addDeviceState.isLoading
                                   ? 'Adding...'
                                   : StringKeys.saveText,
@@ -263,22 +251,20 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
 
   Widget _buildPlantSelector(BuildContext context, PlantListState plantState) {
     // If preselectedPlantId is provided, show read-only text field instead of dropdown
-    if (widget.preselectedPlantId != null && widget.preselectedPlantId!.isNotEmpty) {
+    if (widget.preselectedPlantId != null &&
+        widget.preselectedPlantId!.isNotEmpty) {
       // Find the plant name from the loaded plants
       if (plantState.plants.isNotEmpty) {
         final selectedPlant = plantState.plants.firstWhere(
           (plant) => plant.id == widget.preselectedPlantId,
           orElse: () => plantState.plants.first,
         );
-        
         final plantName = selectedPlant.name ?? 'Unnamed Plant';
-        
         // Update controller text if it's different
         if (_plantNameController.text != plantName) {
           _plantNameController.text = plantName;
         }
       }
-      
       return EliosWidgetTextField(
         labelText: StringKeys.plantName,
         hintText: StringKeys.plantName,
@@ -287,7 +273,6 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
         onChanged: (value) {},
       );
     }
-
     // Show dropdown if no preselected plant
     if (plantState.isLoading && plantState.plants.isEmpty) {
       return Container(
@@ -301,7 +286,6 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
         ),
       );
     }
-
     if (plantState.plants.isEmpty) {
       return Container(
         height: 56,
@@ -314,7 +298,6 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
         ),
       );
     }
-
     return SizedBox(
       height: 56,
       child: EliosDropdown<String>(
@@ -355,7 +338,6 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
         errorMessage += ' Plant';
       }
       errorMessage = errorMessage.replaceAll(RegExp(r',$'), '');
-
       showCustomSnackbar(
         context: context,
         message: errorMessage,
@@ -363,11 +345,8 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
       );
       return;
     }
-
     // Call the cubit method to add device
-    context
-        .read<AddDeviceCubit>()
-        .onAddDevice(
+    context.read<AddDeviceCubit>().onAddDevice(
           context,
           state.sn,
           state.deviceType,
@@ -377,12 +356,14 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
   }
 }
 
-Future<bool?> showAddDeviceDialog(BuildContext context, {String? preselectedPlantId, BuildContext? parentContext}) {
+Future<bool?> showAddDeviceDialog(BuildContext context,
+    {String? preselectedPlantId, BuildContext? parentContext}) {
   return showDialog<bool>(
     context: context,
     barrierDismissible: false,
     builder: (BuildContext dialogContext) => AddDeviceDialog(
-      parentContext: parentContext ?? context, // Use provided parentContext or fallback to context
+      parentContext: parentContext ??
+          context, // Use provided parentContext or fallback to context
       preselectedPlantId: preselectedPlantId,
     ),
   );

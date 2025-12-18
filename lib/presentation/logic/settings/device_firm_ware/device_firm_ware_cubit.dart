@@ -9,6 +9,7 @@ import '../../../../data/repositories/firm_ware_repository/firm_ware_repository.
 import 'device_firm_ware_state.dart';
 
 class FirmwareUpgradeCubit extends Cubit<FirmwareUpgradeState> {
+  
   final FileUploadRepository _repo = FileUploadRepository();
   final FirmWareRepository firmWareRepo = FirmWareRepository();
 

@@ -182,7 +182,7 @@ class _AssignDevicePlantPageState extends State<AssignDevicePlantPage> {
                         RouteName.devicecontentdata,
                         queryParameters: {
                           'deviceType': devicetype,
-                          'deviceSN': deviceSN
+                          'deviceSN': deviceSN 
                         },
                       );
                     }

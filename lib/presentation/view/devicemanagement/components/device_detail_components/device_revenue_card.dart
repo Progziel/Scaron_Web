@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_container_layout.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
@@ -29,7 +30,7 @@ class DeviceRevenueCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Revenue',
+                      StringKeys.revenue,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -45,7 +46,7 @@ class DeviceRevenueCard extends StatelessWidget {
                     const Icon(Icons.calendar_today, size: 12, color: Colors.orange),
                     const SizedBox(width: 4),
                     const Text(
-                      '30 Days',
+                           StringKeys.daysText,
                       style: TextStyle(
                         fontSize: 11,
                         color: Color(0xffADADB4),

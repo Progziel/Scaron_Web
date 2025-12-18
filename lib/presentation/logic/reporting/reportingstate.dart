@@ -1,6 +1,7 @@
 import 'package:elios_app/data/models/reporting/device_report_model.dart';
 
 class ReportingState {
+  
   final bool isLoading;
   final String? error;
   final List<Map<String, dynamic>> dailyReports;

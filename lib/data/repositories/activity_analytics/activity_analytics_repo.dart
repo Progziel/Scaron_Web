@@ -24,7 +24,7 @@ class ActivityAnalyticsRepository {
           final activityAnalytics = ActivityAnalyticsModel.fromJson(rawData);
           return right(activityAnalytics);
         } else {
-          return left('Invalid data format received from server');
+          return left('Invalid dat a format received from server');
         }
       } else {
         return left(response.message.isNotEmpty ? response.message : 'Failed to fetch activity analytics');

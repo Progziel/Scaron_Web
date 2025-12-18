@@ -19,7 +19,8 @@ class NotificationCubit extends Cubit<NotificationState> {
   String date = '';
 
   NotificationCubit() : super(NotificationState.initial()) {
-    fetchNotifications(showLoading: true);
+    
+    (showLoading: true);
     setupScrollListener();
   }
 

@@ -1,5 +1,6 @@
 import 'package:elios_app/presentation/view/devicemanagement/components/generator_log.dart';
 import 'package:flutter/material.dart';
+
 class GeneratorStatusChip extends StatelessWidget {
   final LogStatus status;
 

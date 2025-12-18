@@ -22,6 +22,7 @@ class EliosDropdown<T> extends StatefulWidget {
     this.decoration,
     this.height,
     this.validator,
+    this.enableSearch = false,
   });
 
   final Function(T?) onItemSelected;
@@ -37,6 +38,7 @@ class EliosDropdown<T> extends StatefulWidget {
   final InputDecoration? decoration;
   final double? height;
   final String? Function(T?)? validator;
+  final bool enableSearch;
 
   @override
   State<EliosDropdown<T>> createState() => _EliosDropdownState<T>();
@@ -45,6 +47,29 @@ class EliosDropdown<T> extends StatefulWidget {
 class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
   ValueNotifier<T?> selectedItemNotifier = ValueNotifier<T?>(null);
   ValueNotifier<bool> isDropdownOpen = ValueNotifier<bool>(false);
+  late final TextEditingController _searchController;
+  String _searchQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+    selectedItemNotifier.value = widget.selectedItem;
+  }
+
+  @override
+  void didUpdateWidget(EliosDropdown<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedItem != widget.selectedItem) {
+      selectedItemNotifier.value = widget.selectedItem;
+    }
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   InputDecoration _buildDecoration(bool isOpen) {
     return widget.decoration?.copyWith(
@@ -192,7 +217,6 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                                 thumbVisibility: WidgetStateProperty.all<bool>(true),
                               ),
                             ),
-                            // no inline search (original behavior)
                             menuItemStyleData: const MenuItemStyleData(
                               height: 40,
                               padding: EdgeInsets.symmetric(horizontal: 14),
@@ -203,29 +227,80 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                               style: TextStyle(
                                   color: Colors.grey[400], fontSize: 16),
                             ),
-                            items: widget.items.map((item) {
-                              return DropdownMenuItem<T>(
-                                value: item,
-                                child: SizedBox(
-                                  width: 150,
-                                  child: Text(
-                                    widget.getLabel(item),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.black87,
+                            items: () {
+                              final List<DropdownMenuItem<T>> menuItems = [];
+
+                              if (widget.enableSearch) {
+                                menuItems.add(DropdownMenuItem<T>(
+                                  value: null,
+                                  enabled: false,
+                                  child: SizedBox(
+                                    height: 40,
+                                    child: Container(
+                                      width: double.infinity,
+                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                      child: TextField(
+                                        controller: _searchController,
+                                        style: const TextStyle(fontSize: 14),
+                                        decoration: InputDecoration(
+                                          hintText: 'Search',
+                                          isDense: true,
+                                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(8),
+                                            borderSide: BorderSide(color: Colors.grey[300]!),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(8),
+                                            borderSide: BorderSide(color: Colors.grey[300]!),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(8),
+                                            borderSide: const BorderSide(color: Colors.orange),
+                                          ),
+                                          filled: true,
+                                          fillColor: Colors.grey[50],
+                                        ),
+                                        onChanged: (v) {
+                                          setState(() {
+                                            _searchQuery = v;
+                                          });
+                                        },
+                                      ),
                                     ),
                                   ),
-                                ),
-                                // Text(
-                                //   widget.getLabel(item),
-                                //   maxLines: 2,
-                                //   overflow: TextOverflow.ellipsis,
-                                //   style: AppStyles.body1()
-                                // ),
-                              );
-                            }).toList(),
+                                ));
+                              }
+
+                              final filtered = widget.items.where((item) {
+                                if (_searchQuery.isEmpty) return true;
+                                try {
+                                  return widget.getLabel(item).toLowerCase().contains(_searchQuery.toLowerCase());
+                                } catch (_) {
+                                  return true;
+                                }
+                              }).toList();
+
+                              for (var item in filtered) {
+                                menuItems.add(DropdownMenuItem<T>(
+                                  value: item,
+                                  child: SizedBox(
+                                    width: 150,
+                                    child: Text(
+                                      widget.getLabel(item),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        color: Colors.black87,
+                                      ),
+                                    ),
+                                  ),
+                                ));
+                              }
+
+                              return menuItems;
+                            }(),
                             onChanged: (val) {
                               selectedItemNotifier.value = val;
                               field.didChange(val); // Update form field value

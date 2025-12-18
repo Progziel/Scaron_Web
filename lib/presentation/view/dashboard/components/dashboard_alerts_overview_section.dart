@@ -38,13 +38,12 @@ class _DashboardAlertsOverviewSectionState
 
         // Use live data counts
         final int critical = state.alerts.where((alert) =>
-            alert.status.toLowerCase() == 'critical' ||
-            alert.status.toLowerCase() == 'fault' ||
-            alert.status.toLowerCase() == 'faults').length;
+            alert.status.toLowerCase() == StringKeys.criticalText.toLowerCase() ||
+            alert.status.toLowerCase() == StringKeys.fault.toLowerCase() ||
+            alert.status.toLowerCase() == StringKeys.faultsText.toLowerCase()).length; 
 
         final int warning = state.alerts.where((alert) =>
-            alert.status.toLowerCase() == 'warning').length;
-
+            alert.status.toLowerCase() == StringKeys.warningText.toLowerCase()).length; 
         final int total = state.alertsPaginate.totalCount;
 
         return EliosCommonCard(

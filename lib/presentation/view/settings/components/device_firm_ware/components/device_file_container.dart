@@ -43,7 +43,8 @@ class _DeviceFileContainerState extends State<DeviceFileContainer> {
   @override
   void didUpdateWidget(covariant DeviceFileContainer old) {
     super.didUpdateWidget(old);
-    if (widget.initialBytes != old.initialBytes || widget.initialName != old.initialName) {
+    if (widget.initialBytes != old.initialBytes ||
+        widget.initialName != old.initialName) {
       setState(() {
         _bytes = widget.initialBytes;
         _name = widget.initialName;
@@ -237,7 +238,9 @@ class _DeviceFileContainerState extends State<DeviceFileContainer> {
           width: _dragOver ? 2 : 1,
         ),
         borderRadius: BorderRadius.circular(16),
-        color: _dragOver ? Colors.amber.shade50 : Colors.grey.shade50.withOpacity(0.3),
+        color: _dragOver
+            ? Colors.amber.shade50
+            : Colors.grey.shade50.withOpacity(0.3),
       ),
       child: GestureDetector(
         onTap: _bytes == null ? _pickFile : null,

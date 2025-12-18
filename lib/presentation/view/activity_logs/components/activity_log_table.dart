@@ -37,14 +37,17 @@ class ActivityLogTable extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   state.errorMessage!,
-                  style: TextStyle(fontSize: 16, color: Colors.red[600], fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.red[600],
+                      fontWeight: FontWeight.w500),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton.icon(
                   onPressed: () => context.read<ActivityLogCubit>().retry(),
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Retry'),
+                  label: Text(StringKeys.retry),
                 ),
               ],
             ),
@@ -62,19 +65,22 @@ class ActivityLogTable extends StatelessWidget {
                 Icon(Icons.history, size: 64, color: Colors.grey[400]),
                 const SizedBox(height: 16),
                 const Text(
-                  "No activity logs found",
-                  style: TextStyle(fontSize: 16, color: Colors.grey, fontWeight: FontWeight.w500),
+                  StringKeys.noLogFound,
+                  style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey,
+                      fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "Total: ${state.logsPaginate.totalCount} | Page: ${state.logsPaginate.currentPage}/${state.logsPaginate.totalPages}",
+                  "${StringKeys.total}: ${state.logsPaginate.totalCount} | ${StringKeys.page}: ${state.logsPaginate.currentPage}/${state.logsPaginate.totalPages}",
                   style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton.icon(
                   onPressed: () => context.read<ActivityLogCubit>().refresh(),
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Refresh'),
+                  label: const Text(StringKeys.refresh),
                 ),
               ],
             ),
@@ -101,7 +107,8 @@ class ActivityLogTable extends StatelessWidget {
                           padding: const EdgeInsets.all(8),
                           margin: const EdgeInsets.only(bottom: 12),
                           decoration: BoxDecoration(
-                            color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                            color: logs.any((log) =>
+                                    log.userId?.startsWith('mock_user') == true)
                                 ? Colors.orange[50]
                                 : Colors.blue[50],
                             borderRadius: BorderRadius.circular(4),
@@ -109,23 +116,32 @@ class ActivityLogTable extends StatelessWidget {
                           child: Row(
                             children: [
                               Icon(
-                                logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                                logs.any((log) =>
+                                        log.userId?.startsWith('mock_user') ==
+                                        true)
                                     ? Icons.warning
                                     : Icons.info,
                                 size: 16,
-                                color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                                color: logs.any((log) =>
+                                        log.userId?.startsWith('mock_user') ==
+                                        true)
                                     ? Colors.orange[600]
                                     : Colors.blue[600],
                               ),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                                  logs.any((log) =>
+                                          log.userId?.startsWith('mock_user') ==
+                                          true)
                                       ? 'Showing mock data (${logs.length} logs) - API not available'
                                       : 'Showing ${logs.length} of ${state.logsPaginate.totalCount} logs (Page ${state.logsPaginate.currentPage}/${state.logsPaginate.totalPages})',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: logs.any((log) => log.userId?.startsWith('mock_user') == true)
+                                    color: logs.any((log) =>
+                                            log.userId
+                                                ?.startsWith('mock_user') ==
+                                            true)
                                         ? Colors.orange[600]
                                         : Colors.blue[600],
                                   ),
@@ -134,22 +150,27 @@ class ActivityLogTable extends StatelessWidget {
                             ],
                           ),
                         ),
-
                       Row(
                         children: [
                           Expanded(
                             child: EliosSearchField(
-                              onChanged: (value) => context.read<ActivityLogCubit>().search(value),
+                              onChanged: (value) => context
+                                  .read<ActivityLogCubit>()
+                                  .search(value),
                             ),
                           ),
                           const SizedBox(width: 16),
                           EliosDropdown<String>(
-                            items: const ['All', 'Login', 'Logout', 'Error'],
+                            items: const [StringKeys.all, StringKeys.login,  StringKeys.logout,  StringKeys.errorText],
                             onItemSelected: (value) {
-                              if (value == 'All') {
-                                context.read<ActivityLogCubit>().resetLogFilters();
+                              if (value == StringKeys.all) {
+                                context
+                                    .read<ActivityLogCubit>()
+                                    .resetLogFilters();
                               } else {
-                                context.read<ActivityLogCubit>().applyLogFilters({'action': value});
+                                context
+                                    .read<ActivityLogCubit>()
+                                    .applyLogFilters({StringKeys.actions: value});
                               }
                             },
                             getLabel: (item) => item,
@@ -159,21 +180,23 @@ class ActivityLogTable extends StatelessWidget {
                             onDateRangeSelected: (start, end) {
                               final dateFilter =
                                   '${start.toIso8601String().split('T')[0]},${end.toIso8601String().split('T')[0]}';
-                              context.read<ActivityLogCubit>().filterByDate(dateFilter);
+                              context
+                                  .read<ActivityLogCubit>()
+                                  .filterByDate(dateFilter);
                             },
                           ),
                           const SizedBox(width: 16),
                           IconButton(
-                            onPressed: () => context.read<ActivityLogCubit>().refresh(),
+                            onPressed: () =>
+                                context.read<ActivityLogCubit>().refresh(),
                             icon: const Icon(Icons.refresh),
-                            tooltip: 'Refresh',
+                            tooltip: StringKeys.refresh,
                           ),
                         ],
                       ),
                     ],
                   ),
                 ),
-
               Expanded(
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -182,51 +205,72 @@ class ActivityLogTable extends StatelessWidget {
                     horizontalMargin: 12,
                     columns: const [
                       DataColumn(
-                        label: Text(StringKeys.sntext, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        label: Text(StringKeys.sntext,
+                            style: TextStyle(
+                                fontSize: 12, fontWeight: FontWeight.bold)),
                       ),
                       DataColumn(
-                        label: Text("User", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        label: Text(StringKeys.userNameText,
+                            style: TextStyle(
+                                fontSize: 12, fontWeight: FontWeight.bold)),
                       ),
                       DataColumn(
-                        label: Text("Activity", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        label: Text(StringKeys.activityLogText,
+                            style: TextStyle(
+                                fontSize: 12, fontWeight: FontWeight.bold)),
                       ),
                       DataColumn(
-                        label: Text("Time", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        label: Text(StringKeys.time,
+                            style: TextStyle(
+                                fontSize: 12, fontWeight: FontWeight.bold)),
                       ),
                     ],
                     rows: logs.asMap().entries.map((entry) {
                       final index = entry.key;
                       final log = entry.value;
-                      // Calculate SN based on current page: page 1 = 1-10, page 2 = 11-20, etc.
                       final currentPage = state.logsPaginate.currentPage;
-                      final itemsPerPage = 10;
+                      final itemsPerPage = state.logsPaginate.pageSize ?? 10;
                       final sn = ((currentPage - 1) * itemsPerPage) + index + 1;
-                      return DataRow(
-                        cells: [
-                          DataCell(Text("$sn", style: const TextStyle(fontSize: 12))),
-                          DataCell(Text(log.fullName ?? 'Unknown', style: const TextStyle(fontSize: 12))),
-                          DataCell(Text(log.action ?? 'Unknown', style: const TextStyle(fontSize: 12))),
-                          DataCell(
-                            Text(
-                              log.createdAt != null
-                                  ? DateFormat('MMM dd, yyyy HH:mm').format(log.createdAt!)
-                                  : 'Unknown',
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ),
-                        ],
-                      );
+
+                      // Build cells defensively so their count always matches columns (4)
+                      List<DataCell> cells = [
+                        DataCell(Text("$sn", style: const TextStyle(fontSize: 12))),
+                        DataCell(Text(log.fullName ?? StringKeys.unKnown,
+                            style: const TextStyle(fontSize: 12))),
+                        DataCell(Text(log.action ?? StringKeys.unKnown,
+                            style: const TextStyle(fontSize: 12))),
+                        DataCell(Text(
+                          log.createdAt != null
+                              ? DateFormat(StringKeys.dateTimeFormat)
+                                  .format(log.createdAt!)
+                              : StringKeys.unKnown,
+                          style: const TextStyle(fontSize: 12),
+                        )),
+                      ];
+
+                      // Ensure exact column count to avoid DataTable assertion
+                      const int expectedColumns = 4;
+                      if (cells.length < expectedColumns) {
+                        while (cells.length < expectedColumns) {
+                          cells.add(const DataCell(Text('')));
+                        }
+                      } else if (cells.length > expectedColumns) {
+                        cells = cells.sublist(0, expectedColumns);
+                      }
+
+                      return DataRow(cells: cells);
                     }).toList(),
                   ),
                 ),
               ),
-
               if (state.logsPaginate.totalPages > 1)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                   child: PaginationWidget(
                     currentPage: state.logsPaginate.currentPage,
-                    totalPages: state.logsPaginate.totalPages > 0 ? state.logsPaginate.totalPages : 1,
+                    totalPages: state.logsPaginate.totalPages > 0
+                        ? state.logsPaginate.totalPages
+                        : 1,
                     totalItems: state.logsPaginate.totalCount,
                     itemsPerPage: state.logsPaginate.pageSize,
                     onPageChanged: (page) {

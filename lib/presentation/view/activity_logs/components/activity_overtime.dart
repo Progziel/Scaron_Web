@@ -43,13 +43,13 @@ class ActivityOverTimeChart extends StatelessWidget {
                     ],
                     onItemSelected: (item) {
                       // Map UI text to API period values
-                      String period = 'MONTHLY';
+                      String period = StringKeys.monthlyText;
                       if (item == StringKeys.yearlyText) {
-                        period = 'YEARLY';
+                        period = StringKeys.yearlyText;
                       } else if (item == StringKeys.weeklyText) {
-                        period = 'WEEKLY';
+                        period =StringKeys.weeklyText;
                       } else if (item == StringKeys.monthlyText) {
-                        period = 'MONTHLY';
+                        period = StringKeys.monthlyText;
                       }
                       context.read<ActivityAnalyticsCubit>().changePeriod(period);
                     },

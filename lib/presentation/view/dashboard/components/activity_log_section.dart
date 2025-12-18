@@ -1,4 +1,5 @@
 import 'package:elios_app/core/styles/app_images.dart';
+import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/elios_png_asset.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,7 +42,8 @@ class ActivityLogSection extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      "Activity log",
+                     StringKeys.activityLogText,
+
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Color(0xff4A4A68),
@@ -60,7 +62,7 @@ class ActivityLogSection extends StatelessWidget {
                       child: Row(
                         children: [
                           const Text(
-                            'View All ',
+                           StringKeys.viewAll,  
                             style: TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
@@ -81,10 +83,10 @@ class ActivityLogSection extends StatelessWidget {
                         title: const Text("S.no"),
                         fixedWidth: 60,
                       ),
-                      ListingColumn(title: const Text("User Name")),
-                      ListingColumn(title: const Text("Role")),
-                      ListingColumn(title: const Text("Actions")),
-                      ListingColumn(title: const Text("Timestamp")),
+                      ListingColumn(title: const Text(StringKeys.userNameText)),
+                      ListingColumn(title: const Text(StringKeys.role)),
+                      ListingColumn(title: const Text(StringKeys.actionsText))  ,
+                      ListingColumn(title: const Text(StringKeys.timeStamp)),
                     ],
                     rows: logs.map((log) {
                       return ListingRow(cells: [

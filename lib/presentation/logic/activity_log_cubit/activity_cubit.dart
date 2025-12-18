@@ -8,8 +8,8 @@ import 'package:elios_app/data/models/paginate/paginate.dart';
 import '../../../core/utils/app_logger_util.dart';
 
 class ActivityLogCubit extends Cubit<ActivityLogState> {
-  
-  final ActivityLogRepository activityLogRepository = sl<ActivityLogRepository>();
+  final ActivityLogRepository activityLogRepository =
+      sl<ActivityLogRepository>();
   int currentPage = 1;
   int totalPages = 1;
 
@@ -22,7 +22,7 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
       }
     });
   }
- 
+
   Future<void> fetchActivityLogs({bool showLoading = true}) async {
     final requestedPage = currentPage;
 
@@ -39,12 +39,13 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
     final extraQuery = {
       if (state.searchQuery.isNotEmpty) 'search': state.searchQuery,
       if (state.dateFilter.isNotEmpty) 'date': state.dateFilter,
-       if (state.logsFilters != null) ...state.logsFilters!,
+      if (state.logsFilters != null) ...state.logsFilters!,
     };
 
     final userId = localStorage.getUser()?.id ?? '';
-    AppLogger.info('Fetching activity logs for userId: $userId, page: $currentPage');
-    
+    AppLogger.info(
+        'Fetching activity logs for userId: $userId, page: $currentPage');
+
     if (userId.isEmpty) {
       AppLogger.error('No user ID found, cannot fetch activity logs');
       if (!isClosed) {
@@ -69,11 +70,14 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
         }
       },
       (paginateData) {
-        AppLogger.info('Successfully fetched activity logs: ${paginateData.getCachedData().length} items, page: $requestedPage');
+        AppLogger.info(
+            'Successfully fetched activity logs: ${paginateData.getCachedData().length} items, page: $requestedPage');
         totalPages = paginateData.totalPages;
 
         final pageData = paginateData.getPageData(paginateData.currentPage);
-        final normalizedPage = paginateData.currentPage == 0 ? requestedPage : paginateData.currentPage;
+        final normalizedPage = paginateData.currentPage == 0
+            ? requestedPage
+            : paginateData.currentPage;
         final normalizedPaginate = paginateData.copyWith(
           currentPage: normalizedPage,
           data: {normalizedPage: pageData},
@@ -140,12 +144,12 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
     ));
     fetchActivityLogs(showLoading: true);
   }
+
   void applyLogFilters(Map<String, dynamic> filters) {
     if (isClosed) return;
     emit(state.copyWith(
       logsPaginate: Paginate<ActivityLogModel>.empty(),
       logsFilters: filters..removeWhere((key, value) => value == null),
-
       errorMessage: null,
     ));
     currentPage = 1;
@@ -175,8 +179,7 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
     if (isClosed) return;
     emit(state.copyWith(
       logsPaginate: Paginate<ActivityLogModel>.empty(),
-      logsFilters: null, 
-
+      logsFilters: null,
       errorMessage: null,
     ));
     currentPage = 1;
@@ -186,7 +189,9 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
 
   void goToPage(int page) {
     if (isClosed) return;
-    if (page < 1 || (state.logsPaginate.totalPages > 0 && page > state.logsPaginate.totalPages)) {
+    if (page < 1 ||
+        (state.logsPaginate.totalPages > 0 &&
+            page > state.logsPaginate.totalPages)) {
       return;
     }
     currentPage = page;
@@ -240,5 +245,4 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
       AppLogger.info('Mock data emitted successfully');
     }
   }
-
 }
