@@ -113,7 +113,7 @@ class DeviceBatteryGraphCard extends StatelessWidget {
             child: TextFieldWidget(
           labelText: StringKeys.selectDate,
           controller: TextEditingController(
-            text: DateFormat('yyyy-MM-dd')
+            text: DateFormat('MMM dd, yyyy')
                 .format(DateTime.parse(state.selectedDate)),
           ),
         )),
@@ -289,12 +289,15 @@ class DeviceBatteryGraphCard extends StatelessWidget {
       );
     }).toList();
 
-    // X-axis time formatter (HH:mm)
+    // X-axis time formatter - extracts time from datetime string
     String Function(String) labelFormatter = (String timeStr) {
+      if (timeStr.isEmpty) return '';
       try {
-        final parsed = DateFormat('HH:mm').parse(timeStr);
+        // Parse full datetime string like "2025-12-15 00:04:28"
+        final parsed = DateTime.parse(timeStr);
         return DateFormat('HH:mm').format(parsed);
       } catch (e) {
+        // If parsing fails, return as-is
         return timeStr;
       }
     };

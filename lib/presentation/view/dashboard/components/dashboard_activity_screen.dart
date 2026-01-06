@@ -23,9 +23,6 @@ import '../../../../core/widgets/pagination_widget.dart';
 import '../../../../navigation/route_name.dart';
 import '../../../../core/widgets/shimmer/table_shimmer.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Table Column Model
-// ─────────────────────────────────────────────────────────────────────────────
 class TableColumn {
   final String id;
   final String titleKey;
@@ -480,7 +477,8 @@ class _DateChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasSelection = selectedDate != null;
     final label = hasSelection
-        ? DateHelpers.formatDate(selectedDate!, format: StringKeys.dateTimeFormat )
+        ? DateHelpers.formatDate(selectedDate!,
+            format: StringKeys.dateTimeFormat)
         : StringKeys.selectDate;
 
     return Material(

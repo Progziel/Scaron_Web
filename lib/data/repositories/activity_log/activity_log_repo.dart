@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:elios_app/core/constants/app_urls.dart' show AppUrls;
 import 'package:elios_app/data/models/paginate/paginate.dart';
-import 'package:elios_app/data/models/activity_model/activity_log_model.dart';  
+import 'package:elios_app/data/models/activity_model/activity_log_model.dart';
 import 'package:elios_app/initializer.dart';
 
 class ActivityLogRepository {

@@ -95,12 +95,12 @@ class NetworkRepository {
     return networkResponse;
   }
 
-  Future<NetworkResponse>   get({
+  Future<NetworkResponse> get({
     required String url,
     String? baseUrl,
     Map<String, dynamic>? extraQuery,
     bool isThirdParty = false,
-        bool useFormUrlEncoded = false, 
+    bool useFormUrlEncoded = false,
   }) =>
       request(
         method: 'GET',
@@ -108,7 +108,7 @@ class NetworkRepository {
         baseUrl: baseUrl,
         queryParameters: extraQuery,
         isThirdParty: isThirdParty,
-           useFormUrlEncoded: useFormUrlEncoded,
+        useFormUrlEncoded: useFormUrlEncoded,
       );
 
   Future<NetworkResponse> post({

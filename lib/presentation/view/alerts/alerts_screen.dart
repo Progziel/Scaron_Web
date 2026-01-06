@@ -22,7 +22,8 @@ class AlertsScreen extends StatelessWidget {
                 SizedBox(
                     height: context.height * 0.6,
                     child: AlertsOverviewSection()),
-                SizedBox(height: context.height * 0.6, child: const AlertsTable()),
+                SizedBox(
+                    height: context.height * 0.6, child: const AlertsTable()),
               ],
             ),
           ),
@@ -33,9 +34,10 @@ class AlertsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 10,
                 children: [
-                  Expanded(child: SizedBox(
-                    height: context.height * 0.5,
-                    child: AlertsSummary())),
+                  Expanded(
+                      child: SizedBox(
+                          height: context.height * 0.5,
+                          child: AlertsSummary())),
                   Expanded(
                       child: SizedBox(
                           height: context.height * 0.5,

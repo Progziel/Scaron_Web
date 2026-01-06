@@ -26,7 +26,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
 
   void setupScrollListener() {
     // Disabled infinite scroll - pagination is now handled by page navigation only
-    // scrollController.addListener(() {
+    // scrollController.addListener(() {  
     //   if (scrollController.hasClients) {
     //     if (scrollController.position.pixels >=
     //         scrollController.position.maxScrollExtent - 200) {

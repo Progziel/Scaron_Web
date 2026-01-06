@@ -18,6 +18,7 @@ class PlantDetailOverview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return EliosResponsiveness(
+      
       mobile: SingleChildScrollView(
         child: Column(
           children: [

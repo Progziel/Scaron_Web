@@ -66,46 +66,46 @@ class PlantRepository {
 
   // Add method for fetching analytics count
   Future<Either<String, AnalyticsCountModel>> getAnalyticsCount() async {
-  final response = await networkRepository.get(
-    url: AppUrls.getAnalyticsCount,
-  );
+    final response = await networkRepository.get(
+      url: AppUrls.getAnalyticsCount,
+    );
 
-  // Print the raw response for debugging
-  AppLogger.info('Analytics Response: ${response.data}');
+    // Print the raw response for debugging
+    AppLogger.info('Analytics Response: ${response.data}');
 
-  if (response == null || response.data == null) {
-    return left('Response or response data is null');
-  }
-
-  if (response.data is! Map<String, dynamic>) {
-    return left('Invalid response format: expected Map<String, dynamic>');
-  }
-
-  final responseMap = response.data as Map<String, dynamic>;
-  final status = responseMap['status']?.toString().toLowerCase();
-  final message = responseMap['message']?.toString() ?? 'Unknown error';
-
-  if (status == 'success') {
-    final data = responseMap['data'];
-
-    if (data == null) {
-      return left('Missing "data" field in response');
+    if (response == null || response.data == null) {
+      return left('Response or response data is null');
     }
 
-    if (data is! Map<String, dynamic>) {
-      return left('Invalid data format: expected Map<String, dynamic>');
+    if (response.data is! Map<String, dynamic>) {
+      return left('Invalid response format: expected Map<String, dynamic>');
     }
 
-    final analyticsCount = AnalyticsCountModel.fromJson(data);
+    final responseMap = response.data as Map<String, dynamic>;
+    final status = responseMap['status']?.toString().toLowerCase();
+    final message = responseMap['message']?.toString() ?? 'Unknown error';
 
-    // Print parsed model for debugging
-    AppLogger.info('Parsed AnalyticsCount: $analyticsCount');
+    if (status == 'success') {
+      final data = responseMap['data'];
 
-    return right(analyticsCount);
+      if (data == null) {
+        return left('Missing "data" field in response');
+      }
+
+      if (data is! Map<String, dynamic>) {
+        return left('Invalid data format: expected Map<String, dynamic>');
+      }
+
+      final analyticsCount = AnalyticsCountModel.fromJson(data);
+
+      // Print parsed model for debugging
+      AppLogger.info('Parsed AnalyticsCount: $analyticsCount');
+
+      return right(analyticsCount);
+    }
+
+    return left(message);
   }
-
-  return left(message);
-}
 
 // Updated getPlantAlerts in PlantRepository to support pagination like getPlants
   Future<Either<String, Paginate<AlertModel>>> getPlantAlerts({

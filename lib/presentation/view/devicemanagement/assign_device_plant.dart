@@ -22,8 +22,8 @@ class _AssignDevicePlantPageState extends State<AssignDevicePlantPage> {
   String? selectedPlant;
 
   final List<String> deviceTypes = [
-   StringKeys.inverterText,
-   StringKeys.batteryText,
+    StringKeys.inverterText,
+    StringKeys.batteryText,
   ];
 
   final List<String> plantOptions = [
@@ -109,7 +109,7 @@ class _AssignDevicePlantPageState extends State<AssignDevicePlantPage> {
             Icon(Icons.person, color: AppColors.primary, size: 20),
             const SizedBox(width: 8),
             Text(
-             StringKeys.selectPlantText,
+              StringKeys.selectPlantText,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -121,9 +121,7 @@ class _AssignDevicePlantPageState extends State<AssignDevicePlantPage> {
         const SizedBox(height: 24),
 
         // Plant Label
-        const Text(
-        StringKeys.planttext
-        ),
+        const Text(StringKeys.planttext),
         const SizedBox(height: 8),
 
         // Plant Dropdown and Add Plant Button Row
@@ -131,19 +129,18 @@ class _AssignDevicePlantPageState extends State<AssignDevicePlantPage> {
           children: [
             Expanded(
               child: EliosDropdown<String>(
-                items: plantOptions,
-                onItemSelected: (value) {
-                  setState(() {
-                    selectedPlant = value;
-                  });
-                },
-                getLabel: (item) => item,
-                hintText: StringKeys.selectPlantText
-              ),
+                  items: plantOptions,
+                  onItemSelected: (value) {
+                    setState(() {
+                      selectedPlant = value;
+                    });
+                  },
+                  getLabel: (item) => item,
+                  hintText: StringKeys.selectPlantText),
             ),
             const SizedBox(width: 12),
             // ✅ SHOW BUTTON ONLY IF allowPlantCreation IS TRUE AND ROLE IS NOT END USER
-            if ((localStorage.getUser()?.allowPlantCreation ?? false) && 
+            if ((localStorage.getUser()?.allowPlantCreation ?? false) &&
                 localStorage.getUser()?.role != UserRole.endUser)
               CustomButton(
                 title: StringKeys.addPlanttext,
@@ -182,7 +179,7 @@ class _AssignDevicePlantPageState extends State<AssignDevicePlantPage> {
                         RouteName.devicecontentdata,
                         queryParameters: {
                           'deviceType': devicetype,
-                          'deviceSN': deviceSN 
+                          'deviceSN': deviceSN
                         },
                       );
                     }

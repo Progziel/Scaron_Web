@@ -33,34 +33,32 @@ class ActivityLogs extends StatelessWidget {
       child: BlocBuilder<ActivityLogCubit, ActivityLogState>(
         builder: (context, state) {
           return EliosResponsiveness(
-            mobile: SingleChildScrollView(
-              child: Column(
+              mobile: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: context.height * 0.4,
+                      child: ActivityOverTimeChart(),
+                    ),
+                    const Gap(10),
+                    SizedBox(
+                      height: context.height * 0.4,
+                      child: StatesActivityChart(),
+                    ),
+                    const Gap(10),
+                    SizedBox(
+                      height: context.height * 0.6,
+                      child: ActivityLogTable(),
+                    ),
+                  ],
+                ),
+              ),
+              desktop: SingleChildScrollView(
+                  child: Column(
                 children: [
                   SizedBox(
-                    height: context.height * 0.4,
-                    child: ActivityOverTimeChart(),
-                  ),
-                  const Gap(10),
-                  SizedBox(
-                    height: context.height * 0.4,
-                    child: StatesActivityChart(),
-                  ),
-                  const Gap(10),
-                  SizedBox(
-                    height: context.height * 0.6,
-                    child: ActivityLogTable(),
-                  ),
-                ],
-              ),
-            ),
-            desktop:
-              SingleChildScrollView(    child:
-            
-            Column(
-                  children: [
-                SizedBox(
-                  height: context.height * 0.5,
-                    child:  Row(
+                      height: context.height * 0.5,
+                      child: Row(
                         children: [
                           Expanded(
                             child: Padding(
@@ -81,23 +79,19 @@ class ActivityLogs extends StatelessWidget {
                             ),
                           ),
                         ],
-                                  )),
-                   
-                    const Gap(16),
+                      )),
+                  const Gap(16),
                   SizedBox(
-                         height: context.height * 1.1,
-                    child:  DashboardActivityScreen(
-                        showViewBn: false,
-                        showFilters: true,
-                    
+                    height: context.height * 1.1,
+                    child: DashboardActivityScreen(
+                      showViewBn: false,
+                      showFilters: true,
                     ),
-                    )
-               
-                  ],
-                )));
-              },
-            ),
-          );
-    
+                  )
+                ],
+              )));
+        },
+      ),
+    );
   }
 }

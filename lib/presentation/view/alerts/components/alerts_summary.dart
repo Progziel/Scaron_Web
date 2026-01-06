@@ -19,43 +19,52 @@ class AlertsSummary extends StatelessWidget {
         final inverterCount = summary?.inverter ?? 0;
         final batteryCount = summary?.battery ?? 0;
         final totalCount = summary?.total ?? 0;
-        
+
         // Calculate progress as percentage (0-100) for progress bar
         // If total is 0, show 0% progress
-        final inverterProgress = totalCount > 0 ? (inverterCount / totalCount * 100).clamp(0.0, 100.0) : 0.0;
-        final batteryProgress = totalCount > 0 ? (batteryCount / totalCount * 100).clamp(0.0, 100.0) : 0.0;
-        
+        final inverterProgress = totalCount > 0
+            ? (inverterCount / totalCount * 100).clamp(0.0, 100.0)
+            : 0.0;
+        final batteryProgress = totalCount > 0
+            ? (batteryCount / totalCount * 100).clamp(0.0, 100.0)
+            : 0.0;
+
         return EliosCommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Text(
-                    StringKeys.alertsSummaryText,
-                    style: AppStyles.subHeading()
-                  ),
+                  Text(StringKeys.alertsSummaryText,
+                      style: AppStyles.subHeading()),
                   Spacer(),
                   SizedBox(
                     height: 56,
-                    child: BlocBuilder<DashboardAlertCubit, DashboardAlertState>(
+                    child:
+                        BlocBuilder<DashboardAlertCubit, DashboardAlertState>(
                       builder: (context, state) {
                         final cubit = context.read<DashboardAlertCubit>();
                         // Map display text to period values
                         String getPeriodValue(String displayText) {
-                          if (displayText == StringKeys.dailyText) return StringKeys.dailyText;
-                          if (displayText == StringKeys.monthlyText) return StringKeys.monthlyText;
-                          if (displayText == StringKeys.yearlyText) return StringKeys.yearlyText;
+                          if (displayText == StringKeys.dailyText)
+                            return StringKeys.dailyText;
+                          if (displayText == StringKeys.monthlyText)
+                            return StringKeys.monthlyText;
+                          if (displayText == StringKeys.yearlyText)
+                            return StringKeys.yearlyText;
                           return StringKeys.dailyText;
                         }
-                        
+
                         String getDisplayText(String period) {
-                          if (period == StringKeys.dailyText) return StringKeys.dailyText;
-                          if (period == StringKeys.monthlyText) return StringKeys.monthlyText;
-                          if (period == StringKeys.yearlyText) return StringKeys.yearlyText;
+                          if (period == StringKeys.dailyText)
+                            return StringKeys.dailyText;
+                          if (period == StringKeys.monthlyText)
+                            return StringKeys.monthlyText;
+                          if (period == StringKeys.yearlyText)
+                            return StringKeys.yearlyText;
                           return StringKeys.dailyText;
                         }
-                        
+
                         return EliosDropdown<String>(
                           width: 200,
                           items: [
@@ -115,27 +124,24 @@ class AlertsSummary extends StatelessWidget {
     );
   }
 
-  Widget _buildAlertItem(String title, LinearGradient gradient, double value, double progress) {
+  Widget _buildAlertItem(
+      String title, LinearGradient gradient, double value, double progress) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: AppStyles.body()
-          ),
+          Text(title, style: AppStyles.body()),
           const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
-                child: _buildGradientProgressBar(gradient, progress.clamp(0.0, 100.0) / 100),
+                child: _buildGradientProgressBar(
+                    gradient, progress.clamp(0.0, 100.0) / 100),
               ),
               const SizedBox(width: 20),
-              Text(
-                value.toInt().toString(),
-                style: AppStyles.subHeading(color: AppColors.textPrimary)
-              ),
+              Text(value.toInt().toString(),
+                  style: AppStyles.subHeading(color: AppColors.textPrimary)),
             ],
           ),
         ],

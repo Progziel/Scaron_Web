@@ -10,16 +10,31 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
 
   final String goodsId;
   final String email;
-  DeviceDetailCubit({ required this.goodsId, required this.email}) : super(DeviceDetailState.empty());
+  DeviceDetailCubit({required this.goodsId, required this.email})
+      : super(DeviceDetailState.empty());
 
   // Get device detail by GoodsID
-  Future<void> getDeviceDetailByGoodsId(String goodsId) async {
-    developer.log('Fetching device detail for GoodsID: $goodsId', name: 'DeviceDetailCubit');
+  Future<void> getDeviceDetailByGoodsId() async {
+    if (goodsId.isEmpty) {
+      developer.log('goodsId is empty, skipping API call',
+          name: 'DeviceDetailCubit');
+      emit(state.copyWith(
+        isLoading: false,
+        deviceDetail: null,
+        errorMessage: 'Device ID is required',
+      ));
+      return;
+    }
+
+    developer.log('Fetching device detail for GoodsID: $goodsId',
+        name: 'DeviceDetailCubit');
     emit(state.copyWith(isLoading: true, errorMessage: null));
-    final response = await deviceRepository.getDeviceDetailByGoodsId(goodsId: goodsId);
+    final response =
+        await deviceRepository.getDeviceDetailByGoodsId(goodsId: goodsId);
     response.fold(
       (error) {
-        developer.log('Error fetching device detail: $error', name: 'DeviceDetailCubit');
+        developer.log('Error fetching device detail: $error',
+            name: 'DeviceDetailCubit');
         emit(state.copyWith(
           isLoading: false,
           deviceDetail: null,
@@ -27,7 +42,8 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
         ));
       },
       (deviceDetail) {
-        developer.log('Fetched device detail: ${deviceDetail.deviceName}', name: 'DeviceDetailCubit');
+        developer.log('Fetched device detail: ${deviceDetail.deviceName}',
+            name: 'DeviceDetailCubit');
         emit(state.copyWith(
           isLoading: false,
           deviceDetail: deviceDetail,
@@ -41,15 +57,18 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
 
   // Get device flow diagram
   Future<void> getDeviceFlowDiagram(String sn) async {
-    developer.log('Fetching device flow for SN: $sn', name: 'DeviceDetailCubit');
+    developer.log('Fetching device flow for SN: $sn',
+        name: 'DeviceDetailCubit');
     final response = await deviceRepository.getDeviceFlowDiagram(sn: sn);
     response.fold(
       (error) {
-        developer.log('Error fetching device flow: $error', name: 'DeviceDetailCubit');
+        developer.log('Error fetching device flow: $error',
+            name: 'DeviceDetailCubit');
         // Don't set error state, just log it
       },
       (deviceFlow) {
-        developer.log('Fetched device flow: ${deviceFlow.deviceType}', name: 'DeviceDetailCubit');
+        developer.log('Fetched device flow: ${deviceFlow.deviceType}',
+            name: 'DeviceDetailCubit');
         emit(state.copyWith(deviceFlow: deviceFlow));
       },
     );

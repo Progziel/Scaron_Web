@@ -9,14 +9,22 @@ class AddDeviceRepo {
     required String plantId,
     required String sn,
     required String deviceType,
+    String? dsn,
   }) async {
+    final data = {
+      'plantId': plantId,
+      'sn': sn,
+      'deviceType': deviceType,
+    };
+    
+    // Only add DSN if provided (for INVERTER device type)
+    if (dsn != null && dsn.isNotEmpty) {
+      data['dsn'] = dsn;
+    }
+    
     final response = await networkRepository.post(
       url: AppUrls.addDevice, 
-      data: {
-        'plantId': plantId,
-        'sn': sn,
-        'deviceType': deviceType,
-      },
+      data: data,
     );
 
     // Check both HTTP status code (200/201) and status field in response data

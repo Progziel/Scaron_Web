@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../styles/theme/app_color.dart';
 
-
 /// Reusable column selector dropdown with checkboxes
 class ColumnSelector extends StatelessWidget {
   /// List of columns to show in the dropdown
@@ -25,11 +24,8 @@ class ColumnSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(10),
-      border: Border.all(
-      color: AppColors.lightGrey
-      )
-      ),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.lightGrey)),
       child: PopupMenuButton<String>(
         color: AppColors.white,
         icon: const Icon(Icons.view_column, color: AppColors.grey),
@@ -44,12 +40,11 @@ class ColumnSelector extends StatelessWidget {
               children: [
                 Checkbox(
                   value: selectedIds.contains(col.id),
-                  onChanged: null, 
+                  onChanged: null,
                   checkColor: AppColors.primary,
                   // activeColor: AppColors.primary,
-                  fillColor: MaterialStateProperty.all(const Color.fromARGB(255, 255, 242, 217)),
-                 
-                  
+                  fillColor: MaterialStateProperty.all(
+                      const Color.fromARGB(255, 255, 242, 217)),
                 ),
                 const SizedBox(width: 8),
                 Expanded(

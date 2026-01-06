@@ -161,7 +161,12 @@ class ActivityLogTable extends StatelessWidget {
                           ),
                           const SizedBox(width: 16),
                           EliosDropdown<String>(
-                            items: const [StringKeys.all, StringKeys.login,  StringKeys.logout,  StringKeys.errorText],
+                            items: const [
+                              StringKeys.all,
+                              StringKeys.login,
+                              StringKeys.logout,
+                              StringKeys.errorText
+                            ],
                             onItemSelected: (value) {
                               if (value == StringKeys.all) {
                                 context
@@ -170,7 +175,8 @@ class ActivityLogTable extends StatelessWidget {
                               } else {
                                 context
                                     .read<ActivityLogCubit>()
-                                    .applyLogFilters({StringKeys.actions: value});
+                                    .applyLogFilters(
+                                        {StringKeys.actions: value});
                               }
                             },
                             getLabel: (item) => item,
@@ -234,7 +240,8 @@ class ActivityLogTable extends StatelessWidget {
 
                       // Build cells defensively so their count always matches columns (4)
                       List<DataCell> cells = [
-                        DataCell(Text("$sn", style: const TextStyle(fontSize: 12))),
+                        DataCell(
+                            Text("$sn", style: const TextStyle(fontSize: 12))),
                         DataCell(Text(log.fullName ?? StringKeys.unKnown,
                             style: const TextStyle(fontSize: 12))),
                         DataCell(Text(log.action ?? StringKeys.unKnown,

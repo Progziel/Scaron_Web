@@ -7,11 +7,11 @@ import 'package:elios_app/presentation/logic/device_detail/device_detail_state.d
 import 'package:elios_app/presentation/view/remote_settings/remote_settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-      
+
 class DeviceDetailOverviewScreen extends StatelessWidget {
   final String goodsId;
   final String email;
-  
+
   const DeviceDetailOverviewScreen({
     super.key,
     required this.goodsId,
@@ -19,12 +19,10 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
   });
 
   @override
-
-  
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => DeviceDetailCubit(goodsId: goodsId, email: email)
-        ..getDeviceDetailByGoodsId(goodsId),
+        ..getDeviceDetailByGoodsId(),
       child: Builder(
         builder: (context) {
           return Scaffold(
@@ -41,7 +39,8 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                   builder: (context, state) {
                     final deviceType = state.deviceDetail?.deviceType ?? '';
                     // Show remote settings only when we have an email and device is not a BATTERY
-                    if (email.isNotEmpty && deviceType.toUpperCase() != StringKeys.batteryText) {
+                    if (email.isNotEmpty &&
+                        deviceType.toUpperCase() != StringKeys.batteryText) {
                       return Padding(
                         padding: const EdgeInsets.only(right: 16.0),
                         child: InkWell(
@@ -58,7 +57,8 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                           },
                           child: Container(
                             height: 36,
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 8),
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               borderRadius: BorderRadius.circular(10),
@@ -97,4 +97,3 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
     );
   }
 }
-

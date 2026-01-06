@@ -16,10 +16,11 @@ import '../../../logic/device_detail/device_graph/device_graph_state.dart';
 import 'zoom_button.dart';
 
 class DeviceGraphCard extends StatelessWidget {
-   DeviceGraphCard({super.key});
+  DeviceGraphCard({super.key});
 
   // Key to access the actual chart's ZoomPanBehavior
-  final GlobalKey<SfCartesianChartState> _chartKey = GlobalKey<SfCartesianChartState>();
+  final GlobalKey<SfCartesianChartState> _chartKey =
+      GlobalKey<SfCartesianChartState>();
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +70,11 @@ class DeviceGraphCard extends StatelessWidget {
               TimePeriodTabs(
                 selectedTimePeriod: selectedTimePeriod,
                 onTimePeriodChanged: (timePeriod, date) {
-                  AppLogger.info('Time period changed: $timePeriod, date: $date');
-                  context.read<DeviceGraphCubit>().updateTimePeriod(timePeriod, date);
+                  AppLogger.info(
+                      'Time period changed: $timePeriod, date: $date');
+                  context
+                      .read<DeviceGraphCubit>()
+                      .updateTimePeriod(timePeriod, date);
                 },
               ),
               const SizedBox(height: 20),
@@ -116,7 +120,8 @@ class DeviceGraphCard extends StatelessWidget {
             String date;
             final timePeriod = timePeriods[index];
             if (timePeriod == 'day') {
-              date = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+              date =
+                  "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
             } else if (timePeriod == 'month') {
               date = "${now.year}-${now.month.toString().padLeft(2, '0')}";
             } else if (timePeriod == 'year') {
@@ -139,7 +144,9 @@ class DeviceGraphCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFFFF9500).withOpacity(0.1) : Colors.transparent,
+        color: isSelected
+            ? const Color(0xFFFF9500).withOpacity(0.1)
+            : Colors.transparent,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: isSelected ? const Color(0xFFFF9500) : const Color(0xFFE0E0E0),
@@ -158,7 +165,8 @@ class DeviceGraphCard extends StatelessWidget {
   // --------------------------------------------------------------
   // Data indicators (PV, Grid, Load …)
   // --------------------------------------------------------------
-  Widget _buildDataIndicators(Map<String, double> totals, DeviceGraphState state) {
+  Widget _buildDataIndicators(
+      Map<String, double> totals, DeviceGraphState state) {
     return Column(
       children: [
         Row(
@@ -170,7 +178,9 @@ class DeviceGraphCard extends StatelessWidget {
                 const Color(0xFFFF9500),
                 'Production',
                 state.visibleSeries.contains('Production'),
-                (context) => context.read<DeviceGraphCubit>().showOnlySeries('Production'),
+                (context) => context
+                    .read<DeviceGraphCubit>()
+                    .showOnlySeries('Production'),
               ),
             ),
             Expanded(
@@ -180,7 +190,9 @@ class DeviceGraphCard extends StatelessWidget {
                 const Color(0xFF2196F3),
                 'powerGrid',
                 state.visibleSeries.contains('powerGrid'),
-                (context) => context.read<DeviceGraphCubit>().showOnlySeries('powerGrid'),
+                (context) => context
+                    .read<DeviceGraphCubit>()
+                    .showOnlySeries('powerGrid'),
               ),
             ),
           ],
@@ -195,7 +207,9 @@ class DeviceGraphCard extends StatelessWidget {
                 const Color(0xFFE53935),
                 'Consumption',
                 state.visibleSeries.contains('Consumption'),
-                (context) => context.read<DeviceGraphCubit>().showOnlySeries('Consumption'),
+                (context) => context
+                    .read<DeviceGraphCubit>()
+                    .showOnlySeries('Consumption'),
               ),
             ),
             Expanded(
@@ -205,7 +219,9 @@ class DeviceGraphCard extends StatelessWidget {
                 const Color(0xFF4CAF50),
                 'ConsumedDirectly',
                 state.visibleSeries.contains('ConsumedDirectly'),
-                (context) => context.read<DeviceGraphCubit>().showOnlySeries('ConsumedDirectly'),
+                (context) => context
+                    .read<DeviceGraphCubit>()
+                    .showOnlySeries('ConsumedDirectly'),
               ),
             ),
           ],
@@ -275,7 +291,8 @@ class DeviceGraphCard extends StatelessWidget {
           if (timePeriod == 'day') {
             return d.powerGrid?.toDouble() ?? 0.0;
           } else {
-            return (d.powerToGrid?.toDouble() ?? 0.0) - (d.powerFromGrid?.toDouble() ?? 0.0);
+            return (d.powerToGrid?.toDouble() ?? 0.0) -
+                (d.powerFromGrid?.toDouble() ?? 0.0);
           }
         },
       },
@@ -289,20 +306,25 @@ class DeviceGraphCard extends StatelessWidget {
         'name': StringKeys.generation,
         'key': 'ConsumedDirectly',
         'color': const Color(0xFF4CAF50),
-        'yMapper': (DeviceGraphModel d) => d.consumedDirectly?.toDouble() ?? 0.0,
+        'yMapper': (DeviceGraphModel d) =>
+            d.consumedDirectly?.toDouble() ?? 0.0,
       },
     ];
 
-    final filteredTypes = types.where((type) => visibleSeries.contains(type['key'])).toList();
+    final filteredTypes =
+        types.where((type) => visibleSeries.contains(type['key'])).toList();
 
-    final isBarChart = timePeriod.toLowerCase() == 'month' || timePeriod.toLowerCase() == 'year';
+    final isBarChart = timePeriod.toLowerCase() == 'month' ||
+        timePeriod.toLowerCase() == 'year';
 
-    final series = filteredTypes.map<CartesianSeries<DeviceGraphModel, String>>((typeInfo) {
+    final series = filteredTypes
+        .map<CartesianSeries<DeviceGraphModel, String>>((typeInfo) {
       if (isBarChart) {
         return ColumnSeries<DeviceGraphModel, String>(
           dataSource: data,
           xValueMapper: (d, _) => d.timeLabel,
-          yValueMapper: (d, _) => (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
+          yValueMapper: (d, _) =>
+              (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
           name: typeInfo['name'] as String,
           color: typeInfo['color'] as Color,
           width: 0.6,
@@ -312,7 +334,8 @@ class DeviceGraphCard extends StatelessWidget {
         return LineSeries<DeviceGraphModel, String>(
           dataSource: data,
           xValueMapper: (d, _) => d.timeLabel,
-          yValueMapper: (d, _) => (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
+          yValueMapper: (d, _) =>
+              (typeInfo['yMapper'] as double Function(DeviceGraphModel))(d),
           name: typeInfo['name'] as String,
           color: typeInfo['color'] as Color,
           width: 2,
@@ -339,7 +362,8 @@ class DeviceGraphCard extends StatelessWidget {
         labelFormatter = (date) {
           final dayNum = int.tryParse(date) ?? 0;
           if (dayNum > 0 && dayNum <= 31) {
-            final dateObj = DateTime(DateTime.now().year, DateTime.now().month, dayNum);
+            final dateObj =
+                DateTime(DateTime.now().year, DateTime.now().month, dayNum);
             return DateFormat('d', locale.toString()).format(dateObj);
           }
           return date;
@@ -415,7 +439,8 @@ class DeviceGraphCard extends StatelessWidget {
             primaryXAxis: CategoryAxis(
               axisLine: const AxisLine(width: 0),
               majorTickLines: const MajorTickLines(size: 0),
-              labelStyle: const TextStyle(fontSize: 12, color: Color(0xFF666666)),
+              labelStyle:
+                  const TextStyle(fontSize: 12, color: Color(0xFF666666)),
               labelRotation: 45,
               labelIntersectAction: AxisLabelIntersectAction.rotate45,
               maximumLabels: 6,
@@ -432,7 +457,8 @@ class DeviceGraphCard extends StatelessWidget {
                 color: Colors.grey.withOpacity(0.2),
                 dashArray: const <double>[3, 3],
               ),
-              labelStyle: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
+              labelStyle:
+                  const TextStyle(fontSize: 14, color: Color(0xFF666666)),
             ),
             series: series,
             zoomPanBehavior: zoomPanBehavior,
@@ -462,7 +488,8 @@ class DeviceGraphCard extends StatelessWidget {
         labelFormatter = (s) {
           try {
             final locale = Localizations.localeOf(context);
-            return DateFormat('MM/dd', locale.toString()).format(DateTime.parse(s));
+            return DateFormat('MM/dd', locale.toString())
+                .format(DateTime.parse(s));
           } catch (_) {
             return s;
           }
@@ -476,7 +503,8 @@ class DeviceGraphCard extends StatelessWidget {
         labelFormatter = (s) {
           try {
             final locale = Localizations.localeOf(context);
-            return DateFormat('MMM yy', locale.toString()).format(DateTime.parse('$s-01'));
+            return DateFormat('MMM yy', locale.toString())
+                .format(DateTime.parse('$s-01'));
           } catch (_) {
             return s;
           }
@@ -488,7 +516,8 @@ class DeviceGraphCard extends StatelessWidget {
         selectedItem = state.selectedDate;
       }
     } else {
-      final today = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+      final today =
+          "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
       items = [today];
       selectedItem = today;
     }
@@ -516,19 +545,26 @@ class DeviceGraphCard extends StatelessWidget {
                       }
                     : null,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: isSelected ? const Color(0xFFFF9500) : Colors.transparent,
+                    color: isSelected
+                        ? const Color(0xFFFF9500)
+                        : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: isSelected ? const Color(0xFFFF9500) : const Color(0xFFE0E0E0),
+                      color: isSelected
+                          ? const Color(0xFFFF9500)
+                          : const Color(0xFFE0E0E0),
                     ),
                   ),
                   child: Text(
                     labelFormatter(item),
                     style: TextStyle(
-                      color: isSelected ? Colors.white : const Color(0xFF666666),
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                      color:
+                          isSelected ? Colors.white : const Color(0xFF666666),
+                      fontWeight:
+                          isSelected ? FontWeight.w600 : FontWeight.normal,
                       fontSize: 14,
                     ),
                   ),

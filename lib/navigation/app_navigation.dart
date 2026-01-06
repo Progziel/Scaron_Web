@@ -33,9 +33,9 @@ class AppNavigation {
     final ctx = _maybeContext;
     if (ctx == null) return;
     ctx.pushNamed(routeName,
-      extra: extra,
-      pathParameters: pathParameters ?? {},
-      queryParameters: queryParameters ?? {});
+        extra: extra,
+        pathParameters: pathParameters ?? {},
+        queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
 
@@ -87,9 +87,9 @@ class AppNavigation {
     final ctx = _maybeContext;
     if (ctx == null) return;
     ctx.goNamed(routeName,
-      extra: extra,
-      pathParameters: pathParameters ?? {},
-      queryParameters: queryParameters ?? {});
+        extra: extra,
+        pathParameters: pathParameters ?? {},
+        queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
 
@@ -102,9 +102,9 @@ class AppNavigation {
     final ctx = _maybeContext;
     if (ctx == null) return;
     ctx.replaceNamed(routeName,
-      extra: extra,
-      pathParameters: pathParameters ?? {},
-      queryParameters: queryParameters ?? {});
+        extra: extra,
+        pathParameters: pathParameters ?? {},
+        queryParameters: queryParameters ?? {});
     buildSidePanel();
   }
 
@@ -151,23 +151,23 @@ class AppNavigation {
 
   static int getSidePanelIndexFromRoute() {
     final currentPath = getCurrentPathFromBrowser();
-    
+
     // Check routes in order of side panel items
     if (currentPath.startsWith('/dashboard')) return 0;
     if (currentPath.startsWith('/users')) return 1;
-    if (currentPath.startsWith('/plantManagement') || 
-        currentPath.startsWith('/plantDetail') || 
-        currentPath.startsWith('/addplant') || 
+    if (currentPath.startsWith('/plantManagement') ||
+        currentPath.startsWith('/plantDetail') ||
+        currentPath.startsWith('/addplant') ||
         currentPath.startsWith('/updatePlant')) return 2;
-    if (currentPath.startsWith('/devicemanagement') || 
-        currentPath.startsWith('/deviceOverview') || 
-        currentPath.startsWith('/adddevice') || 
+    if (currentPath.startsWith('/devicemanagement') ||
+        currentPath.startsWith('/deviceOverview') ||
+        currentPath.startsWith('/adddevice') ||
         currentPath.startsWith('/generator-info')) return 3;
     if (currentPath.startsWith('/alerts')) return 4;
     if (currentPath.startsWith('/reportings')) return 5;
     if (currentPath.startsWith('/activity-logs')) return 6;
     if (currentPath.startsWith('/settings')) return 7;
-    
+
     return 0; // Default to dashboard
   }
 }

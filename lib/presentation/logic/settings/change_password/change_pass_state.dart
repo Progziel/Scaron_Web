@@ -1,4 +1,3 @@
-
 class ChangePasswordState {
   final String newPassword;
   final String confirmPassword;
@@ -51,11 +50,13 @@ class ChangePasswordState {
       newPassword: newPassword ?? this.newPassword,
       confirmPassword: confirmPassword ?? this.confirmPassword,
       isPasswordVisible: isPasswordVisible ?? this.isPasswordVisible,
-      isConfirmPasswordVisible: isConfirmPasswordVisible ?? this.isConfirmPasswordVisible,
+      isConfirmPasswordVisible:
+          isConfirmPasswordVisible ?? this.isConfirmPasswordVisible,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: errorMessage,
       isPasswordValid: isPasswordValid ?? this.isPasswordValid,
-      isConfirmPasswordValid: isConfirmPasswordValid ?? this.isConfirmPasswordValid,
+      isConfirmPasswordValid:
+          isConfirmPasswordValid ?? this.isConfirmPasswordValid,
       passwordErrorMessage: passwordErrorMessage,
     );
   }

@@ -1,4 +1,3 @@
-
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/core/utils/extension.dart';
@@ -134,13 +133,14 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
   @override
   Widget build(BuildContext context) {
     return FormField<T>(
-      initialValue: widget.selectedItem, // Set initial value for form validation
+      initialValue:
+          widget.selectedItem, // Set initial value for form validation
       validator: widget.validator,
       builder: (field) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (widget.labelText.isNotEmpty) 
+            if (widget.labelText.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
@@ -162,8 +162,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                       children: [
                         DropdownButtonHideUnderline(
                           child: DropdownButton2<T>(
-                            value: value, 
-                     
+                            value: value,
                             buttonStyleData: ButtonStyleData(
                               width: widget.width ?? double.infinity,
                               height: widget.height ?? 55,
@@ -198,7 +197,9 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                               maxHeight: widget.maxHeight ?? 200,
                               width: widget.width ??
                                   context.width *
-                                      (context.isSmallerThanDesktop ? 0.87 : 0.25),
+                                      (context.isSmallerThanDesktop
+                                          ? 0.87
+                                          : 0.25),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
                                 color: Colors.white,
@@ -214,7 +215,8 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                               scrollbarTheme: ScrollbarThemeData(
                                 radius: const Radius.circular(40),
                                 thickness: WidgetStateProperty.all<double>(6),
-                                thumbVisibility: WidgetStateProperty.all<bool>(true),
+                                thumbVisibility:
+                                    WidgetStateProperty.all<bool>(true),
                               ),
                             ),
                             menuItemStyleData: const MenuItemStyleData(
@@ -238,25 +240,34 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                                     height: 40,
                                     child: Container(
                                       width: double.infinity,
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 2),
                                       child: TextField(
                                         controller: _searchController,
                                         style: const TextStyle(fontSize: 14),
                                         decoration: InputDecoration(
                                           hintText: 'Search',
                                           isDense: true,
-                                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                                  horizontal: 12, vertical: 6),
                                           border: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(8),
-                                            borderSide: BorderSide(color: Colors.grey[300]!),
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey[300]!),
                                           ),
                                           enabledBorder: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(8),
-                                            borderSide: BorderSide(color: Colors.grey[300]!),
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            borderSide: BorderSide(
+                                                color: Colors.grey[300]!),
                                           ),
                                           focusedBorder: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(8),
-                                            borderSide: const BorderSide(color: Colors.orange),
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            borderSide: const BorderSide(
+                                                color: Colors.orange),
                                           ),
                                           filled: true,
                                           fillColor: Colors.grey[50],
@@ -275,7 +286,10 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                               final filtered = widget.items.where((item) {
                                 if (_searchQuery.isEmpty) return true;
                                 try {
-                                  return widget.getLabel(item).toLowerCase().contains(_searchQuery.toLowerCase());
+                                  return widget
+                                      .getLabel(item)
+                                      .toLowerCase()
+                                      .contains(_searchQuery.toLowerCase());
                                 } catch (_) {
                                   return true;
                                 }
@@ -309,7 +323,8 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                             customButton: widget.decoration != null
                                 ? TextField(
                                     enabled: false,
-                                    decoration: _buildDecoration(isOpen).copyWith(
+                                    decoration:
+                                        _buildDecoration(isOpen).copyWith(
                                       hintText: value != null
                                           ? widget.getLabel(value)
                                           : widget.hintText ?? "Select",

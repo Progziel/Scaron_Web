@@ -14,18 +14,19 @@ class NewPassword extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>ResetPasswordCubit() ,
-      child: BlocBuilder<ResetPasswordCubit, ResetPasswordState>(builder: (context, state) {
+      create: (context) => ResetPasswordCubit(),
+      child: BlocBuilder<ResetPasswordCubit, ResetPasswordState>(
+          builder: (context, state) {
         final cubit = context.read<ResetPasswordCubit>();
         return AuthLayout(
             isLoading: state.isLoading,
-            title:StringKeys.newPasswordText,
+            title: StringKeys.newPasswordText,
             subTitle: StringKeys.newPasswordTag,
-            buttonText:StringKeys.resetPassword,
+            buttonText: StringKeys.resetPassword,
             onPressed: () {
-       
-           cubit.resetPassword( context,);
-            
+              cubit.resetPassword(
+                context,
+              );
             },
             child: Form(
               key: formKey,
@@ -37,15 +38,14 @@ class NewPassword extends StatelessWidget {
                   AuthTextField(
                     labelText: StringKeys.password,
                     hintText: StringKeys.enterYourPassword,
-                     onChanged: (value) => cubit
-                      .updateNewPassword(value),
-                      validator: (value) => state.isPasswordValid
+                    onChanged: (value) => cubit.updateNewPassword(value),
+                    validator: (value) => state.isPasswordValid
                         ? null
                         : state.passwordErrorMessage,
                     onFieldSubmitted: (value) {
-                      
-                        cubit.resetPassword( context,);
-                    
+                      cubit.resetPassword(
+                        context,
+                      );
                     },
                     isPasswordField: true,
                   ),
@@ -53,15 +53,14 @@ class NewPassword extends StatelessWidget {
                   AuthTextField(
                     labelText: StringKeys.confirmPassword,
                     hintText: StringKeys.confirmPasswordHint,
-                     onChanged: (value) => cubit
-                      .updateConfirmPassword(value),
-                      validator: (value) => state.isConfirmPasswordValid
+                    onChanged: (value) => cubit.updateConfirmPassword(value),
+                    validator: (value) => state.isConfirmPasswordValid
                         ? null
                         : StringKeys.passwordDontMatch,
                     onFieldSubmitted: (value) {
-                     
-                      cubit.resetPassword( context,);
-                    
+                      cubit.resetPassword(
+                        context,
+                      );
                     },
                     isPasswordField: true,
                   ),

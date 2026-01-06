@@ -8,7 +8,6 @@ import 'interceptors/retry_interceptor.dart';
 import 'interceptors/refresh_token_interceptor.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-
 class DioClient {
   final Dio _dio;
 

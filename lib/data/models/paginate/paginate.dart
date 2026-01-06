@@ -95,9 +95,8 @@ class Paginate<T> {
         ? dataMap[dataKey]
         : dataMap.values.firstWhere((v) => v is List, orElse: () => []);
     final currentPage = dataMap["currentPage"] ?? 1;
-    final List<T> pageItems = rawData is List
-        ? parseList(rawData, dataFromJson).cast<T>()
-        : const [];
+    final List<T> pageItems =
+        rawData is List ? parseList(rawData, dataFromJson).cast<T>() : const [];
 
     return Paginate<T>(
       data: {currentPage: pageItems},

@@ -29,7 +29,7 @@ class AlertProblemDescriptionComponent extends StatelessWidget {
           const ProblemDescriptionCard(),
           const Gap(20),
           const Text(
-           StringKeys.alerttimetext,
+            StringKeys.alerttimetext,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w600,

@@ -6,8 +6,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 class AppImageService {
-  static const fileExtensions = [StringKeys.pdf, StringKeys.doc, StringKeys.docx, StringKeys.xls
-  , StringKeys.xlsx];
+  static const fileExtensions = [
+    StringKeys.pdf,
+    StringKeys.doc,
+    StringKeys.docx,
+    StringKeys.xls,
+    StringKeys.xlsx
+  ];
   static const maxFileSize = 1.5 * 1024 * 1024;
 
   Future<Uint8List?> pickSingleFile(
@@ -30,7 +35,7 @@ class AppImageService {
 
       // final selectedFile = File(file.path!);
       // if (await selectedFile.length() > maxFileSize) {
-      //   if (context.mounted) { 
+      //   if (context.mounted) {
       //     showCustomSnackbar(
       //         context: context,
       //         message: "File is too large. Max allowed size is 1.5MB.");

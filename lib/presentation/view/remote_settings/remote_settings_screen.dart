@@ -48,9 +48,11 @@ class RemoteSettingsScreen extends StatelessWidget {
             // ),
             body: BlocConsumer<RemoteSettingsCubit, RemoteSettingsState>(
               listener: (context, state) {
-               
                 if (state.successMessage != null) {
-                  showCustomSnackbar(context: context, message: state.successMessage ?? '',type: SnackbarType.success);
+                  showCustomSnackbar(
+                      context: context,
+                      message: state.successMessage ?? '',
+                      type: SnackbarType.success);
                   // ScaffoldMessenger.of(context).showSnackBar(
                   //   SnackBar(
                   //     content: Text(state.successMessage!),
@@ -65,12 +67,10 @@ class RemoteSettingsScreen extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                       AppIndicator(),
+                        AppIndicator(),
                         SpaceH10(),
-                        Text(
-                          'Loading remote settings...',
-                          style: AppStyles.body()
-                        ),
+                        Text('Loading remote settings...',
+                            style: AppStyles.body()),
                       ],
                     ),
                   );
@@ -95,7 +95,8 @@ class RemoteSettingsScreen extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.error_outline, size: 64, color: Colors.orange),
+                          const Icon(Icons.error_outline,
+                              size: 64, color: Colors.orange),
                           const SizedBox(height: 16),
                           const Text(
                             'No data available',
@@ -165,7 +166,9 @@ class RemoteSettingsScreen extends StatelessWidget {
           Expanded(
             child: RemoteSettingsSectionContent(
               sectionName: state.selectedSection,
-              fields: state.currentValues?.getFieldsForSection(state.selectedSection) ?? [],
+              fields: state.currentValues
+                      ?.getFieldsForSection(state.selectedSection) ??
+                  [],
               isLoading: state.isLoading,
               onUpdate: (registers) {
                 context.read<RemoteSettingsCubit>().updateRemoteSettings(
@@ -202,7 +205,9 @@ class RemoteSettingsScreen extends StatelessWidget {
           Expanded(
             child: RemoteSettingsSectionContent(
               sectionName: state.selectedSection,
-              fields: state.currentValues?.getFieldsForSection(state.selectedSection) ?? [],
+              fields: state.currentValues
+                      ?.getFieldsForSection(state.selectedSection) ??
+                  [],
               isLoading: state.isLoading,
               onUpdate: (registers) {
                 context.read<RemoteSettingsCubit>().updateRemoteSettings(
@@ -218,4 +223,3 @@ class RemoteSettingsScreen extends StatelessWidget {
     );
   }
 }
-

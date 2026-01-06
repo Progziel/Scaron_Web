@@ -4,8 +4,6 @@ import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:get_storage/get_storage.dart' show GetStorage;
 
-
-
 class LocalStorageService {
   static final instance = LocalStorageService._();
   factory LocalStorageService() => instance;
@@ -15,12 +13,13 @@ class LocalStorageService {
   void setString(String key, String value) {
     storage.write(key, value);
   }
+
   void setBool(String key, bool value) {
     storage.write(key, value);
   }
+
   String? getString(String key) {
     return storage.read(key);
-    
   }
 
   void remove(String key) {
@@ -62,6 +61,7 @@ class LocalStorageService {
     final refreshToken = storage.read('refreshToken');
     return refreshToken != null ? '$refreshToken' : '';
   }
+
   bool getIsRemember() {
     final isRemember = storage.read('isRemember');
     return isRemember ?? false;
@@ -96,7 +96,7 @@ class LocalStorageService {
 
   //set
   Future<void> setUser(UserModel user) async {
-    final jsonString = jsonEncode(user.toLocalJson()); 
+    final jsonString = jsonEncode(user.toLocalJson());
     await storage.write('user', jsonString);
   }
 
@@ -111,7 +111,8 @@ class LocalStorageService {
   void setMessagesCount(int count) {
     setString("messagesCount", count.toString());
   }
-void setRemember(bool isRemember) {
+
+  void setRemember(bool isRemember) {
     setBool("isRemember", isRemember);
   }
 

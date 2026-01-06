@@ -7,8 +7,6 @@ import 'package:elios_app/presentation/view/settings/components/settings_tab_vie
 import '../../../data/models/user_model/user_model.dart';
 import '../../../initializer.dart';
 
-
-
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -23,7 +21,9 @@ class _SettingsScreenState extends State<SettingsScreen>
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length:            (localStorage.getUser()?.role == UserRole.admin) ? 4 :3, vsync: this);
+    tabController = TabController(
+        length: (localStorage.getUser()?.role == UserRole.admin) ? 4 : 3,
+        vsync: this);
   }
 
   @override

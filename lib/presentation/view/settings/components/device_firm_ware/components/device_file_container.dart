@@ -9,6 +9,7 @@ import '../../../../../../core/translation/string_keys.dart';
 import '../../../../../../core/utils/app_logger_util.dart';
 
 class DeviceFileContainer extends StatefulWidget {
+  
   final Function(Uint8List? bytes, String? name) onFileSelected;
   final Uint8List? initialBytes;
   final String? initialName;
@@ -25,7 +26,7 @@ class DeviceFileContainer extends StatefulWidget {
   });
 
   @override
-  State<DeviceFileContainer> createState() => _DeviceFileContainerState();
+  State<DeviceFileContainer> createState() => _DeviceFileContainerState();                                                                                                                                                                                                                                                                  
 }
 
 class _DeviceFileContainerState extends State<DeviceFileContainer> {

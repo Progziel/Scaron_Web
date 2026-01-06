@@ -1,4 +1,3 @@
-
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/data/repositories/auth_repository/auth_repository.dart';
@@ -9,27 +8,27 @@ import '../../../../initializer.dart';
 import 'change_pass_state.dart';
 
 class ChangePasswordCubit extends Cubit<ChangePasswordState> {
-  final  authRepository = sl<AuthRepository>();
- 
-  ChangePasswordCubit()
-      : super(ChangePasswordState.initial());
+  final authRepository = sl<AuthRepository>();
 
+  ChangePasswordCubit() : super(ChangePasswordState.initial());
 
-final passwordController = TextEditingController();
-final confirmPasswordController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
 
   void updateNewPassword(String password) {
     final validationResult = Validators.validate(password);
     emit(state.copyWith(
       newPassword: password,
       isPasswordValid: validationResult.isValid,
-      isConfirmPasswordValid: _validateConfirmPassword(password, state.confirmPassword),
+      isConfirmPasswordValid:
+          _validateConfirmPassword(password, state.confirmPassword),
       passwordErrorMessage: validationResult.errorMessage,
     ));
   }
 
   void updateConfirmPassword(String confirmPassword) {
-    final isValid = _validateConfirmPassword(state.newPassword, confirmPassword);
+    final isValid =
+        _validateConfirmPassword(state.newPassword, confirmPassword);
     emit(state.copyWith(
       confirmPassword: confirmPassword,
       isConfirmPasswordValid: isValid,
@@ -41,7 +40,8 @@ final confirmPasswordController = TextEditingController();
   }
 
   void toggleConfirmPasswordVisibility() {
-    emit(state.copyWith(isConfirmPasswordVisible: !state.isConfirmPasswordVisible));
+    emit(state.copyWith(
+        isConfirmPasswordVisible: !state.isConfirmPasswordVisible));
   }
 
   bool _validateConfirmPassword(String password, String confirmPassword) {

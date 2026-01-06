@@ -50,95 +50,111 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
         }
       },
       onScaleEnd: (_) {},
-      behavior: HitTestBehavior.translucent, // Don't block all touches, just intercept scale
-      child: MultiBlocProvider(
-            providers: [
-              BlocProvider(create: (context)=> DeviceGraphCubit(goodsId: widget.goodsId, email: widget.email)),
-              BlocProvider(create: (context)=> DeviceBatteryGraphCubit(sn: widget.goodsId, )),
-              BlocProvider(create: (context)=> DeviceGeneratorCubit( goodsId: widget.goodsId, email: widget.email, ))
-            ],
-
-            child: BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
+      behavior: HitTestBehavior
+          .translucent, // Don't block all touches, just intercept scale
+      child: BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
         builder: (context, state) {
-          if (state.isLoading) {
-            return EliosResponsiveness(
-              mobile: const DeviceDetailMobileShimmer(),
-              desktop: const DeviceDetailShimmer(),
-            );
-          }
+          // Use sn from deviceDetail if available, otherwise fallback to goodsId
+          final effectiveSn = state.deviceDetail?.sn ?? widget.goodsId;
 
-          return EliosResponsiveness(
-            mobile: SingleChildScrollView(
-              physics: (_isFlowDiagramInteracting || _isGraphInteracting) 
-                  ? const NeverScrollableScrollPhysics() 
-                  : const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  // Device Information
-                  DeviceInformation(goodsId: widget.goodsId, email: widget.email),
-                  const SizedBox(height: 16),
-                  // Energy Flow Diagram
-                  SizedBox(
-                    height: 400,
-                    child: DeviceEnergyFlow(
-                      isMobile: true,
-                      goodIds: widget.goodsId,
-                      email: widget.email,
-                      onInteractionChanged: (isInteracting) {
-                        setState(() {
-                          _isFlowDiagramInteracting = isInteracting;
-                        });
-                      },
-                    ),
-                  ),
-              const SizedBox(height: 16),
-                  // Operating Data
-                  SizedBox(
-                    height: context.height * 0.6,
-                    child: state.deviceDetail?.deviceType == 'INVERTER'
-                        ? DeviceGraphCard()
-                        : DeviceBatteryGraphCard(sn: widget.goodsId),
-                  ),
-                ],
-              ),
-            ),
-            desktop: SingleChildScrollView(
-              physics: (_isFlowDiagramInteracting || _isGraphInteracting) 
-                  ? const NeverScrollableScrollPhysics() 
-                  : const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  // Device Information - Full Width
-                  DeviceInformation(goodsId: widget.goodsId, email: widget.email),
-                  const Gap(20),
-                  // Energy Flow - Full Width
-                  SizedBox(
-                    height: context.height * 0.8,
-                    child: DeviceEnergyFlow(
-                      isMobile: false, 
-                      goodIds: widget.goodsId, 
-                      email: widget.email       ,
-                      onInteractionChanged: (isInteracting) {
-                        setState(() {
-                          _isFlowDiagramInteracting = isInteracting;
-                        });
-                      },
-                    ),
-                  ),
-                  const Gap(20),
-                  // Operating Data
-                  state.deviceDetail?.deviceType == 'INVERTER'
-                      ? DeviceGraphCard()
-                      : DeviceBatteryGraphCard(sn: widget.goodsId),
-                  const Gap(20),
-                ],
-              ),
-            ),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                  create: (context) => DeviceGraphCubit(
+                      goodsId: widget.goodsId, email: widget.email)),
+              BlocProvider(
+                  key: ValueKey('battery_graph_$effectiveSn'),
+                  create: (context) => DeviceBatteryGraphCubit(
+                      sn: effectiveSn.isNotEmpty
+                          ? effectiveSn
+                          : widget.goodsId)),
+              BlocProvider(
+                  create: (context) => DeviceGeneratorCubit(
+                      goodsId: widget.goodsId, email: widget.email))
+            ],
+            child: _buildContent(state, effectiveSn),
           );
         },
       ),
+    );
+  }
+
+  Widget _buildContent(DeviceDetailState state, String effectiveSn) {
+    if (state.isLoading) {
+      return EliosResponsiveness(
+        mobile: const DeviceDetailMobileShimmer(),
+        desktop: const DeviceDetailShimmer(),
+      );
+    }
+
+    return EliosResponsiveness(
+      mobile: SingleChildScrollView(
+        physics: (_isFlowDiagramInteracting || _isGraphInteracting)
+            ? const NeverScrollableScrollPhysics()
+            : const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            // Device Information
+            DeviceInformation(goodsId: widget.goodsId, email: widget.email),
+            const SizedBox(height: 16),
+            // Energy Flow Diagram
+            SizedBox(
+              height: 400,
+              child: DeviceEnergyFlow(
+                isMobile: true,
+                goodIds: widget.goodsId,
+                email: widget.email,
+                onInteractionChanged: (isInteracting) {
+                  setState(() {
+                    _isFlowDiagramInteracting = isInteracting;
+                  });
+                },
+              ),
+            ),
+            const SizedBox(height: 16),
+            // Operating Data
+            SizedBox(
+              height: context.height * 0.6,
+              child: state.deviceDetail?.deviceType == 'INVERTER'
+                  ? DeviceGraphCard()
+                  : DeviceBatteryGraphCard(sn: effectiveSn),
+            ),
+          ],
+        ),
+      ),
+      desktop: SingleChildScrollView(
+        physics: (_isFlowDiagramInteracting || _isGraphInteracting)
+            ? const NeverScrollableScrollPhysics()
+            : const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            // Device Information - Full Width
+            DeviceInformation(goodsId: widget.goodsId, email: widget.email),
+            const Gap(20),
+            // Energy Flow - Full Width
+            SizedBox(
+              height: context.height * 0.8,
+              child: DeviceEnergyFlow(
+                isMobile: false,
+                goodIds: widget.goodsId,
+                email: widget.email,
+                onInteractionChanged: (isInteracting) {
+                  setState(() {
+                    _isFlowDiagramInteracting = isInteracting;
+                  });
+                },
+              ),
+            ),
+            const Gap(20),
+            // Operating Data
+            state.deviceDetail?.deviceType == 'INVERTER'
+                ? DeviceGraphCard()
+                : DeviceBatteryGraphCard(sn: effectiveSn),
+            const Gap(20),
+          ],
+        ),
       ),
     );
   }

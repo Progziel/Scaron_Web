@@ -9,10 +9,9 @@ String get baseUrl => "https://sacron-backend.devstagearea.com/api";
 String get apiUrl => "https://sacron-backend.devstagearea.com/api";
 String get localApiUrl => "https://sacron-backend.devstagearea.com/api";
 
-
-
 // Third-party endpoints (hardcoded for simplicity)
-String get thirdPartyBaseUrl => "http://www.cloudinverter.net/dist/server/api/CodeIgniter/index.php";
+String get thirdPartyBaseUrl =>
+    "http://www.cloudinverter.net/dist/server/api/CodeIgniter/index.php";
 String get thirdPartyBaseUrl2 => "https://eu.uzenergy-portal.com";
 
 const defaultUser = AppImages.dummyUser;
@@ -21,4 +20,3 @@ const defaultUser = AppImages.dummyUser;
 String get googleMapKey => 'AIzaSyB8HAul4vIiKkXgT7D_7WizIJTU0oWsCF8';
 
 // WEB CODE
-

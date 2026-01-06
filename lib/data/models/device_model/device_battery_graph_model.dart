@@ -20,16 +20,47 @@ class DeviceBatteryGraphModel {
   });
 
   factory DeviceBatteryGraphModel.fromJson(Map<String, dynamic> json) {
+    // Calculate average temperature from t1, t2, t3, t4, t5
+    double? calculateAvgTemp() {
+      final tempValues = <double>[];
+
+      // Parse t1, t2, t3, t4, t5
+      for (var key in ['t1', 't2', 't3', 't4', 't5']) {
+        final value = _parseDouble(json[key]);
+        if (value != null) {
+          tempValues.add(value);
+        }
+      }
+
+      if (tempValues.isEmpty) {
+        // Fallback to t_ENV if available
+        return _parseDouble(json['t_ENV']);
+      }
+
+      final sum = tempValues.fold<double>(0.0, (sum, temp) => sum + temp);
+      return sum / tempValues.length;
+    }
+
     return DeviceBatteryGraphModel(
       sn: json['sn'] as String?,
       time: json['time'] as String?,
-      avgTemp: (json['avgTemp'] as num?)?.toDouble(),
-      batteryChg: (json['batteryChg'] as num?)?.toDouble(),
-      batteryDischg: (json['batteryDischg'] as num?)?.toDouble(),
-      power: (json['power'] as num?)?.toDouble(),
-      soc: (json['soc'] as num?)?.toDouble(),
-      voltage: (json['voltage'] as num?)?.toDouble(),
+      avgTemp: calculateAvgTemp(),
+      batteryChg: _parseDouble(json['ch_TODAY']),
+      batteryDischg: _parseDouble(json['dh_TODAY']),
+      power: _parseDouble(json['power_1']),
+      soc: _parseDouble(json['soc_1']),
+      voltage: _parseDouble(json['v_TOTAL_1']),
     );
+  }
+
+  static double? _parseDouble(dynamic value) {
+    if (value == null) return null;
+    if (value is num) return value.toDouble();
+    if (value is String) {
+      final parsed = double.tryParse(value);
+      return parsed;
+    }
+    return null;
   }
 
   Map<String, dynamic> toJson() {

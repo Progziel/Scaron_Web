@@ -1,12 +1,9 @@
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
-
 import 'package:elios_app/core/widgets/spider_view/energymodel.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:graphite/graphite.dart';
-
 import '../../../presentation/logic/plant_management/plant_flow_diagram/plant_flow_cubit.dart';
 import '../../../presentation/logic/plant_management/plant_flow_diagram/plant_flow_state.dart';
 import '../../../presentation/view/plantmanagement/plant_details/plant_detail_tab_view/plant_detail_overview/components/plant_flow_device_info.dart';
@@ -155,7 +152,6 @@ class _SpiderViewState extends State<SpiderView> {
           return Center(child: AppIndicator());
         }
 
-
         if (state is PlantFlowLoaded) {
           final root = state.rootNode;
 
@@ -167,9 +163,7 @@ class _SpiderViewState extends State<SpiderView> {
           final nodeInputs = _buildGraphiteNodes(root);
           final totalNodes = nodeInputs.length;
 
-          
           if (!_hasAutoScaled) {
-          
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (mounted) {
                 _autoScale(totalNodes, context);
@@ -177,13 +171,10 @@ class _SpiderViewState extends State<SpiderView> {
             });
           }
 
-        
-
           return Column(
             children: [
               Expanded(
                 child: SingleChildScrollView(
-                  
                   child: InteractiveViewer(
                     transformationController: _transformationController,
                     // Chota boundary margin - graph andar hi rahega
@@ -211,15 +202,15 @@ class _SpiderViewState extends State<SpiderView> {
                           totalNodes > 25
                               ? 25
                               : totalNodes > 20
-                              ? 28
-                              : totalNodes > 15
-                              ? 32
-                              : totalNodes > 10
-                              ? 35
-                              : 25,
+                                  ? 28
+                                  : totalNodes > 15
+                                      ? 32
+                                      : totalNodes > 10
+                                          ? 35
+                                          : 25,
                         ),
                         orientation: MatrixOrientation.Horizontal,
-                        
+
                         nodeBuilder: (context, node) {
                           final energyNode = _findNode(root, node.id)!;
                           return GestureDetector(
@@ -230,8 +221,8 @@ class _SpiderViewState extends State<SpiderView> {
                                       context: context,
                                       builder: (BuildContext dialogContext) =>
                                           PlantDeviceInfoDialog(
-                                            node: energyNode,
-                                          ),
+                                        node: energyNode,
+                                      ),
                                     );
                                   },
                             child: _buildEnergyNodeWidget(
@@ -250,50 +241,49 @@ class _SpiderViewState extends State<SpiderView> {
               // Zoom controls
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    InkWell(
-                      onTap: _zoomIn,
-                      child: CircleAvatar(
-                        radius: 20,
-                        backgroundColor: AppColors.primary.withValues(
-                          alpha: 0.7,
-                        ),
-                        child: Icon(Icons.add, size: 24, color: Colors.white),
+                children: [
+                  InkWell(
+                    onTap: _zoomIn,
+                    child: CircleAvatar(
+                      radius: 20,
+                      backgroundColor: AppColors.primary.withValues(
+                        alpha: 0.7,
+                      ),
+                      child: Icon(Icons.add, size: 24, color: Colors.white),
+                    ),
+                  ),
+                  SpaceW10(),
+                  InkWell(
+                    onTap: _resetZoom,
+                    child: CircleAvatar(
+                      radius: 20,
+                      backgroundColor: AppColors.primary.withValues(
+                        alpha: 0.7,
+                      ),
+                      child: Icon(
+                        Icons.center_focus_strong,
+                        size: 20,
+                        color: Colors.white,
                       ),
                     ),
-                    SpaceW10(),
-                    InkWell(
-                      onTap: _resetZoom,
-                      child: CircleAvatar(
-                        radius: 20,
-                        backgroundColor: AppColors.primary.withValues(
-                          alpha: 0.7,
-                        ),
-                        child: Icon(
-                          Icons.center_focus_strong,
-                          size: 20,
-                          color: Colors.white,
-                        ),
+                  ),
+                  SpaceW10(),
+                  InkWell(
+                    onTap: _zoomOut,
+                    child: CircleAvatar(
+                      radius: 20,
+                      backgroundColor: AppColors.primary.withValues(
+                        alpha: 0.7,
+                      ),
+                      child: Icon(
+                        Icons.remove,
+                        size: 24,
+                        color: Colors.white,
                       ),
                     ),
-                        SpaceW10(),
-                    InkWell(
-                      onTap: _zoomOut,
-                      child: CircleAvatar(
-                        radius: 20,
-                        backgroundColor: AppColors.primary.withValues(
-                          alpha: 0.7,
-                        ),
-                        child: Icon(
-                          Icons.remove,
-                          size: 24,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              
+                  ),
+                ],
+              ),
             ],
           );
         }

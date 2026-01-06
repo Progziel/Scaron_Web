@@ -13,7 +13,7 @@ import '../../../../logic/upload_images/upload_images_cubit.dart';
 import '../../../../logic/upload_images/upload_images_state.dart';
 
 class ProfileSettings extends StatelessWidget {
-  const ProfileSettings({super.key});
+  const   ProfileSettings({super.key});
 
   @override
   Widget build(BuildContext context) {

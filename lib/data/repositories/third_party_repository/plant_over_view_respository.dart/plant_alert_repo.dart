@@ -6,12 +6,10 @@ import '../../../../initializer.dart';
 import '../../../models/alerts_model/alert_model.dart';
 
 class PlantAlertRepository {
-
   Future<Either<String, List<AlertModel>>> getAlertPlant({
     required String memberId,
     required String autoGroupId,
     required String selectType,
- 
   }) async {
     try {
       final response = await networkRepository.post(
@@ -23,7 +21,6 @@ class PlantAlertRepository {
           "MemberID": memberId,
           "GoodsID": autoGroupId,
           "selectType": selectType,
-      
         },
       );
 

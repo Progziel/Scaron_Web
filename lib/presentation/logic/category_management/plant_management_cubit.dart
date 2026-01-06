@@ -1,4 +1,3 @@
-
 import 'package:elios_app/presentation/logic/category_management/plant_management_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/styles/app_images.dart'; // For avatar placeholder
@@ -29,11 +28,10 @@ class PlantManagementCubit extends Cubit<PlantManagementState> {
         'id': 2,
         'status': 'Offline',
         'name': 'Ontario Lake Plant',
-        
         'owner': 'Noah Campbell',
         'avatar': AppImages.dummyUser,
         'location': 'Kingston, Ontario',
-         'sn': '1012020000001330',
+        'sn': '1012020000001330',
         'deviceTotal': 3,
         'capacity': '12 kW',
         'createdDate': '2024-10-12',
@@ -45,7 +43,7 @@ class PlantManagementCubit extends Cubit<PlantManagementState> {
         'owner': 'Liam Bennett',
         'avatar': AppImages.dummyUser,
         'location': 'Calgary, Alberta',
-         'sn': '1012020000001520',
+        'sn': '1012020000001520',
         'deviceTotal': 5,
         'capacity': '9 kW',
         'createdDate': '2024-10-12',
@@ -57,7 +55,7 @@ class PlantManagementCubit extends Cubit<PlantManagementState> {
         'owner': 'Ethan Tremblay',
         'avatar': AppImages.dummyUser,
         'location': 'Vancouver, BC',
-         'sn': '1012020000001820',
+        'sn': '1012020000001820',
         'deviceTotal': 5,
         'capacity': '28 kW',
         'createdDate': '2024-10-12',
@@ -88,12 +86,16 @@ class PlantManagementCubit extends Cubit<PlantManagementState> {
   }
 
   void deletePlant(int id) {
-    final updatedPlants = state.plants?.where((plant) => plant['id'] != id).toList();
+    final updatedPlants =
+        state.plants?.where((plant) => plant['id'] != id).toList();
     emit(state.copyWith(plants: updatedPlants));
   }
-  
+
   int get totalCount => state.plants?.length ?? 0;
-  int get onlineCount => state.plants?.where((p) => p['status'] == 'Online').length ?? 0;
-  int get offlineCount => state.plants?.where((p) => p['status'] == 'Offline').length ?? 0;
-  int get faultsCount => state.plants?.where((p) => p['status'] == 'Faults').length ?? 0;
+  int get onlineCount =>
+      state.plants?.where((p) => p['status'] == 'Online').length ?? 0;
+  int get offlineCount =>
+      state.plants?.where((p) => p['status'] == 'Offline').length ?? 0;
+  int get faultsCount =>
+      state.plants?.where((p) => p['status'] == 'Faults').length ?? 0;
 }

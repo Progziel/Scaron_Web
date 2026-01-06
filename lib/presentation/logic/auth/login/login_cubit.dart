@@ -22,14 +22,14 @@ class LoginCubit extends Cubit<LoginState> {
     if (isRemember) {
       final savedEmail = localStorage.getRememberedEmail();
       final savedPassword = localStorage.getRememberedPassword();
-      
+
       if (savedEmail != null && savedEmail.isNotEmpty) {
         email = savedEmail;
       }
       if (savedPassword != null && savedPassword.isNotEmpty) {
         password = savedPassword;
       }
-      
+
       emit(state.copyWith(isRemember: true));
     }
   }
@@ -49,12 +49,12 @@ class LoginCubit extends Cubit<LoginState> {
   void toggleRememberMe() {
     final newValue = !state.isRemember;
     localStorage.setRemember(newValue);
-    
+
     // If unchecking remember me, clear saved credentials
     if (!newValue) {
       localStorage.clearRememberedCredentials();
     }
-    
+
     emit(state.copyWith(isRemember: newValue));
   }
 
@@ -115,6 +115,4 @@ class LoginCubit extends Cubit<LoginState> {
           ),
         );
   }
-
-  
 }

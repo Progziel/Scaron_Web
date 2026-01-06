@@ -38,8 +38,7 @@ class UpdateMoreInfoForm extends StatelessWidget {
         final cubit = context.read<UpdatePlantCubit>();
         final uploadCubit = context.read<UploadImageCubit>();
      final plantModel = context.read<UpdatePlantCubit>().state.plantModel;
-        // Preload images if not already
-       
+   
           WidgetsBinding.instance.addPostFrameCallback((_) {
              uploadCubit.setInitialImages(
           singleImageUrl: plantModel.plantProfile,

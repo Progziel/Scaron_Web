@@ -54,7 +54,6 @@ class ForgetPassword extends StatelessWidget {
                       }
                     },
                   ),
-        
                 ],
               ),
             ));

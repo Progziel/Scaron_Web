@@ -63,10 +63,10 @@ class DashboardAlertCubit extends Cubit<DashboardAlertState> {
       },
       (paginateData) {
         totalPages = paginateData.totalPages;
-        
+
         // Merge pagination data if loading more pages
         Paginate<AlertModel> mergedPaginate;
-        
+
         if (currentPage == 1) {
           // First page - use data as is
           mergedPaginate = paginateData;
@@ -74,12 +74,13 @@ class DashboardAlertCubit extends Cubit<DashboardAlertState> {
           // Get existing alerts
           final existingAlerts = state.alerts;
           final newAlerts = paginateData.getPageData(paginateData.currentPage);
-          
+
           // Merge only unique alerts based on their id or goodsID
           final existingIds = existingAlerts.map((a) => a.goodsID).toSet();
-          final newUniqueAlerts = newAlerts.where((a) => !existingIds.contains(a.goodsID)).toList();
+          final newUniqueAlerts =
+              newAlerts.where((a) => !existingIds.contains(a.goodsID)).toList();
           final allAlerts = [...existingAlerts, ...newUniqueAlerts];
-          
+
           // Create updated paginate with merged data and preserve counts from API
           mergedPaginate = paginateData.copyWith(
             data: {1: allAlerts}, // Store all alerts in page 1 for cached list
@@ -128,15 +129,16 @@ class DashboardAlertCubit extends Cubit<DashboardAlertState> {
 
   Future<void> fetchAlertsSummary({String? period}) async {
     if (isClosed) return;
-    
+
     final selectedPeriod = period ?? state.period;
-    
+
     emit(state.copyWith(isLoadingSummary: true, period: selectedPeriod));
-    
-    final response = await plantRepository.getAlertsSummary(period: selectedPeriod);
-    
+
+    final response =
+        await plantRepository.getAlertsSummary(period: selectedPeriod);
+
     if (isClosed) return;
-    
+
     response.fold(
       (error) {
         AppLogger.info('Error fetching alerts summary: $error');

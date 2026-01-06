@@ -7,7 +7,7 @@ class StringKeys {
   static const selectDeviceType = 'selectDeviceType';
   static const addSN = 'addSN';
   static const allRoles = 'All Roles';
-  static const noDeviceSerialNumber = 'No Serial Number Found';
+  static const noDeviceSerialNumber = 'No Serial Numb er Found';
   static const name = 'Name';
   static const snPopupText = 'Serial number and device type are required';
   static const loadingPlantsInfo = 'Loading plant info...';
@@ -829,5 +829,4 @@ class StringKeys {
 //No Data Title
   static const noDataInverter =
       'No inverter has been found. Please add an inverter';
-      
 }

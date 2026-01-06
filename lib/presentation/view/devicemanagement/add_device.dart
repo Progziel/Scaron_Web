@@ -124,10 +124,9 @@ class AddDeviceView extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   EliosWidgetTextField(
                                     labelText: StringKeys.sntext,
-                                    hintText:
-                                        'Enter serial number (max 20 characters)',
+                                    hintText: 'Enter serial number',
                                     controller: cubit.serialNumberController,
-                                    maxLength: 20,
+                                    // maxLength: 20,
 
                                     // inputFormatters: [
                                     //   FilteringTextInputFormatter.digitsOnly,
@@ -143,7 +142,7 @@ class AddDeviceView extends StatelessWidget {
 
                                       // Check if it's within max length
                                       if (value.length > 20) {
-                                        return 'Serial number must be maximum 20 characters';
+                                        return 'Serial number ';
                                       }
 
                                       // Check if it contains only digits
@@ -214,6 +213,7 @@ class AddDeviceView extends StatelessWidget {
                                         context, cubit, plantCubit),
 
                                   const SizedBox(height: 50),
+
                                   SizedBox(
                                     width: double.infinity,
                                     child: EliosButton(

@@ -55,7 +55,6 @@ class AppRouter {
           final isRemember = localStorage.getIsRemember();
           if (isRemember == true) return '/dashboard';
           return '/login';
-         
         },
         name: RouteName.appOrchestrator,
         pageBuilder: (context, state) => const AppOrchestrator(),
@@ -158,12 +157,15 @@ class AppRouter {
                   : (state.extra is Map
                       ? (state.extra as Map)["userId"] as String
                       : '');
-                       final userRole = state.extra is String
+              final userRole = state.extra is String
                   ? state.extra as String
                   : (state.extra is Map
                       ? (state.extra as Map)["userRole"] as String
                       : '');
-              return UserOverviewScreen(userId: userId, userRole: userRole,);
+              return UserOverviewScreen(
+                userId: userId,
+                userRole: userRole,
+              );
             },
           ),
           troute.TransitionRoute.fadeTransitionRoute(
@@ -305,8 +307,14 @@ class AppRouter {
             name: RouteName.deviceOverview,
             pageBuilder: (context, state) {
               final params = state.extra as Map<String, dynamic>;
-              final goodsId = params['goodsId']?.toString() ?? '';
-              final email = params['email']?.toString() ?? '';
+              // Handle both key formats: 'Goods ID' (from StringKeys.goodsId) and 'goodsId'
+              final goodsId = params['Goods ID']?.toString() ??
+                  params['goodsId']?.toString() ??
+                  '';
+              // Handle both key formats: 'Email' (from StringKeys.email) and 'email'
+              final email = params['Email']?.toString() ??
+                  params['email']?.toString() ??
+                  '';
 
               return DeviceDetailOverviewScreen(
                 goodsId: goodsId,
@@ -324,23 +332,24 @@ class AppRouter {
           ),
 
           troute.TransitionRoute.fadeTransitionRoute(
-             path: '/generator-info',
-
-            name: RouteName.generatorinfo,
-            pageBuilder: (context, state) {
+              path: '/generator-info',
+              name: RouteName.generatorinfo,
+              pageBuilder: (context, state) {
                 final goodsId = state.extra is String
-                  ? state.extra as String
-                  : (state.extra is Map
-                      ? (state.extra as Map)['goodsId'] as String
-                      : '');
-                  final email = state.extra is String
-                  ? state.extra as String
-                  : (state.extra is Map
-                      ? (state.extra as Map)['email'] as String
-                      : '');
-              return  GeneratorinfoScreen(goodsId: goodsId, email: email,);
-            }
-          ),
+                    ? state.extra as String
+                    : (state.extra is Map
+                        ? (state.extra as Map)['goodsId'] as String
+                        : '');
+                final email = state.extra is String
+                    ? state.extra as String
+                    : (state.extra is Map
+                        ? (state.extra as Map)['email'] as String
+                        : '');
+                return GeneratorinfoScreen(
+                  goodsId: goodsId,
+                  email: email,
+                );
+              }),
           troute.TransitionRoute.fadeTransitionRoute(
             path: '/plantManagement',
             name: RouteName.plantManagement,

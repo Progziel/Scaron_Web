@@ -1,13 +1,14 @@
 import 'package:elios_app/data/models/paginate/paginate.dart';
 import '../../../data/enums/user_enums.dart';
 import '../../../data/models/user_model/user_list_model.dart';
+
 class UserManagementState {
   final UserFilterRole selectedRole;
   final Paginate<UserListModel> users;
   final Map<UserFilterRole, int> counts;
   final String searchQuery;
-  final bool isLoading;              // Initial loading
-  final bool isPaginationLoading;    // Pagination loading
+  final bool isLoading; // Initial loading
+  final bool isPaginationLoading; // Pagination loading
   final String? errorMessage;
   final Map<String, dynamic>? userFilters;
   final int activeUserCount;

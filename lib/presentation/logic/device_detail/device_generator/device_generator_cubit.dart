@@ -1,5 +1,3 @@
-
-
 import 'package:bloc/bloc.dart';
 
 import '../../../../core/translation/string_keys.dart';
@@ -14,19 +12,27 @@ class DeviceGeneratorCubit extends Cubit<DeviceGeneratorState> {
 
   final String goodsId;
   final String email;
-DeviceGeneratorCubit({required this.goodsId, required this.email})
-    : super(DeviceGeneratorState.empty()) {
-  getDeviceDetailByGoodsId();
-}
+  DeviceGeneratorCubit({required this.goodsId, required this.email})
+      : super(DeviceGeneratorState.empty()) {
+    getDeviceDetailByGoodsId();
+  }
 
   Future<void> getDeviceDetailByGoodsId() async {
-   
+    if (goodsId.isEmpty || email.isEmpty) {
+      AppLogger.error('goodsId or email is empty, skipping generator API call');
+      emit(state.copyWith(
+        isLoading: false,
+        generatorDetail: null,
+        errorMessage: 'Device ID and email are required',
+      ));
+      return;
+    }
+
     emit(state.copyWith(isLoading: true, errorMessage: null));
     final response = await deviceGeneratorRepository.getDeviceGenerator(
         goodsId: goodsId, email: email);
     response.fold(
       (error) {
-      
         emit(state.copyWith(
           isLoading: false,
           generatorDetail: null,
@@ -43,7 +49,8 @@ DeviceGeneratorCubit({required this.goodsId, required this.email})
       },
     );
   }
-  Future<void> updateGenForceMode(int mode,context) async {
+
+  Future<void> updateGenForceMode(int mode, context) async {
     emit(state.copyWith(isLoading: true));
 
     final response = await deviceGeneratorRepository.updateGeneratorStatus(
@@ -63,7 +70,10 @@ DeviceGeneratorCubit({required this.goodsId, required this.email})
       },
       (success) {
         AppLogger.info('GenForce updated to mode: $mode');
-           showCustomSnackbar(context: context, message: StringKeys.generatorUpdateSuccess,type: SnackbarType.success);
+        showCustomSnackbar(
+            context: context,
+            message: StringKeys.generatorUpdateSuccess,
+            type: SnackbarType.success);
         getDeviceDetailByGoodsId();
       },
     );

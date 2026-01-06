@@ -12,19 +12,31 @@ class AddDeviceCubit extends Cubit<AddDeviceState> {
   final AddDeviceRepo addDeviceRepo = AddDeviceRepo();
 
   late final TextEditingController _serialNumberController;
+  late final TextEditingController _dsnController;
 
   AddDeviceCubit() : super(AddDeviceState.initial()) {
     _serialNumberController = TextEditingController();
+    _dsnController = TextEditingController();
   }
 
   TextEditingController get serialNumberController => _serialNumberController;
+  TextEditingController get dsnController => _dsnController;
 
   void updateSerialNumber(String sn) {
     emit(state.copyWith(sn: sn));
   }
 
+  void updateDSN(String dsn) {
+    emit(state.copyWith(dsn: dsn));
+  }
+
   void updateDeviceType(String type) {
     emit(state.copyWith(deviceType: type));
+    // Clear DSN when device type changes to BATTERY
+    if (type == 'BATTERY') {
+      _dsnController.clear();
+      emit(state.copyWith(deviceType: type, dsn: ''));
+    }
   }
 
   void updateSelectedUser(String userId) {
@@ -53,6 +65,7 @@ class AddDeviceCubit extends Cubit<AddDeviceState> {
       plantId: selectedPlantId,
       sn: sn,
       deviceType: deviceType,
+      dsn: deviceType == 'INVERTER' ? state.dsn : null,
     );
 
     response.fold(
@@ -83,6 +96,7 @@ class AddDeviceCubit extends Cubit<AddDeviceState> {
 
   void reset() {
     _serialNumberController.clear();
+    _dsnController.clear();
     emit(AddDeviceState.initial());
     AppLogger.info('AddDeviceCubit reset, instance: $hashCode');
   }
@@ -90,6 +104,7 @@ class AddDeviceCubit extends Cubit<AddDeviceState> {
   @override
   Future<void> close() {
     _serialNumberController.dispose();
+    _dsnController.dispose();
     return super.close();
   }
 }

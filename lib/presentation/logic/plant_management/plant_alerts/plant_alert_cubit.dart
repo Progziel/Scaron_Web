@@ -6,15 +6,14 @@ import 'package:elios_app/presentation/logic/plant_management/plant_alerts/plant
 import 'package:flutter/widgets.dart';
 
 class PlantAlertsCubit extends Cubit<PlantAlertsState> {
-  final  repository =PlantAlertRepository();
+  final repository = PlantAlertRepository();
 
   PlantAlertsCubit() : super(const PlantAlertsState());
- final searchController = TextEditingController();
+  final searchController = TextEditingController();
   Future<void> fetchAlerts({
     required String memberId,
     required String autoGroupId,
     required String selectType,
-  
   }) async {
     emit(state.copyWith(isLoading: true, error: null));
     try {
@@ -22,7 +21,6 @@ class PlantAlertsCubit extends Cubit<PlantAlertsState> {
         memberId: memberId,
         autoGroupId: autoGroupId,
         selectType: selectType,
-
       );
       result.fold(
         (error) => emit(state.copyWith(isLoading: false, error: error)),

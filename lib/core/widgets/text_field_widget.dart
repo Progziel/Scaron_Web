@@ -89,11 +89,13 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
   void didUpdateWidget(TextFieldWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Update obscureText when widget updates (if controlled externally)
-    if (oldWidget.obscureText != widget.obscureText && !widget.isPasswordField) {
+    if (oldWidget.obscureText != widget.obscureText &&
+        !widget.isPasswordField) {
       _obscureTextNotifier.value = widget.obscureText;
     }
     // Update initialValue if changed
-    if (widget.initialValue != null && _effectiveController.text != widget.initialValue) {
+    if (widget.initialValue != null &&
+        _effectiveController.text != widget.initialValue) {
       _effectiveController.text = widget.initialValue!;
     }
   }
@@ -139,7 +141,6 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
             ),
             const SizedBox(height: 5),
             TextFormField(
-              
               onTapOutside: (event) =>
                   FocusManager.instance.primaryFocus?.unfocus(),
               maxLines: widget.isPasswordField ? 1 : widget.maxLines,
@@ -151,7 +152,8 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
               controller: _effectiveController,
               focusNode: widget.focusNode,
               // Use internal state for password fields, external for others
-              obscureText: widget.isPasswordField ? isObscured : widget.obscureText,
+              obscureText:
+                  widget.isPasswordField ? isObscured : widget.obscureText,
               keyboardType: widget.keyboardType,
               textInputAction: widget.textInputAction,
               inputFormatters: widget.inputFormatters,
@@ -160,8 +162,12 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
               onChanged: widget.onChanged,
               validator: widget.validator,
               onFieldSubmitted: widget.onFieldSubmitted,
-              buildCounter: widget.showCounter == false 
-                  ? (context, {required currentLength, required isFocused, maxLength}) => null
+              buildCounter: widget.showCounter == false
+                  ? (context,
+                          {required currentLength,
+                          required isFocused,
+                          maxLength}) =>
+                      null
                   : null,
               decoration: InputDecoration(
                 hintText: widget.hintText,
@@ -189,8 +195,8 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                   borderRadius: BorderRadius.circular(15),
                 ),
                 filled: true,
-                fillColor: widget.fillColor ?? 
-                    AppColors.white.withValues(alpha: 0.79),
+                fillColor:
+                    widget.fillColor ?? AppColors.white.withValues(alpha: 0.79),
                 prefixIcon: widget.prefixIcon,
                 suffixIcon: effectiveSuffixIcon,
                 errorText: widget.errorText,

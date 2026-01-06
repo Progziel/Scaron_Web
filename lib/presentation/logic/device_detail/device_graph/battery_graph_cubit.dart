@@ -26,14 +26,21 @@ class DeviceBatteryGraphCubit extends Cubit<DeviceBatteryGraphState> {
   Future<void> fetchBatteryGraph({
     required String date,
   }) async {
+    if (sn.isEmpty) {
+      AppLogger.error('sn is empty, skipping battery graph API call');
+      emit(state.copyWith(
+        status: DeviceBatteryGraphStatus.error,
+        errorMessage: 'Device serial number is required',
+      ));
+      return;
+    }
+
     AppLogger.info('Fetching battery graph: sn=$sn, date=$date');
     emit(state.copyWith(status: DeviceBatteryGraphStatus.loading));
 
     final result = await batteryThirdPartyRepository.getBatterGraph(
       sn: sn,
       date: date,
-      pageNo: 1,
-      pageSize: 50,
     );
 
     result.fold(

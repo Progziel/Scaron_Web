@@ -21,7 +21,7 @@ class LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<LoginView> {
   static final formKey = GlobalKey<FormState>();
-  late final TextEditingController _emailController;
+  late final TextEditingController  _emailController;
   late final TextEditingController _passwordController;
 
   @override

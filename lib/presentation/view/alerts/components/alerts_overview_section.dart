@@ -27,13 +27,16 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
     return BlocBuilder<DashboardAlertCubit, DashboardAlertState>(
       builder: (context, state) {
         // Calculate counts from API data
-        final int critical = state.alerts.where((alert) =>
-            alert.status.toLowerCase() == 'critical' ||
-            alert.status.toLowerCase() == 'fault' ||
-            alert.status.toLowerCase() == 'faults').length;
+        final int critical = state.alerts
+            .where((alert) =>
+                alert.status.toLowerCase() == 'critical' ||
+                alert.status.toLowerCase() == 'fault' ||
+                alert.status.toLowerCase() == 'faults')
+            .length;
 
-        final int warning = state.alerts.where((alert) =>
-            alert.status.toLowerCase() == 'warning').length;
+        final int warning = state.alerts
+            .where((alert) => alert.status.toLowerCase() == 'warning')
+            .length;
 
         final int total = state.alertsPaginate.totalCount;
 
@@ -51,7 +54,6 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
                   ],
                 ),
                 const SizedBox(height: 36),
-
                 Row(
                   children: [
                     /// Left side: alert list
@@ -110,13 +112,12 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
                                       }
 
                                       final touchedSectionIndex =
-                                          pieTouchResponse
-                                              .touchedSection!
+                                          pieTouchResponse.touchedSection!
                                               .touchedSectionIndex;
 
                                       // Rebuild sections to validate index
-                                      final sections = showingSections(
-                                          critical, warning);
+                                      final sections =
+                                          showingSections(critical, warning);
                                       if (touchedSectionIndex <
                                           sections.length) {
                                         touchedIndex =

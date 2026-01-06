@@ -20,7 +20,8 @@ class DeviceBatteryGraphState extends Equatable {
 
   factory DeviceBatteryGraphState.initial() {
     final now = DateTime.now();
-    final currentDate = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+    final currentDate =
+        "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
     return DeviceBatteryGraphState(
       status: DeviceBatteryGraphStatus.initial,
       selectedTimePeriod: 'day',
@@ -45,5 +46,6 @@ class DeviceBatteryGraphState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, data, selectedTimePeriod, selectedDate, errorMessage];
+  List<Object?> get props =>
+      [status, data, selectedTimePeriod, selectedDate, errorMessage];
 }

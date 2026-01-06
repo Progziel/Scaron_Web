@@ -16,17 +16,66 @@ class DeviceRepository {
   Future<Either<String, DeviceDetailModel>> getDeviceDetailByGoodsId({
     required String goodsId,
   }) async {
+    developer.log('getDeviceDetailByGoodsId called with goodsId: $goodsId',
+        name: 'DeviceRepository');
+
     final response = await networkRepository.get(
       url: AppUrls.getDeviceByGoodsID,
       extraQuery: {"sn": goodsId},
     );
 
-    if (!response.failed) {
-      final dataJson = response.data["data"] as Map<String, dynamic>? ?? response.data;
-      final deviceDetailModel = DeviceDetailModel.fromJson(dataJson);
-      return right(deviceDetailModel);
+    developer.log(
+        'API Response - failed: ${response.failed}, message: ${response.message}',
+        name: 'DeviceRepository');
+    developer.log('API Response data: ${response.data}',
+        name: 'DeviceRepository');
+
+    if (!response.failed && response.data != null) {
+      try {
+        Map<String, dynamic>? dataJson;
+
+        // Handle different response structures
+        if (response.data is Map<String, dynamic>) {
+          final responseMap = response.data as Map<String, dynamic>;
+
+          // Check if data is nested under "data" key
+          if (responseMap.containsKey('data')) {
+            dataJson = responseMap['data'] as Map<String, dynamic>?;
+          } else {
+            // If no "data" key, use the entire response
+            dataJson = responseMap;
+          }
+
+          if (dataJson != null && dataJson.isNotEmpty) {
+            final deviceDetailModel = DeviceDetailModel.fromJson(dataJson);
+            developer.log(
+                'DeviceDetailModel parsed successfully: ${deviceDetailModel.deviceName}',
+                name: 'DeviceRepository');
+            return right(deviceDetailModel);
+          } else {
+            developer.log('dataJson is null or empty',
+                name: 'DeviceRepository');
+            return left('No device data found in response');
+          }
+        } else {
+          developer.log(
+              'Response data is not a Map: ${response.data.runtimeType}',
+              name: 'DeviceRepository');
+          return left('Invalid response format');
+        }
+      } catch (e, stackTrace) {
+        developer.log('Error parsing DeviceDetailModel: $e',
+            name: 'DeviceRepository');
+        developer.log('StackTrace: $stackTrace', name: 'DeviceRepository');
+        return left('Error parsing device data: $e');
+      }
     }
-    return left(response.message);
+
+    final errorMessage = response.message.isNotEmpty
+        ? response.message
+        : 'Failed to fetch device details';
+    developer.log('Returning error: $errorMessage', name: 'DeviceRepository');
+    return left(errorMessage);
   }
 
   // Get device flow diagram
@@ -42,10 +91,14 @@ class DeviceRepository {
       final flowData = DeviceFlowModel.fromJson(response.data['data']);
       return right(flowData);
     }
-    return left(response.data['message'] ?? response.message ?? 'Failed to fetch flow diagram');
+    return left(response.data['message'] ??
+        response.message ??
+        'Failed to fetch flow diagram');
   }
+
   // get device list of dashboard
-  Future<Either<String, (int, int, int, int, int, int, List<Device>)>> getDeviceListByType({
+  Future<Either<String, (int, int, int, int, int, int, List<Device>)>>
+      getDeviceListByType({
     String? status, // 'ONLINE', 'OFFLINE', 'FAULT', null for no filter
     int page = 1,
     int pageSize = 10,
@@ -68,14 +121,19 @@ class DeviceRepository {
       extraQuery: queryParams,
     );
 
-    developer.log('DeviceRepository.getDeviceListByType: response.failed=${response.failed}', name: 'DeviceRepository');
-    developer.log('DeviceRepository.getDeviceListByType: response.data=${response.data}', name: 'DeviceRepository');
+    developer.log(
+        'DeviceRepository.getDeviceListByType: response.failed=${response.failed}',
+        name: 'DeviceRepository');
+    developer.log(
+        'DeviceRepository.getDeviceListByType: response.data=${response.data}',
+        name: 'DeviceRepository');
 
     if (!response.failed) {
       try {
         // Handle different response structures
         Map<String, dynamic> dataMap;
-        if (response.data is Map<String, dynamic> && response.data.containsKey("data")) {
+        if (response.data is Map<String, dynamic> &&
+            response.data.containsKey("data")) {
           dataMap = response.data["data"] as Map<String, dynamic>;
         } else if (response.data is Map<String, dynamic>) {
           dataMap = response.data as Map<String, dynamic>;
@@ -84,7 +142,7 @@ class DeviceRepository {
         }
 
         final devicesList = dataMap["devices"] as List<dynamic>? ?? [];
-        
+
         // Parse devices with error handling
         final List<Device> devices = [];
         for (var item in devicesList) {
@@ -97,19 +155,28 @@ class DeviceRepository {
             // Continue parsing other devices
           }
         }
-        
+
         final totalPages = (dataMap["totalPages"] as num?)?.toInt() ?? 0;
-        final recordsCount = (dataMap["recordsCount"] as num?)?.toInt() ?? 
-                            (dataMap["totalCount"] as num?)?.toInt() ?? 
-                            (dataMap["total"] as num?)?.toInt() ?? 
-                            (totalPages * 10); // Fallback: estimate from totalPages
+        final recordsCount = (dataMap["recordsCount"] as num?)?.toInt() ??
+            (dataMap["totalCount"] as num?)?.toInt() ??
+            (dataMap["total"] as num?)?.toInt() ??
+            (totalPages * 10); // Fallback: estimate from totalPages
         final onlineCount = (dataMap["online"] as num?)?.toInt() ?? 0;
         final offlineCount = (dataMap["offline"] as num?)?.toInt() ?? 0;
         final faultCount = (dataMap["fault"] as num?)?.toInt() ?? 0;
-        
-        print('DeviceRepository: Parsed ${devices.length} devices, totalPages: $totalPages, recordsCount: $recordsCount');
-        
-        return right((totalPages, recordsCount, onlineCount, offlineCount, faultCount, devices.length, devices));
+
+        print(
+            'DeviceRepository: Parsed ${devices.length} devices, totalPages: $totalPages, recordsCount: $recordsCount');
+
+        return right((
+          totalPages,
+          recordsCount,
+          onlineCount,
+          offlineCount,
+          faultCount,
+          devices.length,
+          devices
+        ));
       } catch (e, stackTrace) {
         print('Error parsing device list response: $e');
         print('Stack trace: $stackTrace');
@@ -143,18 +210,20 @@ class DeviceRepository {
   }
 
 // Add this method to your DeviceRepository class:
-Future<Either<String, bool>> deleteDevice({
-  required String sn,
-}) async {
-  final response = await networkRepository.delete(
-    url: "${AppUrls.deleteDevice}?sn=$sn",
-  );
+  Future<Either<String, bool>> deleteDevice({
+    required String sn,
+  }) async {
+    final response = await networkRepository.delete(
+      url: "${AppUrls.deleteDevice}?sn=$sn",
+    );
 
-  if (!response.failed && response.data['status'] == 'success') {
-    return right(true);
+    if (!response.failed && response.data['status'] == 'success') {
+      return right(true);
+    }
+    return left(response.data['message'] ??
+        response.message ??
+        'Failed to delete device');
   }
-  return left(response.data['message'] ?? response.message ?? 'Failed to delete device');
-}
 
   // Get device overview data
   Future<Either<String, DeviceOverviewModel>> getDeviceOverview() async {
@@ -166,8 +235,8 @@ Future<Either<String, bool>> deleteDevice({
       final overview = DeviceOverviewModel.fromJson(response.data['data']);
       return right(overview);
     }
-    return left(response.data['message'] ?? 
-        response.message ?? 
+    return left(response.data['message'] ??
+        response.message ??
         'Failed to fetch device overview');
   }
 
@@ -181,8 +250,8 @@ Future<Either<String, bool>> deleteDevice({
       final chartData = DeviceChartModel.fromJson(response.data['data']);
       return right(chartData);
     }
-    return left(response.data['message'] ?? 
-        response.message ?? 
+    return left(response.data['message'] ??
+        response.message ??
         'Failed to fetch device chart data');
   }
 

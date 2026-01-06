@@ -1,5 +1,3 @@
-
-
 import '../../../../core/utils/app_logger_util.dart';
 
 class UserCreatedEvent {

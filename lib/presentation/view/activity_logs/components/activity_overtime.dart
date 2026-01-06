@@ -47,11 +47,13 @@ class ActivityOverTimeChart extends StatelessWidget {
                       if (item == StringKeys.yearlyText) {
                         period = StringKeys.yearlyText;
                       } else if (item == StringKeys.weeklyText) {
-                        period =StringKeys.weeklyText;
+                        period = StringKeys.weeklyText;
                       } else if (item == StringKeys.monthlyText) {
                         period = StringKeys.monthlyText;
                       }
-                      context.read<ActivityAnalyticsCubit>().changePeriod(period);
+                      context
+                          .read<ActivityAnalyticsCubit>()
+                          .changePeriod(period);
                     },
                     getLabel: (label) => label,
                   ),
@@ -61,15 +63,13 @@ class ActivityOverTimeChart extends StatelessWidget {
               SizedBox(height: 12), // Reduced from 16
               Expanded(
                 child: state.isLoading
-                    ? Center(
-                        child: AppIndicator()
-                      )
-                    
-                        : state.analyticsData != null
-                            ? _buildChart(state.analyticsData!)
-                            : Center(
-                                child: NoDataWidget(showRefresh: false,)
-                              ),
+                    ? Center(child: AppIndicator())
+                    : state.analyticsData != null
+                        ? _buildChart(state.analyticsData!)
+                        : Center(
+                            child: NoDataWidget(
+                            showRefresh: false,
+                          )),
               ),
             ],
           ),
@@ -80,7 +80,7 @@ class ActivityOverTimeChart extends StatelessWidget {
 
   Widget _buildChart(analyticsData) {
     final data = analyticsData.data;
-    final maxValue = data.isNotEmpty 
+    final maxValue = data.isNotEmpty
         ? data.map((e) => e.count.toDouble()).reduce((a, b) => a > b ? a : b)
         : 100.0;
     final chartMaxY = (maxValue * 1.2).ceil().toDouble();
@@ -120,7 +120,9 @@ class ActivityOverTimeChart extends StatelessWidget {
               showTitles: true,
               reservedSize: 30, // Reduced from 36
               getTitlesWidget: (value, _) {
-                if (value == 0 || value == chartMaxY * 0.5 || value == chartMaxY) {
+                if (value == 0 ||
+                    value == chartMaxY * 0.5 ||
+                    value == chartMaxY) {
                   return Text(
                     value.toInt().toString(),
                     style: TextStyle(

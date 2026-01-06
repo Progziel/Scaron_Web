@@ -8,7 +8,9 @@ import 'plant_detail_state.dart';
 
 
 class PlantDetailCubit extends Cubit<PlantDetailState> {
+
   final plantRepository = sl<PlantRepository>();
+
   String id;
   String plantId;
   PlantDetailCubit({required this.id, required this.plantId}) : super(PlantDetailState.initial()) {
@@ -16,7 +18,6 @@ class PlantDetailCubit extends Cubit<PlantDetailState> {
   }
 
   void _initialize() {
-   
      fetchPlantOvervIew();
        fetchPlantById();
   }

@@ -51,8 +51,12 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
   void initState() {
     super.initState();
     _plantNameController = TextEditingController();
+    // Clear DSN controller to ensure it's empty when dialog opens
+    final cubit = context.read<AddDeviceCubit>();
+    cubit.dsnController.clear();
+    cubit.updateDSN('');
     // Load plants when dialog opens
-    context.read<AddDeviceCubit>().loadPlants(context);
+    cubit.loadPlants(context);
   }
 
   @override
@@ -81,6 +85,9 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
             if (cubit.state.selectedUser != widget.preselectedPlantId) {
               cubit.updateSelectedUser(widget.preselectedPlantId!);
             }
+            // Ensure DSN controller is cleared when plant is preselected
+            cubit.dsnController.clear();
+            cubit.updateDSN('');
           }
         }
       },
@@ -186,9 +193,8 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                           // Serial Number Input
                           EliosWidgetTextField(
                             labelText: StringKeys.sntext,
-                            hintText: 'Enter 15 digit serial number',
+                            hintText: 'Enter serial number',
                             controller: cubit.serialNumberController,
-                            maxLength: 15,
                             onChanged: (value) {
                               cubit.updateSerialNumber(value);
                             },
@@ -196,18 +202,30 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                               if (value == null || value.isEmpty) {
                                 return 'Serial number is required';
                               }
-                              // Check if it's exactly 15 digits
-                              if (value.length != 15) {
-                                return 'Serial number must be exactly 15 digits';
-                              }
-                              // // Check if it contains only digits
-                              // if (!RegExp(r'^\d{15}$').hasMatch(value)) {
-                              //   return 'Serial number must contain only digits';
-                              // }
                               return null;
                             },
                           ),
-                          // const SizedBox(height: 16),
+                          // DSN Input - Only show for INVERTER device type
+                          if (addDeviceState.deviceType == 'INVERTER') ...[
+                            const SizedBox(height: 16),
+                            EliosWidgetTextField(
+                              labelText: 'DSN',
+                              hintText: 'Enter DSN',
+                              controller: cubit.dsnController,
+                              onChanged: (value) {
+                                cubit.updateDSN(value);
+                              },
+                              validator: (value) {
+                                if (addDeviceState.deviceType == 'INVERTER') {
+                                  if (value == null || value.isEmpty) {
+                                    return 'DSN is required for INVERTER';
+                                  }
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 16),
+                          ],
                           // Plant Selection
                           // const Text(
                           //   StringKeys.plantName,
@@ -345,6 +363,17 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
       );
       return;
     }
+
+    // Validate DSN for INVERTER device type
+    if (state.deviceType == 'INVERTER' && state.dsn.isEmpty) {
+      showCustomSnackbar(
+        context: context,
+        message: 'DSN is required for INVERTER device type',
+        type: SnackbarType.error,
+      );
+      return;
+    }
+
     // Call the cubit method to add device
     context.read<AddDeviceCubit>().onAddDevice(
           context,

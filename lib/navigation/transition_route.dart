@@ -17,7 +17,7 @@ class TransitionRoute {
       pageBuilder: (context, state) {
         // Get the screen width with fallback
         final screenWidth = MediaQuery.of(context).size.width;
-        
+
         return CustomTransitionPage<void>(
           key: state.pageKey,
           transitionDuration: const Duration(milliseconds: 150),

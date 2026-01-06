@@ -3,6 +3,7 @@ import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';
 
 class AddDeviceState {
   final String sn;
+  final String dsn;
   final String deviceType;
   final String selectedUser;
   final List<PlantListModel> userList;
@@ -13,6 +14,7 @@ class AddDeviceState {
 
   const AddDeviceState({
     required this.sn,
+    this.dsn = '',
     this.deviceType = '',
     this.selectedUser = '',
     this.userList = const [],
@@ -28,6 +30,7 @@ class AddDeviceState {
 
   AddDeviceState copyWith({
     String? sn,
+    String? dsn,
     String? deviceType,
     String? selectedUser,
     List<PlantListModel>? userList,
@@ -38,6 +41,7 @@ class AddDeviceState {
   }) {
     return AddDeviceState(
       sn: sn ?? this.sn,
+      dsn: dsn ?? this.dsn,
       deviceType: deviceType ?? this.deviceType,
       selectedUser: selectedUser ?? this.selectedUser,
       userList: userList ?? this.userList,

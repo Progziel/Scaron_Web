@@ -6,7 +6,8 @@ import 'package:elios_app/initializer.dart';
 import '../../../core/utils/app_logger_util.dart';
 
 class ActivityAnalyticsCubit extends Cubit<ActivityAnalyticsState> {
-  final ActivityAnalyticsRepository activityAnalyticsRepository = sl<ActivityAnalyticsRepository>();
+  final ActivityAnalyticsRepository activityAnalyticsRepository =
+      sl<ActivityAnalyticsRepository>();
 
   ActivityAnalyticsCubit() : super(ActivityAnalyticsState.initial()) {
     AppLogger.info('ActivityAnalyticsCubit constructor called');
@@ -14,13 +15,13 @@ class ActivityAnalyticsCubit extends Cubit<ActivityAnalyticsState> {
     fetchActivityAnalytics(period: 'MONTHLY');
   }
 
-  Future<void> fetchActivityAnalytics({required String period}) async { 
+  Future<void> fetchActivityAnalytics({required String period}) async {
     if (!isClosed) {
       emit(state.copyWith(isLoading: true, errorMessage: null));
     }
 
     AppLogger.info('Fetching activity analytics for period: $period');
-    
+
     final response = await activityAnalyticsRepository.getActivityAnalytics(
       period: period,
     );
