@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/activity_model/activity_log_model.dart';
 import 'package:elios_app/data/models/paginate/paginate.dart';
-
 import '../../../core/utils/app_logger_util.dart';
 
 class ActivityLogCubit extends Cubit<ActivityLogState> {

@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -10,6 +9,7 @@ import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/app_logger_util.dart';
 import '../../../../core/utils/conversion_utils.dart';
 import '../../../../core/widgets/app_indicator.dart';
+import '../../../../core/widgets/text_field_widget.dart';
 import '../../../../data/models/device_model/device_graph_model.dart';
 import '../../../logic/device_detail/device_graph/device_graph_cubit.dart';
 import '../../../logic/device_detail/device_graph/device_graph_state.dart';
@@ -66,6 +66,8 @@ class DeviceGraphCard extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 10),
+              _buildDatePicker(context, state),
               const SizedBox(height: 20),
               TimePeriodTabs(
                 selectedTimePeriod: selectedTimePeriod,
@@ -137,6 +139,36 @@ class DeviceGraphCard extends StatelessWidget {
           ),
         );
       }),
+    );
+  }
+
+  Widget _buildDatePicker(BuildContext context, DeviceGraphState state) {
+    if (state.selectedTimePeriod != 'day') return const SizedBox.shrink();
+
+    return SizedBox(
+      width: 160,
+      child: GestureDetector(
+        onTap: () async {
+          final DateTime? picked = await showDatePicker(
+            context: context,
+            initialDate: DateTime.parse(state.selectedDate),
+            firstDate: DateTime(2000),
+            lastDate: DateTime(3000),
+          );
+          if (picked != null) {
+            final formattedDate = DateFormat('yyyy-MM-dd').format(picked);
+            context
+                .read<DeviceGraphCubit>()
+                .updateTimePeriod(state.selectedTimePeriod, formattedDate);
+          }
+        },
+        child: AbsorbPointer(
+            child: TextFieldWidget(
+          labelText: StringKeys.selectDate,
+          initialValue: DateFormat('MMM dd, yyyy')
+              .format(DateTime.parse(state.selectedDate)),
+        )),
+      ),
     );
   }
 

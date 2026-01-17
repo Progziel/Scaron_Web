@@ -1,4 +1,3 @@
-
 class PlantOverViewModel {
   double? powerGeneration;
   double? revenue;

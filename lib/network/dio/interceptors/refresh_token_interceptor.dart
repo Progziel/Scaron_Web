@@ -3,7 +3,6 @@ import 'package:elios_app/core/constants/app_urls.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
-
 import '../../../core/constants/app_constants.dart';
 
 class TokenRefreshInterceptor extends Interceptor {

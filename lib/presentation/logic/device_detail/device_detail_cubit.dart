@@ -1,5 +1,4 @@
 import 'dart:developer' as developer show log;
-
 import 'package:bloc/bloc.dart';
 import 'package:elios_app/presentation/logic/reporting/device_repository.dart/device_repo.dart';
 import 'package:elios_app/initializer.dart' show sl;

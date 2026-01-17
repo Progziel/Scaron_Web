@@ -112,10 +112,8 @@ class DeviceBatteryGraphCard extends StatelessWidget {
         child: AbsorbPointer(
             child: TextFieldWidget(
           labelText: StringKeys.selectDate,
-          controller: TextEditingController(
-            text: DateFormat('MMM dd, yyyy')
-                .format(DateTime.parse(state.selectedDate)),
-          ),
+          initialValue: DateFormat('MMM dd, yyyy')
+              .format(DateTime.parse(state.selectedDate)),
         )),
       ),
     );

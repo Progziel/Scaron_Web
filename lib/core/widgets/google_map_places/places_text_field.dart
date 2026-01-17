@@ -1,8 +1,5 @@
 // lib_web/core/widgets/google_places_search_field_web.dart
 import 'dart:async';
-
-import 'package:elios_app/core/translation/string_keys.dart';
-import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,7 +15,8 @@ class GooglePlacesSearchFieldWeb extends StatefulWidget {
   final String hintText;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
-  final Function(String address, double lat, double lng, String timezone, String region) onPlaceSelected;
+  final Function(String address, double lat, double lng, String timezone,
+      String region) onPlaceSelected;
 
   const GooglePlacesSearchFieldWeb({
     super.key,
@@ -30,10 +28,12 @@ class GooglePlacesSearchFieldWeb extends StatefulWidget {
   });
 
   @override
-  State<GooglePlacesSearchFieldWeb> createState() => _GooglePlacesSearchFieldWebState();
+  State<GooglePlacesSearchFieldWeb> createState() =>
+      _GooglePlacesSearchFieldWebState();
 }
 
-class _GooglePlacesSearchFieldWebState extends State<GooglePlacesSearchFieldWeb> {
+class _GooglePlacesSearchFieldWebState
+    extends State<GooglePlacesSearchFieldWeb> {
   final FocusNode _focusNode = FocusNode();
   late final GooglePlacesCubit _cubit;
   Timer? _debounce;
@@ -99,19 +99,19 @@ class _GooglePlacesSearchFieldWebState extends State<GooglePlacesSearchFieldWeb>
       await _cubit.selectPlace(placeId, (address, lat, lng, tz, region) {
         // Update the text field
         widget.controller?.text = address;
-        
+
         // Call user callback
         widget.onPlaceSelected(address, lat, lng, tz, region);
-        
+
         // Collapse the suggestions
         setState(() {
           _isExpanded = false;
           _isSelecting = false;
         });
-        
+
         // Remove focus from field
         _focusNode.unfocus();
-        
+
         // Clear predictions
         _cubit.clear();
       });
@@ -138,7 +138,8 @@ class _GooglePlacesSearchFieldWebState extends State<GooglePlacesSearchFieldWeb>
             // labelText: widget.labelText,
             hintText: widget.hintText,
             hintStyle: AppStyles.body(fontSize: 14, color: AppColors.grey),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
             focusedBorder: OutlineInputBorder(
               borderSide: const BorderSide(color: AppColors.primary),
               borderRadius: BorderRadius.circular(20),
@@ -157,7 +158,7 @@ class _GooglePlacesSearchFieldWebState extends State<GooglePlacesSearchFieldWeb>
           onChanged: _search,
           validator: widget.validator,
         ),
-        
+
         // Expandable Suggestions Container
         AnimatedContainer(
           duration: const Duration(milliseconds: 300),

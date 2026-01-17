@@ -23,11 +23,11 @@ class _EditAccountScreenState extends State<EditAccountScreen>
     return BlocBuilder<SettingsCubit, SettingsState>(
       builder: (context, state) {
         final cubit = context.read<SettingsCubit>();
-        
+
         if (state.isLoading && state.user.id == null) {
           return const Center(child: CircularProgressIndicator());
         }
-        
+
         return Scaffold(
           body: EliosResponsiveness(
             mobile: _buildMobileLayout(state, cubit),
@@ -54,11 +54,14 @@ class _EditAccountScreenState extends State<EditAccountScreen>
 
   Widget _buildEditAccountTab(SettingsState state, SettingsCubit cubit) {
     // Get role values from backend
-    final userRole = state.user.role != null ? userRoleToString(state.user.role!) : null;
-    final assignedUnderRole = state.user.underRole != null ? userRoleToString(state.user.underRole!) : null;
+    final userRole =
+        state.user.role != null ? userRoleToString(state.user.role!) : null;
+    final assignedUnderRole = state.user.underRole != null
+        ? userRoleToString(state.user.underRole!)
+        : null;
     final assignedUnderName = state.user.underName;
     final status = state.user.isActive == true ? 'Active' : 'Inactive';
-    
+
     // All available roles for dropdowns
     final allRoles = UserRole.values
         .where((role) => role != UserRole.all)
@@ -104,10 +107,10 @@ class _EditAccountScreenState extends State<EditAccountScreen>
 
         // Form Fields
         EliosResponsiveness(
-          mobile: _buildMobileForm(
-              cubit, userRole, assignedUnderRole, assignedUnderName, status, allRoles),
-          desktop: _buildDesktopForm(
-              cubit, userRole, assignedUnderRole, assignedUnderName, status, allRoles),
+          mobile: _buildMobileForm(cubit, userRole, assignedUnderRole,
+              assignedUnderName, status, allRoles),
+          desktop: _buildDesktopForm(cubit, userRole, assignedUnderRole,
+              assignedUnderName, status, allRoles),
         ),
 
         const SizedBox(height: 32),
@@ -162,9 +165,11 @@ class _EditAccountScreenState extends State<EditAccountScreen>
         const SizedBox(height: 16),
         _buildReadOnlyTextField('User Role', cubit.roleController),
         const SizedBox(height: 16),
-        _buildReadOnlyTextField('Assigned Under Role', cubit.underRoleController),
+        _buildReadOnlyTextField(
+            'Assigned Under Role', cubit.underRoleController),
         const SizedBox(height: 16),
-        _buildReadOnlyTextField('Assigned Under Name', cubit.underNameController),
+        _buildReadOnlyTextField(
+            'Assigned Under Name', cubit.underNameController),
         const SizedBox(height: 16),
         _buildStatusToggle(status),
       ],
@@ -227,11 +232,13 @@ class _EditAccountScreenState extends State<EditAccountScreen>
         Row(
           children: [
             Expanded(
-              child: _buildReadOnlyTextField('Assigned Under Role', cubit.underRoleController),
+              child: _buildReadOnlyTextField(
+                  'Assigned Under Role', cubit.underRoleController),
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: _buildReadOnlyTextField('Assigned Under Name', cubit.underNameController),
+              child: _buildReadOnlyTextField(
+                  'Assigned Under Name', cubit.underNameController),
             ),
           ],
         ),
@@ -248,7 +255,8 @@ class _EditAccountScreenState extends State<EditAccountScreen>
     );
   }
 
-  Widget _buildReadOnlyTextField(String label, TextEditingController controller) {
+  Widget _buildReadOnlyTextField(
+      String label, TextEditingController controller) {
     return SettingsTextField(
       controller: controller,
       label: label,

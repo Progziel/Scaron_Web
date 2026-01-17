@@ -6,7 +6,7 @@ import '../../../../initializer.dart';
 class SignatureRepository {
   //signature method
 
-  Future<Either<String, String>> signatureLogin({required String email }) async {
+  Future<Either<String, String>> signatureLogin({required String email}) async {
     final response = await networkRepository.post(
       url: AppUrls.signatureUrl,
       baseUrl: thirdPartyBaseUrl,
@@ -15,6 +15,16 @@ class SignatureRepository {
       // data: {"progziel01": "email", "Password": '123456'},
       data: {"MemberID": email, "Password": 'Solar123456'},
     );
+
+    // Print getSign API response
+    print('========== GET SIGN API RESPONSE ==========');
+    print('Failed: ${response.failed}');
+    print('Success: ${response.success}');
+    print('Message: ${response.message}');
+    print('Data Type: ${response.data.runtimeType}');
+    print('Data: ${response.data}');
+    print('===========================================');
+
     if (!response.failed && response.data is String) {
       return right(response.data as String);
     }
@@ -22,5 +32,4 @@ class SignatureRepository {
       response.message.isNotEmpty ? response.message : "Signature failed",
     );
   }
-
 }

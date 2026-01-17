@@ -11,11 +11,12 @@ class DateHelpers {
   static DateTime parseDate(String date, {String format = 'yyyy-MM-dd'}) {
     return DateFormat(format).parse(date);
   }
-   static String formatDateICU(DateTime date, {String format = 'EEEE d/M'}) {
+
+  static String formatDateICU(DateTime date, {String format = 'EEEE d/M'}) {
     return DateFormat(format).format(date);
   }
 
- static String formatTime(String dateString) {
+  static String formatTime(String dateString) {
     if (dateString.isEmpty || dateString.trim().isEmpty) {
       return '';
     }
@@ -27,8 +28,59 @@ class DateHelpers {
       // Return empty string or original string if parsing fails
       return '';
     }
-  } 
-static String formatDateString(String? dateString) {
+  }
+
+  static String formatRelativeTime(String dateString) {
+    if (dateString.isEmpty ||
+        dateString.trim().isEmpty ||
+        dateString == 'null') {
+      return '';
+    }
+    try {
+      DateTime utcTime = DateTime.parse(dateString);
+      DateTime localTime = utcTime.toLocal();
+      DateTime now = DateTime.now();
+      Duration difference = now.difference(localTime);
+
+      if (difference.isNegative || difference.inSeconds < 60) {
+        return 'Just now';
+      }
+
+      int hours = difference.inHours;
+      int minutes = difference.inMinutes % 60;
+
+      if (hours == 0) {
+        return '$minutes ${minutes == 1 ? "minute" : "minutes"} ago';
+      } else {
+        String hourStr = '$hours ${hours == 1 ? "hour" : "hours"}';
+        String minuteStr = minutes > 0
+            ? ' and $minutes ${minutes == 1 ? "minute" : "minutes"}'
+            : '';
+        return '$hourStr$minuteStr ago';
+      }
+    } catch (e) {
+      return '';
+    }
+  }
+
+  static String formatDuration(double hoursDecimal) {
+    if (hoursDecimal <= 0) return '0 minutes';
+
+    int hours = hoursDecimal.toInt();
+    int minutes = ((hoursDecimal - hours) * 60).round();
+
+    if (hours == 0) {
+      return '$minutes ${minutes == 1 ? "minute" : "minutes"}';
+    } else {
+      String hourStr = '$hours ${hours == 1 ? "hour" : "hours"}';
+      String minuteStr = minutes > 0
+          ? ' and $minutes ${minutes == 1 ? "minute" : "minutes"}'
+          : '';
+      return '$hourStr$minuteStr';
+    }
+  }
+
+  static String formatDateString(String? dateString) {
     // If null or empty, return an empty string or a default label
     if (dateString == null || dateString.isEmpty) {
       return '';
@@ -42,6 +94,7 @@ static String formatDateString(String? dateString) {
       return '';
     }
   }
+
   static Future<DateTime?> showDateDialog({
     required BuildContext context,
     DateTime? initialDate,

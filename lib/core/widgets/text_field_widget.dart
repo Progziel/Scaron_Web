@@ -68,12 +68,12 @@ class TextFieldWidget extends StatefulWidget {
 
 class _TextFieldWidgetState extends State<TextFieldWidget> {
   late final ValueNotifier<bool> _obscureTextNotifier;
-  late final TextEditingController _effectiveController;
+  late TextEditingController _effectiveController;
 
   @override
   void initState() {
     super.initState();
-    // Initialize with the obscureText value (true for password fields by default)
+
     _obscureTextNotifier = ValueNotifier<bool>(
       widget.isPasswordField ? true : widget.obscureText,
     );
@@ -93,6 +93,15 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
         !widget.isPasswordField) {
       _obscureTextNotifier.value = widget.obscureText;
     }
+
+    // Update controller if it changed
+    if (widget.controller != oldWidget.controller) {
+      if (oldWidget.controller == null) {
+        _effectiveController.dispose();
+      }
+      _effectiveController = widget.controller ?? TextEditingController();
+    }
+
     // Update initialValue if changed
     if (widget.initialValue != null &&
         _effectiveController.text != widget.initialValue) {

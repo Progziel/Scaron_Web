@@ -1,4 +1,3 @@
-import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
@@ -10,7 +9,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import '../../logic/device_detail/device_generator/device_generator_cubit.dart';
 import '../../logic/device_detail/device_graph/battery_graph_cubit.dart';
+import '../../logic/device_detail/device_graph/battery-graph_state.dart';
 import '../../logic/device_detail/device_graph/device_graph_cubit.dart';
+import '../../logic/device_detail/device_graph/device_graph_state.dart';
 import 'device_graph/battery_graph_view.dart' show DeviceBatteryGraphCard;
 import 'device_graph/device_graph_view.dart';
 
@@ -99,27 +100,40 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
             DeviceInformation(goodsId: widget.goodsId, email: widget.email),
             const SizedBox(height: 16),
             // Energy Flow Diagram
-            SizedBox(
-              height: 400,
-              child: DeviceEnergyFlow(
-                isMobile: true,
-                goodIds: widget.goodsId,
-                email: widget.email,
-                onInteractionChanged: (isInteracting) {
-                  setState(() {
-                    _isFlowDiagramInteracting = isInteracting;
-                  });
-                },
-              ),
-            ),
+            state.deviceDetail?.deviceType == 'INVERTER'
+                ? BlocBuilder<DeviceGraphCubit, DeviceGraphState>(
+                    builder: (context, graphState) {
+                    return DeviceEnergyFlow(
+                      isMobile: true,
+                      goodIds: widget.goodsId,
+                      email: widget.email,
+                      selectedDate: graphState.selectedDate,
+                      onInteractionChanged: (isInteracting) {
+                        setState(() {
+                          _isFlowDiagramInteracting = isInteracting;
+                        });
+                      },
+                    );
+                  })
+                : BlocBuilder<DeviceBatteryGraphCubit, DeviceBatteryGraphState>(
+                    builder: (context, batteryState) {
+                    return DeviceEnergyFlow(
+                      isMobile: true,
+                      goodIds: widget.goodsId,
+                      email: widget.email,
+                      selectedDate: batteryState.selectedDate,
+                      onInteractionChanged: (isInteracting) {
+                        setState(() {
+                          _isFlowDiagramInteracting = isInteracting;
+                        });
+                      },
+                    );
+                  }),
             const SizedBox(height: 16),
             // Operating Data
-            SizedBox(
-              height: context.height * 0.6,
-              child: state.deviceDetail?.deviceType == 'INVERTER'
-                  ? DeviceGraphCard()
-                  : DeviceBatteryGraphCard(sn: effectiveSn),
-            ),
+            state.deviceDetail?.deviceType == 'INVERTER'
+                ? DeviceGraphCard()
+                : DeviceBatteryGraphCard(sn: effectiveSn),
           ],
         ),
       ),
@@ -134,19 +148,35 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
             DeviceInformation(goodsId: widget.goodsId, email: widget.email),
             const Gap(20),
             // Energy Flow - Full Width
-            SizedBox(
-              height: context.height * 0.8,
-              child: DeviceEnergyFlow(
-                isMobile: false,
-                goodIds: widget.goodsId,
-                email: widget.email,
-                onInteractionChanged: (isInteracting) {
-                  setState(() {
-                    _isFlowDiagramInteracting = isInteracting;
-                  });
-                },
-              ),
-            ),
+            state.deviceDetail?.deviceType == 'INVERTER'
+                ? BlocBuilder<DeviceGraphCubit, DeviceGraphState>(
+                    builder: (context, graphState) {
+                    return DeviceEnergyFlow(
+                      isMobile: false,
+                      goodIds: widget.goodsId,
+                      email: widget.email,
+                      selectedDate: graphState.selectedDate,
+                      onInteractionChanged: (isInteracting) {
+                        setState(() {
+                          _isFlowDiagramInteracting = isInteracting;
+                        });
+                      },
+                    );
+                  })
+                : BlocBuilder<DeviceBatteryGraphCubit, DeviceBatteryGraphState>(
+                    builder: (context, batteryState) {
+                    return DeviceEnergyFlow(
+                      isMobile: false,
+                      goodIds: widget.goodsId,
+                      email: widget.email,
+                      selectedDate: batteryState.selectedDate,
+                      onInteractionChanged: (isInteracting) {
+                        setState(() {
+                          _isFlowDiagramInteracting = isInteracting;
+                        });
+                      },
+                    );
+                  }),
             const Gap(20),
             // Operating Data
             state.deviceDetail?.deviceType == 'INVERTER'

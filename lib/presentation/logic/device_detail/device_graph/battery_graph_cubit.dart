@@ -36,7 +36,10 @@ class DeviceBatteryGraphCubit extends Cubit<DeviceBatteryGraphState> {
     }
 
     AppLogger.info('Fetching battery graph: sn=$sn, date=$date');
-    emit(state.copyWith(status: DeviceBatteryGraphStatus.loading));
+    emit(state.copyWith(
+      status: DeviceBatteryGraphStatus.loading,
+      selectedDate: date,
+    ));
 
     final result = await batteryThirdPartyRepository.getBatterGraph(
       sn: sn,

@@ -1,18 +1,62 @@
 import 'dart:async';
-
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
-import 'package:elios_app/core/widgets/confirmation_dialog.dart' show ConfirmationDialog;
+import 'package:elios_app/core/widgets/confirmation_dialog.dart'
+    show ConfirmationDialog;
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' show LinearGradient, Alignment, FocusNode, BuildContext, VoidCallback, Color, IconData, SizedBox, EdgeInsets, Widget, TextStyle, KeyEventResult, ScaffoldMessenger, Colors, Icons, Icon, TextOverflow, Text, Expanded, Row, SnackBarBehavior, BorderRadius, RoundedRectangleBorder, SnackBarAction, SnackBar, Navigator, showDialog, showDatePicker, TimeOfDay, showTimePicker, MainAxisAlignment, MainAxisSize, AssetImage, CircleAvatar, FontWeight, Offset, GlobalKey, Size, RenderBox, BoxDecoration, Border, TextButton, IconButton, Material;
-import 'package:flutter/services.dart' show HardwareKeyboard, LogicalKeyboardKey, KeyDownEvent;
+import 'package:flutter/material.dart'
+    show
+        LinearGradient,
+        Alignment,
+        FocusNode,
+        BuildContext,
+        VoidCallback,
+        Color,
+        IconData,
+        SizedBox,
+        EdgeInsets,
+        Widget,
+        TextStyle,
+        KeyEventResult,
+        ScaffoldMessenger,
+        Colors,
+        Icons,
+        Icon,
+        TextOverflow,
+        Text,
+        Expanded,
+        Row,
+        SnackBarBehavior,
+        BorderRadius,
+        RoundedRectangleBorder,
+        SnackBarAction,
+        SnackBar,
+        Navigator,
+        showDialog,
+        showDatePicker,
+        TimeOfDay,
+        showTimePicker,
+        MainAxisAlignment,
+        MainAxisSize,
+        AssetImage,
+        CircleAvatar,
+        FontWeight,
+        Offset,
+        GlobalKey,
+        Size,
+        RenderBox,
+        BoxDecoration,
+        Border,
+        TextButton,
+        IconButton,
+        Material;
+import 'package:flutter/services.dart'
+    show HardwareKeyboard, LogicalKeyboardKey, KeyDownEvent;
 import 'package:intl/intl.dart';
 import "package:path/path.dart" as path;
-
-
 
 (bool, String) get getToken {
   final token = localStorage.getBearerToken();
@@ -62,6 +106,7 @@ FocusNode getFieldFocusNode(void Function() callBack) {
     },
   );
 }
+
 enum SnackbarType { success, info, warning, error }
 
 Future<void> showCustomSnackbar({
@@ -171,6 +216,7 @@ Future<void> showCustomSnackbar({
     }
   });
 }
+
 String getNumberWithCommas(num number) {
   final formatter = NumberFormat('#,##0', "en");
   return formatter.format(number);
@@ -261,7 +307,6 @@ Future<DateTime?> selectEndDate(
   return null;
 }
 
-
 TextStyle get headingStyle => const TextStyle(
       fontWeight: FontWeight.w600,
       color: Color(0xff717680),
@@ -290,7 +335,6 @@ String remainingTime(DateTime from, DateTime to) {
 //   final user = getUser();
 //   return user.id?.toString() == userId?.toString();
 // }
-
 
 String getFileNameFromUrl(String url) {
   try {
@@ -365,7 +409,6 @@ Widget userCell(String name, String avatarPath) {
       ),
     ],
   );
-
 }
 
 TextStyle get columnStyle => AppStyles.body(fontWeight: FontWeight.w600);

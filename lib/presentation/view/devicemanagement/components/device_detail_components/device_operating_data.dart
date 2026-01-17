@@ -2,12 +2,13 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
+import 'package:elios_app/core/utils/date_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DeviceOperatingData extends StatelessWidget {
   final String goodsId;
-  
+
   const DeviceOperatingData({
     super.key,
     required this.goodsId,
@@ -18,7 +19,7 @@ class DeviceOperatingData extends StatelessWidget {
     return BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
       builder: (context, state) {
         final device = state.deviceDetail;
-        
+
         return Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
@@ -51,7 +52,8 @@ class DeviceOperatingData extends StatelessWidget {
                     ],
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
                       color: Colors.blue.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
@@ -85,7 +87,7 @@ class DeviceOperatingData extends StatelessWidget {
                     children: [
                       Expanded(
                         child: _buildLargeDataCard(
-                           StringKeys.currentPowerText,
+                          StringKeys.currentPowerText,
                           '${device?.deviceOverview?.currentPower?.toStringAsFixed(2) ?? '0'} kW',
                           Icons.flash_on,
                           Colors.orange.withOpacity(0.1),
@@ -95,7 +97,7 @@ class DeviceOperatingData extends StatelessWidget {
                       const SizedBox(width: 16),
                       Expanded(
                         child: _buildLargeDataCard(
-                           StringKeys.todayYield,
+                          StringKeys.todayYield,
                           '${device?.deviceOverview?.todayGeneration?.toStringAsFixed(2) ?? '0'} kWh',
                           Icons.wb_sunny,
                           Colors.blue.withOpacity(0.1),
@@ -105,7 +107,7 @@ class DeviceOperatingData extends StatelessWidget {
                       const SizedBox(width: 16),
                       Expanded(
                         child: _buildLargeDataCard(
-                            StringKeys.totalText,
+                          StringKeys.totalText,
                           '${device?.deviceOverview?.totalGeneration?.toStringAsFixed(2) ?? '0'} kWh',
                           Icons.analytics,
                           Colors.green.withOpacity(0.1),
@@ -116,7 +118,8 @@ class DeviceOperatingData extends StatelessWidget {
                       Expanded(
                         child: _buildLargeDataCard(
                           StringKeys.generationTimeText,
-                          '${device?.deviceOverview?.totalHours?.toStringAsFixed(2) ?? '0'} hrs',
+                          DateHelpers.formatDuration(
+                              device?.deviceOverview?.totalHours ?? 0),
                           Icons.access_time,
                           Colors.purple.withOpacity(0.1),
                           Colors.purple,
@@ -132,7 +135,8 @@ class DeviceOperatingData extends StatelessWidget {
     );
   }
 
-  Widget _buildLargeDataCard(String label, String value, IconData icon, Color bgColor, Color iconColor) {
+  Widget _buildLargeDataCard(String label, String value, IconData icon,
+      Color bgColor, Color iconColor) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -167,4 +171,3 @@ class DeviceOperatingData extends StatelessWidget {
     );
   }
 }
-

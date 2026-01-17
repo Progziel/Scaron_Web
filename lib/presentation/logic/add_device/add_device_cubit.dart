@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/data/repositories/add_device/add_device_repo.dart';
-import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';  
+import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/utils.dart';
 
@@ -31,12 +31,9 @@ class AddDeviceCubit extends Cubit<AddDeviceState> {
   }
 
   void updateDeviceType(String type) {
-    emit(state.copyWith(deviceType: type));
-    // Clear DSN when device type changes to BATTERY
-    if (type == 'BATTERY') {
-      _dsnController.clear();
-      emit(state.copyWith(deviceType: type, dsn: ''));
-    }
+    // Always clear DSN when device type changes
+    _dsnController.clear();
+    emit(state.copyWith(deviceType: type, dsn: ''));
   }
 
   void updateSelectedUser(String userId) {
@@ -53,7 +50,6 @@ class AddDeviceCubit extends Cubit<AddDeviceState> {
   }
 
   Future<void> onAddDevice(
-    
     BuildContext context,
     String sn,
     String deviceType,

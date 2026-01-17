@@ -28,21 +28,16 @@ class PlantOverViewRepository {
         },
       );
 
-
-
       if (response.failed) {
-
         return left(response.message);
       }
 
       final raw = response.data;
       if (raw is! List) {
-  
         return left("Invalid response format");
       }
 
       if (raw.isEmpty) {
-    
         return right([]);
       }
 
@@ -50,8 +45,6 @@ class PlantOverViewRepository {
 
       // CASE 1: DAY FORMAT → [{ "inTime": "00:00", "Production": 0, ... }]
       if (raw[0] is Map && raw[0].containsKey('inTime')) {
-     
-
         final grouped = {
           'EPDay': <PlantOverviewGraphDate>[],
           'ETDay': <PlantOverviewGraphDate>[],
@@ -68,16 +61,16 @@ class PlantOverViewRepository {
           final grid = (map['grid'] ?? 0).toDouble();
           final load = (map['load'] ?? 0).toDouble();
 
-        
-
-          grouped['EPDay']!.add(PlantOverviewGraphDate(inDate: fullTime, pac: prod));
-          grouped['ETDay']!.add(PlantOverviewGraphDate(inDate: fullTime, pac: grid));
-          grouped['EFDay']!.add(PlantOverviewGraphDate(inDate: fullTime, pac: load));
+          grouped['EPDay']!
+              .add(PlantOverviewGraphDate(inDate: fullTime, pac: prod));
+          grouped['ETDay']!
+              .add(PlantOverviewGraphDate(inDate: fullTime, pac: grid));
+          grouped['EFDay']!
+              .add(PlantOverviewGraphDate(inDate: fullTime, pac: load));
         }
 
         grouped.forEach((type, dates) {
           result.add(PlantOverviewGraphModel(type: type, date: dates));
-     
         });
 
         return right(result);
@@ -85,30 +78,20 @@ class PlantOverViewRepository {
 
       // CASE 2: MONTH/YEAR → [{ "type": "EPMonth", "date": [...] }]
       if (raw[0] is Map && raw[0].containsKey('type')) {
-       
-
         for (var json in raw) {
-          final model = PlantOverviewGraphModel.fromJson(json as Map<String, dynamic>);
+          final model =
+              PlantOverviewGraphModel.fromJson(json as Map<String, dynamic>);
           result.add(model);
-      
         }
 
         return right(result);
       }
 
-
       return left("Unknown data format");
-
     } on DioException catch (dioError) {
-
       return left("Network error: ${dioError.message ?? "Unknown"}");
-
     } catch (e, s) {
-   
       return left("App crash: $e");
     }
   }
-
-
-  
 }

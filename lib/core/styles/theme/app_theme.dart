@@ -10,7 +10,7 @@ ThemeData theme({bool dark = false}) {
     fontFamily: 'SFPro',
     textTheme: dark ? Typography.whiteCupertino : Typography.blackCupertino,
     visualDensity: VisualDensity.adaptivePlatformDensity,
- // ADD THIS: Explicitly theme the date picker
+    // ADD THIS: Explicitly theme the date picker
     datePickerTheme: DatePickerThemeData(
       backgroundColor: dark ? AppColors.grey : Colors.white,
       headerBackgroundColor: dark ? AppColors.primary : AppColors.primary,
@@ -18,7 +18,9 @@ ThemeData theme({bool dark = false}) {
       dayStyle: const TextStyle(color: Colors.white),
       weekdayStyle: TextStyle(color: Colors.white.withOpacity(0.7)),
       todayBackgroundColor: WidgetStateProperty.all(
-        dark ? AppColors.primary.withOpacity(0.3) : AppColors.primary.withOpacity(0.2),
+        dark
+            ? AppColors.primary.withOpacity(0.3)
+            : AppColors.primary.withOpacity(0.2),
       ),
       todayForegroundColor: WidgetStateProperty.all(
         dark ? Colors.white : AppColors.primary,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../core/utils/app_logger_util.dart';
 import '../../../data/models/notification/notification_model.dart';
 import '../../../data/models/paginate/paginate.dart';
@@ -8,9 +7,8 @@ import '../../../data/repositories/notification_repository/notification_reposito
 import '../../../initializer.dart';
 import 'notification_state.dart';
 
-
 class NotificationCubit extends Cubit<NotificationState> {
-  final  notificationRepository = sl<NotificationRepository>();
+  final notificationRepository = sl<NotificationRepository>();
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;
   int totalPages = 1;
@@ -19,7 +17,6 @@ class NotificationCubit extends Cubit<NotificationState> {
   String date = '';
 
   NotificationCubit() : super(NotificationState.initial()) {
-    
     (showLoading: true);
     setupScrollListener();
   }
@@ -30,7 +27,7 @@ class NotificationCubit extends Cubit<NotificationState> {
         if (scrollController.position.pixels >=
             scrollController.position.maxScrollExtent - 200) {
           if (!hasReachedMax && !state.isPaginationLoading && !isClosed) {
-            fetchNotifications(showLoading: false); 
+            fetchNotifications(showLoading: false);
           }
         }
       }
@@ -44,7 +41,7 @@ class NotificationCubit extends Cubit<NotificationState> {
         emit(state.copyWith(isLoading: true));
       }
     }
-    
+
     // Always set pagination loading
     if (!isClosed) {
       emit(state.copyWith(isPaginationLoading: true));
@@ -74,22 +71,26 @@ class NotificationCubit extends Cubit<NotificationState> {
       },
       (paginateData) {
         totalPages = paginateData.totalPages;
-        
+
         Paginate<NotificationModel> mergedPaginate;
-        
+
         if (currentPage == 1) {
           mergedPaginate = paginateData;
         } else {
           final existingData = state.notificationsPaginate.data;
           final newNotifications = paginateData.getPageData(currentPage);
-          
-          final allExistingNotifications = state.notificationsPaginate.getCachedData();
+
+          final allExistingNotifications =
+              state.notificationsPaginate.getCachedData();
           final existingIds = allExistingNotifications.map((n) => n.id).toSet();
-          final uniqueNewNotifications = newNotifications.where((n) => !existingIds.contains(n.id)).toList();
-          
-          final updatedData = Map<int, List<NotificationModel>>.from(existingData);
+          final uniqueNewNotifications = newNotifications
+              .where((n) => !existingIds.contains(n.id))
+              .toList();
+
+          final updatedData =
+              Map<int, List<NotificationModel>>.from(existingData);
           updatedData[currentPage] = uniqueNewNotifications;
-          
+
           mergedPaginate = state.notificationsPaginate.copyWith(
             data: updatedData,
             totalCount: paginateData.totalCount,

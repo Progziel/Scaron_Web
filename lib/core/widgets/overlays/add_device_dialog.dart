@@ -11,7 +11,6 @@ import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/core/widgets/app_indicator.dart';
 import 'package:elios_app/core/widgets/elios_widget_text_field.dart';
-import 'package:flutter/services.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/plant_management/plant_device/plant_device_cubit.dart';
 
@@ -192,6 +191,7 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                           const SizedBox(height: 16),
                           // Serial Number Input
                           EliosWidgetTextField(
+                            key: const ValueKey('serial_number_field'),
                             labelText: StringKeys.sntext,
                             hintText: 'Enter serial number',
                             controller: cubit.serialNumberController,
@@ -209,6 +209,7 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
                           if (addDeviceState.deviceType == 'INVERTER') ...[
                             const SizedBox(height: 16),
                             EliosWidgetTextField(
+                              key: const ValueKey('dsn_field'),
                               labelText: 'DSN',
                               hintText: 'Enter DSN',
                               controller: cubit.dsnController,
@@ -268,6 +269,8 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
   }
 
   Widget _buildPlantSelector(BuildContext context, PlantListState plantState) {
+    final cubit = context.read<AddDeviceCubit>();
+
     // If preselectedPlantId is provided, show read-only text field instead of dropdown
     if (widget.preselectedPlantId != null &&
         widget.preselectedPlantId!.isNotEmpty) {
@@ -281,9 +284,19 @@ class _AddDeviceDialogContentState extends State<_AddDeviceDialogContent> {
         // Update controller text if it's different
         if (_plantNameController.text != plantName) {
           _plantNameController.text = plantName;
+
+          // Ensure DSN controller remains empty and is not affected
+          // Use post frame callback to ensure this happens after the build
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && cubit.dsnController.text.isNotEmpty) {
+              cubit.dsnController.clear();
+              cubit.updateDSN('');
+            }
+          });
         }
       }
       return EliosWidgetTextField(
+        key: const ValueKey('plant_name_field'),
         labelText: StringKeys.plantName,
         hintText: StringKeys.plantName,
         controller: _plantNameController,

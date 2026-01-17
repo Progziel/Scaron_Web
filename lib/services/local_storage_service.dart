@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:get_storage/get_storage.dart' show GetStorage;

@@ -46,10 +46,41 @@ class _EliosWidgetTextFieldState extends State<EliosWidgetTextField> {
     super.initState();
     _effectiveController = widget.controller ?? TextEditingController();
     _focusNode = FocusNode();
+
+    // Add listener to update UI when controller text changes
+    _effectiveController.addListener(_onControllerChanged);
+  }
+
+  void _onControllerChanged() {
+    // Trigger rebuild when controller text changes
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  @override
+  void didUpdateWidget(EliosWidgetTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Update the effective controller if the widget's controller changed
+    if (widget.controller != oldWidget.controller) {
+      // Remove listener from old controller
+      _effectiveController.removeListener(_onControllerChanged);
+
+      // If old widget had no controller and we created one, dispose it
+      if (oldWidget.controller == null && widget.controller != null) {
+        _effectiveController.dispose();
+      }
+      // Update to use the new controller
+      _effectiveController = widget.controller ?? TextEditingController();
+
+      // Add listener to new controller
+      _effectiveController.addListener(_onControllerChanged);
+    }
   }
 
   @override
   void dispose() {
+    _effectiveController.removeListener(_onControllerChanged);
     if (widget.controller == null) {
       _effectiveController.dispose();
     }
@@ -74,7 +105,7 @@ class _EliosWidgetTextFieldState extends State<EliosWidgetTextField> {
             ),
           ),
         ),
-        
+
         // Text Field
         TextFormField(
           controller: _effectiveController,
@@ -135,7 +166,9 @@ class _EliosWidgetTextFieldState extends State<EliosWidgetTextField> {
               horizontal: 12,
               vertical: 16,
             ),
-            counterText: widget.maxLength != null ? '${_effectiveController.text.length}/${widget.maxLength}' : null,
+            counterText: widget.maxLength != null
+                ? '${_effectiveController.text.length}/${widget.maxLength}'
+                : null,
           ),
         ),
       ],

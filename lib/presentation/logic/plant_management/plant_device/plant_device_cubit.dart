@@ -1,11 +1,9 @@
 
 import 'package:elios_app/initializer.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:developer' as developer;
 import '../../../../data/enums/device_enums.dart';
 import '../../../../data/models/device_model/device_view_model.dart';
-
 import '../../reporting/device_repository.dart/device_repo.dart';
 import 'plant_device_state.dart';
 

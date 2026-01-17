@@ -25,7 +25,7 @@ import '../../../../core/widgets/text_field_widget.dart';
 
 class AddUserPage extends StatelessWidget {
   const AddUserPage({super.key, this.fromAddPlant = false});
-  
+
   final bool fromAddPlant;
 
   // Helper method to get available roles based on current user's role
@@ -48,8 +48,9 @@ class AddUserPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // ✅ CHECK PERMISSION FROM LOCALSTORAGE
-    final bool allowUserCreation = localStorage.getUser()?.allowUserCreation ?? false;
-    
+    final bool allowUserCreation =
+        localStorage.getUser()?.allowUserCreation ?? false;
+
     // If no permission, show error and pop back
     if (!allowUserCreation) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -72,10 +73,11 @@ class AddUserPage extends StatelessWidget {
 
     // Get available roles based on current user's role
     List<String> userRoleItems = _getAvailableRoles(currentRole);
-    
+
     // If coming from add plant, restrict to only Customer
     if (fromAddPlant) {
-      userRoleItems = userRoleItems.where((role) => role == 'Customer').toList();
+      userRoleItems =
+          userRoleItems.where((role) => role == 'Customer').toList();
     }
 
     return MultiBlocProvider(
@@ -142,15 +144,14 @@ class AddUserPage extends StatelessWidget {
                     const SizedBox(height: 16),
                     Center(
                       child: UploadProfileWidget(
-                        onTap: () => context
-                            .read<UploadImageCubit>()
-                            .showImagePicker(
-                              context: context,
-                              uploadType: UploadType.profile,
-                              onImagePicked: () {
-                                // Handled inside UploadImageCubit
-                              },
-                            ),
+                        onTap: () =>
+                            context.read<UploadImageCubit>().showImagePicker(
+                                  context: context,
+                                  uploadType: UploadType.profile,
+                                  onImagePicked: () {
+                                    // Handled inside UploadImageCubit
+                                  },
+                                ),
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -163,13 +164,12 @@ class AddUserPage extends StatelessWidget {
                     const SizedBox(height: 16),
                     Column(
                       children: [
-                           
                         SettingsTextField(
                           label: 'Email',
                           onChanged: cubit.updateEmail,
                           keyboardType: TextInputType.emailAddress,
                         ),
-                          SpaceH16()
+                        SpaceH16()
                       ],
                     ),
                     const SizedBox(height: 16),
@@ -249,7 +249,8 @@ class AddUserPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 8),
                           EliosSuggestionsField<PlantListModel>(
-                            key: ValueKey('assign_name_${state.selectedAssignUnderRole}'),
+                            key: ValueKey(
+                                'assign_name_${state.selectedAssignUnderRole}'),
                             hintText: 'Search and select user...',
                             preFilledValue: state.selectedAssignUnderName,
                             onChanged: (query) async {
@@ -257,12 +258,12 @@ class AddUserPage extends StatelessWidget {
                               final queryLower = query.toLowerCase();
                               return state.availableAssignUnderNames
                                   .where((user) {
-                                    final name = (user.fullName ?? '').toLowerCase();
-                                    final email = (user.email ?? '').toLowerCase();
-                                    return name.contains(queryLower) || 
-                                           email.contains(queryLower);
-                                  })
-                                  .toList();
+                                final name =
+                                    (user.fullName ?? '').toLowerCase();
+                                final email = (user.email ?? '').toLowerCase();
+                                return name.contains(queryLower) ||
+                                    email.contains(queryLower);
+                              }).toList();
                             },
                             onItemSelected: (user) {
                               cubit.updateAssignUnderName(
@@ -279,15 +280,18 @@ class AddUserPage extends StatelessWidget {
                               hintStyle: TextStyle(color: Colors.grey[400]),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(15),
-                                borderSide: BorderSide(color: Colors.grey[300]!),
+                                borderSide:
+                                    BorderSide(color: Colors.grey[300]!),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(15),
-                                borderSide: BorderSide(color: Colors.grey[300]!),
+                                borderSide:
+                                    BorderSide(color: Colors.grey[300]!),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(15),
-                                borderSide: const BorderSide(color: Colors.orange),
+                                borderSide:
+                                    const BorderSide(color: Colors.orange),
                               ),
                               filled: true,
                               fillColor: Colors.grey[50],
@@ -320,11 +324,9 @@ class AddUserPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     TextFieldWidget(
-                     
                       labelText: 'Confirm Password',
                       onChanged: cubit.updateConfirmPassword,
                       keyboardType: TextInputType.visiblePassword,
-                      
                       isPasswordField: true,
                     ),
                     const SizedBox(height: 24),
@@ -347,14 +349,14 @@ class AddUserPage extends StatelessWidget {
           child: BlocBuilder<AddUserCubit, AddUserState>(
             builder: (context, state) {
               final cubit = context.read<AddUserCubit>();
-          
+
               // Compute effective selected items
               final String? effectiveUserRole =
                   state.selectedUserRole != null &&
                           userRoleItems.contains(state.selectedUserRole!)
                       ? state.selectedUserRole
                       : null;
-          
+
               final String? effectiveAssignUnderRole =
                   state.selectedAssignUnderRole != null &&
                           state.availableAssignUnderRoles.contains(
@@ -362,9 +364,8 @@ class AddUserPage extends StatelessWidget {
                           )
                       ? state.selectedAssignUnderRole
                       : null;
-          
+
               return Column(
-                           
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
@@ -385,15 +386,14 @@ class AddUserPage extends StatelessWidget {
                   const SizedBox(height: 16),
                   Center(
                     child: UploadProfileWidget(
-                      onTap: () => context
-                          .read<UploadImageCubit>()
-                          .showImagePicker(
-                            context: context,
-                            uploadType: UploadType.profile,
-                            onImagePicked: () {
-                              // Handled inside UploadImageCubit
-                            },
-                          ),
+                      onTap: () =>
+                          context.read<UploadImageCubit>().showImagePicker(
+                                context: context,
+                                uploadType: UploadType.profile,
+                                onImagePicked: () {
+                                  // Handled inside UploadImageCubit
+                                },
+                              ),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -431,7 +431,8 @@ class AddUserPage extends StatelessWidget {
                           onChanged: cubit.updatePhone,
                           keyboardType: TextInputType.phone,
                           inputFormatters: [
-                            FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                            FilteringTextInputFormatter.allow(
+                                RegExp(r'[0-9+]')),
                             LengthLimitingTextInputFormatter(16),
                           ],
                         ),
@@ -490,7 +491,8 @@ class AddUserPage extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 8),
                                 EliosSuggestionsField<PlantListModel>(
-                                  key: ValueKey('assign_name_desktop_${state.selectedAssignUnderRole}'),
+                                  key: ValueKey(
+                                      'assign_name_desktop_${state.selectedAssignUnderRole}'),
                                   hintText: 'Search and select user...',
                                   preFilledValue: state.selectedAssignUnderName,
                                   onChanged: (query) async {
@@ -498,12 +500,13 @@ class AddUserPage extends StatelessWidget {
                                     final queryLower = query.toLowerCase();
                                     return state.availableAssignUnderNames
                                         .where((user) {
-                                          final name = (user.fullName ?? '').toLowerCase();
-                                          final email = (user.email ?? '').toLowerCase();
-                                          return name.contains(queryLower) || 
-                                                 email.contains(queryLower);
-                                        })
-                                        .toList();
+                                      final name =
+                                          (user.fullName ?? '').toLowerCase();
+                                      final email =
+                                          (user.email ?? '').toLowerCase();
+                                      return name.contains(queryLower) ||
+                                          email.contains(queryLower);
+                                    }).toList();
                                   },
                                   onItemSelected: (user) {
                                     cubit.updateAssignUnderName(
@@ -517,18 +520,22 @@ class AddUserPage extends StatelessWidget {
                                   showSelectedOnField: true,
                                   decoration: InputDecoration(
                                     hintText: 'Search and select user...',
-                                    hintStyle: TextStyle(color: Colors.grey[400]),
+                                    hintStyle:
+                                        TextStyle(color: Colors.grey[400]),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(15),
-                                      borderSide: BorderSide(color: Colors.grey[300]!),
+                                      borderSide:
+                                          BorderSide(color: Colors.grey[300]!),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(15),
-                                      borderSide: BorderSide(color: Colors.grey[300]!),
+                                      borderSide:
+                                          BorderSide(color: Colors.grey[300]!),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(15),
-                                      borderSide: const BorderSide(color: Colors.orange),
+                                      borderSide: const BorderSide(
+                                          color: Colors.orange),
                                     ),
                                     filled: true,
                                     fillColor: Colors.grey[50],
@@ -560,10 +567,10 @@ class AddUserPage extends StatelessWidget {
                       Expanded(
                         child: TextFieldWidget(
                           labelText: 'Confirm Password',
-                          hintText:'Confirm Password',
+                          hintText: 'Confirm Password',
                           onChanged: cubit.updateConfirmPassword,
                           keyboardType: TextInputType.visiblePassword,
-                         isPasswordField: true,
+                          isPasswordField: true,
                         ),
                       ),
                     ],
@@ -597,8 +604,8 @@ class AddUserPage extends StatelessWidget {
     );
   }
 
-  Widget _buildDropdownField(
-      String label, String? selectedValue, List<String> items, Function(String?)? onChanged) {
+  Widget _buildDropdownField(String label, String? selectedValue,
+      List<String> items, Function(String?)? onChanged) {
     final bool isDisabled = onChanged == null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -620,7 +627,8 @@ class AddUserPage extends StatelessWidget {
               height: 50,
               items: items,
               selectedItem: selectedValue,
-              onItemSelected: onChanged ?? (_) {}, // No-op function when disabled
+              onItemSelected:
+                  onChanged ?? (_) {}, // No-op function when disabled
               getLabel: (label) => label,
             ),
           ),

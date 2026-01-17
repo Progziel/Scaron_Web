@@ -3,7 +3,6 @@ import 'package:elios_app/data/repositories/multi_repository/multi_repo.dart';
 import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../data/models/multi_user_model/multi_user_model.dart';
@@ -33,6 +32,7 @@ class AddUserCubit extends Cubit<AddUserState> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   final phoneController = TextEditingController();
+
   void updateFullName(String value) {
     emit(state.copyWith(fullName: value));
   }
@@ -223,25 +223,29 @@ class AddUserCubit extends Cubit<AddUserState> {
           userName: result.fullName ?? '',
           email: result.email ?? '',
         ));
-        
+
         // Store fromAddPlant flag before clearing fields (since clearAllFields resets state)
         final wasFromAddPlant = state.fromAddPlant;
-        
+
         clearAllFields(context);
-        
+
         // Navigate based on fromAddPlant flag (use stored value since state was cleared)
-        developer.log('Navigating after user creation. fromAddPlant: $wasFromAddPlant', name: 'AddUserCubit');
-        
+        developer.log(
+            'Navigating after user creation. fromAddPlant: $wasFromAddPlant',
+            name: 'AddUserCubit');
+
         if (wasFromAddPlant) {
           // Case 1: Came from add plant page
           // Pop back to add plant screen
           // EventBus listener in AddPlantScreen will automatically switch to tab 1 (Assign User tab)
-          developer.log('Popping back to add plant screen', name: 'AddUserCubit');
+          developer.log('Popping back to add plant screen',
+              name: 'AddUserCubit');
           if (AppNavigation.canPop()) {
             AppNavigation.pop(true); // Return true to indicate user was created
           } else {
             // If can't pop, navigate to add plant route
-            developer.log('Cannot pop, navigating to addplant route', name: 'AddUserCubit');
+            developer.log('Cannot pop, navigating to addplant route',
+                name: 'AddUserCubit');
             AppNavigation.popUntil(RouteName.addplant);
           }
         } else {
@@ -257,7 +261,7 @@ class AddUserCubit extends Cubit<AddUserState> {
 
   void clearAllFields(BuildContext context) {
     final uploadImageCubit = context.read<UploadImageCubit>();
-    
+
     // Preserve fromAddPlant flag when clearing fields
     final preservedFromAddPlant = state.fromAddPlant;
 
@@ -267,7 +271,7 @@ class AddUserCubit extends Cubit<AddUserState> {
     passwordController.clear();
     confirmPasswordController.clear();
     phoneController.clear();
-    
+
     // Clear all fields but preserve fromAddPlant flag
     emit(AddUserState.initial().copyWith(fromAddPlant: preservedFromAddPlant));
 

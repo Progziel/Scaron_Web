@@ -18,6 +18,7 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
           selectedTimePeriod: 'day',
           selectedDate: '2025-10-16',
           visibleSeries: {
+            
             'Production',
             'powerGrid',
             'Consumption',
@@ -55,7 +56,11 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
 
     AppLogger.info(
         'Fetching device graph: email=$email, goodsId=$goodsId, timePeriod=$timePeriod, date=$date');
-    emit(state.copyWith(status: DeviceGraphStatus.loading));
+    emit(state.copyWith(
+      status: DeviceGraphStatus.loading,
+      selectedDate: date,
+      selectedTimePeriod: timePeriod,
+    ));
 
     String apiType;
     switch (timePeriod.toLowerCase()) {

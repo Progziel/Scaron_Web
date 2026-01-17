@@ -33,7 +33,7 @@ class PlantListCubit extends Cubit<PlantListState> {
     //     final position = scrollController.position;
     //     final maxScroll = position.maxScrollExtent;
     //     final currentScroll = position.pixels;
-    //     
+    //
     //     // Trigger when user scrolls within 300px of the bottom
     //     if (currentScroll >= maxScroll - 300) {
     //       if (!hasReachedMax && !state.isLoading) {
@@ -46,7 +46,7 @@ class PlantListCubit extends Cubit<PlantListState> {
     //   }
     // });
   }
-  
+
   // Method to go to specific page
   void goToPage(int page) {
     if (isClosed || page < 1 || page > totalPages) return;
@@ -59,47 +59,48 @@ class PlantListCubit extends Cubit<PlantListState> {
   }
 
 // Add this method to your PlantListCubit class:
-Future<void> deletePlant({
-  required String autoId,
-  required String memberId,
-}) async {
-  if (isClosed) return;
+  Future<void> deletePlant({
+    required String autoId,
+    required String memberId,
+  }) async {
+    if (isClosed) return;
 
-  // Show loading state (optional)
-  emit(state.copyWith(isDeleting: true));
+    // Show loading state (optional)
+    emit(state.copyWith(isDeleting: true));
 
-  final response = await plantRepository.deletePlant(
-    autoId: autoId,
-    memberId: memberId,
-  );
+    final response = await plantRepository.deletePlant(
+      autoId: autoId,
+      memberId: memberId,
+    );
 
-  if (isClosed) return;
+    if (isClosed) return;
 
-  response.fold(
-    (error) {
-      AppLogger.error('Error deleting plant: $error');
-      emit(state.copyWith(
-        isDeleting: false,
-        errorMessage: error,
-      ));
-    },
-    (success) {
-      AppLogger.info('Plant deleted successfully');
-      
-      // Reset pagination and refresh list
-      currentPage = 1;
-      hasReachedMax = false;
-      
-      emit(state.copyWith(
-        isDeleting: false,
-        errorMessage: null,
-      ));
-      
-      // Refresh the plant list
-      refresh();
-    },
-  );
-}
+    response.fold(
+      (error) {
+        AppLogger.error('Error deleting plant: $error');
+        emit(state.copyWith(
+          isDeleting: false,
+          errorMessage: error,
+        ));
+      },
+      (success) {
+        AppLogger.info('Plant deleted successfully');
+
+        // Reset pagination and refresh list
+        currentPage = 1;
+        hasReachedMax = false;
+
+        emit(state.copyWith(
+          isDeleting: false,
+          errorMessage: null,
+        ));
+
+        // Refresh the plant list
+        refresh();
+      },
+    );
+  }
+
   Future<void> fetchPlants({bool showLoading = true}) async {
     if (showLoading) {
       if (!isClosed) {
@@ -148,7 +149,7 @@ Future<void> deletePlant({
       },
       (paginateData) {
         totalPages = paginateData.totalPages;
-        
+
         // Always show only current page data (no infinite scroll)
         final mergedPaginate = paginateData;
         isPageNavigation = false; // Reset flag
@@ -193,13 +194,10 @@ Future<void> deletePlant({
   // Add method to fetch analytics count
   Future<void> fetchAnalyticsCount() async {
     if (isClosed) return;
-    
+
     emit(state.copyWith(isLoadingAnalytics: true));
-    
-    
-    final response = await plantRepository.getAnalyticsCount(
-     
-    );
+
+    final response = await plantRepository.getAnalyticsCount();
 
     response.fold(
       (error) {
@@ -210,7 +208,8 @@ Future<void> deletePlant({
         ));
       },
       (data) {
-        AppLogger.info('Analytics count received: currentPower=${data.currentPower}, totalGeneration=${data.totalGeneration}, todayGeneration=${data.todayGeneration}, totalKwp=${data.totalKwp}');
+        AppLogger.info(
+            'Analytics count received: currentPower=${data.currentPower}, totalGeneration=${data.totalGeneration}, todayGeneration=${data.todayGeneration}, totalKwp=${data.totalKwp}');
         emit(state.copyWith(
           analyticsCount: data,
           isLoadingAnalytics: false,
@@ -220,17 +219,18 @@ Future<void> deletePlant({
     );
   }
 
- void applyPlantFilters(Map<String, dynamic> filters) {
+  void applyPlantFilters(Map<String, dynamic> filters) {
     if (isClosed) return;
     currentPage = 1;
     pageSize = 10; // Reset page size
     hasReachedMax = false;
     emit(state.copyWith(
       plantsPaginate: Paginate<PlantApiModel>.empty(),
-      plantFilters: filters..removeWhere((key, value) => value == null), 
+      plantFilters: filters..removeWhere((key, value) => value == null),
     ));
     fetchPlants(showLoading: true);
   }
+
   void filterByStatus(PlantStatus status) {
     if (isClosed) return;
     selectedStatus = status;
@@ -252,10 +252,11 @@ Future<void> deletePlant({
     hasReachedMax = false;
     emit(state.copyWith(
       plantsPaginate: Paginate<PlantApiModel>.empty(),
-       plantFilters: null,
+      plantFilters: null,
     ));
     fetchPlants(showLoading: true);
   }
+
   void resetPlantFilters() {
     if (isClosed) return;
     currentPage = 1;
@@ -267,6 +268,7 @@ Future<void> deletePlant({
     ));
     fetchPlants(showLoading: true);
   }
+
   void refresh() {
     if (isClosed) return;
     currentPage = 1;
@@ -274,7 +276,7 @@ Future<void> deletePlant({
     hasReachedMax = false;
     emit(state.copyWith(
       plantsPaginate: Paginate<PlantApiModel>.empty(),
-       plantFilters: null,
+      plantFilters: null,
     ));
     fetchPlants(showLoading: true);
     fetchDashboardCounts(); // Add this to refresh stats too

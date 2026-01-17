@@ -1,4 +1,5 @@
 import 'package:elios_app/data/models/user_model/user_model.dart';
+
 class SidePanelState {
   final int selectedIndex;
   final int? selectedChildIndex;
