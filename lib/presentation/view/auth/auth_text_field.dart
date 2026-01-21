@@ -100,7 +100,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
                 ),
                 contentPadding: widget.contentPaddng ??
                     EdgeInsets.symmetric(horizontal: 15),
-                      focusedBorder: OutlineInputBorder(
+                focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: AppColors.primary),
                   borderRadius: BorderRadius.circular(15),
                 ),

@@ -21,7 +21,6 @@ import 'services/notification_service.dart';
 import 'services/socket_service.dart';
 
 class Initializer {
-
   static Future<void> initialize() async {
     // WidgetsFlutterBinding should be called in main() before this
     try {
@@ -29,13 +28,13 @@ class Initializer {
     } catch (e) {
       debugPrint('Error initializing GetStorage: $e');
     }
-    
+
     try {
       await FlutterLocalization.instance.ensureInitialized();
     } catch (e) {
       debugPrint('Error initializing FlutterLocalization: $e');
     }
-    
+
     try {
       await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform,
@@ -44,16 +43,16 @@ class Initializer {
       debugPrint('Error initializing Firebase: $e');
       // Continue even if Firebase fails
     }
-    
+
     try {
       AppServiceLocator.initializeAppSl();
     } catch (e) {
       debugPrint('Error initializing AppServiceLocator: $e');
     }
-    
+
     try {
       localization.init(
-        mapLocales: AppTranslations.appLocales, initLanguageCode: 'en');
+          mapLocales: AppTranslations.appLocales, initLanguageCode: 'en');
     } catch (e) {
       debugPrint('Error initializing localization: $e');
     }
@@ -80,6 +79,7 @@ class Initializer {
       ],
     );
   }
+
   static void dispose() {
     localStorage.clear();
     AppServiceLocator.dispose();
@@ -98,7 +98,8 @@ class MyCustomScrollBehavior extends MaterialScrollBehavior {
         PointerDeviceKind.mouse,
       };
 }
-  final sl = GetIt.instance;
+
+final sl = GetIt.instance;
 final localStorage = LocalStorageService.instance;
 final appImageService = AppImageService();
 final networkRepository = NetworkRepository();

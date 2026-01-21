@@ -100,7 +100,6 @@ class _DeviceListState extends State<DeviceList> {
               Row(
                 children: [
                   Text(StringKeys.devicelistText,
-                  
                       style: AppStyles.subHeading()),
                   const Spacer(),
                   Expanded(
@@ -117,7 +116,7 @@ class _DeviceListState extends State<DeviceList> {
                       title: StringKeys.adddeviceText,
                       backgroundColor: AppColors.primary,
                       onTap: () {
-                         showAddDeviceDialog(context, parentContext: context);
+                        showAddDeviceDialog(context, parentContext: context);
                       },
                     ),
                   if ((localStorage.getUser()?.allowDeviceCreation ?? false) &&
@@ -301,7 +300,7 @@ class _DeviceListState extends State<DeviceList> {
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
                                                 subTitle: device.address ??
-                                              StringKeys.location),
+                                                    StringKeys.location),
                                           ));
                                           break;
                                         case StringKeys.actions:
@@ -338,7 +337,7 @@ class _DeviceListState extends State<DeviceList> {
                                                     extra: {
                                                       StringKeys.goodsId:
                                                           device.goodsId!,
-                                                     StringKeys.email:
+                                                      StringKeys.email:
                                                           device.customerEmail!,
                                                     },
                                                   );
@@ -365,8 +364,8 @@ class _DeviceListState extends State<DeviceList> {
                                                 } else {
                                                   showCustomSnackbar(
                                                       context: context,
-                                                      message:
-                                                          StringKeys.deviceInfoMissing);
+                                                      message: StringKeys
+                                                          .deviceInfoMissing);
                                                 }
                                               },
                                               onDelete: () {
@@ -407,8 +406,10 @@ class _DeviceListState extends State<DeviceList> {
                                             AppNavigation.pushNamed(
                                               RouteName.deviceOverview,
                                               extra: {
-                                                StringKeys.goodsId: device.goodsId!,
-                                                StringKeys.email: device.customerEmail!,
+                                                StringKeys.goodsId:
+                                                    device.goodsId!,
+                                                StringKeys.email:
+                                                    device.customerEmail!,
                                               },
                                             );
                                           }
