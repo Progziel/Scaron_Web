@@ -49,6 +49,7 @@ class SettingsSecurity extends StatelessWidget {
                           SpaceH10(),
                           CustomButton(
                             width: 200,
+                            height: 48,
                             title: StringKeys.changePasswordText,
                             backgroundColor: Colors.white,
                             borderColor: AppColors.primary,

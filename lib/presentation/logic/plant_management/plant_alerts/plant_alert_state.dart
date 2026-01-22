@@ -1,6 +1,4 @@
-
 import '../../../../data/models/alerts_model/alert_model.dart';
-
 
 class PlantAlertsState {
   final bool isLoading;

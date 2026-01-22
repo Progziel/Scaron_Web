@@ -36,8 +36,7 @@ class _EditAccountTabWebState extends State<EditAccountTabWeb> {
               const SizedBox(height: 20),
               UploadProfileWidget(
                 path: state.user?.profileImage ?? '',
-                onTap: () =>
-                    context.read<UploadImageCubit>().showImagePicker(
+                onTap: () => context.read<UploadImageCubit>().showImagePicker(
                       context: context,
                       uploadType: UploadType.single,
                       onImagePicked: () {},
@@ -124,7 +123,9 @@ class _EditAccountTabWebState extends State<EditAccountTabWeb> {
                         Switch(
                           value: state.user?.isActive ?? true,
                           onChanged: (value) {
-                            context.read<UpdateUserCubit>().setActiveStatus(value);
+                            context
+                                .read<UpdateUserCubit>()
+                                .setActiveStatus(value);
                           },
                           activeColor: AppColors.primary,
                           activeTrackColor: AppColors.primary.withOpacity(0.5),

@@ -16,6 +16,7 @@ class DevicemanagementScreen extends StatefulWidget {
   @override
   State<DevicemanagementScreen> createState() => _DevicemanagementScreenState();
 }
+
 class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
   DeviceType selectedDeviceType = DeviceType.total;
   String _mapDeviceTypeToString(DeviceType type) {
@@ -28,6 +29,7 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
         return 'ALL';
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -41,7 +43,6 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
           builder: (context, state) {
             return EliosResponsiveness(
               mobile: SingleChildScrollView(
-             
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -53,14 +54,12 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                         });
                         // Filter devices by type
                         context.read<DeviceListCubit>().filterByDeviceType(
-                          _mapDeviceTypeToString(type),
-                        );
+                              _mapDeviceTypeToString(type),
+                            );
                       },
                     ),
-      
                     if (selectedDeviceType == DeviceType.total)
                       DeviceChartCustom(),
-                
                     SizedBox(
                       height: context.height * 1.2,
                       child: DeviceList(),
@@ -80,16 +79,14 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                         });
                         // Filter devices by type
                         context.read<DeviceListCubit>().filterByDeviceType(
-                          _mapDeviceTypeToString(type),
-                        );
+                              _mapDeviceTypeToString(type),
+                            );
                       },
                     ),
-
                     if (selectedDeviceType == DeviceType.total)
                       DeviceChartCustom(),
-
                     SizedBox(
-                      height: context.height *1.2,
+                      height: context.height * 1.2,
                       child: DeviceList(),
                     ),
                   ],
@@ -102,6 +99,7 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
     );
   }
 }
+
 class DetailRow extends StatelessWidget {
   final String label;
   final String value;
@@ -129,26 +127,13 @@ class DetailRow extends StatelessWidget {
     );
   }
 }
+
 class ChartData {
-  ChartData(this.month, this.inverters, this.batteries, this.faults, this.total);
+  ChartData(
+      this.month, this.inverters, this.batteries, this.faults, this.total);
   final String month;
   final int inverters;
   final int batteries;
   final int faults;
   final int total;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -153,32 +153,32 @@ class _AlertsTableState extends State<AlertsTable> {
                                         continue;
 
                                       switch (col.id) {
-                                        case 'time':
+                                        case StringKeys.time:
                                           cells.add(ListingCell(
                                             child: Text(alert.time,
                                                 style: cellStyle),
                                           ));
                                           break;
-                                        case 'sn':
+                                        case StringKeys.sn:
                                           cells.add(ListingCell(
                                             child: Text(alert.goodsID,
                                                 style: cellStyle),
                                           ));
                                           break;
-                                        case 'deviceType':
+                                        case StringKeys.deviceType:
                                           cells.add(ListingCell(
                                             child: Text(alert.modelName,
                                                 style: cellStyle),
                                           ));
                                           break;
-                                        case 'plantName':
+                                        case StringKeys.plantName:
                                           cells.add(ListingCell(
                                             child: Text(
                                                 alert.plantName ?? 'N/A',
                                                 style: cellStyle),
                                           ));
                                           break;
-                                        case 'userName':
+                                        case StringKeys.userName:
                                           cells.add(ListingCell(
                                             child: Row(
                                               children: [
@@ -200,13 +200,13 @@ class _AlertsTableState extends State<AlertsTable> {
                                             ),
                                           ));
                                           break;
-                                        case 'alarmDetails':
+                                        case StringKeys.alertDetails:
                                           cells.add(ListingCell(
                                             child: Text(alert.errorCode,
                                                 style: cellStyle),
                                           ));
                                           break;
-                                        case 'status':
+                                        case StringKeys.statusText:
                                           cells.add(ListingCell(
                                             child: EliosStatusChip(
                                               title: alert.status,
@@ -218,7 +218,7 @@ class _AlertsTableState extends State<AlertsTable> {
                                             ),
                                           ));
                                           break;
-                                        case 'actions':
+                                        case StringKeys.actionsText:
                                           cells.add(ListingCell(
                                             child: FittedBox(
                                               child: CustomButton(

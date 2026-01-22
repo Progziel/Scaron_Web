@@ -6,12 +6,12 @@ class DeviceManagementCubit extends Cubit<DeviceManagementState> {
 
   void loadConfiguration(String deviceType) {
     emit(state.copyWith(isLoading: true));
-    
+
     // Simulate API call delay
     Future.delayed(const Duration(seconds: 1), () {
       // Static configuration data based on device type
       Map<String, dynamic> configuration = _getStaticConfiguration(deviceType);
-      
+
       emit(state.copyWith(
         isLoading: false,
         deviceType: deviceType,
@@ -81,7 +81,7 @@ class DeviceManagementCubit extends Cubit<DeviceManagementState> {
       } else {
         updatedConfig['settings'] = {key: value};
       }
-      
+
       emit(state.copyWith(configuration: updatedConfig));
     }
   }
@@ -92,7 +92,7 @@ class DeviceManagementCubit extends Cubit<DeviceManagementState> {
 
   void saveConfiguration() {
     emit(state.copyWith(isSaving: true));
-    
+
     // Simulate save operation
     Future.delayed(const Duration(seconds: 2), () {
       emit(state.copyWith(

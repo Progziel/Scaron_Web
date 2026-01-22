@@ -52,8 +52,16 @@ class AppRouter {
       troute.TransitionRoute.fadeTransitionRoute(
         path: '/',
         redirect: (context, state) {
-          final isRemember = localStorage.getIsRemember();
-          if (isRemember == true) return '/dashboard';
+          // Check if user has valid access token (persistent session)
+          final accessToken = localStorage.getBearerToken();
+          final user = localStorage.getUser();
+
+          // If user is logged in (has token and user data), go to dashboard
+          if (accessToken.isNotEmpty && user != null) {
+            return '/dashboard';
+          }
+
+          // Otherwise, go to login
           return '/login';
         },
         name: RouteName.appOrchestrator,
@@ -63,6 +71,18 @@ class AppRouter {
         path: '/login',
         shouldRedirect: false,
         name: RouteName.login,
+        redirect: (context, state) {
+          // If already logged in, redirect to dashboard
+          final accessToken = localStorage.getBearerToken();
+          final user = localStorage.getUser();
+
+          if (accessToken.isNotEmpty && user != null) {
+            return '/dashboard';
+          }
+
+          // Not logged in, show login page
+          return null;
+        },
         pageBuilder: (context, state) => const LoginView(),
         routes: [
           troute.TransitionRoute.fadeTransitionRoute(
@@ -80,6 +100,18 @@ class AppRouter {
         path: '/forget-password',
         shouldRedirect: false,
         name: RouteName.forgetPassword,
+        redirect: (context, state) {
+          // If already logged in, redirect to dashboard
+          final accessToken = localStorage.getBearerToken();
+          final user = localStorage.getUser();
+
+          if (accessToken.isNotEmpty && user != null) {
+            return '/dashboard';
+          }
+
+          // Not logged in, show forget password page
+          return null;
+        },
         pageBuilder: (context, state) => const ForgetPassword(),
         routes: [
           troute.TransitionRoute.fadeTransitionRoute(
@@ -97,11 +129,36 @@ class AppRouter {
         path: '/new-password',
         shouldRedirect: false,
         name: RouteName.newPassword,
+        redirect: (context, state) {
+          // If already logged in, redirect to dashboard
+          final accessToken = localStorage.getBearerToken();
+          final user = localStorage.getUser();
+
+          if (accessToken.isNotEmpty && user != null) {
+            return '/dashboard';
+          }
+
+          // Not logged in, show new password page
+          return null;
+        },
         pageBuilder: (context, state) => const NewPassword(),
       ),
       ShellRoute(
         builder: (context, state, child) {
           return HomePage(child: child);
+        },
+        redirect: (context, state) {
+          // Protect all routes inside ShellRoute - require authentication
+          final accessToken = localStorage.getBearerToken();
+          final user = localStorage.getUser();
+
+          // If not authenticated, redirect to login
+          if (accessToken.isEmpty || user == null) {
+            return '/login';
+          }
+
+          // User is authenticated, allow access
+          return null;
         },
         routes: [
           troute.TransitionRoute.fadeTransitionRoute(

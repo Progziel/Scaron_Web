@@ -40,7 +40,7 @@ class PowerStatisticsGraph extends StatelessWidget {
       children: [
         _buildLegendItem(StringKeys.pv, const Color(0xFFFF9500)),
         _buildLegendItem(StringKeys.battery, const Color(0xFF34C759)),
-        _buildLegendItem(StringKeys.grid, const Color(0xFF007AFF)), 
+        _buildLegendItem(StringKeys.grid, const Color(0xFF007AFF)),
       ],
     );
   }

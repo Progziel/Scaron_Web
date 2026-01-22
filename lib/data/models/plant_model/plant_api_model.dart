@@ -9,7 +9,7 @@ class PlantViewModel {
   bool isLoading;
   Paginate<PlantApiModel> plants;
 
-    PlantViewModel({
+  PlantViewModel({
     this.isScrolling = false,
     this.isLoading = false,
     ScrollController? scrollController,
@@ -18,39 +18,38 @@ class PlantViewModel {
         scrollController = ScrollController();
 }
 
-
 class PlantApiModel {
-    String? id;
-    String? plantProfile;
-    String? name;
-    int? todayYield;
-    int? totalYield;
-    int? capacity;
-    String? address;
-    int? currentPower;
-    String? status;
-    String? autoID;
-    String? customerEmail;
-    String? customerName;
-    File? imageFile;
+  String? id;
+  String? plantProfile;
+  String? name;
+  num? todayYield;
+  num? totalYield;
+  num? capacity;
+  String? address;
+  num? currentPower;
+  String? status;
+  String? autoID;
+  String? customerEmail;
+  String? customerName;
+  File? imageFile;
 
-    PlantApiModel({
-        this.id,
-        this.plantProfile,
-        this.name,
-        this.todayYield,
-        this.totalYield,
-        this.capacity,
-        this.address,
-        this.currentPower,
-        this.status,
-        this.autoID,
-        this.customerEmail,
-        this.customerName,
-        this.imageFile,
-    });
+  PlantApiModel({
+    this.id,
+    this.plantProfile,
+    this.name,
+    this.todayYield,
+    this.totalYield,
+    this.capacity,
+    this.address,
+    this.currentPower,
+    this.status,
+    this.autoID,
+    this.customerEmail,
+    this.customerName,
+    this.imageFile,
+  });
 
-    factory PlantApiModel.fromJson(Map<String, dynamic> json) => PlantApiModel(
+  factory PlantApiModel.fromJson(Map<String, dynamic> json) => PlantApiModel(
         id: json["id"],
         plantProfile: json["plantProfile"],
         name: json["name"],
@@ -63,9 +62,9 @@ class PlantApiModel {
         autoID: json["AutoID"],
         customerEmail: json["CustomerEmail"],
         customerName: json["customerName"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "id": id,
         "plantProfile": plantProfile,
         "name": name,
@@ -75,32 +74,33 @@ class PlantApiModel {
         "address": address,
         "currentPower": currentPower,
         "status": status,
-    };
-
-    Future<Map<String, dynamic>> toUpdateJson() async {
-      MultipartFile? profileImageFile;
-      if (imageFile != null) {
-        profileImageFile = await MultipartFile.fromFile(
-          imageFile!.path,
-          filename: imageFile!.path.split('/').last,
-        );
-      }
-      return {
-        "plantProfile": profileImageFile,
-        "name": name,
-         "id": id,
-        "todayYield": todayYield,
-        "totalYield": totalYield,
-        "capacity": capacity,
-        "address": address,
-        "currentPower": currentPower,
-        "status": status,
       };
-    }
 
-    @override
-    String toString() => status ?? "";
+  Future<Map<String, dynamic>> toUpdateJson() async {
+    MultipartFile? profileImageFile;
+    if (imageFile != null) {
+      profileImageFile = await MultipartFile.fromFile(
+        imageFile!.path,
+        filename: imageFile!.path.split('/').last,
+      );
+    }
+    return {
+      "plantProfile": profileImageFile,
+      "name": name,
+      "id": id,
+      "todayYield": todayYield,
+      "totalYield": totalYield,
+      "capacity": capacity,
+      "address": address,
+      "currentPower": currentPower,
+      "status": status,
+    };
+  }
+
+  @override
+  String toString() => status ?? "";
 }
+
 class PlantOverviewArgs {
   final String autoId;
   final String email;

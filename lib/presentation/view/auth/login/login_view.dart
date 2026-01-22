@@ -21,7 +21,7 @@ class LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<LoginView> {
   static final formKey = GlobalKey<FormState>();
-  late final TextEditingController  _emailController;
+  late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
 
   @override
@@ -30,8 +30,9 @@ class _LoginViewState extends State<LoginView> {
     // Load saved credentials if remember me is enabled
     final isRemember = localStorage.getIsRemember();
     final savedEmail = isRemember ? localStorage.getRememberedEmail() : null;
-    final savedPassword = isRemember ? localStorage.getRememberedPassword() : null;
-    
+    final savedPassword =
+        isRemember ? localStorage.getRememberedPassword() : null;
+
     _emailController = TextEditingController(text: savedEmail ?? '');
     _passwordController = TextEditingController(text: savedPassword ?? '');
   }

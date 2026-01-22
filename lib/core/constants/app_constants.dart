@@ -1,12 +1,11 @@
 import '../styles/app_images.dart';
 
 // Base URLs (use these constants instead of environment vars)
-// String get baseUrl => "http://192.168.18.40:5000/api";
-// String get apiUrl => "http://192.168.18.40:5000/api";
+
 // String get localApiUrl => "http://192.168.18.40:5000/api";
 
-// String get baseUrl => "https://sacron-backend.devstagearea.com/api";
-// String get apiUrl => "https://sacron-backend.devstagearea.com/api";
+String get baseUrl => "https://sacron-backend.devstagearea.com/api";
+String get apiUrl => "https://sacron-backend.devstagearea.com/api";
 String get localApiUrl => "https://sacron-backend.devstagearea.com/api";
 
 // Third-party endpoints (hardcoded for simplicity)
@@ -20,3 +19,5 @@ const defaultUser = AppImages.dummyUser;
 String get googleMapKey => 'AIzaSyB8HAul4vIiKkXgT7D_7WizIJTU0oWsCF8';
 
 // WEB CODE
+// String get baseUrl => "https://sacron-backend.devstagearea.com/api";
+// String get apiUrl => "https://sacron-backend.devstagearea.com/api";

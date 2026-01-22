@@ -110,15 +110,18 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
                   onTap: () => setState(() => section = UserOverviewTab.users),
                 ),
               ),
-                  Expanded(
+              Expanded(
                 child: UserOverviewKpiBox(
                   title: 'Plants',
                   value: state.plants.totalCount.toString(),
                   color: AppColors.primary,
-                      selected: section == UserOverviewTab.plants,
+                  selected: section == UserOverviewTab.plants,
                   icon: AppImages.plantIcon,
                   scale: 1.5,
-                      onTap: () => setState(() { section = UserOverviewTab.plants; plantStatus = PlantStatus.all; }),
+                  onTap: () => setState(() {
+                    section = UserOverviewTab.plants;
+                    plantStatus = PlantStatus.all;
+                  }),
                 ),
               ),
               Expanded(

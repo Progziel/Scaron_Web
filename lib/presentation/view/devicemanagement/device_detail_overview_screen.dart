@@ -4,7 +4,8 @@ import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/presentation/view/devicemanagement/device_detail_overview.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
-import 'package:elios_app/presentation/view/remote_settings/remote_settings_screen.dart';
+import 'package:elios_app/navigation/app_navigation.dart';
+import 'package:elios_app/navigation/route_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -45,14 +46,12 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(right: 16.0),
                         child: InkWell(
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => RemoteSettingsScreen(
-                                  serialNumber: goodsId,
-                                  memberId: email,
-                                ),
-                              ),
+                            AppNavigation.pushNamed(
+                              RouteName.remotesetting,
+                              queryParameters: {
+                                'serialNumber': goodsId,
+                                'memberId': email,
+                              },
                             );
                           },
                           child: Container(

@@ -36,14 +36,9 @@ class _DashboardAlertsOverviewSectionState
           return const AlertOverviewShimmer();
         }
 
-        // Use live data counts
-        final int critical = state.alerts.where((alert) =>
-            alert.status.toLowerCase() == StringKeys.criticalText.toLowerCase() ||
-            alert.status.toLowerCase() == StringKeys.fault.toLowerCase() ||
-            alert.status.toLowerCase() == StringKeys.faultsText.toLowerCase()).length; 
-
-        final int warning = state.alerts.where((alert) =>
-            alert.status.toLowerCase() == StringKeys.warningText.toLowerCase()).length; 
+        // Get counts from API data
+        final int activeCount = state.alertsPaginate.activeCount; // totalResolvedNum
+        final int inactiveCount = state.alertsPaginate.inactiveCount; // total_error_num
         final int total = state.alertsPaginate.totalCount;
 
         return EliosCommonCard(
@@ -87,7 +82,7 @@ class _DashboardAlertsOverviewSectionState
                   ],
                 ),
                 const SizedBox(height: 16),
-          
+
                 /// Content Row
                 Row(
                   children: [
@@ -101,8 +96,8 @@ class _DashboardAlertsOverviewSectionState
                               touchedIndex = touchedIndex == 0 ? -1 : 0;
                             }),
                             child: _alertRow(
-                             StringKeys.inActive,
-                              critical,
+                              StringKeys.inActive,
+                              inactiveCount,
                               Colors.red,
                               Colors.red.shade50,
                               isSelected: touchedIndex == 0,
@@ -114,8 +109,8 @@ class _DashboardAlertsOverviewSectionState
                               touchedIndex = touchedIndex == 1 ? -1 : 1;
                             }),
                             child: _alertRow(
-                            StringKeys.active,
-                              warning,
+                              StringKeys.active,
+                              activeCount,
                               Colors.orange,
                               Colors.orange.shade50,
                               isSelected: touchedIndex == 1,
@@ -124,7 +119,7 @@ class _DashboardAlertsOverviewSectionState
                         ],
                       ),
                     ),
-          
+
                     /// Right side: donut chart
                     Expanded(
                       child: SizedBox(
@@ -145,16 +140,15 @@ class _DashboardAlertsOverviewSectionState
                                         touchedIndex = -1;
                                         return;
                                       }
-          
+
                                       final touchedSectionIndex =
-                                          pieTouchResponse
-                                              .touchedSection!
+                                          pieTouchResponse.touchedSection!
                                               .touchedSectionIndex;
-          
+
                                       // Rebuild sections to know actual mapping
                                       final sections =
                                           _dashboardShowingSections(
-                                              critical, warning);
+                                              inactiveCount, activeCount);
                                       if (touchedSectionIndex <
                                           sections.length) {
                                         touchedIndex =
@@ -170,8 +164,8 @@ class _DashboardAlertsOverviewSectionState
                                 sectionsSpace: 2,
                                 centerSpaceRadius: 60,
                                 startDegreeOffset: -90,
-                                sections:
-                                    _dashboardShowingSections(critical, warning),
+                                sections: _dashboardShowingSections(
+                                    inactiveCount, activeCount),
                               ),
                             ),
                             Column(
@@ -180,13 +174,11 @@ class _DashboardAlertsOverviewSectionState
                                 Text(
                                   "$total",
                                   style: AppStyles.heading2(
-                                  color: AppColors.textBlack
-                                  ),
+                                      color: AppColors.textBlack),
                                 ),
-                                 Text(
+                                Text(
                                   StringKeys.totalAlerts,
                                   style: AppStyles.body2(
-                                
                                     color: Color(0xff9E9E9E),
                                   ),
                                 ),
@@ -209,16 +201,16 @@ class _DashboardAlertsOverviewSectionState
   /// Fixed: Only include sections with value > 0
   /// Always return at least one section (prevents fl_chart crash)
   List<PieChartSectionData> _dashboardShowingSections(
-      int critical, int warning) {
+      int inactiveCount, int activeCount) {
     final List<PieChartSectionData> sections = [];
 
-    // Critical section (only if > 0)
-    if (critical > 0) {
+    // In-Active section (only if > 0)
+    if (inactiveCount > 0) {
       final isTouched = touchedIndex == sections.length; // next index
       sections.add(
         PieChartSectionData(
           color: const Color(0xffFF7E7E),
-          value: critical.toDouble(),
+          value: inactiveCount.toDouble(),
           title: '',
           radius: isTouched ? 45.0 : 40.0,
           titleStyle: const TextStyle(
@@ -228,7 +220,7 @@ class _DashboardAlertsOverviewSectionState
           ),
           badgeWidget: isTouched
               ? _Badge(
-                  '$critical',
+                  '$inactiveCount',
                   size: 65.0,
                   borderColor: const Color(0xffFF7E7E),
                 )
@@ -239,13 +231,13 @@ class _DashboardAlertsOverviewSectionState
       );
     }
 
-    // Warning section (only if > 0)
-    if (warning > 0) {
+    // Active section (only if > 0)
+    if (activeCount > 0) {
       final isTouched = touchedIndex == sections.length;
       sections.add(
         PieChartSectionData(
           color: const Color(0xffFFCD79),
-          value: warning.toDouble(),
+          value: activeCount.toDouble(),
           title: '',
           radius: isTouched ? 45.0 : 40.0,
           titleStyle: const TextStyle(
@@ -255,7 +247,7 @@ class _DashboardAlertsOverviewSectionState
           ),
           badgeWidget: isTouched
               ? _Badge(
-                  '$warning',
+                  '$activeCount',
                   size: 65.0,
                   borderColor: const Color(0xffFFCD79),
                 )
@@ -298,7 +290,6 @@ class _DashboardAlertsOverviewSectionState
           Text(
             "$count",
             style: AppStyles.subHeading(
-         
               color: isSelected ? dotColor : Colors.black87,
             ),
           ),

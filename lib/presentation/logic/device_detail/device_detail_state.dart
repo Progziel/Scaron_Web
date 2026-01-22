@@ -2,8 +2,6 @@ import 'package:elios_app/data/models/device_model/device_flow_model.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_detail_model.dart';
 
 class DeviceDetailState {
-  
-  
   final bool isLoading;
   final String? errorMessage;
   final DeviceDetailModel? deviceDetail;

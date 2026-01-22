@@ -47,20 +47,20 @@ class AlertsSummary extends StatelessWidget {
                         // Map display text to period values
                         String getPeriodValue(String displayText) {
                           if (displayText == StringKeys.dailyText)
-                            return StringKeys.dailyText;
+                            return 'daily';
                           if (displayText == StringKeys.monthlyText)
-                            return StringKeys.monthlyText;
+                            return 'monthly';
                           if (displayText == StringKeys.yearlyText)
-                            return StringKeys.yearlyText;
-                          return StringKeys.dailyText;
+                            return 'yearly';
+                          return 'daily';
                         }
 
                         String getDisplayText(String period) {
-                          if (period == StringKeys.dailyText)
+                          if (period == 'daily')
                             return StringKeys.dailyText;
-                          if (period == StringKeys.monthlyText)
+                          if (period == 'monthly')
                             return StringKeys.monthlyText;
-                          if (period == StringKeys.yearlyText)
+                          if (period == 'yearly')
                             return StringKeys.yearlyText;
                           return StringKeys.dailyText;
                         }

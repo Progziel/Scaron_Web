@@ -14,7 +14,6 @@ import 'package:elios_app/core/widgets/pagination_widget.dart';
 import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_status_chip.dart';
 import 'package:elios_app/presentation/view/plantmanagement/components/plant_tabs.dart';
-import 'package:elios_app/presentation/view/remote_settings/remote_settings_screen.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_cubit.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
 import 'package:elios_app/core/widgets/shimmer/table_shimmer.dart';
@@ -347,19 +346,15 @@ class _DeviceListState extends State<DeviceList> {
                                                 if (device.goodsId != null &&
                                                     device.customerEmail !=
                                                         null) {
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          RemoteSettingsScreen(
-                                                        serialNumber:
-                                                            device.goodsId ??
-                                                                '',
-                                                        memberId: device
-                                                                .customerEmail ??
-                                                            '',
-                                                      ),
-                                                    ),
+                                                  AppNavigation.pushNamed(
+                                                    RouteName.remotesetting,
+                                                    queryParameters: {
+                                                      'serialNumber':
+                                                          device.goodsId ?? '',
+                                                      'memberId':
+                                                          device.customerEmail ??
+                                                              '',
+                                                    },
                                                   );
                                                 } else {
                                                   showCustomSnackbar(

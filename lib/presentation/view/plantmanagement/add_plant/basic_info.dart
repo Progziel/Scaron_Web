@@ -16,10 +16,12 @@ class BasicInfoTabScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return EliosResponsiveness(
       mobile: SingleChildScrollView(
-        child: BasicInfoForm(formKey: formKey, nextTab: nextTab, rowLayout: false),
+        child:
+            BasicInfoForm(formKey: formKey, nextTab: nextTab, rowLayout: false),
       ),
       desktop: SingleChildScrollView(
-        child: BasicInfoForm(formKey: formKey, nextTab: nextTab, rowLayout: true),
+        child:
+            BasicInfoForm(formKey: formKey, nextTab: nextTab, rowLayout: true),
       ),
     );
   }

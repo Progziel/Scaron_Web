@@ -8,7 +8,7 @@ class TransitionRoute {
     required String? name,
     required Widget Function(BuildContext, GoRouterState) pageBuilder,
     bool shouldRedirect = true,
-    String Function(BuildContext, GoRouterState)? redirect,
+    String? Function(BuildContext, GoRouterState)? redirect,
     List<RouteBase> routes = const <RouteBase>[],
   }) {
     return GoRoute(
@@ -46,14 +46,7 @@ class TransitionRoute {
         );
       },
       routes: routes,
-      // redirect: redirect ??
-      //     (shouldRedirect
-      //         ? (context, state) {
-      //             final token = localStorage.getString("token");
-      //             if (token != null && token.isNotEmpty) return null;
-      //             return '/login';
-      //           }
-      //         : null),
+      redirect: redirect,
     );
   }
 }

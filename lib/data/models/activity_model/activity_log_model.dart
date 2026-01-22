@@ -2,9 +2,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:elios_app/data/models/paginate/paginate.dart';
 
-ActivityLogResponse activityLogResponseFromJson(String str) => ActivityLogResponse.fromJson(json.decode(str));
+ActivityLogResponse activityLogResponseFromJson(String str) =>
+    ActivityLogResponse.fromJson(json.decode(str));
 
-String activityLogResponseToJson(ActivityLogResponse data) => json.encode(data.toJson());
+String activityLogResponseToJson(ActivityLogResponse data) =>
+    json.encode(data.toJson());
 
 class ActivityLogViewModel {
   ScrollController scrollController;
@@ -44,29 +46,32 @@ class ActivityLogModel {
     this.imageUrl,
   });
 
-  factory ActivityLogModel.fromJson(Map<String, dynamic> json) => ActivityLogModel(
-    id: json["id"],
-    action: json["action"],
-    description: json["description"],
-    createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
-    userId: json["userId"],
-    email: json["email"],
-    fullName: json["fullName"],
-    role: json["role"],
-    imageUrl: json["imageUrl"],
-  );
+  factory ActivityLogModel.fromJson(Map<String, dynamic> json) =>
+      ActivityLogModel(
+        id: json["id"],
+        action: json["action"],
+        description: json["description"],
+        createdAt: json["createdAt"] == null
+            ? null
+            : DateTime.parse(json["createdAt"]),
+        userId: json["userId"],
+        email: json["email"],
+        fullName: json["fullName"],
+        role: json["role"],
+        imageUrl: json["imageUrl"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "action": action,
-    "description": description,
-    "createdAt": createdAt?.toIso8601String(),
-    "userId": userId,
-    "email": email,
-    "fullName": fullName,
-    "role": role,
-    "imageUrl": imageUrl,
-  };
+        "id": id,
+        "action": action,
+        "description": description,
+        "createdAt": createdAt?.toIso8601String(),
+        "userId": userId,
+        "email": email,
+        "fullName": fullName,
+        "role": role,
+        "imageUrl": imageUrl,
+      };
 
   @override
   String toString() => description ?? "";
@@ -91,23 +96,27 @@ class ActivityLogResponse {
     this.totalPages,
   });
 
-  factory ActivityLogResponse.fromJson(Map<String, dynamic> json) => ActivityLogResponse(
-    status: json["status"],
-    message: json["message"],
-    data: json["data"] == null ? [] : List<ActivityLogModel>.from(json["data"]!.map((x) => ActivityLogModel.fromJson(x))),
-    currentPage: json["currentPage"],
-    pageSize: json["pageSize"],
-    total: json["total"],
-    totalPages: json["totalPages"],
-  );
+  factory ActivityLogResponse.fromJson(Map<String, dynamic> json) =>
+      ActivityLogResponse(
+        status: json["status"],
+        message: json["message"],
+        data: json["data"] == null
+            ? []
+            : List<ActivityLogModel>.from(
+                json["data"]!.map((x) => ActivityLogModel.fromJson(x))),
+        currentPage: json["currentPage"],
+        pageSize: json["pageSize"],
+        total: json["total"],
+        totalPages: json["totalPages"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-    "data": List<dynamic>.from(data.map((x) => x.toJson())),
-    "currentPage": currentPage,
-    "pageSize": pageSize,
-    "total": total,
-    "totalPages": totalPages,
-  };
+        "status": status,
+        "message": message,
+        "data": List<dynamic>.from(data.map((x) => x.toJson())),
+        "currentPage": currentPage,
+        "pageSize": pageSize,
+        "total": total,
+        "totalPages": totalPages,
+      };
 }

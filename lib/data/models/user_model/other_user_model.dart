@@ -1,6 +1,5 @@
 // lib/data/model/user_model/other_user_model.dart
 
-
 import 'user_model.dart';
 
 class OtherUserModel {
@@ -57,14 +56,17 @@ class OtherUserModel {
       parentId: json['parentId'] as String?,
       underName: json['underName'] as String?,
       tfaEnabled: json['TFA_enabled'] as bool?,
-      underRole: json['underRole'] != null ? stringToUserRole(json['underRole'] as String) : null,
+      underRole: json['underRole'] != null
+          ? stringToUserRole(json['underRole'] as String)
+          : null,
       allowDeviceCreation: json['allowDeviceCreation'] as bool?,
       allowUserCreation: json['allowUserCreation'] as bool?,
       allowPlantCreation: json['allowPlantCreation'] as bool?,
     );
   }
 
-  factory OtherUserModel.fromOtherUserModel(OtherUserModel user) => OtherUserModel(
+  factory OtherUserModel.fromOtherUserModel(OtherUserModel user) =>
+      OtherUserModel(
         id: user.id,
         name: user.name,
         email: user.email,
@@ -92,7 +94,7 @@ class OtherUserModel {
       'phoneNumber': phoneNumber,
       'address': address,
       'parentId': parentId,
-       "IsActive": isActive,
+      "IsActive": isActive,
       'TFA_enabled': tfaEnabled,
       'allowDeviceCreation': allowDeviceCreation,
       'allowUserCreation': allowUserCreation,

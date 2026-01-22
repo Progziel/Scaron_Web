@@ -32,20 +32,33 @@ class RemoteSettingsScreen extends StatelessWidget {
         builder: (context) {
           return Scaffold(
             backgroundColor: Colors.white,
-            // appBar: AppBar(
-            //   title: Text('Remote Settings - $serialNumber'),
-            //   backgroundColor: Colors.white,
-            //   elevation: 1,
-            //   automaticallyImplyLeading: true,
-            //   actions: [
-            //     IconButton(
-            //       icon: const Icon(Icons.refresh),
-            //       onPressed: () {
-            //         context.read<RemoteSettingsCubit>().refresh();
-            //       },
-            //     ),
-            //   ],
-            // ),
+            appBar: AppBar(
+              title: Text(
+                'Remote Settings - SN: $serialNumber',
+                style: AppStyles.body(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              backgroundColor: Colors.white,
+              elevation: 0,
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back, color: Colors.black),
+                onPressed: () => Navigator.pop(context),
+              ),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.refresh, color: Colors.black),
+                  tooltip: 'Refresh',
+                  onPressed: () {
+                    context.read<RemoteSettingsCubit>().fetchRemoteSettingsValues(
+                          serialNumber: serialNumber,
+                          memberId: memberId,
+                        );
+                  },
+                ),
+              ],
+            ),
             body: BlocConsumer<RemoteSettingsCubit, RemoteSettingsState>(
               listener: (context, state) {
                 if (state.successMessage != null) {

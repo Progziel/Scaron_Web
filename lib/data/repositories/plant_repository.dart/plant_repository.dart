@@ -136,8 +136,29 @@ class PlantRepository {
       // Set totalCount from total_error_num if available
       if (response.data['data'] is Map<String, dynamic>) {
         final dataMap = response.data['data'] as Map<String, dynamic>;
+        
+        // Debug: Print values
+        print('=== API DEBUG ===');
+        print('Initial totalCount: ${paginateData.totalCount}');
+        print('total_error_num: ${dataMap['total_error_num']}');
+        print('totalResolvedNum: ${dataMap['totalResolvedNum']}');
+        print('================');
+        
         paginateData.totalCount =
             dataMap['total_error_num'] ?? paginateData.totalCount;
+        
+        // Store totalResolvedNum for active alerts count
+        paginateData.activeCount =
+            dataMap['totalResolvedNum'] ?? 0;
+            
+        // Store total_error_num for inactive alerts count  
+        paginateData.inactiveCount =
+            dataMap['total_error_num'] ?? 0;
+            
+        print('Final totalCount: ${paginateData.totalCount}');
+        print('Final activeCount: ${paginateData.activeCount}');
+        print('Final inactiveCount: ${paginateData.inactiveCount}');
+        print('==================');
       }
 
       return right(paginateData);

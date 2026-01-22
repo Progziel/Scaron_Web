@@ -26,18 +26,9 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
   Widget build(BuildContext context) {
     return BlocBuilder<DashboardAlertCubit, DashboardAlertState>(
       builder: (context, state) {
-        // Calculate counts from API data
-        final int critical = state.alerts
-            .where((alert) =>
-                alert.status.toLowerCase() == 'critical' ||
-                alert.status.toLowerCase() == 'fault' ||
-                alert.status.toLowerCase() == 'faults')
-            .length;
-
-        final int warning = state.alerts
-            .where((alert) => alert.status.toLowerCase() == 'warning')
-            .length;
-
+        // Get counts from API data
+        final int activeCount = state.alertsPaginate.activeCount; // totalResolvedNum
+        final int inactiveCount = state.alertsPaginate.inactiveCount; // total_error_num
         final int total = state.alertsPaginate.totalCount;
 
         return EliosCommonCard(
@@ -67,7 +58,7 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
                             }),
                             child: _alertRow(
                               StringKeys.inActive,
-                              critical,
+                              inactiveCount,
                               Colors.red,
                               Colors.red.shade50,
                               isSelected: touchedIndex == 0,
@@ -80,7 +71,7 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
                             }),
                             child: _alertRow(
                               StringKeys.active,
-                              warning,
+                              activeCount,
                               Colors.orange,
                               Colors.orange.shade50,
                               isSelected: touchedIndex == 1,
@@ -117,7 +108,7 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
 
                                       // Rebuild sections to validate index
                                       final sections =
-                                          showingSections(critical, warning);
+                                          showingSections(inactiveCount, activeCount);
                                       if (touchedSectionIndex <
                                           sections.length) {
                                         touchedIndex =
@@ -133,7 +124,7 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
                                 sectionsSpace: 2,
                                 centerSpaceRadius: 60,
                                 startDegreeOffset: -90,
-                                sections: showingSections(critical, warning),
+                                sections: showingSections(inactiveCount, activeCount),
                               ),
                             ),
                             Column(
@@ -166,16 +157,16 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
 
   /// Fixed: Only include sections with value > 0
   /// Always return at least one section (prevents fl_chart crash)
-  List<PieChartSectionData> showingSections(int critical, int warning) {
+  List<PieChartSectionData> showingSections(int inactiveCount, int activeCount) {
     final List<PieChartSectionData> sections = [];
 
-    // Critical section (only if > 0)
-    if (critical > 0) {
+    // In-Active section (only if > 0)
+    if (inactiveCount > 0) {
       final isTouched = touchedIndex == sections.length; // next index
       sections.add(
         PieChartSectionData(
           color: const Color(0xffFF7E7E),
-          value: critical.toDouble(),
+          value: inactiveCount.toDouble(),
           title: '',
           radius: isTouched ? 45.0 : 40.0,
           titleStyle: const TextStyle(
@@ -185,7 +176,7 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
           ),
           badgeWidget: isTouched
               ? AlertBadge(
-                  '$critical',
+                  '$inactiveCount',
                   size: 65.0,
                   borderColor: const Color(0xffFF7E7E),
                 )
@@ -196,13 +187,13 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
       );
     }
 
-    // Warning section (only if > 0)
-    if (warning > 0) {
+    // Active section (only if > 0)
+    if (activeCount > 0) {
       final isTouched = touchedIndex == sections.length;
       sections.add(
         PieChartSectionData(
           color: const Color(0xffFFCD79),
-          value: warning.toDouble(),
+          value: activeCount.toDouble(),
           title: '',
           radius: isTouched ? 45.0 : 40.0,
           titleStyle: const TextStyle(
@@ -212,7 +203,7 @@ class _AlertsOverviewSectionState extends State<AlertsOverviewSection>
           ),
           badgeWidget: isTouched
               ? AlertBadge(
-                  '$warning',
+                  '$activeCount',
                   size: 65.0,
                   borderColor: const Color(0xffFFCD79),
                 )
