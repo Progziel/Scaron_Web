@@ -59,7 +59,8 @@ class ConversionUtils {
     } else if (value >= 1e3) {
       return "${(value / 1e3).toStringAsFixed(2)} kW";
     } else {
-      return "${value.toStringAsFixed(2)} W";
+      // For values less than 1000, assume they are already in kW and show as kW
+      return "${value.toStringAsFixed(2)} kW";
     }
   }
 
