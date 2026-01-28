@@ -1,9 +1,9 @@
 services:
-  snapid-web:
+  solar_energy_web:
     build: 
       context: .
     image: solar_energy_web:latest
-    container_name: snapid_web_app
+    container_name: solar_energy_web
     ports:
       - "5009:80"
     restart: unless-stopped
