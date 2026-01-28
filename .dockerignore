@@ -1,0 +1,26 @@
+# Native platform folders
+android/
+ios/
+macos/
+linux/
+windows/
+
+# Build artifacts (we'll generate web build in Docker)
+build/
+
+# Dart/Flutter tooling
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE/project files
+.idea/
+*.iml
+
+# Tests and miscellaneous
+test/
+README.md
+analysis_options.yaml
+
+# Git
+.git/
