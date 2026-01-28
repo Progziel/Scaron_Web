@@ -1,7 +1,5 @@
 import 'package:elios_app/presentation/view/devicemanagement/components/devicel_ist.dart';
-
 import 'package:flutter/material.dart';
-
 
 class Devicestatuschip extends StatelessWidget {
   final String title;

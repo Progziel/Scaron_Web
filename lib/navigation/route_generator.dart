@@ -372,10 +372,13 @@ class AppRouter {
               final email = params['Email']?.toString() ??
                   params['email']?.toString() ??
                   '';
+              // Extract status from params
+              final status = params['status']?.toString();
 
               return DeviceDetailOverviewScreen(
                 goodsId: goodsId,
                 email: email,
+                status: status,
               );
             },
           ),

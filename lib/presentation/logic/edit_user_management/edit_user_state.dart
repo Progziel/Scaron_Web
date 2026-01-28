@@ -1,5 +1,6 @@
 import 'package:elios_app/data/models/user_model/other_user_model.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
+
 class UpdateUserState {
   final OtherUserModel? user;
   final bool isLoading;
@@ -46,9 +47,15 @@ class UpdateUserState {
     // If value is explicitly passed (true or false), use it
     // If null is passed, keep existing value
     final updatedUser = user?.copyWith(
-      allowDeviceCreation: allowDeviceCreation != null ? allowDeviceCreation : user?.allowDeviceCreation,
-      allowUserCreation: allowUserCreation != null ? allowUserCreation : user?.allowUserCreation,
-      allowPlantCreation: allowPlantCreation != null ? allowPlantCreation : user?.allowPlantCreation,
+      allowDeviceCreation: allowDeviceCreation != null
+          ? allowDeviceCreation
+          : user?.allowDeviceCreation,
+      allowUserCreation: allowUserCreation != null
+          ? allowUserCreation
+          : user?.allowUserCreation,
+      allowPlantCreation: allowPlantCreation != null
+          ? allowPlantCreation
+          : user?.allowPlantCreation,
     );
 
     return UpdateUserState(

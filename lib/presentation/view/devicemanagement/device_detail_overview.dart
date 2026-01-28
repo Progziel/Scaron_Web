@@ -18,11 +18,13 @@ import 'device_graph/device_graph_view.dart';
 class DeviceDetailOverview extends StatefulWidget {
   final String goodsId;
   final String email;
+  final String? status;
 
   const DeviceDetailOverview({
     super.key,
     required this.goodsId,
     required this.email,
+    this.status,
   });
 
   @override
@@ -97,7 +99,10 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
         child: Column(
           children: [
             // Device Information
-            DeviceInformation(goodsId: widget.goodsId, email: widget.email),
+            DeviceInformation(
+                goodsId: widget.goodsId,
+                email: widget.email,
+                status: widget.status),
             const SizedBox(height: 16),
             // Energy Flow Diagram
             state.deviceDetail?.deviceType == 'INVERTER'
@@ -145,7 +150,10 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
         child: Column(
           children: [
             // Device Information - Full Width
-            DeviceInformation(goodsId: widget.goodsId, email: widget.email),
+            DeviceInformation(
+                goodsId: widget.goodsId,
+                email: widget.email,
+                status: widget.status),
             const Gap(20),
             // Energy Flow - Full Width
             state.deviceDetail?.deviceType == 'INVERTER'

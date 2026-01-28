@@ -20,79 +20,85 @@ class PlantDetailDevicesInverterTabView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PlantDeviceCubit, PlantDeviceState>(
-      builder: (context, state) {
-        final devices = state.devices ?? [];
-        if (state.isLoading) {
-          return Center(child: CircularProgressIndicator(color: AppColors.primary,));
-        }
+        builder: (context, state) {
+      final devices = state.devices ?? [];
+      if (state.isLoading) {
+        return Center(
+            child: CircularProgressIndicator(
+          color: AppColors.primary,
+        ));
+      }
 
-        if (devices.isEmpty && !state.isLoading) {
-          return NoDataWidget(
-             showRefresh: false,
-        
-            // onTap: () {
-            //   context.read<PlantDeviceCubit>().loadDevices();
-            // },
-          );
-        }
-        return ListingTable(
-          headerColor: Color(0xffF9F9F9),
-          columns: [
-            ListingColumn(title: TableTitleWidget(title:  StringKeys.deviceIdText)),
-            ListingColumn(title: TableTitleWidget(title:  StringKeys.deviceNameText)),
-            ListingColumn(title: TableTitleWidget(title:  StringKeys.deviceTypeText)),
-            ListingColumn(title: TableTitleWidget(title:  StringKeys.power)),
-            ListingColumn(title: TableTitleWidget(title:  StringKeys.capacity)),
-            ListingColumn(title: TableTitleWidget(title:  StringKeys.actions)),
+      if (devices.isEmpty && !state.isLoading) {
+        return NoDataWidget(
+          showRefresh: false,
 
-          ],
-          rows: List.generate(
-          devices.length, (index) {
-              final device = devices[index];
-            return ListingRow(
-              cells: [
-                ListingCell(
-                  child: TableSubTitleWidget(subTitle:  device.autoId ?? ''),
-                ),
-                ListingCell(
-                  child:TableSubTitleWidget(subTitle:device.displayName),
-                ),
-                ListingCell(
-                  child: TableSubTitleWidget(subTitle:device.deviceType ?? ''),
-                ),
-                ListingCell(
-                  child:TableSubTitleWidget(subTitle:device.currentPower.toString()),
-                ),
-                ListingCell(
-                  child:TableSubTitleWidget(subTitle:device.capacity.toString()),
-                ),
-                ListingCell(
-                child:  Padding(
-                     padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 4),
-                  child: EliosButton(
-                  textSize: 12,
-                                
-                  borderColor: AppColors.primary,
-                  title:StringKeys.viewDetail,onTap: (){
-                         if (device.goodsId != null && device.customerEmail != null) {
-                              AppNavigation.pushNamed(
-                                RouteName.deviceOverview,
-                                extra: {
-                                  'goodsId': device.goodsId!,
-                                  'email': device.customerEmail!,
-                                },
-                              );
-                            }
-                       
-                  }, ),
-                )
-                )
-              
-              ],
-            );
-          }),
+          // onTap: () {
+          //   context.read<PlantDeviceCubit>().loadDevices();
+          // },
         );
       }
-    );
+      return ListingTable(
+        headerColor: Color(0xffF9F9F9),
+        columns: [
+          ListingColumn(
+              title: TableTitleWidget(title: StringKeys.deviceIdText)),
+          ListingColumn(
+              title: TableTitleWidget(title: StringKeys.deviceNameText)),
+          ListingColumn(
+              title: TableTitleWidget(title: StringKeys.deviceTypeText)),
+          ListingColumn(title: TableTitleWidget(title: StringKeys.power)),
+          ListingColumn(title: TableTitleWidget(title: StringKeys.capacity)),
+          ListingColumn(title: TableTitleWidget(title: StringKeys.actions)),
+        ],
+        rows: List.generate(devices.length, (index) {
+          final device = devices[index];
+          return ListingRow(
+            cells: [
+              ListingCell(
+                child: TableSubTitleWidget(subTitle: device.autoId ?? ''),
+              ),
+              ListingCell(
+                child: TableSubTitleWidget(subTitle: device.displayName),
+              ),
+              ListingCell(
+                child: TableSubTitleWidget(subTitle: device.deviceType ?? ''),
+              ),
+              ListingCell(
+                child: TableSubTitleWidget(
+                    subTitle: device.currentPower.toString()),
+              ),
+              ListingCell(
+                child:
+                    TableSubTitleWidget(subTitle: device.capacity.toString()),
+              ),
+              ListingCell(
+                  child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20.0, vertical: 4),
+                child: EliosButton(
+                  textSize: 12,
+                  borderColor: AppColors.primary,
+                  title: StringKeys.viewDetail,
+                  onTap: () {
+                    if (device.goodsId != null &&
+                        device.customerEmail != null) {
+                      AppNavigation.pushNamed(
+                        RouteName.deviceOverview,
+                        extra: {
+                          'goodsId': device.goodsId!,
+                          'email': device.customerEmail!,
+                          'status': device.status,
+                        },
+                      );
+                    }
+                  },
+                ),
+              ))
+            ],
+          );
+        }),
+      );
+    });
   }
 }

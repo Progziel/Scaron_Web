@@ -12,11 +12,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class DeviceDetailOverviewScreen extends StatelessWidget {
   final String goodsId;
   final String email;
+  final String? status;
 
   const DeviceDetailOverviewScreen({
     super.key,
     required this.goodsId,
     required this.email,
+    this.status,
   });
 
   @override
@@ -41,7 +43,7 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                     final deviceType = state.deviceDetail?.deviceType ?? '';
                     // Show remote settings only when we have an email and device is not a BATTERY
                     if (email.isNotEmpty &&
-                        deviceType.toUpperCase() != StringKeys.batteryText) {
+                        deviceType.toUpperCase() != 'BATTERY') {
                       return Padding(
                         padding: const EdgeInsets.only(right: 16.0),
                         child: InkWell(
@@ -89,6 +91,7 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
             body: DeviceDetailOverview(
               goodsId: goodsId,
               email: email,
+              status: status,
             ),
           );
         },

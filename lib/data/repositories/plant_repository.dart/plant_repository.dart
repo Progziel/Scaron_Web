@@ -141,6 +141,7 @@ class PlantRepository {
         print('=== API DEBUG ===');
         print('Initial totalCount: ${paginateData.totalCount}');
         print('total_error_num: ${dataMap['total_error_num']}');
+        print('totalCriticalNum: ${dataMap['totalCriticalNum']}');
         print('totalResolvedNum: ${dataMap['totalResolvedNum']}');
         print('================');
         
@@ -151,9 +152,9 @@ class PlantRepository {
         paginateData.activeCount =
             dataMap['totalResolvedNum'] ?? 0;
             
-        // Store total_error_num for inactive alerts count  
+        // Store totalCriticalNum for inactive alerts count  
         paginateData.inactiveCount =
-            dataMap['total_error_num'] ?? 0;
+            dataMap['totalCriticalNum'] ?? 0;
             
         print('Final totalCount: ${paginateData.totalCount}');
         print('Final activeCount: ${paginateData.activeCount}');

@@ -323,7 +323,10 @@ class _DeviceListState extends State<DeviceList> {
                                                   localStorage
                                                           .getUser()
                                                           ?.role !=
-                                                      UserRole.endUser),
+                                                      UserRole.endUser &&
+                                                  (device.deviceType ?? '')
+                                                          .toUpperCase() !=
+                                                      'BATTERY'),
                                               editText:
                                                   StringKeys.remoteSetting,
                                               editIcon: Icons.wifi_outlined,
@@ -338,6 +341,7 @@ class _DeviceListState extends State<DeviceList> {
                                                           device.goodsId!,
                                                       StringKeys.email:
                                                           device.customerEmail!,
+                                                      'status': device.status,
                                                     },
                                                   );
                                                 }
@@ -351,9 +355,9 @@ class _DeviceListState extends State<DeviceList> {
                                                     queryParameters: {
                                                       'serialNumber':
                                                           device.goodsId ?? '',
-                                                      'memberId':
-                                                          device.customerEmail ??
-                                                              '',
+                                                      'memberId': device
+                                                              .customerEmail ??
+                                                          '',
                                                     },
                                                   );
                                                 } else {
@@ -405,6 +409,7 @@ class _DeviceListState extends State<DeviceList> {
                                                     device.goodsId!,
                                                 StringKeys.email:
                                                     device.customerEmail!,
+                                                'status': device.status,
                                               },
                                             );
                                           }

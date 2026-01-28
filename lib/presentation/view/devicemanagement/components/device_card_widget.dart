@@ -1,9 +1,8 @@
-
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/presentation/view/devicemanagement/device_management_screen.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../core/styles/theme/app_color.dart';
+
 class DeviceCard extends StatelessWidget {
   final DeviceType type;
   final String title;
@@ -47,16 +46,15 @@ class DeviceCard extends StatelessWidget {
                   Text(
                     count,
                     style: AppStyles.heading(
-                     
                       color: isSelected ? Colors.white : Colors.black87,
                     ),
                   ),
                   Text(
                     title,
                     style: AppStyles.body(
-                 
-                      color: isSelected ? Colors.white : Colors.grey[600] ?? AppColors.themeTextDark,
-                  
+                      color: isSelected
+                          ? Colors.white
+                          : Colors.grey[600] ?? AppColors.themeTextDark,
                     ),
                   ),
                 ],
