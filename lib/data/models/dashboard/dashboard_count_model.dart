@@ -1,4 +1,3 @@
-
 class DashboardCountModel {
   final int userCount;
   final double totalCapacity;

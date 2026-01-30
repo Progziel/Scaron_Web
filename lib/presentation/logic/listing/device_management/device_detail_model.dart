@@ -21,6 +21,7 @@ class DeviceDetailModel {
   String? todayYield;
   String? totalYield;
   String? generationTime;
+  String? currentDate;
   DeviceOverviewData? deviceOverview;
 
   DeviceDetailModel({
@@ -46,6 +47,7 @@ class DeviceDetailModel {
     this.todayYield,
     this.totalYield,
     this.generationTime,
+    this.currentDate,
     this.deviceOverview,
   });
 
@@ -73,6 +75,7 @@ class DeviceDetailModel {
         todayYield: json["todayYield"]?.toString(),
         totalYield: json["totalYield"]?.toString(),
         generationTime: json["generationTime"]?.toString(),
+        currentDate: json["currentDate"]?.toString(),
         deviceOverview: json["deviceOverview"] != null
             ? DeviceOverviewData.fromJson(json["deviceOverview"])
             : null,
@@ -110,6 +113,7 @@ class DeviceDetailModel {
         "todayYield": todayYield,
         "totalYield": totalYield,
         "generationTime": generationTime,
+        "currentDate": currentDate,
         "deviceOverview": deviceOverview?.toJson(),
       };
 
@@ -136,6 +140,7 @@ class DeviceDetailModel {
     String? todayYield,
     String? totalYield,
     String? generationTime,
+    String? currentDate,
     DeviceOverviewData? deviceOverview,
   }) {
     return DeviceDetailModel(
@@ -161,6 +166,7 @@ class DeviceDetailModel {
       todayYield: todayYield ?? this.todayYield,
       totalYield: totalYield ?? this.totalYield,
       generationTime: generationTime ?? this.generationTime,
+      currentDate: currentDate ?? this.currentDate,
       deviceOverview: deviceOverview ?? this.deviceOverview,
     );
   }

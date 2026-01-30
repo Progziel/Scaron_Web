@@ -73,10 +73,6 @@ class PlantRepository {
     // Print the raw response for debugging
     AppLogger.info('Analytics Response: ${response.data}');
 
-    if (response == null || response.data == null) {
-      return left('Response or response data is null');
-    }
-
     if (response.data is! Map<String, dynamic>) {
       return left('Invalid response format: expected Map<String, dynamic>');
     }
@@ -136,7 +132,7 @@ class PlantRepository {
       // Set totalCount from total_error_num if available
       if (response.data['data'] is Map<String, dynamic>) {
         final dataMap = response.data['data'] as Map<String, dynamic>;
-        
+
         // Debug: Print values
         print('=== API DEBUG ===');
         print('Initial totalCount: ${paginateData.totalCount}');
@@ -144,18 +140,16 @@ class PlantRepository {
         print('totalCriticalNum: ${dataMap['totalCriticalNum']}');
         print('totalResolvedNum: ${dataMap['totalResolvedNum']}');
         print('================');
-        
+
         paginateData.totalCount =
             dataMap['total_error_num'] ?? paginateData.totalCount;
-        
+
         // Store totalResolvedNum for active alerts count
-        paginateData.activeCount =
-            dataMap['totalResolvedNum'] ?? 0;
-            
-        // Store totalCriticalNum for inactive alerts count  
-        paginateData.inactiveCount =
-            dataMap['totalCriticalNum'] ?? 0;
-            
+        paginateData.activeCount = dataMap['totalResolvedNum'] ?? 0;
+
+        // Store totalCriticalNum for inactive alerts count
+        paginateData.inactiveCount = dataMap['totalCriticalNum'] ?? 0;
+
         print('Final totalCount: ${paginateData.totalCount}');
         print('Final activeCount: ${paginateData.activeCount}');
         print('Final inactiveCount: ${paginateData.inactiveCount}');

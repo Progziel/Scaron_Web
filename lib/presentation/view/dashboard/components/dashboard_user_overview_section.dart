@@ -12,16 +12,18 @@ import '../../../logic/home/side_panel/side_panel_cubit.dart';
 import '../../../logic/dashboard/dashboard_cubit.dart';
 import '../../../logic/dashboard/dashboard_state.dart';
 import '../../../../core/widgets/shimmer/table_shimmer.dart';
-import 'package:shimmer/shimmer.dart'; 
+import 'package:shimmer/shimmer.dart';
 
 class DashboardUserOverviewSection extends StatefulWidget {
   const DashboardUserOverviewSection({super.key});
 
   @override
-  State<DashboardUserOverviewSection> createState() => _DashboardUserOverviewSectionState();
+  State<DashboardUserOverviewSection> createState() =>
+      _DashboardUserOverviewSectionState();
 }
 
-class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSection> {
+class _DashboardUserOverviewSectionState
+    extends State<DashboardUserOverviewSection> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DashboardCubit, DashboardState>(
@@ -80,13 +82,11 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
         // Show error state
         if (state.errorMessage != null) {
           return EliosCommonCard(
-            child: Center(
-              child: NoDataWidget(
-                onTap: (){
-                  context.read<DashboardCubit>().refreshDashboardCount();
-                },
-              )
-            ),
+            child: Center(child: NoDataWidget(
+              onTap: () {
+                context.read<DashboardCubit>().refreshDashboardCount();
+              },
+            )),
           );
         }
 
@@ -95,28 +95,29 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
         final cardData = [
           {
             'image': AppImages.subAdmin,
-            'label': StringKeys.subAdmin, 
+            'label': StringKeys.subAdmin,
             'count': dashboardCount?.subAdminCount ?? 0,
           },
           {
             'image': AppImages.distributors,
-            'label': StringKeys.distributors, 
+            'label': StringKeys.distributors,
             'count': dashboardCount?.distributorCount ?? 0,
           },
           {
             'image': AppImages.installers,
-            'label': StringKeys.installers, 
+            'label': StringKeys.installers,
             'count': dashboardCount?.installerCount ?? 0,
           },
           {
             'image': AppImages.endUsers,
-            'label': StringKeys.endUsers, 
+            'label': StringKeys.endUsers,
             'count': dashboardCount?.customerCount ?? 0,
           },
         ];
 
         // Calculate total for progress bar
-        final totalUsers = cardData.fold<int>(0, (sum, item) => sum + (item['count'] as int));
+        final totalUsers =
+            cardData.fold<int>(0, (sum, item) => sum + (item['count'] as int));
 
         return EliosCommonCard(
           child: EliosResponsiveness(
@@ -126,7 +127,7 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
                 Row(
                   children: [
                     Text(
-                      StringKeys.userRoleOverview, 
+                      StringKeys.userRoleOverview,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 20,
@@ -136,12 +137,10 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
                     const Spacer(),
                     TextButton(
                       onPressed: () {
-                    
-                         context.read<SidePanelCubit>().setSelectedIndex(
+                        context.read<SidePanelCubit>().setSelectedIndex(
                               1,
                               context,
                               RouteName.users,
-                           
                             );
                         // context.read<SidePanelCubit>().setSelectedChildIndex(
                         //       0,
@@ -156,7 +155,7 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
                       child: Row(
                         children: [
                           Text(
-                            StringKeys.viewAll, 
+                            StringKeys.viewAll,
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
@@ -190,7 +189,7 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
                 Row(
                   children: [
                     Text(
-                      StringKeys.userRoleOverview, 
+                      StringKeys.userRoleOverview,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 20,
@@ -200,11 +199,10 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
                     const Spacer(),
                     TextButton(
                       onPressed: () {
-                         context.read<SidePanelCubit>().setSelectedIndex(
+                        context.read<SidePanelCubit>().setSelectedIndex(
                               1,
                               context,
                               RouteName.users,
-                           
                             );
                         // context.read<SidePanelCubit>().setSelectedChildIndex(
                         //       0,
@@ -219,7 +217,7 @@ class _DashboardUserOverviewSectionState extends State<DashboardUserOverviewSect
                       child: Row(
                         children: [
                           Text(
-                            StringKeys.viewAll, 
+                            StringKeys.viewAll,
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
@@ -312,9 +310,12 @@ class _UserRoleCard extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(3),
             child: LinearProgressIndicator(
-              value: totalUsers > 0 ? count / totalUsers : 0.0, // Calculate percentage based on actual data
+              value: totalUsers > 0
+                  ? count / totalUsers
+                  : 0.0, // Calculate percentage based on actual data
               backgroundColor: const Color(0xFFF5F5F5),
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+              valueColor:
+                  const AlwaysStoppedAnimation<Color>(AppColors.primary),
             ),
           ),
         ),

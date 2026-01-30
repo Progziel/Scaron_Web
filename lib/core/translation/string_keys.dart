@@ -16,7 +16,7 @@ class StringKeys {
       'You do not have permission to create devices.';
   static const alarmCategory = 'Alarm Category';
   static const unNamedPlantText = 'unNamed Plant';
-  static const powerGenerationChart = 'Power Generation Chart for';
+  static const powerGenerationChart = 'Power Production Chart for';
   static const weekText = 'Week';
   static const generatorStatus = 'Generator Status';
   static const monthText = 'Month';
@@ -26,8 +26,8 @@ class StringKeys {
   static const realTime = 'Real-time';
   static const operatingDataText = 'Operating Data';
   static const admin = 'Admin';
-  static const powerGenerationText = 'Power Generation';
-  static const generationTimeText = 'Generation Time';
+  static const powerGenerationText = 'Power Production';
+  static const generationTimeText = 'Production Time';
   static const installer = 'Installer';
   static const loadingText = 'Loading more devices...';
   static const all = 'All';
@@ -370,8 +370,8 @@ class StringKeys {
   static const cratedDateText = "Created Date";
   static const backText = "Back";
   static const currentPowerText = "Current Power";
-  static const todayyieldText = "Today Generation";
-  static const monthlyYieldText = "Total Generation";
+  static const todayyieldText = "Today Production";
+  static const monthlyYieldText = "Total Production";
   static const totalYieldText = "Today Yield";
   static const todayYield = "Today Yield";
   static const totalYield = "Total Yield";
@@ -428,7 +428,7 @@ class StringKeys {
   static const monthlyReportText = 'Monthly Report';
   static const exportText = 'Export';
   static const timeText = 'Time';
-  static const totalyield = 'Total Generation (kWh)';
+  static const totalyield = 'Total Production (kWh)';
   static const errorText = 'Error';
   static const snNumberText = 'SN Number';
   static const workingStateText = 'Working State';
@@ -470,7 +470,7 @@ class StringKeys {
   static const String grid = 'Grid';
 
 // Power Gen Overview Labels
-  static const String powerGeneration = 'Power Generation';
+  static const String powerGeneration = 'Power Production';
   static const String high = 'High';
   static const String moderate = 'Moderate';
   static const String low = 'Low';
@@ -791,7 +791,7 @@ class StringKeys {
   static const gridText = "Grid";
 
   static const load = "Load";
-  static const generation = "Generation";
+  static const generation = "Production";
   static const id = "Id";
   static const time = "Time";
   static const errorCode = "Error Code";

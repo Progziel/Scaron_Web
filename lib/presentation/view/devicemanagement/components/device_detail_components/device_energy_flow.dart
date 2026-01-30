@@ -128,7 +128,8 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                             //       style: AppStyles.body());
                             // }
                             String time = '';
-                            final lastUpdate =
+                            final lastUpdate = state
+                                    .deviceDetail?.currentDate ??
                                 state.deviceDetail?.deviceOverview?.lastUpdate;
                             if (lastUpdate != null && lastUpdate != 'null') {
                               try {

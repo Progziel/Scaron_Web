@@ -18,7 +18,7 @@ class DashboardCubit extends Cubit<DashboardState> {
     _recentloadInitialPlants();
     _fetchDashboardCount();
     _startTimer();
-     NotificationService.sendFcmTokenToServerIfNeeded();
+    NotificationService.sendFcmTokenToServerIfNeeded();
   }
 
   void _loadInitialActivityLogs() {
@@ -30,7 +30,10 @@ class DashboardCubit extends Cubit<DashboardState> {
         'userName': _getRandomUserName(),
         'role': _getRandomRole(),
         'action': _getRandomAction(),
-        'timestamp': DateTime.now().toLocal().toString().split('.')[0], // e.g., 2025-09-08 12:42:00
+        'timestamp': DateTime.now()
+            .toLocal()
+            .toString()
+            .split('.')[0], // e.g., 2025-09-08 12:42:00
       },
     );
     emit(state.copyWith(isLoading: false, activityLogs: initialLogs));
@@ -111,11 +114,11 @@ class DashboardCubit extends Cubit<DashboardState> {
 
   Future<void> _fetchDashboardCount() async {
     emit(state.copyWith(isLoadingCount: true, errorMessage: null));
-    
+
     try {
       final userId = localStorage.getUser()?.id ?? '';
       final result = await _plantRepository.getDashboardCount(userId: userId);
-      
+
       result.fold(
         (error) => emit(state.copyWith(
           isLoadingCount: false,
@@ -181,7 +184,8 @@ class DashboardCubit extends Cubit<DashboardState> {
     final newPlant = {
       ...plant,
       'id': DateTime.now().millisecondsSinceEpoch,
-      'createdDate': DateTime.now().toLocal().toString().split(' ')[0], // e.g., 2025-09-08
+      'createdDate':
+          DateTime.now().toLocal().toString().split(' ')[0], // e.g., 2025-09-08
     };
     final updatedPlants = List<Map<String, dynamic>>.from(state.plants ?? [])
       ..add(newPlant);
@@ -199,7 +203,8 @@ class DashboardCubit extends Cubit<DashboardState> {
   }
 
   void deletePlant(int id) {
-    final updatedPlants = state.plants?.where((plant) => plant['id'] != id).toList();
+    final updatedPlants =
+        state.plants?.where((plant) => plant['id'] != id).toList();
     emit(state.copyWith(plants: updatedPlants));
   }
 
@@ -208,7 +213,4 @@ class DashboardCubit extends Cubit<DashboardState> {
     _timer?.cancel();
     return super.close();
   }
-
-
-  
 }

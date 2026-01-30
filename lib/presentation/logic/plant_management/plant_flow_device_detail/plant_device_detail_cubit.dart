@@ -5,7 +5,7 @@ import 'package:elios_app/initializer.dart';
 import 'plant_device_detail_state.dart';
 
 class DeviceFlowDetailCubit extends Cubit<DeviceFlowDetailState> {
-  final  _repository = sl<PlantRepository>();
+  final _repository = sl<PlantRepository>();
 
   DeviceFlowDetailCubit() : super(DeviceFlowDetailState.initial());
 

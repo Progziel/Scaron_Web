@@ -18,7 +18,6 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
           selectedTimePeriod: 'day',
           selectedDate: '2025-10-16',
           visibleSeries: {
-            
             'Production',
             'powerGrid',
             'Consumption',

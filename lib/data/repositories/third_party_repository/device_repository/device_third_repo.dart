@@ -13,7 +13,6 @@ class DeviceThirdRepository {
     required String goodsId,
     required String type,
     required String date,
-
   }) async {
     try {
       final response = await networkRepository.post(
@@ -26,7 +25,6 @@ class DeviceThirdRepository {
           "GoodsID": goodsId,
           "Type": type,
           "date": date,
-     
         },
       );
 
@@ -54,6 +52,4 @@ class DeviceThirdRepository {
       return left('Unexpected error: $e');
     }
   }
-
- 
 }

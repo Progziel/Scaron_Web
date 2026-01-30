@@ -25,92 +25,94 @@ class _UserOverviewSectionState extends State<UserOverviewSection> {
     return BlocBuilder<DashboardCubit, DashboardState>(
       builder: (context, state) {
         final dashboardCount = state.dashboardCount;
-  
-  final userRole = localStorage.getUser()?.role;
 
-  // return userRole == UserRole.admin
-  //     ? [
-        
-  //     ]
-  //     : userRole == UserRole.subAdmin
-  //         ? subAdminRoles
-  //         : userRole == UserRole.distributor
-  //             ? distributerRoles
-  //             : userRole == UserRole.installer
-  //                 ? installerRoles
-  //                 : customerRoles;
+        final userRole = localStorage.getUser()?.role;
 
-        final cardData = userRole == UserRole.admin 
-        ? [
-          {
-            'image': AppImages.subAdmin,
-            'label': StringKeys.subAdmin,
-            'count': dashboardCount?.subAdminCount ?? 0,
-          },
-          {
-            'image': AppImages.distributors,
-            'label': StringKeys.distributors,
-            'count': dashboardCount?.distributorCount ?? 0,
-          },
-          {
-            'image': AppImages.installers,
-            'label': StringKeys.installers,
-            'count': dashboardCount?.installerCount ?? 0,
-          },
-          {
-            'image': AppImages.endUsers,
-            'label': StringKeys.endUsers,
-            'count': dashboardCount?.customerCount ?? 0,
-          },
-        ]: userRole == UserRole.subAdmin ? [
-    {
-            'image': AppImages.distributors,
-            'label': StringKeys.distributors,
-            'count': dashboardCount?.distributorCount ?? 0,
-          },
-          {
-            'image': AppImages.installers,
-            'label': StringKeys.installers,
-            'count': dashboardCount?.installerCount ?? 0,
-          },
-          {
-            'image': AppImages.endUsers,
-            'label': StringKeys.endUsers,
-            'count': dashboardCount?.customerCount ?? 0,
-          },
-        ] :  userRole == UserRole.distributor
-        ?[
-            {
-            'image': AppImages.installers,
-            'label': StringKeys.installers,
-            'count': dashboardCount?.installerCount ?? 0,
-          },
-          {
-            'image': AppImages.endUsers,
-            'label': StringKeys.endUsers,
-            'count': dashboardCount?.customerCount ?? 0,
-          },
-        ]
-        :userRole == UserRole.installer 
-        ?[
-           {
-            'image': AppImages.endUsers,
-            'label': StringKeys.endUsers,
-            'count': dashboardCount?.customerCount ?? 0,
-          },
-        ] :[]
-        ;
-        final totalUsers = cardData.fold<int>(0, (sum, item) => sum + (item['count'] as int));
+        // return userRole == UserRole.admin
+        //     ? [
+
+        //     ]
+        //     : userRole == UserRole.subAdmin
+        //         ? subAdminRoles
+        //         : userRole == UserRole.distributor
+        //             ? distributerRoles
+        //             : userRole == UserRole.installer
+        //                 ? installerRoles
+        //                 : customerRoles;
+
+        final cardData = userRole == UserRole.admin
+            ? [
+                {
+                  'image': AppImages.subAdmin,
+                  'label': StringKeys.subAdmin,
+                  'count': dashboardCount?.subAdminCount ?? 0,
+                },
+                {
+                  'image': AppImages.distributors,
+                  'label': StringKeys.distributors,
+                  'count': dashboardCount?.distributorCount ?? 0,
+                },
+                {
+                  'image': AppImages.installers,
+                  'label': StringKeys.installers,
+                  'count': dashboardCount?.installerCount ?? 0,
+                },
+                {
+                  'image': AppImages.endUsers,
+                  'label': StringKeys.endUsers,
+                  'count': dashboardCount?.customerCount ?? 0,
+                },
+              ]
+            : userRole == UserRole.subAdmin
+                ? [
+                    {
+                      'image': AppImages.distributors,
+                      'label': StringKeys.distributors,
+                      'count': dashboardCount?.distributorCount ?? 0,
+                    },
+                    {
+                      'image': AppImages.installers,
+                      'label': StringKeys.installers,
+                      'count': dashboardCount?.installerCount ?? 0,
+                    },
+                    {
+                      'image': AppImages.endUsers,
+                      'label': StringKeys.endUsers,
+                      'count': dashboardCount?.customerCount ?? 0,
+                    },
+                  ]
+                : userRole == UserRole.distributor
+                    ? [
+                        {
+                          'image': AppImages.installers,
+                          'label': StringKeys.installers,
+                          'count': dashboardCount?.installerCount ?? 0,
+                        },
+                        {
+                          'image': AppImages.endUsers,
+                          'label': StringKeys.endUsers,
+                          'count': dashboardCount?.customerCount ?? 0,
+                        },
+                      ]
+                    : userRole == UserRole.installer
+                        ? [
+                            {
+                              'image': AppImages.endUsers,
+                              'label': StringKeys.endUsers,
+                              'count': dashboardCount?.customerCount ?? 0,
+                            },
+                          ]
+                        : [];
+        final totalUsers =
+            cardData.fold<int>(0, (sum, item) => sum + (item['count'] as int));
 
         return EliosCommonCard(
           child: EliosResponsiveness(
             mobile: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                   Text(
-                      StringKeys.userRoleOverview,
-                      style:AppStyles.subHeading()
-                    ),
+                Text(StringKeys.userRoleOverview,
+                    style: AppStyles.subHeading()),
                 const SizedBox(height: 12),
                 Column(
                   children: cardData.map((item) {
@@ -130,24 +132,25 @@ class _UserOverviewSectionState extends State<UserOverviewSection> {
             desktop: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                      StringKeys.userRoleOverview,
-                      style:AppStyles.subHeading()
-                    ),
+                Text(StringKeys.userRoleOverview,
+                    style: AppStyles.subHeading()),
                 const SizedBox(height: 24),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: cardData.map((item) => Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                          child: _UserRoleCard(
-                            image: item['image'] as String,
-                            label: item['label'] as String,
-                            count: item['count'] as int,
-                            totalUsers: totalUsers,
-                          ),
-                        ),
-                      )).toList(),
+                  children: cardData
+                      .map((item) => Expanded(
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 4.0),
+                              child: _UserRoleCard(
+                                image: item['image'] as String,
+                                label: item['label'] as String,
+                                count: item['count'] as int,
+                                totalUsers: totalUsers,
+                              ),
+                            ),
+                          ))
+                      .toList(),
                 ),
               ],
             ),
@@ -187,7 +190,7 @@ class _UserRoleCard extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style:AppStyles.body(),
+                style: AppStyles.body(),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -208,7 +211,8 @@ class _UserRoleCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: totalUsers > 0 ? count / totalUsers : 0.0,
               backgroundColor: const Color(0xFFF5F5F5),
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+              valueColor:
+                  const AlwaysStoppedAnimation<Color>(AppColors.primary),
             ),
           ),
         ),
