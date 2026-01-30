@@ -98,7 +98,7 @@ class _DeviceListState extends State<DeviceList> {
             children: [
               Row(
                 children: [
-                  Text("dummy text", style: AppStyles.subHeading()),
+                  Text("Device List", style: AppStyles.subHeading()),
                   const Spacer(),
                   Expanded(
                     child: EliosSearchField(
