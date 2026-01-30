@@ -5,9 +5,7 @@ import 'package:elios_app/presentation/logic/listing/device_management/device_li
 import 'package:elios_app/presentation/logic/reporting/device_repository.dart/device_repo.dart';
 import 'package:elios_app/initializer.dart';
 
-
 class DeviceListCubit extends Cubit<DeviceListState> {
-  
   final DeviceRepository deviceRepository = DeviceRepository();
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;
@@ -35,7 +33,7 @@ class DeviceListCubit extends Cubit<DeviceListState> {
     //     final position = scrollController.position;
     //     final maxScroll = position.maxScrollExtent;
     //     final currentScroll = position.pixels;
-    //     
+    //
     //     // Trigger when user scrolls within 300px of the bottom
     //     if (currentScroll >= maxScroll - 300) {
     //       if (!hasReachedMax && !state.isLoading && !isPageNavigation) {
@@ -47,7 +45,7 @@ class DeviceListCubit extends Cubit<DeviceListState> {
     //   }
     // });
   }
-  
+
   // Method to go to specific page
   void goToPage(int page) {
     if (isClosed || page < 1 || page > totalPages) return;
@@ -60,43 +58,44 @@ class DeviceListCubit extends Cubit<DeviceListState> {
   }
 
 // Add this method to your DeviceListCubit class:
-Future<void> deleteDevice(String sn) async {
-  if (isClosed) return;
+  Future<void> deleteDevice(String sn) async {
+    if (isClosed) return;
 
-  developer.log('Deleting device with SN: $sn', name: 'DeviceListCubit');
+    developer.log('Deleting device with SN: $sn', name: 'DeviceListCubit');
 
-  // Show loading state
-  emit(state.copyWith(isDeleting: true));
+    // Show loading state
+    emit(state.copyWith(isDeleting: true));
 
-  final response = await deviceRepository.deleteDevice(sn: sn);
+    final response = await deviceRepository.deleteDevice(sn: sn);
 
-  if (isClosed) return;
+    if (isClosed) return;
 
-  response.fold(
-    (error) {
-      developer.log('Error deleting device: $error', name: 'DeviceListCubit');
-      emit(state.copyWith(
-        isDeleting: false,
-        errorMessage: error,
-      ));
-    },
-    (success) {
-      developer.log('Device deleted successfully', name: 'DeviceListCubit');
-      
-      // Reset pagination and refresh list
-      currentPage = 1;
-      hasReachedMax = false;
-      
-      emit(state.copyWith(
-        isDeleting: false,
-        errorMessage: null,
-      ));
-      
-      // Refresh the device list
-      refresh();
-    },
-  );
-}
+    response.fold(
+      (error) {
+        developer.log('Error deleting device: $error', name: 'DeviceListCubit');
+        emit(state.copyWith(
+          isDeleting: false,
+          errorMessage: error,
+        ));
+      },
+      (success) {
+        developer.log('Device deleted successfully', name: 'DeviceListCubit');
+
+        // Reset pagination and refresh list
+        currentPage = 1;
+        hasReachedMax = false;
+
+        emit(state.copyWith(
+          isDeleting: false,
+          errorMessage: null,
+        ));
+
+        // Refresh the device list
+        refresh();
+      },
+    );
+  }
+
   Future<void> fetchDevices({bool showLoading = true}) async {
     if (showLoading) {
       if (!isClosed) {
@@ -123,7 +122,8 @@ Future<void> deleteDevice(String sn) async {
     final extraQuery = {
       if (searchQuery.isNotEmpty) 'search': searchQuery,
     };
-    String? typeFilter = selectedDeviceType == 'ALL' ? null : selectedDeviceType;
+    String? typeFilter =
+        selectedDeviceType == 'ALL' ? null : selectedDeviceType;
 
     final response = await deviceRepository.getDeviceListByType(
       status: statusFilter,
@@ -136,7 +136,8 @@ Future<void> deleteDevice(String sn) async {
 
     response.fold(
       (error) {
-        developer.log('Error fetching devices: $error', name: 'DeviceListCubit');
+        developer.log('Error fetching devices: $error',
+            name: 'DeviceListCubit');
         if (!isClosed) {
           emit(state.copyWith(
             isLoading: false,
@@ -145,20 +146,34 @@ Future<void> deleteDevice(String sn) async {
         }
       },
       (result) {
-        final (totalPagesResult, recordsCountResult, onlineCountResult, offlineCountResult, faultCountResult, currentPageDevicesCount, devicesResult) = result;
+        final (
+          totalPagesResult,
+          recordsCountResult,
+          onlineCountResult,
+          offlineCountResult,
+          faultCountResult,
+          currentPageDevicesCount,
+          devicesResult
+        ) = result;
         totalPages = totalPagesResult;
-        
-        developer.log('DeviceListCubit: Received ${devicesResult.length} devices', name: 'DeviceListCubit');
-        developer.log('DeviceListCubit: totalPages=$totalPagesResult, recordsCount=$recordsCountResult', name: 'DeviceListCubit');
-        
+
+        developer.log(
+            'DeviceListCubit: Received ${devicesResult.length} devices',
+            name: 'DeviceListCubit');
+        developer.log(
+            'DeviceListCubit: totalPages=$totalPagesResult, recordsCount=$recordsCountResult',
+            name: 'DeviceListCubit');
+
         // Always show only current page data (no infinite scroll)
         final finalDevices = devicesResult;
         isPageNavigation = false; // Reset flag
-        
+
         hasReachedMax = currentPage >= totalPages;
 
         if (!isClosed) {
-          developer.log('DeviceListCubit: Emitting state with ${finalDevices.length} devices', name: 'DeviceListCubit');
+          developer.log(
+              'DeviceListCubit: Emitting state with ${finalDevices.length} devices',
+              name: 'DeviceListCubit');
           emit(state.copyWith(
             devices: finalDevices,
             isLoading: false,
@@ -172,9 +187,12 @@ Future<void> deleteDevice(String sn) async {
             currentPage: currentPage,
             totalPages: totalPages,
           ));
-          developer.log('DeviceListCubit: State emitted successfully. Current state devices: ${state.devices.length}', name: 'DeviceListCubit');
+          developer.log(
+              'DeviceListCubit: State emitted successfully. Current state devices: ${state.devices.length}',
+              name: 'DeviceListCubit');
         } else {
-          developer.log('DeviceListCubit: Cubit is closed, not emitting', name: 'DeviceListCubit');
+          developer.log('DeviceListCubit: Cubit is closed, not emitting',
+              name: 'DeviceListCubit');
         }
 
         if (scrollController.hasClients) {
@@ -229,7 +247,7 @@ Future<void> deleteDevice(String sn) async {
   // Fetch device overview data
   Future<void> fetchDeviceOverview() async {
     if (isClosed) return;
-    
+
     emit(state.copyWith(isLoadingOverview: true));
 
     final response = await deviceRepository.getDeviceOverview();
@@ -238,7 +256,8 @@ Future<void> deleteDevice(String sn) async {
 
     response.fold(
       (error) {
-        developer.log('Error fetching device overview: $error', name: 'DeviceListCubit');
+        developer.log('Error fetching device overview: $error',
+            name: 'DeviceListCubit');
         if (!isClosed) {
           emit(state.copyWith(
             isLoadingOverview: false,
@@ -247,7 +266,8 @@ Future<void> deleteDevice(String sn) async {
         }
       },
       (overview) {
-        developer.log('Device overview fetched successfully', name: 'DeviceListCubit');
+        developer.log('Device overview fetched successfully',
+            name: 'DeviceListCubit');
         if (!isClosed) {
           emit(state.copyWith(
             isLoadingOverview: false,
@@ -267,7 +287,7 @@ Future<void> deleteDevice(String sn) async {
   // Fetch device chart data
   Future<void> fetchDeviceChart() async {
     if (isClosed) return;
-    
+
     emit(state.copyWith(isLoadingChart: true));
 
     final response = await deviceRepository.getDeviceMonthlyChart();
@@ -276,7 +296,8 @@ Future<void> deleteDevice(String sn) async {
 
     response.fold(
       (error) {
-        developer.log('Error fetching device chart: $error', name: 'DeviceListCubit');
+        developer.log('Error fetching device chart: $error',
+            name: 'DeviceListCubit');
         if (!isClosed) {
           emit(state.copyWith(
             isLoadingChart: false,
@@ -285,7 +306,8 @@ Future<void> deleteDevice(String sn) async {
         }
       },
       (chartData) {
-        developer.log('Device chart fetched successfully', name: 'DeviceListCubit');
+        developer.log('Device chart fetched successfully',
+            name: 'DeviceListCubit');
         if (!isClosed) {
           emit(state.copyWith(
             isLoadingChart: false,
