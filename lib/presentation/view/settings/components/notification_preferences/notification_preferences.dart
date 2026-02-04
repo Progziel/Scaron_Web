@@ -9,7 +9,6 @@ import '../../../../../data/models/notification/notification_pref_model.dart';
 import '../../../../logic/settings/notification_preferences/notification_pref_cubit.dart';
 import '../../../../logic/settings/notification_preferences/notification_pref_state.dart';
 
-
 class NotificationPreferencesScreen extends StatelessWidget {
   const NotificationPreferencesScreen({super.key});
 
@@ -17,71 +16,76 @@ class NotificationPreferencesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => NotificationPreferencesCubit()..init(),
-      child: BlocBuilder<NotificationPreferencesCubit, NotificationPreferencesState>(
-          builder: (context, state) {
-            if (state.isLoading) {
-              return const Center(child: AppIndicator());
-            }
+      child: BlocBuilder<NotificationPreferencesCubit,
+          NotificationPreferencesState>(
+        builder: (context, state) {
+          if (state.isLoading) {
+            return const Center(child: AppIndicator());
+          }
 
-      
-            final preferences = state.preferences ?? NotificationPreferencesModel();
+          final preferences =
+              state.preferences ?? NotificationPreferencesModel();
 
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SpaceH10(),
-                  Text(
-                StringKeys.notificationText,
-                style: AppStyles.subHeading(),
-              ),
-                      SpaceH40(),
-                         
-                  getNotificationTile(
-                    title: StringKeys.deviceFaultAlerts,
-                    value: preferences.allowDeviceAlerts ?? false,
-                    onChanged: (value) {
-                      final updatedPrefs = NotificationPreferencesModel(
-                        allowDeviceAlerts: value,
-                        allowFirmwareAlerts: preferences.allowFirmwareAlerts,
-                        allowLoginAlerts: preferences.allowLoginAlerts,
-                      );
-                      context.read<NotificationPreferencesCubit>().updateNotificationPreferences(updatedPrefs);
-                    },
-                  ),
-                        SpaceH20(),
-                  getNotificationTile(
-                    title: StringKeys.allowFirmwareAlerts,
-                    value: preferences.allowFirmwareAlerts ?? false,
-                    onChanged: (value) {
-                      final updatedPrefs = NotificationPreferencesModel(
-                        allowDeviceAlerts: preferences.allowDeviceAlerts,
-                        allowFirmwareAlerts: value,
-                        allowLoginAlerts: preferences.allowLoginAlerts,
-                      );
-                      context.read<NotificationPreferencesCubit>().updateNotificationPreferences(updatedPrefs);
-                    },
-                  ),
-                      SpaceH20(),
-                  getNotificationTile(
-                    title: StringKeys.allowLoginAlerts,
-                    value: preferences.allowLoginAlerts ?? false,
-                    onChanged: (value) {
-                      final updatedPrefs = NotificationPreferencesModel(
-                        allowDeviceAlerts: preferences.allowDeviceAlerts,
-                        allowFirmwareAlerts: preferences.allowFirmwareAlerts,
-                        allowLoginAlerts: value,
-                      );
-                      context.read<NotificationPreferencesCubit>().updateNotificationPreferences(updatedPrefs);
-                    },
-                  ),
-                
-                ],
-              ),
-            );
-          },
-        ),
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SpaceH10(),
+                Text(
+                  StringKeys.notificationText,
+                  style: AppStyles.subHeading(),
+                ),
+                SpaceH40(),
+                getNotificationTile(
+                  title: StringKeys.deviceFaultAlerts,
+                  value: preferences.allowDeviceAlerts ?? false,
+                  onChanged: (value) {
+                    final updatedPrefs = NotificationPreferencesModel(
+                      allowDeviceAlerts: value,
+                      allowFirmwareAlerts: preferences.allowFirmwareAlerts,
+                      allowLoginAlerts: preferences.allowLoginAlerts,
+                    );
+                    context
+                        .read<NotificationPreferencesCubit>()
+                        .updateNotificationPreferences(updatedPrefs);
+                  },
+                ),
+                SpaceH20(),
+                getNotificationTile(
+                  title: StringKeys.allowFirmwareAlerts,
+                  value: preferences.allowFirmwareAlerts ?? false,
+                  onChanged: (value) {
+                    final updatedPrefs = NotificationPreferencesModel(
+                      allowDeviceAlerts: preferences.allowDeviceAlerts,
+                      allowFirmwareAlerts: value,
+                      allowLoginAlerts: preferences.allowLoginAlerts,
+                    );
+                    context
+                        .read<NotificationPreferencesCubit>()
+                        .updateNotificationPreferences(updatedPrefs);
+                  },
+                ),
+                SpaceH20(),
+                getNotificationTile(
+                  title: StringKeys.allowLoginAlerts,
+                  value: preferences.allowLoginAlerts ?? false,
+                  onChanged: (value) {
+                    final updatedPrefs = NotificationPreferencesModel(
+                      allowDeviceAlerts: preferences.allowDeviceAlerts,
+                      allowFirmwareAlerts: preferences.allowFirmwareAlerts,
+                      allowLoginAlerts: value,
+                    );
+                    context
+                        .read<NotificationPreferencesCubit>()
+                        .updateNotificationPreferences(updatedPrefs);
+                  },
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 

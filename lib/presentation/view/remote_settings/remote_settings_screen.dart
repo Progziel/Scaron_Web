@@ -51,7 +51,9 @@ class RemoteSettingsScreen extends StatelessWidget {
                   icon: const Icon(Icons.refresh, color: Colors.black),
                   tooltip: 'Refresh',
                   onPressed: () {
-                    context.read<RemoteSettingsCubit>().fetchRemoteSettingsValues(
+                    context
+                        .read<RemoteSettingsCubit>()
+                        .fetchRemoteSettingsValues(
                           serialNumber: serialNumber,
                           memberId: memberId,
                         );
@@ -182,7 +184,14 @@ class RemoteSettingsScreen extends StatelessWidget {
               fields: state.currentValues
                       ?.getFieldsForSection(state.selectedSection) ??
                   [],
-              isLoading: state.isLoading,
+              isLoadingRead: state.isLoadingValues,
+              isLoadingSet: state.isUpdating,
+              onRead: () {
+                context.read<RemoteSettingsCubit>().fetchRemoteSettingsValues(
+                      serialNumber: serialNumber,
+                      memberId: memberId,
+                    );
+              },
               onUpdate: (registers) {
                 context.read<RemoteSettingsCubit>().updateRemoteSettings(
                       serialNumber: serialNumber,
@@ -221,7 +230,14 @@ class RemoteSettingsScreen extends StatelessWidget {
               fields: state.currentValues
                       ?.getFieldsForSection(state.selectedSection) ??
                   [],
-              isLoading: state.isLoading,
+              isLoadingRead: state.isLoadingValues,
+              isLoadingSet: state.isUpdating,
+              onRead: () {
+                context.read<RemoteSettingsCubit>().fetchRemoteSettingsValues(
+                      serialNumber: serialNumber,
+                      memberId: memberId,
+                    );
+              },
               onUpdate: (registers) {
                 context.read<RemoteSettingsCubit>().updateRemoteSettings(
                       serialNumber: serialNumber,

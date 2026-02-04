@@ -45,40 +45,37 @@ class ExportsScreen extends StatelessWidget {
                   ),
                   ListingColumn(
                     title: Text(
-                         StringKeys.creationTime,
-                     
+                      StringKeys.creationTime,
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                    StringKeys.type,
+                      StringKeys.type,
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                    StringKeys.amountOfData,
+                      StringKeys.amountOfData,
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
                       StringKeys.completionTime,
-                      
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                       StringKeys.state,
-    
+                      StringKeys.state,
                       style: headingStyle,
                     ),
                   ),
                   ListingColumn(
                     title: Text(
-                       StringKeys.actionsText,
+                      StringKeys.actionsText,
                       style: headingStyle,
                     ),
                   ),
@@ -88,8 +85,7 @@ class ExportsScreen extends StatelessWidget {
                     cells: [
                       ListingCell(
                           child: Text(
-                             StringKeys.inverterHistoryText,
-                      
+                        StringKeys.inverterHistoryText,
                         style: cellStyle,
                       )),
                       ListingCell(
@@ -99,8 +95,7 @@ class ExportsScreen extends StatelessWidget {
                       )),
                       ListingCell(
                           child: Text(
-                            StringKeys.inverterReportText,
-                      
+                        StringKeys.inverterReportText,
                         style: cellStyle,
                       )),
                       ListingCell(
@@ -136,7 +131,7 @@ class ExportsScreen extends StatelessWidget {
         ),
         Gap(10),
         Text(
-         StringKeys.downloadSubText,
+          StringKeys.downloadSubText,
           style: cellStyle,
         ),
         Spacer(),

@@ -1,3 +1,4 @@
+import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:elios_app/core/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/data/models/remote_settings/register_field_model.dart';
@@ -6,22 +7,28 @@ import '../../../../core/utils/app_logger_util.dart';
 class RemoteSettingsSectionContent extends StatefulWidget {
   final String sectionName;
   final List<RegisterFieldModel> fields;
-  final bool isLoading;
+  final bool isLoadingRead;
+  final bool isLoadingSet;
   final Function(Map<String, dynamic>) onUpdate;
+  final VoidCallback onRead;
 
   const RemoteSettingsSectionContent({
     super.key,
     required this.sectionName,
     required this.fields,
-    required this.isLoading,
+    required this.isLoadingRead,
+    required this.isLoadingSet,
     required this.onUpdate,
+    required this.onRead,
   });
 
   @override
-  State<RemoteSettingsSectionContent> createState() => _RemoteSettingsSectionContentState();
+  State<RemoteSettingsSectionContent> createState() =>
+      _RemoteSettingsSectionContentState();
 }
 
-class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionContent> {
+class _RemoteSettingsSectionContentState
+    extends State<RemoteSettingsSectionContent> {
   final Map<String, TextEditingController> _controllers = {};
   final Map<String, dynamic> _modifiedValues = {};
 
@@ -34,7 +41,8 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
   @override
   void didUpdateWidget(RemoteSettingsSectionContent oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.sectionName != widget.sectionName || oldWidget.fields != widget.fields) {
+    if (oldWidget.sectionName != widget.sectionName ||
+        oldWidget.fields != widget.fields) {
       _disposeControllers();
       _initializeControllers();
     }
@@ -77,21 +85,14 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
     }
 
     // Show what's being sent
-     AppLogger.info('═══════════════════════════════════════');
-     AppLogger.info('📤 Sending Update from UI');
-     AppLogger.info('Modified Values: $_modifiedValues');
-     AppLogger.info('Number of changes: ${_modifiedValues.length}');
+    AppLogger.info('═══════════════════════════════════════');
+    AppLogger.info('📤 Sending Update from UI');
+    AppLogger.info('Modified Values: $_modifiedValues');
+    AppLogger.info('Number of changes: ${_modifiedValues.length}');
     _modifiedValues.forEach((key, value) {
-       AppLogger.info('  $key => $value (${value.runtimeType})');
+      AppLogger.info('  $key => $value (${value.runtimeType})');
     });
-     AppLogger.info('═══════════════════════════════════════');
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Updating ${_modifiedValues.length} register(s)...'),
-        duration: const Duration(seconds: 2),
-      ),
-    );
+    AppLogger.info('═══════════════════════════════════════');
 
     widget.onUpdate(_modifiedValues);
     _modifiedValues.clear();
@@ -120,7 +121,9 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
                       ),
                 ),
                 const SizedBox(height: 16),
-                ...widget.fields.map((field) => _buildFieldCard(field)).toList(),
+                ...widget.fields
+                    .map((field) => _buildFieldCard(field))
+                    .toList(),
               ],
             ),
           ),
@@ -138,25 +141,60 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
                 ),
               ],
             ),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: widget.isLoading ? null : _handleUpdate,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-                child: widget.isLoading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                      )
-                    : const Text(
-                        'Update',
-                        style: TextStyle(fontSize: 16, color: Colors.white),
+            child: Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: (widget.isLoadingRead || widget.isLoadingSet)
+                        ? null
+                        : widget.onRead,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue[600],
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
                       ),
-              ),
+                    ),
+                    child: widget.isLoadingRead
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                                color: Colors.white, strokeWidth: 2),
+                          )
+                        : const Text(
+                            'Read',
+                            style: TextStyle(fontSize: 16, color: Colors.white),
+                          ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: (widget.isLoadingRead || widget.isLoadingSet)
+                        ? null
+                        : _handleUpdate,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: widget.isLoadingSet
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                                color: Colors.white, strokeWidth: 2),
+                          )
+                        : const Text(
+                            'Set',
+                            style: TextStyle(fontSize: 16, color: Colors.white),
+                          ),
+                  ),
+                ),
+              ],
             ),
           ),
       ],
@@ -201,9 +239,12 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: field.isReadOnly ? Colors.grey[300] : Colors.orange[100],
+                    color: field.isReadOnly
+                        ? Colors.grey[300]
+                        : Colors.orange[100],
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
@@ -211,7 +252,9 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: field.isReadOnly ? Colors.grey[700] : Colors.orange[900],
+                      color: field.isReadOnly
+                          ? Colors.grey[700]
+                          : Colors.orange[900],
                     ),
                   ),
                 ),
@@ -229,6 +272,21 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
   }
 
   Widget _buildReadOnlyField(RegisterFieldModel field) {
+    String displayValue = field.value?.toString() ?? 'N/A';
+
+    // If it's an enum, show the label
+    if (field.options != null && field.value != null) {
+      final valueStr = field.value.toString();
+      // Check if value is already a label in options
+      final isLabel = field.options!.values.any((v) => v == valueStr);
+      if (isLabel) {
+        displayValue = valueStr;
+      } else {
+        // Value is likely the key
+        displayValue = field.options![valueStr] ?? valueStr;
+      }
+    }
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -240,43 +298,114 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
         children: [
           Expanded(
             child: Text(
-              field.value?.toString() ?? 'N/A',
+              displayValue,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
               ),
             ),
           ),
-          Text(
-            field.unit,
-            style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 14,
+          if (field.unit.isNotEmpty && field.unit != 'enum')
+            Text(
+              field.unit,
+              style: TextStyle(
+                color: Colors.grey[600],
+                fontSize: 14,
+              ),
             ),
-          ),
         ],
       ),
     );
   }
 
   Widget _buildEditableField(RegisterFieldModel field) {
+    // 1. Dropdown for Enum Fields (Using EliosDropdown)
+    if (field.options != null && field.options!.isNotEmpty) {
+      String? currentKey;
+      final val = field.value?.toString();
+
+      if (val != null) {
+        if (field.options!.containsKey(val)) {
+          currentKey = val;
+        } else {
+          final entry = field.options!.entries.firstWhere(
+            (e) => e.value == val,
+            orElse: () => const MapEntry('', ''),
+          );
+          if (entry.key.isNotEmpty) currentKey = entry.key;
+        }
+      }
+
+      if (_modifiedValues.containsKey(field.register)) {
+        currentKey = _modifiedValues[field.register].toString();
+      }
+
+      return EliosDropdown<String>(
+        items: field.options!.keys.toList(),
+        selectedItem: currentKey,
+        hintText: 'Select ${field.field}',
+        fillColor: Colors.white, // Based on user request/image
+        getLabel: (key) => field.options![key] ?? key,
+        selectedItemStyle: const TextStyle(color: Colors.black87, fontSize: 16),
+        onItemSelected: (value) {
+          if (value != null) {
+            setState(() {
+              _modifiedValues[field.register] = num.tryParse(value) ?? value;
+            });
+          }
+        },
+        // Custom styling for white text as requested
+        decoration: InputDecoration(
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey[300]!),
+          ),
+          filled: true,
+          fillColor: Colors.white,
+        ),
+      );
+    }
+
+    // 2. Range Validation for Numeric Fields
     return TextFormField(
       controller: _controllers[field.register],
       decoration: InputDecoration(
         border: const OutlineInputBorder(),
         suffixText: field.unit,
+        helperText: field.range != null
+            ? 'Range: [${field.range!.min}, ${field.range!.max}]'
+            : null,
         hintText: 'Enter value',
+        filled: true,
+        fillColor: Colors.white,
       ),
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      validator: (value) {
+        if (value == null || value.isEmpty) return null;
+        if (field.range == null) return null;
+        final n = num.tryParse(value);
+        if (n == null) return 'Invalid number';
+        if (n < field.range!.min || n > field.range!.max) {
+          return 'Value must be between ${field.range!.min} and ${field.range!.max}';
+        }
+        return null;
+      },
       onChanged: (value) {
         if (value.isNotEmpty) {
           final parsedValue = num.tryParse(value);
           if (parsedValue != null) {
-            // Convert to int if it's a whole number, otherwise keep as double
-            if (parsedValue % 1 == 0) {
-              _modifiedValues[field.register] = parsedValue.toInt();
+            if (field.range != null) {
+              if (parsedValue >= field.range!.min &&
+                  parsedValue <= field.range!.max) {
+                _updateModifiedValue(field.register, parsedValue);
+              } else {
+                _modifiedValues.remove(field.register);
+              }
             } else {
-              _modifiedValues[field.register] = parsedValue;
+              _updateModifiedValue(field.register, parsedValue);
             }
           }
         } else {
@@ -285,5 +414,12 @@ class _RemoteSettingsSectionContentState extends State<RemoteSettingsSectionCont
       },
     );
   }
-}
 
+  void _updateModifiedValue(String register, num value) {
+    if (value % 1 == 0) {
+      _modifiedValues[register] = value.toInt();
+    } else {
+      _modifiedValues[register] = value;
+    }
+  }
+}

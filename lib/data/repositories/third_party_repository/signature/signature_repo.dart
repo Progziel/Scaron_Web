@@ -12,7 +12,6 @@ class SignatureRepository {
       baseUrl: thirdPartyBaseUrl,
       isThirdParty: true,
       useFormUrlEncoded: true,
-      // data: {"progziel01": "email", "Password": '123456'},
       data: {"MemberID": email, "Password": 'Solar123456'},
     );
 

@@ -1,9 +1,7 @@
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:flutter/material.dart';
-
 import 'package:elios_app/presentation/view/settings/components/settings_tab_bar.dart';
 import 'package:elios_app/presentation/view/settings/components/settings_tab_view.dart';
-
 import '../../../data/models/user_model/user_model.dart';
 import '../../../initializer.dart';
 

@@ -5,7 +5,6 @@ import 'package:elios_app/data/repositories/reporting_repository/reporting_repos
 import 'package:elios_app/initializer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
-
 import '../../../core/utils/app_logger_util.dart';
 import 'reportingstate.dart';
 

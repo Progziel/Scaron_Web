@@ -1,3 +1,22 @@
+class RegisterRange {
+  final num min;
+  final num max;
+
+  RegisterRange({required this.min, required this.max});
+
+  factory RegisterRange.fromJson(Map<String, dynamic> json) {
+    return RegisterRange(
+      min: json['min'] ?? 0,
+      max: json['max'] ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'min': min,
+        'max': max,
+      };
+}
+
 class RegisterFieldModel {
   final String register;
   final String field;
@@ -6,6 +25,8 @@ class RegisterFieldModel {
   final dynamic value;
   final String? raw;
   final String? description;
+  final Map<String, String>? options;
+  final RegisterRange? range;
 
   RegisterFieldModel({
     required this.register,
@@ -15,6 +36,8 @@ class RegisterFieldModel {
     this.value,
     this.raw,
     this.description,
+    this.options,
+    this.range,
   });
 
   factory RegisterFieldModel.fromJson(Map<String, dynamic> json) {
@@ -26,6 +49,11 @@ class RegisterFieldModel {
       value: json['value'],
       raw: json['raw']?.toString(),
       description: json['description'],
+      options: json['options'] != null
+          ? Map<String, String>.from(json['options'])
+          : null,
+      range:
+          json['range'] != null ? RegisterRange.fromJson(json['range']) : null,
     );
   }
 
@@ -42,6 +70,11 @@ class RegisterFieldModel {
       value: json['value'],
       raw: json['raw']?.toString(),
       description: null,
+      options: json['options'] != null
+          ? Map<String, String>.from(json['options'])
+          : null,
+      range:
+          json['range'] != null ? RegisterRange.fromJson(json['range']) : null,
     );
   }
 
@@ -54,6 +87,8 @@ class RegisterFieldModel {
       'value': value,
       'raw': raw,
       if (description != null) 'description': description,
+      if (options != null) 'options': options,
+      if (range != null) 'range': range?.toJson(),
     };
   }
 
@@ -68,6 +103,8 @@ class RegisterFieldModel {
     dynamic value,
     String? raw,
     String? description,
+    Map<String, String>? options,
+    RegisterRange? range,
   }) {
     return RegisterFieldModel(
       register: register ?? this.register,
@@ -77,7 +114,8 @@ class RegisterFieldModel {
       value: value ?? this.value,
       raw: raw ?? this.raw,
       description: description ?? this.description,
+      options: options ?? this.options,
+      range: range ?? this.range,
     );
   }
 }
-

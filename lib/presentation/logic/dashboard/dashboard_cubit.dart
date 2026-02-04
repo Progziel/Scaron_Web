@@ -5,7 +5,6 @@ import 'package:elios_app/data/repositories/plant_repository.dart/plant_reposito
 import 'package:elios_app/initializer.dart';
 import 'dart:async';
 import 'dart:math';
-
 import '../../../services/notification_service.dart';
 
 class DashboardCubit extends Cubit<DashboardState> {

@@ -116,9 +116,10 @@ class RemoteSettingsCubit extends Cubit<RemoteSettingsState> {
           successMessage: 'Settings updated successfully',
           errorMessage: null,
         ));
-        
+
         // Refresh values after update
-        if (state.selectedSerialNumber != null && state.selectedMemberId != null) {
+        if (state.selectedSerialNumber != null &&
+            state.selectedMemberId != null) {
           fetchRemoteSettingsValues(
             serialNumber: state.selectedSerialNumber!,
             memberId: state.selectedMemberId!,
@@ -153,4 +154,3 @@ class RemoteSettingsCubit extends Cubit<RemoteSettingsState> {
     }
   }
 }
-

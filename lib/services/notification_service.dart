@@ -4,8 +4,9 @@ import '../core/utils/app_logger_util.dart';
 import '../data/repositories/auth_repository/auth_repository.dart';
 import '../initializer.dart';
 
-
 class NotificationService {
+  
+  
   final loginRepository = sl<AuthRepository>();
   static String? fcmTokenText;
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
@@ -15,7 +16,7 @@ class NotificationService {
 
   static Future<void> init() async {
     await _requestPermission();
-    
+
     // Get and store FCM token
     final fcmToken = await _messaging.getToken();
     AppLogger.info("📲 FCM Token: $fcmToken");
@@ -25,7 +26,7 @@ class NotificationService {
     _messaging.onTokenRefresh.listen((newToken) async {
       AppLogger.info("🔄 FCM Token Refreshed: $newToken");
       fcmTokenText = newToken;
-      
+
       if (await _isUserLoggedIn()) {
         await NotificationService().updateFcmToken(token: newToken);
       }
@@ -34,15 +35,19 @@ class NotificationService {
     // Handle foreground messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       AppLogger.debug("📩 Foreground message: ${message.notification?.title}");
-      debugPrint("Foreground message title: ${message.notification?.title ?? 'No Title'}");
-      debugPrint("Foreground message body: ${message.notification?.body ?? 'No Body'}");
+      debugPrint(
+          "Foreground message title: ${message.notification?.title ?? 'No Title'}");
+      debugPrint(
+          "Foreground message body: ${message.notification?.body ?? 'No Body'}");
     });
 
     // Handle background and terminated state messages
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       AppLogger.debug("🔗 Notification clicked: ${message.data}");
-      debugPrint("Opened App message title: ${message.notification?.title ?? 'No Title'}");
-      debugPrint("Opened App message body: ${message.notification?.body ?? 'No Body'}");
+      debugPrint(
+          "Opened App message title: ${message.notification?.title ?? 'No Title'}");
+      debugPrint(
+          "Opened App message body: ${message.notification?.body ?? 'No Body'}");
     });
   }
 
@@ -53,7 +58,7 @@ class NotificationService {
         badge: true,
         sound: true,
       );
-      
+
       if (settings.authorizationStatus == AuthorizationStatus.authorized) {
         AppLogger.info("✅ User granted notification permission");
       } else {
@@ -77,7 +82,7 @@ class NotificationService {
       userId: localStorage.getUser()?.id ?? '',
       fcmToken: token,
     );
-    
+
     if (response != null) {
       AppLogger.info('FCM TOKEN UPDATED');
     }

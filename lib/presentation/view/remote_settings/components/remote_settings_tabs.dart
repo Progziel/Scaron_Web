@@ -24,11 +24,12 @@ class RemoteSettingsTabs extends StatelessWidget {
           itemBuilder: (context, index) {
             final section = sections[index];
             final isSelected = section == selectedSection;
-            
+
             return InkWell(
               onTap: () => onSectionSelected(section),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
                   color: isSelected ? Colors.orange : Colors.transparent,
                   border: Border(
@@ -42,7 +43,8 @@ class RemoteSettingsTabs extends StatelessWidget {
                   section,
                   style: TextStyle(
                     color: isSelected ? Colors.white : Colors.black87,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    fontWeight:
+                        isSelected ? FontWeight.bold : FontWeight.normal,
                   ),
                 ),
               ),
@@ -61,7 +63,7 @@ class RemoteSettingsTabs extends StatelessWidget {
         itemBuilder: (context, index) {
           final section = sections[index];
           final isSelected = section == selectedSection;
-          
+
           return InkWell(
             onTap: () => onSectionSelected(section),
             child: Container(
@@ -79,8 +81,9 @@ class RemoteSettingsTabs extends StatelessWidget {
                 child: Text(
                   section,
                   style: TextStyle(
-                    color: isSelected ? Colors.orange : Colors.black87,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    color: isSelected ? Colors.white : Colors.black87,
+                    fontWeight:
+                        isSelected ? FontWeight.bold : FontWeight.normal,
                   ),
                 ),
               ),
@@ -91,4 +94,3 @@ class RemoteSettingsTabs extends StatelessWidget {
     );
   }
 }
-

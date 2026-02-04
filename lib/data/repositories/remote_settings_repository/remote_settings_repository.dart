@@ -13,14 +13,15 @@ class RemoteSettingsRepository {
         url: AppUrls.getRegisterMap,
       );
 
-       AppLogger.info('Register Map API Response: ${response.data}');
+      AppLogger.info('Register Map API Response: ${response.data}');
 
       if (!response.failed && response.data != null) {
         final status = response.data['status'] ?? response.data['success'];
-        
+
         if (status == 'success' || status == true) {
           final model = RemoteSettingsModel.fromJson(response.data);
-           AppLogger.info('Parsed Register Map: ${model.totalFields} fields in ${model.sectionNames.length} sections');
+          AppLogger.info(
+              'Parsed Register Map: ${model.totalFields} fields in ${model.sectionNames.length} sections');
           return right(model);
         }
       }
@@ -29,15 +30,15 @@ class RemoteSettingsRepository {
       String errorMessage = 'Failed to fetch register map';
       if (response.data != null && response.data is Map) {
         final data = response.data as Map<String, dynamic>;
-        errorMessage = data['message']?.toString() ?? 
-                      data['error']?.toString() ?? 
-                      errorMessage;
+        errorMessage = data['message']?.toString() ??
+            data['error']?.toString() ??
+            errorMessage;
       }
 
       return left(errorMessage);
     } catch (e, stackTrace) {
-       AppLogger.info('ERROR in getRegisterMap: $e');
-       AppLogger.info('Stack trace: $stackTrace');
+      AppLogger.info('ERROR in getRegisterMap: $e');
+      AppLogger.info('Stack trace: $stackTrace');
       return left('Error: ${e.toString()}');
     }
   }
@@ -51,47 +52,47 @@ class RemoteSettingsRepository {
     try {
       // Fixed: Use serialNumber in URL instead of hardcoded 'sn'
       final url = '/modbus/$serialNumber/$memberId/read';
-      
+
       final queryParams = <String, dynamic>{};
       if (registers != null && registers.isNotEmpty) {
         queryParams['registers'] = registers;
       }
 
-       AppLogger.info('Remote Settings Request URL: $url');
-       AppLogger.info('Remote Settings Query Params: $queryParams');
+      AppLogger.info('Remote Settings Request URL: $url');
+      AppLogger.info('Remote Settings Query Params: $queryParams');
 
       final response = await networkRepository.get(
         url: url,
         extraQuery: queryParams,
       );
 
-       AppLogger.info('Remote Settings Values API Response: ${response.data}');
+      AppLogger.info('Remote Settings Values API Response: ${response.data}');
 
       if (!response.failed && response.data != null) {
         // Check for success status
         final status = response.data['status'] ?? response.data['success'];
-        
+
         if (status == 'success' || status == true) {
           final model = RemoteSettingsModel.fromJson(response.data);
-           AppLogger.info('Parsed Remote Settings: ${model.totalFields} fields');
+          AppLogger.info('Parsed Remote Settings: ${model.totalFields} fields');
           return right(model);
         }
       }
 
       // Handle error response
       String errorMessage = 'Failed to fetch remote settings';
-      
+
       if (response.data != null && response.data is Map) {
         final data = response.data as Map<String, dynamic>;
-        errorMessage = data['message']?.toString() ?? 
-                      data['error']?.toString() ?? 
-                      errorMessage;
+        errorMessage = data['message']?.toString() ??
+            data['error']?.toString() ??
+            errorMessage;
       }
 
       return left(errorMessage);
     } catch (e, stackTrace) {
-       AppLogger.info('ERROR in getRemoteSettingsValues: $e');
-       AppLogger.info('Stack trace: $stackTrace');
+      AppLogger.info('ERROR in getRemoteSettingsValues: $e');
+      AppLogger.info('Stack trace: $stackTrace');
       return left('Error: ${e.toString()}');
     }
   }
@@ -100,7 +101,8 @@ class RemoteSettingsRepository {
   Future<Either<String, bool>> setRemoteSettings({
     required String serialNumber,
     required String memberId,
-    required Map<String, dynamic> registers, // e.g., {"5002": 5200, "5003": 4800}
+    required Map<String, dynamic>
+        registers, // e.g., {"5002": 5200, "5003": 4800}
   }) async {
     try {
       // Fixed: Use serialNumber in URL instead of hardcoded 'sn'
@@ -110,7 +112,9 @@ class RemoteSettingsRepository {
       final Map<String, int> formattedRegisters = {};
       registers.forEach((key, value) {
         final stringKey = key.toString(); // Ensure key is string
-        final intValue = value is int ? value : (value is double ? value.toInt() : int.parse(value.toString()));
+        final intValue = value is int
+            ? value
+            : (value is double ? value.toInt() : int.parse(value.toString()));
         formattedRegisters[stringKey] = intValue;
       });
 
@@ -118,34 +122,37 @@ class RemoteSettingsRepository {
         'registers': formattedRegisters,
       };
 
-       AppLogger.info('═══════════════════════════════════════');
-       AppLogger.info('Set Remote Settings Request');
-       AppLogger.info('URL: $url');
-       AppLogger.info('Body: $requestBody');
-       AppLogger.info('Registers Keys (String): ${formattedRegisters.keys.toList()}');
-       AppLogger.info('Registers Values (int): ${formattedRegisters.values.toList()}');
-       AppLogger.info('Registers Types: ${formattedRegisters.map((k, v) => MapEntry(k, "${k.runtimeType} => ${v.runtimeType}"))}');
-       AppLogger.info('═══════════════════════════════════════');
+      AppLogger.info('═══════════════════════════════════════');
+      AppLogger.info('Set Remote Settings Request');
+      AppLogger.info('URL: $url');
+      AppLogger.info('Body: $requestBody');
+      AppLogger.info(
+          'Registers Keys (String): ${formattedRegisters.keys.toList()}');
+      AppLogger.info(
+          'Registers Values (int): ${formattedRegisters.values.toList()}');
+      AppLogger.info(
+          'Registers Types: ${formattedRegisters.map((k, v) => MapEntry(k, "${k.runtimeType} => ${v.runtimeType}"))}');
+      AppLogger.info('═══════════════════════════════════════');
 
       final response = await networkRepository.post(
         url: url,
         data: requestBody,
       );
 
-       AppLogger.info('═══════════════════════════════════════');
-       AppLogger.info('Set Remote Settings Response');
-       AppLogger.info('Failed: ${response.failed}');
-       AppLogger.info('Success: ${response.success}');
-       AppLogger.info('Status Code: ${response.data?['statusCode'] ?? 'N/A'}');
-       AppLogger.info('Data: ${response.data}');
-       AppLogger.info('Message: ${response.message}');
-       AppLogger.info('═══════════════════════════════════════');
+      AppLogger.info('═══════════════════════════════════════');
+      AppLogger.info('Set Remote Settings Response');
+      AppLogger.info('Failed: ${response.failed}');
+      AppLogger.info('Success: ${response.success}');
+      AppLogger.info('Status Code: ${response.data?['statusCode'] ?? 'N/A'}');
+      AppLogger.info('Data: ${response.data}');
+      AppLogger.info('Message: ${response.message}');
+      AppLogger.info('═══════════════════════════════════════');
 
       if (!response.failed && response.data != null) {
         final status = response.data['status'] ?? response.data['success'];
-        
+
         if (status == 'success' || status == true) {
-           AppLogger.info('✅ Remote Settings Updated Successfully');
+          AppLogger.info('✅ Remote Settings Updated Successfully');
           return right(true);
         }
       }
@@ -154,21 +161,21 @@ class RemoteSettingsRepository {
       String errorMessage = 'Failed to update remote settings';
       if (response.data != null && response.data is Map) {
         final data = response.data as Map<String, dynamic>;
-        errorMessage = data['message']?.toString() ?? 
-                      data['error']?.toString() ?? 
-                      data['msg']?.toString() ??
-                      errorMessage;
+        errorMessage = data['message']?.toString() ??
+            data['error']?.toString() ??
+            data['msg']?.toString() ??
+            errorMessage;
       } else {
-        errorMessage = response.message.isNotEmpty ? response.message : errorMessage;
+        errorMessage =
+            response.message.isNotEmpty ? response.message : errorMessage;
       }
 
-       AppLogger.info('❌ Error: $errorMessage');
+      AppLogger.info('❌ Error: $errorMessage');
       return left(errorMessage);
     } catch (e, stackTrace) {
-       AppLogger.info('ERROR in setRemoteSettings: $e');
-       AppLogger.info('Stack trace: $stackTrace');
+      AppLogger.info('ERROR in setRemoteSettings: $e');
+      AppLogger.info('Stack trace: $stackTrace');
       return left('Error: ${e.toString()}');
     }
   }
 }
-

@@ -1,4 +1,4 @@
-import 'package:elios_app/core/utils/null_safety_util.dart';  
+import 'package:elios_app/core/utils/null_safety_util.dart';
 
 class PlantManagementModel {
   String? id;
@@ -24,13 +24,12 @@ class PlantManagementModel {
   double? longitude;
   List<String>? plantImage;
   bool? notifyCustomer;
-      String? autoID;
-    String? customerEmail;
+  String? autoID;
+  String? customerEmail;
   // String? tariffType;
-    Customer? customer;
+  Customer? customer;
   Installer? installer;
 
-  
   PlantManagementModel({
     this.id,
     this.createdAt,
@@ -59,43 +58,46 @@ class PlantManagementModel {
     this.notifyCustomer,
     this.customer,
     this.installer,
-  
+
     // this.tariffType,
   });
- factory PlantManagementModel.fromJson(Map<String, dynamic> json) {
-  return PlantManagementModel(
-    id: asSafeString(json['id']),
-    createdAt: asSafeString(json['createdAt']),
-    customerId: asSafeString(json['customerId']),
-    installerId: asSafeString(json['installerId']),
-    name: asSafeString(json['name']),
-    plantType: asSafeString(json['plantType']),
-    capacity: asSafeNum(json['capacity']),
-    region: asSafeString(json['region']),
-    locationId: asSafeInt(json['locationId']),
-    tariff: asSafeNum(json['tariff']),
-    timeZone: asSafeString(json['timeZone']),
-    address: asSafeString(json['address']),
-    currency: asSafeString(json['currency']),
-    installationDate: asSafeString(json['installationDate']),
-    gridConnectionType: asSafeString(json['gridConnectionType']),
-    gridConnectionDate: asSafeString(json['gridConnectionDate']),
-    notes: asSafeString(json['notes']),
-     autoID: asSafeString(json['AutoId']),
-    imagesNotes: asSafeString(json['imagesNotes']),
-    plantProfile: asSafeString(json['plantProfile']),
-    latitude: asSafeDouble(json['latitude']),
-    longitude: asSafeDouble(json['longitude']),
-    plantImage: (json['plantImage'] as List<dynamic>?)
-        ?.where((e) => e != null && e.toString() != 'null')
-        .map((e) => e.toString())
-        .toList(),
-    notifyCustomer: asSafeBool(json['notifyCustomer'])  ?? false,
-    customer: json['customer'] != null ? Customer.fromJson(json['customer']) : null,
-    installer: json['installer'] != null ? Installer.fromJson(json['installer']) : null,
-  
-  );
-}
+  factory PlantManagementModel.fromJson(Map<String, dynamic> json) {
+    return PlantManagementModel(
+      id: asSafeString(json['id']),
+      createdAt: asSafeString(json['createdAt']),
+      customerId: asSafeString(json['customerId']),
+      installerId: asSafeString(json['installerId']),
+      name: asSafeString(json['name']),
+      plantType: asSafeString(json['plantType']),
+      capacity: asSafeNum(json['capacity']),
+      region: asSafeString(json['region']),
+      locationId: asSafeInt(json['locationId']),
+      tariff: asSafeNum(json['tariff']),
+      timeZone: asSafeString(json['timeZone']),
+      address: asSafeString(json['address']),
+      currency: asSafeString(json['currency']),
+      installationDate: asSafeString(json['installationDate']),
+      gridConnectionType: asSafeString(json['gridConnectionType']),
+      gridConnectionDate: asSafeString(json['gridConnectionDate']),
+      notes: asSafeString(json['notes']),
+      autoID: asSafeString(json['AutoID']),
+      customerEmail: asSafeString(json['CustomerEmail']),
+      imagesNotes: asSafeString(json['imagesNotes']),
+      plantProfile: asSafeString(json['plantProfile']),
+      latitude: asSafeDouble(json['latitude']),
+      longitude: asSafeDouble(json['longitude']),
+      plantImage: (json['plantImage'] as List<dynamic>?)
+          ?.where((e) => e != null && e.toString() != 'null')
+          .map((e) => e.toString())
+          .toList(),
+      notifyCustomer: asSafeBool(json['notifyCustomer']) ?? false,
+      customer:
+          json['customer'] != null ? Customer.fromJson(json['customer']) : null,
+      installer: json['installer'] != null
+          ? Installer.fromJson(json['installer'])
+          : null,
+    );
+  }
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -118,9 +120,12 @@ class PlantManagementModel {
       'customerId': customerId,
       'installerId': installerId,
       'notifyCustomer': notifyCustomer ?? false,
+      'AutoID': autoID,
+      'CustomerEmail': customerEmail,
       // 'tariffType': tariffType,
     };
   }
+
   Map<String, dynamic> toUpdateJson() {
     return {
       // 'id': id,
@@ -145,9 +150,11 @@ class PlantManagementModel {
       // 'installerId': installerId,
       // 'notifyCustomer': notifyCustomer,
       'AutoID': autoID,
+      'CustomerEmail': customerEmail,
       // 'tariffType': tariffType,
     };
   }
+
   PlantManagementModel copyWith({
     String? id,
     String? createdAt,
@@ -172,8 +179,8 @@ class PlantManagementModel {
     double? longitude,
     List<String>? plantImage,
     bool? notifyCustomer,
-   String? autoID,
-   String? customerEmail,
+    String? autoID,
+    String? customerEmail,
     // String? tariffType,
   }) {
     return PlantManagementModel(
@@ -205,8 +212,8 @@ class PlantManagementModel {
       // tariffType: tariffType ?? this.tariffType,
     );
   }
-
 }
+
 extension PlantManagementModelValidation on PlantManagementModel {
   (bool, String) validate() {
     if (name == null || name!.isEmpty) {
@@ -254,6 +261,7 @@ extension PlantManagementModelValidation on PlantManagementModel {
     return (true, "");
   }
 }
+
 class Customer {
   String id;
   String email;
@@ -292,6 +300,7 @@ class Customer {
     );
   }
 }
+
 class Installer {
   String id;
   String email;

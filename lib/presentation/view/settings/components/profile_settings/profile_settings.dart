@@ -13,14 +13,16 @@ import '../../../../logic/upload_images/upload_images_cubit.dart';
 import '../../../../logic/upload_images/upload_images_state.dart';
 
 class ProfileSettings extends StatelessWidget {
-  const   ProfileSettings({super.key});
+  const ProfileSettings({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<UploadImageCubit>(
         create: (context) => UploadImageCubit(),
         child: BlocProvider<UserProfileCubit>(
-          create: (context) => UserProfileCubit(uploadImageCubit: context.read<UploadImageCubit>(),),
+          create: (context) => UserProfileCubit(
+            uploadImageCubit: context.read<UploadImageCubit>(),
+          ),
           child: BlocBuilder<UserProfileCubit, UserProfileState>(
             builder: (context, state) {
               final cubit = context.read<UserProfileCubit>();
@@ -64,7 +66,8 @@ class ProfileSettings extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      state.user?.email ?? StringKeys.emailHintext,
+                                      state.user?.email ??
+                                          StringKeys.emailHintext,
                                       style: TextStyle(
                                         fontSize: 14,
                                         color: Colors.grey[600],
@@ -75,89 +78,87 @@ class ProfileSettings extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 32),
-                        
+
                             // Form Fields
                             Row(
                               children: [
                                 Expanded(
                                   child: TextFieldWidget(
-                                labelText: StringKeys.fullName,
-                                hintText: StringKeys.enterYourName,
-                                controller: cubit.nameController,
-                                maxLength: 30,
-                                onChanged: (val) {},
-                                validator: (val) {
-                                  if (val == null || val.isEmpty) {
-                                    return 'Please enter full name';
-                                  }
-                                  return null;
-                                },
-                              ),
+                                    labelText: StringKeys.fullName,
+                                    hintText: StringKeys.enterYourName,
+                                    controller: cubit.nameController,
+                                    maxLength: 30,
+                                    onChanged: (val) {},
+                                    validator: (val) {
+                                      if (val == null || val.isEmpty) {
+                                        return 'Please enter full name';
+                                      }
+                                      return null;
+                                    },
+                                  ),
                                 ),
                                 const SizedBox(width: 24),
                                 Expanded(
-                                  child:     TextFieldWidget(
-                                labelText: StringKeys.email,
-                                hintText: StringKeys.enterYourEmail,
-                                controller: cubit.emailController,
-                                readOnly: true,
-                                onChanged: (val) {},
-                                validator: (val) {
-                                  if (val == null || val.isEmpty) {
-                                    return 'Please enter email';
-                                  }
-                                  return null;
-                                },
-                              ),
+                                  child: TextFieldWidget(
+                                    labelText: StringKeys.email,
+                                    hintText: StringKeys.enterYourEmail,
+                                    controller: cubit.emailController,
+                                    readOnly: true,
+                                    onChanged: (val) {},
+                                    validator: (val) {
+                                      if (val == null || val.isEmpty) {
+                                        return 'Please enter email';
+                                      }
+                                      return null;
+                                    },
+                                  ),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 24),
-                          Row(
-                            children: [
-                              Expanded(child: TextFieldWidget(
-                                labelText: StringKeys.address,
-                                hintText: StringKeys.enterYourAddress,
-                                controller: cubit.addressController,
-                                onChanged: (val) {},
-                                validator: (val) {
-                                  if (val == null || val.isEmpty) {
-                                    return 'Please enter address';
-                                  }
-                                  return null;
-                                },
-                              ),
-                              ),
-                                     const SizedBox(width: 24),
-                              Expanded(child:  TextFieldWidget(
-                                labelText: StringKeys.phone,
-                                hintText: StringKeys.phone,
-                                controller: cubit.phoneNumberController,
-                                keyboardType: TextInputType.phone,
-                        
-                                onChanged: (val) {},
-                                inputFormatters: CommonUtil.phoneFormatter,
-                                validator: PhoneValidator.validate,
-                              ),
-                              )
-                            ],
-                          ),
-                            
-                                             
-                           
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: TextFieldWidget(
+                                    labelText: StringKeys.address,
+                                    hintText: StringKeys.enterYourAddress,
+                                    controller: cubit.addressController,
+                                    onChanged: (val) {},
+                                    validator: (val) {
+                                      if (val == null || val.isEmpty) {
+                                        return 'Please enter address';
+                                      }
+                                      return null;
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 24),
+                                Expanded(
+                                  child: TextFieldWidget(
+                                    labelText: StringKeys.phone,
+                                    hintText: StringKeys.phone,
+                                    controller: cubit.phoneNumberController,
+                                    keyboardType: TextInputType.phone,
+                                    onChanged: (val) {},
+                                    inputFormatters: CommonUtil.phoneFormatter,
+                                    validator: PhoneValidator.validate,
+                                  ),
+                                )
+                              ],
+                            ),
+
                             const SizedBox(height: 32),
                             CustomButton(
-                              width: 300,
-                              title: StringKeys.update,
-                              backgroundColor: AppColors.primary,
-                               isLoading: state.isUpdateLoading,
-                               isPrimaryLoader: false,
+                                width: 300,
+                                title: StringKeys.update,
+                                backgroundColor: AppColors.primary,
+                                isLoading: state.isUpdateLoading,
+                                isPrimaryLoader: false,
                                 onTap: () {
-                                if (formKey.currentState!.validate()) {
-                              cubit.onUpdateUser(context);
-                            }
-                                }
-                            ),
+                                  if (formKey.currentState!.validate()) {
+                                    cubit.onUpdateUser(context);
+                                  }
+                                }),
                           ],
                         ),
                       ),

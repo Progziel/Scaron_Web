@@ -22,7 +22,10 @@ class EliosDropdown<T> extends StatefulWidget {
     this.height,
     this.validator,
     this.enableSearch = false,
+    this.selectedItemStyle,
   });
+
+  final TextStyle? selectedItemStyle;
 
   final Function(T?) onItemSelected;
   final String Function(T) getLabel;
@@ -85,7 +88,7 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
             borderSide: const BorderSide(color: Colors.orange),
           ),
           filled: true,
-          fillColor: Colors.grey[50],
+          fillColor: widget.fillColor ?? Colors.grey[50],
           hintStyle: TextStyle(color: Colors.grey[400]),
           suffixIcon: Image.asset(
             AppImages.arrowDown,
@@ -329,10 +332,11 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                                           ? widget.getLabel(value)
                                           : widget.hintText ?? "Select",
                                     ),
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.black87,
-                                    ),
+                                    style: widget.selectedItemStyle ??
+                                        const TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.black87,
+                                        ),
                                     controller: TextEditingController(
                                       text: value != null
                                           ? widget.getLabel(value)

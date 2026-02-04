@@ -2,18 +2,16 @@ import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/view/plantmanagement/add_plant/components/more_info_form.dart';
 import 'package:flutter/material.dart';
 
-
 class MoreInfoTabScreen extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final VoidCallback previousTab;
   final VoidCallback onCreate;
 
-
   const MoreInfoTabScreen({
     super.key,
     required this.formKey,
-    required this.previousTab, required this.onCreate,
-   
+    required this.previousTab,
+    required this.onCreate,
   });
 
   @override
@@ -24,7 +22,7 @@ class MoreInfoTabScreen extends StatelessWidget {
           formKey: formKey,
           previousTab: previousTab,
           onCreate: onCreate,
-          rowLayout: false, 
+          rowLayout: false,
         ),
       ),
       desktop: SingleChildScrollView(
@@ -32,7 +30,7 @@ class MoreInfoTabScreen extends StatelessWidget {
           formKey: formKey,
           previousTab: previousTab,
           onCreate: onCreate,
-          rowLayout: true, 
+          rowLayout: true,
         ),
       ),
     );

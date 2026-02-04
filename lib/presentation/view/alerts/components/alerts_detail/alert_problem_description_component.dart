@@ -5,7 +5,6 @@ import 'package:elios_app/presentation/view/alerts/components/alerts_detail/prob
     show ProblemDescriptionCard;
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-
 import '../../../../../core/widgets/elios_container_layout.dart';
 
 class AlertProblemDescriptionComponent extends StatelessWidget {

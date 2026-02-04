@@ -42,6 +42,7 @@
         "graphite",
         "http",
         "image_picker",
+        "intl",
         "multi_dropdown",
         "pretty_dio_logger",
         "responsive_framework",

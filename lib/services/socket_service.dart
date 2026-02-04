@@ -1,5 +1,3 @@
-// ignore_for_file: library_prefixes
-
 import 'dart:developer';
 import 'package:elios_app/core/constants/app_constants.dart';
 import 'package:elios_app/initializer.dart';

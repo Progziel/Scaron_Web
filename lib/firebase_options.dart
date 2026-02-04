@@ -85,5 +85,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'eliosapp-110b3.firebasestorage.app',
     measurementId: 'G-QMD84J7177',
   );
-
 }

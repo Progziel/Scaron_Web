@@ -27,7 +27,6 @@ class _AddPlantScreenState extends State<AddPlantScreen>
   final _formKeys = List.generate(3, (_) => GlobalKey<FormState>());
 
   void _onUserCreated(UserCreatedEvent event) {
-    // Switch to tab index 1 (Assign User tab) when user is created
     if (mounted) {
       _tabController.animateTo(1);
       // Refresh user list in AddPlantCubit after a small delay to ensure context is available
@@ -91,18 +90,18 @@ class _AddPlantScreenState extends State<AddPlantScreen>
 
   void _onTabTap(AddPlantCubit cubit, AddPlantState state, int targetIndex) {
     final currentIndex = _tabController.index;
-    
+
     // If clicking on the same tab, do nothing
     if (targetIndex == currentIndex) {
       return;
     }
-    
+
     // If going backward, allow it without validation
     if (targetIndex < currentIndex) {
       _tabController.animateTo(targetIndex);
       return;
     }
-    
+
     // If going forward, validate all intermediate tabs
     if (targetIndex > currentIndex) {
       // Validate all tabs from current to target-1
@@ -116,7 +115,7 @@ class _AddPlantScreenState extends State<AddPlantScreen>
           );
           return;
         }
-        
+
         // Tab 1 (Assign User) - extra check for customerId
         if (i == 1 && (state.plantModel.customerId?.isEmpty ?? true)) {
           showCustomSnackbar(
@@ -127,7 +126,7 @@ class _AddPlantScreenState extends State<AddPlantScreen>
           return;
         }
       }
-      
+
       // If all validations pass, move to target tab
       _tabController.animateTo(targetIndex);
     }
@@ -136,8 +135,9 @@ class _AddPlantScreenState extends State<AddPlantScreen>
   @override
   Widget build(BuildContext context) {
     // ✅ CHECK PERMISSION FROM LOCALSTORAGE
-    final bool allowPlantCreation = localStorage.getUser()?.allowPlantCreation ?? false;
-    
+    final bool allowPlantCreation =
+        localStorage.getUser()?.allowPlantCreation ?? false;
+
     // If no permission, show error and pop back
     if (!allowPlantCreation) {
       WidgetsBinding.instance.addPostFrameCallback((_) {

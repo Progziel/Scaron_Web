@@ -1,4 +1,3 @@
-
 import 'package:bloc/bloc.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
 import 'package:elios_app/core/utils/utils.dart';
@@ -21,12 +20,13 @@ class UserManagementCubit extends Cubit<UserManagementState> {
       fetchUsers(showLoading: true);
     }
     setupScrollListener();
-    developer.log('UserManagementCubit initialized, instance: ${hashCode}', name: 'UserManagementCubit');
+    developer.log('UserManagementCubit initialized, instance: ${hashCode}',
+        name: 'UserManagementCubit');
   }
 
   void setupScrollListener() {
     // Disabled infinite scroll - pagination is now handled by page navigation only
-    // scrollController.addListener(() {  
+    // scrollController.addListener(() {
     //   if (scrollController.hasClients) {
     //     if (scrollController.position.pixels >=
     //         scrollController.position.maxScrollExtent - 200) {
@@ -38,7 +38,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
     //   }
     // });
   }
-  
+
   // Method to go to specific page
   void goToPage(int page) {
     if (isClosed || page < 1 || page > state.users.totalPages) return;
@@ -61,7 +61,8 @@ class UserManagementCubit extends Cubit<UserManagementState> {
     }
 
     final currentPaginate = state.users;
-    final currentPage = currentPaginate.currentPage > 0 ? currentPaginate.currentPage : 1;
+    final currentPage =
+        currentPaginate.currentPage > 0 ? currentPaginate.currentPage : 1;
 
     String? roleFilter;
     switch (state.selectedRole) {
@@ -88,7 +89,9 @@ class UserManagementCubit extends Cubit<UserManagementState> {
       if (state.userFilters != null) ...state.userFilters!,
     };
 
-    developer.log('Fetching users: page=$currentPage, role=$roleFilter, search=${state.searchQuery}', name: 'UserManagementCubit');
+    developer.log(
+        'Fetching users: page=$currentPage, role=$roleFilter, search=${state.searchQuery}',
+        name: 'UserManagementCubit');
 
     final response = await userRepository.getAllUserList(
       page: currentPage,
@@ -108,23 +111,26 @@ class UserManagementCubit extends Cubit<UserManagementState> {
         }
       },
       (result) {
-        final (totalPagesResult, usersResult, activeCount, inactiveCount) = result;
+        final (totalPagesResult, usersResult, activeCount, inactiveCount) =
+            result;
         final newTotalPages = totalPagesResult;
-        
+
         // Always show only current page data (no infinite scroll)
         final currentPageUsers = usersResult;
-        
-        final Map<int, List<UserListModel>> newDataMap = <int, List<UserListModel>>{};
+
+        final Map<int, List<UserListModel>> newDataMap =
+            <int, List<UserListModel>>{};
         newDataMap[currentPage] = currentPageUsers;
 
         // Get cached data for counts calculation - use current page users for now
         final roleCounts = _calculateCounts(currentPageUsers);
-        
+
         // ✅ Get Active/InActive from API response (from repository)
         // Use the values from API, or fallback to existing state values
         final apiActive = activeCount > 0 ? activeCount : state.activeUserCount;
-        final apiInactive = inactiveCount > 0 ? inactiveCount : state.inactiveUserCount;
-        
+        final apiInactive =
+            inactiveCount > 0 ? inactiveCount : state.inactiveUserCount;
+
         final newPaginate = currentPaginate.copyWith(
           totalPages: newTotalPages,
           currentPage: currentPage,
@@ -145,7 +151,8 @@ class UserManagementCubit extends Cubit<UserManagementState> {
         final updatedCounts = {
           UserFilterRole.all: newPaginate.totalCount,
           UserFilterRole.subAdmin: roleCounts[UserFilterRole.subAdmin] ?? 0,
-          UserFilterRole.distributor: roleCounts[UserFilterRole.distributor] ?? 0,
+          UserFilterRole.distributor:
+              roleCounts[UserFilterRole.distributor] ?? 0,
           UserFilterRole.installer: roleCounts[UserFilterRole.installer] ?? 0,
           UserFilterRole.endUser: roleCounts[UserFilterRole.endUser] ?? 0,
         };
@@ -162,7 +169,9 @@ class UserManagementCubit extends Cubit<UserManagementState> {
           ));
         }
 
-        developer.log('Users fetched: ${currentPageUsers.length}, totalPages: $newTotalPages', name: 'UserManagementCubit');
+        developer.log(
+            'Users fetched: ${currentPageUsers.length}, totalPages: $newTotalPages',
+            name: 'UserManagementCubit');
       },
     );
   }
@@ -185,7 +194,8 @@ class UserManagementCubit extends Cubit<UserManagementState> {
         }
       },
       (_) {
-        showCustomSnackbar(context: context, message: 'User Deleted Successfully');
+        showCustomSnackbar(
+            context: context, message: 'User Deleted Successfully');
         AppLogger.success('User deleted successfully: $userId');
         refresh(); // Refresh the user list after deletion
       },
@@ -252,10 +262,14 @@ class UserManagementCubit extends Cubit<UserManagementState> {
   Map<UserFilterRole, int> _calculateCounts(List<UserListModel> users) {
     final counts = <UserFilterRole, int>{
       UserFilterRole.all: users.length,
-      UserFilterRole.subAdmin: users.where((p) => p.role?.toUpperCase() == 'SUBADMIN').length,
-      UserFilterRole.distributor: users.where((p) => p.role?.toUpperCase() == 'DISTRIBUTOR').length,
-      UserFilterRole.installer: users.where((p) => p.role?.toUpperCase() == 'INSTALLER').length,
-      UserFilterRole.endUser: users.where((p) => p.role?.toUpperCase() == 'CUSTOMER').length,
+      UserFilterRole.subAdmin:
+          users.where((p) => p.role?.toUpperCase() == 'SUBADMIN').length,
+      UserFilterRole.distributor:
+          users.where((p) => p.role?.toUpperCase() == 'DISTRIBUTOR').length,
+      UserFilterRole.installer:
+          users.where((p) => p.role?.toUpperCase() == 'INSTALLER').length,
+      UserFilterRole.endUser:
+          users.where((p) => p.role?.toUpperCase() == 'CUSTOMER').length,
     };
     developer.log('User counts: $counts', name: 'UserManagementCubit');
     return counts;
@@ -285,7 +299,6 @@ class UserManagementCubit extends Cubit<UserManagementState> {
       case UserRole.distributor:
         return [UserFilterRole.installer, UserFilterRole.endUser];
       default:
-       
         return [UserFilterRole.all];
     }
   }
@@ -306,7 +319,6 @@ class UserManagementCubit extends Cubit<UserManagementState> {
       isPaginationLoading: false,
     ));
     fetchUsers(showLoading: true);
-
   }
 
   void resetUserFilters() {
