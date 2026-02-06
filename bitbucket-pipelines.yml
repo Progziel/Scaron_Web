@@ -14,7 +14,7 @@ definitions:
         - SSH_CMD="ssh -p 2222 -o StrictHostKeyChecking=no -i progziel-staging.pem administrator@$MACHINE_IP_PROG"
 
         - $SSH_CMD "$BASE_CMD && git fetch origin && git reset --hard origin/devops"
-        - $SSH_CMD "$BASE_CMD && docker-compose down && docker-compose up --build -d"
+        - $SSH_CMD "$BASE_CMD && docker-compose down && docker-compose up --build --no-cache -d"
 
 pipelines:
   branches:
