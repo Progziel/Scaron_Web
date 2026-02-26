@@ -20,7 +20,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/widgets/elios_suggestions_field.dart';
 import 'package:elios_app/data/models/plant_model/plant_user_list_model.dart';
-
 import '../../../../core/widgets/text_field_widget.dart';
 
 class AddUserPage extends StatelessWidget {

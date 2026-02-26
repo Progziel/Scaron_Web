@@ -23,43 +23,43 @@ class DeviceGeneratorRepository {
     }
     return left(response.message);
   }
+
   // Inside DeviceGeneratorRepository class
-Future<Either<String, bool>> updateGeneratorStatus({
-  required String goodsId,
-  required String email,
-  required int mode,
-}) async {
-     final response = await networkRepository.post(
+  Future<Either<String, bool>> updateGeneratorStatus({
+    required String goodsId,
+    required String email,
+    required int mode,
+  }) async {
+    final response = await networkRepository.post(
       url: '${AppUrls.getDeviceGenerator}/$goodsId/$email/control',
-     data: {
+      data: {
         "mode": mode,
       },
     );
 
     if (!response.failed) {
-     
       return right(true);
     }
     return left(response.message);
-  // try {
-  //   final response = await dio.post(
-  //     '/your-update-endpoint-here', // Replace with actual endpoint
-  //     data: {
-  //       "mode": mode,
-  //     },
-  //     queryParameters: {
-  //       'goodsId': goodsId,
-  //       'email': email,
-  //     },
-  //   );
+    // try {
+    //   final response = await dio.post(
+    //     '/your-update-endpoint-here', // Replace with actual endpoint
+    //     data: {
+    //       "mode": mode,
+    //     },
+    //     queryParameters: {
+    //       'goodsId': goodsId,
+    //       'email': email,
+    //     },
+    //   );
 
-  //   if (response.statusCode == 200 || response.statusCode == 201) {
-  //     return right(true);
-  //   } else {
-  //     return left('Failed to update generator mode');
-  //   }
-  // } catch (e) {
-  //   return left(e.toString());
-  // }
-}
+    //   if (response.statusCode == 200 || response.statusCode == 201) {
+    //     return right(true);
+    //   } else {
+    //     return left('Failed to update generator mode');
+    //   }
+    // } catch (e) {
+    //   return left(e.toString());
+    // }
+  }
 }

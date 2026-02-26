@@ -14,8 +14,9 @@ class ActivityAnalyticsModel {
       period: json['period'] ?? '',
       total: json['total'] ?? 0,
       data: (json['data'] as List<dynamic>?)
-          ?.map((item) => ActivityDataPoint.fromJson(item))
-          .toList() ?? [],
+              ?.map((item) => ActivityDataPoint.fromJson(item))
+              .toList() ??
+          [],
     );
   }
 

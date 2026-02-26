@@ -16,8 +16,9 @@ import 'package:gap/gap.dart';
 import 'package:elios_app/presentation/logic/dashboard/dashboard_cubit.dart';
 
 class UserManagement extends StatefulWidget {
-  const UserManagement({super.key, });
-
+  const UserManagement({
+    super.key,
+  });
 
   @override
   State<UserManagement> createState() => _UserManagementState();
@@ -92,69 +93,67 @@ class _UserManagementState extends State<UserManagement> {
   }
 
   Widget _buildMobile() {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          if (localStorage.getUser()?.role != UserRole.endUser) ...[
-            SizedBox(
-              height: 300,
-              child: UserOverviewSection(),
-            ),
-            Gap(10),
-            BlocBuilder<UserManagementCubit, UserManagementState>(
-              builder: (context, state) {
-                return SizedBox(
-                  width: context.width,
-                  height: 300,
-                  child: AccountOverviewSection(active: state.activeUserCount, inactive: state.inactiveUserCount),
-                );
-              },
-            ),
-            Gap(20),
-          ],
+    return Column(
+      children: [
+        if (localStorage.getUser()?.role != UserRole.endUser) ...[
           SizedBox(
-            height: context.height * 0.8,
-            child: UserList(),
+            height: 300,
+            child: UserOverviewSection(),
           ),
+          Gap(10),
+          BlocBuilder<UserManagementCubit, UserManagementState>(
+            builder: (context, state) {
+              return SizedBox(
+                width: context.width,
+                height: 300,
+                child: AccountOverviewSection(
+                    active: state.activeUserCount,
+                    inactive: state.inactiveUserCount),
+              );
+            },
+          ),
+          Gap(20),
         ],
-      ),
+        Expanded(
+          child: UserList(),
+        ),
+      ],
     );
   }
 
   Widget _buildDesktop() {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          if (localStorage.getUser()?.role != UserRole.endUser)
-            Row(
-              spacing: 10,
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: SizedBox(
-                    height: 300,
-                    child: UserOverviewSection(),
-                  ),
+    return Column(
+      children: [
+        if (localStorage.getUser()?.role != UserRole.endUser)
+          Row(
+            spacing: 10,
+            children: [
+              Expanded(
+                flex: 2,
+                child: SizedBox(
+                  height: 300,
+                  child: UserOverviewSection(),
                 ),
-                Expanded(
-                  child: BlocBuilder<UserManagementCubit, UserManagementState>(
-                    builder: (context, state) {
-                      return SizedBox(
-                        height: 300,
-                        child: AccountOverviewSection(active: state.activeUserCount, inactive: state.inactiveUserCount),
-                      );
-                    },
-                  ),
+              ),
+              Expanded(
+                child: BlocBuilder<UserManagementCubit, UserManagementState>(
+                  builder: (context, state) {
+                    return SizedBox(
+                      height: 300,
+                      child: AccountOverviewSection(
+                          active: state.activeUserCount,
+                          inactive: state.inactiveUserCount),
+                    );
+                  },
                 ),
-              ],
-            ),
-          Gap(20),
-          SizedBox(
-            height: context.height * 1,
-            child: UserList(),
+              ),
+            ],
           ),
-        ],
-      ),
+        Gap(20),
+        Expanded(
+          child: UserList(),
+        ),
+      ],
     );
   }
 }

@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-
 import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/app_logger_util.dart';
 import '../../../../core/utils/utils.dart';

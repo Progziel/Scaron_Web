@@ -144,7 +144,7 @@ class _UserListState extends State<UserList> {
         return EliosCommonCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: MainAxisSize.max,
             children: [
               Row(
                 children: [
@@ -251,8 +251,7 @@ class _UserListState extends State<UserList> {
               const Divider(
                   height: 1, color: Color.fromARGB(255, 193, 193, 193)),
               const SizedBox(height: 16),
-              Flexible(
-                fit: FlexFit.loose,
+              Expanded(
                 child: BlocBuilder<UserManagementCubit, UserManagementState>(
                   builder: (context, state) {
                     final cubit = context.read<UserManagementCubit>();

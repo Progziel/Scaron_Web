@@ -2,7 +2,6 @@ import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/widgets/elios_dropdown.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../../../../core/styles/theme/app_color.dart';
 import '../../../../../../../core/widgets/elios_container_layout.dart';
 
@@ -29,9 +28,9 @@ class OperatingDataComponent extends StatelessWidget {
               EliosDropdown<String>(
                 width: 200,
                 items: [
-                  StringKeys.today, 
-                  StringKeys.thisWeek, 
-                  StringKeys.thisMonth, 
+                  StringKeys.today,
+                  StringKeys.thisWeek,
+                  StringKeys.thisMonth,
                   StringKeys.thisYear,
                 ],
                 onItemSelected: (item) {},
@@ -66,7 +65,8 @@ class OperatingDataComponent extends StatelessWidget {
                                   value: 0.72, // 72% consumption
                                   strokeWidth: 12,
                                   backgroundColor: Colors.grey.shade300,
-                                  valueColor: const AlwaysStoppedAnimation<Color>(
+                                  valueColor:
+                                      const AlwaysStoppedAnimation<Color>(
                                     Color(0xffFF0080),
                                   ),
                                 ),
@@ -101,15 +101,11 @@ class OperatingDataComponent extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            _buildLegendItem(
-                                StringKeys.consumption, 
-                                const Color(0xffFF0080),
-                                "72%"),
+                            _buildLegendItem(StringKeys.consumption,
+                                const Color(0xffFF0080), "72%"),
                             const SizedBox(width: 20),
-                            _buildLegendItem(
-                                StringKeys.pvToGrid, 
-                                Colors.grey.shade400,
-                                "28%"),
+                            _buildLegendItem(StringKeys.pvToGrid,
+                                Colors.grey.shade400, "28%"),
                           ],
                         ),
                       ],
@@ -127,19 +123,13 @@ class OperatingDataComponent extends StatelessWidget {
                         // First Row
                         Row(
                           children: [
-                            _buildDataCard(
-                                StringKeys.dailyYield,
-                                "5kWh",
+                            _buildDataCard(StringKeys.dailyYield, "5kWh",
                                 AppColors.primary),
                             const SizedBox(width: 16),
-                            _buildDataCard(
-                                StringKeys.dailyCharged,
-                                "0kWh",
+                            _buildDataCard(StringKeys.dailyCharged, "0kWh",
                                 Colors.grey.shade600),
                             const SizedBox(width: 16),
-                            _buildDataCard(
-                                StringKeys.dailyGridLoad,
-                                "0kWh",
+                            _buildDataCard(StringKeys.dailyGridLoad, "0kWh",
                                 Colors.grey.shade600),
                           ],
                         ),
@@ -148,19 +138,13 @@ class OperatingDataComponent extends StatelessWidget {
                         // Second Row
                         Row(
                           children: [
-                            _buildDataCard(
-                                StringKeys.dailyImported, 
-                                "21.53kWh",
+                            _buildDataCard(StringKeys.dailyImported, "21.53kWh",
                                 AppColors.primary),
                             const SizedBox(width: 16),
-                            _buildDataCard(
-                                StringKeys.dailyExported,
-                                "0kWh",
+                            _buildDataCard(StringKeys.dailyExported, "0kWh",
                                 Colors.grey.shade600),
                             const SizedBox(width: 16),
-                            _buildDataCard(
-                                StringKeys.dailyBackupLoad, 
-                                "7.2kWh",
+                            _buildDataCard(StringKeys.dailyBackupLoad, "7.2kWh",
                                 AppColors.primary),
                           ],
                         ),
@@ -179,14 +163,10 @@ class OperatingDataComponent extends StatelessWidget {
                         // First Row
                         Row(
                           children: [
-                            _buildDataCard(
-                                StringKeys.generator, 
-                                "3kWh",
+                            _buildDataCard(StringKeys.generator, "3kWh",
                                 AppColors.primary),
                             const SizedBox(width: 16),
-                            _buildDataCard(
-                                StringKeys.frequency, 
-                                "60.0 Hz",
+                            _buildDataCard(StringKeys.frequency, "60.0 Hz",
                                 Colors.grey.shade600),
                           ],
                         ),
@@ -195,14 +175,10 @@ class OperatingDataComponent extends StatelessWidget {
                         // Second Row
                         Row(
                           children: [
-                            _buildDataCard(
-                                StringKeys.smartLoad, 
-                                "18kWh",
+                            _buildDataCard(StringKeys.smartLoad, "18kWh",
                                 AppColors.primary),
                             const SizedBox(width: 16),
-                            _buildDataCard(
-                                StringKeys.externalInv, 
-                                "0kWh",
+                            _buildDataCard(StringKeys.externalInv, "0kWh",
                                 Colors.grey.shade600),
                           ],
                         ),

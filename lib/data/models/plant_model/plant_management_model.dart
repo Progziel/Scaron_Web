@@ -120,8 +120,8 @@ class PlantManagementModel {
       'customerId': customerId,
       'installerId': installerId,
       'notifyCustomer': notifyCustomer ?? false,
-      'AutoID': autoID,
-      'CustomerEmail': customerEmail,
+      // 'AutoID': autoID,
+      // 'CustomerEmail': customerEmail,
       // 'tariffType': tariffType,
     };
   }

@@ -1,5 +1,3 @@
-
-
 import '../../../../data/models/notification/notification_pref_model.dart';
 
 class NotificationPreferencesState {

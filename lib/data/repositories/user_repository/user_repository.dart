@@ -8,7 +8,9 @@ import '../../models/user_model/user_model.dart';
 import '../../models/user_model/user_list_model.dart';
 
 class UserRepository {
-  // Fetch user details by user ID
+  
+  
+  
   Future<Either<String, UserModel>> getUserById({
     required String userId,
   }) async {
@@ -70,7 +72,8 @@ class UserRepository {
       // ✅ EXTRACT ACTIVE/INACTIVE FROM API RESPONSE
       final activeCount = dataMap["Active"] ?? dataMap["active"] ?? 0;
       final inactiveCount = dataMap["InActive"] ?? dataMap["inactive"] ?? 0;
-      return right((totalPages, users, activeCount as int, inactiveCount as int));
+      return right(
+          (totalPages, users, activeCount as int, inactiveCount as int));
     }
     return left(response.message);
   }
@@ -80,9 +83,7 @@ class UserRepository {
     required String userId,
   }) async {
     final response = await networkRepository.delete(
-      url: "${AppUrls.deleteUser}?userId=${userId}"
-     
-    );
+        url: "${AppUrls.deleteUser}?userId=${userId}");
 
     if (!response.failed) {
       AppLogger.success('User deleted successfully: $userId');
@@ -91,5 +92,4 @@ class UserRepository {
     AppLogger.error('Delete User Failed: ${response.message}');
     return left(response.message);
   }
-
 }

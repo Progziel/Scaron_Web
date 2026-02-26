@@ -33,6 +33,7 @@ UserRole stringToUserRole(String role) {
       return UserRole.endUser;
   }
 }
+
 class UserModel {
   final String? id;
   final String? name;
@@ -87,7 +88,9 @@ class UserModel {
       TFA_enabled: json['TFA_enabled'] as bool?,
       parentId: json['parentId'] as String?,
       underName: json['underName'] as String?,
-      underRole: json['underRole'] != null ? stringToUserRole(json['underRole'] as String) : null,
+      underRole: json['underRole'] != null
+          ? stringToUserRole(json['underRole'] as String)
+          : null,
       allowDeviceCreation: json['allowDeviceCreation'] as bool?,
       allowUserCreation: json['allowUserCreation'] as bool?,
       allowPlantCreation: json['allowPlantCreation'] as bool?,
@@ -128,7 +131,6 @@ class UserModel {
       'parentId': parentId,
       'underName': underName,
       'underRole': underRole != null ? userRoleToString(underRole!) : null,
-
       'allowDeviceCreation': allowDeviceCreation,
       'allowUserCreation': allowUserCreation,
       'allowPlantCreation': allowPlantCreation,

@@ -22,11 +22,11 @@ class NotificationPreferencesModel {
   }
 
   Map<String, dynamic> toJson() => {
-    "allowDeviceAlerts": allowDeviceAlerts,
-    "allowFirmwareAlerts": allowFirmwareAlerts,
-    "allowLoginAlerts": allowLoginAlerts,
-    "userId": userId, // Will be set from localStorage when sending updates
-  };
+        "allowDeviceAlerts": allowDeviceAlerts,
+        "allowFirmwareAlerts": allowFirmwareAlerts,
+        "allowLoginAlerts": allowLoginAlerts,
+        "userId": userId, // Will be set from localStorage when sending updates
+      };
 
   NotificationPreferencesModel copyWith({
     bool? allowDeviceAlerts,

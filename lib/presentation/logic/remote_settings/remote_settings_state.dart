@@ -56,13 +56,11 @@ class RemoteSettingsState {
   }
 
   List<String> get availableSections {
-    final sections = currentValues?.sectionNames ?? 
-                     registerMap?.sectionNames ?? 
-                     [];
+    final sections =
+        currentValues?.sectionNames ?? registerMap?.sectionNames ?? [];
     return sections;
   }
 
   bool get hasData => currentValues != null || registerMap != null;
   bool get isLoading => isLoadingMap || isLoadingValues || isUpdating;
 }
-

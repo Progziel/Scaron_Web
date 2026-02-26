@@ -37,15 +37,14 @@ class UpdateMoreInfoForm extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<UpdatePlantCubit>();
         final uploadCubit = context.read<UploadImageCubit>();
-     final plantModel = context.read<UpdatePlantCubit>().state.plantModel;
-   
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-             uploadCubit.setInitialImages(
-          singleImageUrl: plantModel.plantProfile,
-          mediaFilesUrls: plantModel.plantImage ?? [],
-        );
-          });
-        
+        final plantModel = context.read<UpdatePlantCubit>().state.plantModel;
+
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          uploadCubit.setInitialImages(
+            singleImageUrl: plantModel.plantProfile,
+            mediaFilesUrls: plantModel.plantImage ?? [],
+          );
+        });
 
         return Form(
           key: formKey,
@@ -72,9 +71,7 @@ class UpdateMoreInfoForm extends StatelessWidget {
                   children: [
                     _header(StringKeys.moreInfo),
                     const SizedBox(height: 24),
-
                     _rowOrColumn(rowLayout, [
-                  
                       EliosDropdown<String>(
                         labelText: StringKeys.gridConnectionType,
                         selectedItem: state.plantModel.gridConnectionType,
@@ -82,47 +79,46 @@ class UpdateMoreInfoForm extends StatelessWidget {
                         onItemSelected: cubit.updateGridConnectionType,
                         getLabel: (l) => l,
                         hintText: StringKeys.selectType,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Required' : null,
                       ),
                       EliosDateField(
                         labelText: StringKeys.gridConnectionDate,
                         hintText: StringKeys.selectDate,
-                           preFilledDate: state.plantModel.gridConnectionDate != null &&
-                                        DateTime.tryParse(state.plantModel.gridConnectionDate!) != null
-                                    ? DateTime.parse(state.plantModel.gridConnectionDate!)
-                                    : null,
+                        preFilledDate: state.plantModel.gridConnectionDate !=
+                                    null &&
+                                DateTime.tryParse(
+                                        state.plantModel.gridConnectionDate!) !=
+                                    null
+                            ? DateTime.parse(
+                                state.plantModel.gridConnectionDate!)
+                            : null,
                         onChanged: cubit.updateGridConnectionDate,
                       ),
                     ]),
                     const SizedBox(height: 16),
-
-               
                     const SizedBox(height: 16),
-
                     Text(StringKeys.plantImage, style: AppStyles.body()),
                     SpaceH10(),
                     UploadSingleImageWidget(
-                    onTap: () => uploadCubit.showImagePicker(
-                      context: context,
-                       uploadType: UploadType.single,
-                      onImagePicked: () {},
+                      onTap: () => uploadCubit.showImagePicker(
+                        context: context,
+                        uploadType: UploadType.single,
+                        onImagePicked: () {},
                       ),
-                       isUpload: false,
+                      isUpload: false,
                       path: uploadCubit.state.singleImageUrl,
                     ),
                     const SizedBox(height: 8),
-
-                    BlocBuilder<UploadImageCubit,UploadImageState>(
-                      builder: (context,state) {
-                        final cubit = context.read<UploadImageCubit>();
-                        return MediaPickerGrid(
-                            mediaUrls: cubit.state.mediaFilesUrls,
-                          onRemovePressed: cubit.removeMedia,
-                        );
-                      }
-                    ),
+                    BlocBuilder<UploadImageCubit, UploadImageState>(
+                        builder: (context, state) {
+                      final cubit = context.read<UploadImageCubit>();
+                      return MediaPickerGrid(
+                        mediaUrls: cubit.state.mediaFilesUrls,
+                        onRemovePressed: cubit.removeMedia,
+                      );
+                    }),
                     SpaceH10(),
-               
                     TextFieldWidget(
                       controller: cubit.notesController,
                       labelText: StringKeys.notes,
@@ -132,10 +128,10 @@ class UpdateMoreInfoForm extends StatelessWidget {
                       validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                     ),
                     const SizedBox(height: 24),
-                     
                     Row(
                       children: [
-                        Text(StringKeys.notifyPlantOwner, style: AppStyles.body()),
+                        Text(StringKeys.notifyPlantOwner,
+                            style: AppStyles.body()),
                         const Spacer(),
                         SwitchWidget(
                           value: state.plantModel.notifyCustomer ?? false,
@@ -143,9 +139,9 @@ class UpdateMoreInfoForm extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Text(StringKeys.sendInstallationNotification, style: AppStyles.body2()),
+                    Text(StringKeys.sendInstallationNotification,
+                        style: AppStyles.body2()),
                     const SizedBox(height: 32),
-
                     Row(
                       children: [
                         CustomButton(
@@ -185,7 +181,11 @@ class UpdateMoreInfoForm extends StatelessWidget {
       children: [
         Container(width: 4, height: 24, color: Colors.orange),
         const SizedBox(width: 8),
-        Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.orange)),
+        Text(title,
+            style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.orange)),
       ],
     );
   }
@@ -201,9 +201,7 @@ class UpdateMoreInfoForm extends StatelessWidget {
       );
     }
     return Column(
-      children: filtered
-          .expand((w) => [w, const SizedBox(height: 16)])
-          .toList()
+      children: filtered.expand((w) => [w, const SizedBox(height: 16)]).toList()
         ..removeLast(),
     );
   }

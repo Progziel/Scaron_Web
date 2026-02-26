@@ -11,8 +11,6 @@ enum LoginStatus {
 }
 
 class AuthRepository {
-  
-  
   Future<Either<String, LoginStatus>> login({
     required String email,
     required String password,

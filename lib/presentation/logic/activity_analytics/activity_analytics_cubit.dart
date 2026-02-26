@@ -2,7 +2,6 @@ import 'package:elios_app/data/repositories/activity_analytics/activity_analytic
 import 'package:elios_app/presentation/logic/activity_analytics/activity_analytics_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/initializer.dart';
-
 import '../../../core/utils/app_logger_util.dart';
 
 class ActivityAnalyticsCubit extends Cubit<ActivityAnalyticsState> {

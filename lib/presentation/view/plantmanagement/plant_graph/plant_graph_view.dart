@@ -32,7 +32,8 @@ class PlantOverViewGraph extends StatelessWidget {
     return BlocBuilder<PlantGraphCubit, PlantGraphState>(
       builder: (context, state) {
         AppLogger.info('PlantOverViewGraph state: $state');
-        final selectedTimePeriod = state is PlantOverviewLoaded ? state.selectedTimePeriod : 'day';
+        final selectedTimePeriod =
+            state is PlantOverviewLoaded ? state.selectedTimePeriod : 'day';
         AppLogger.info('Selected time period in build: $selectedTimePeriod');
         return Container(
           padding: const EdgeInsets.all(20),
@@ -59,7 +60,8 @@ class PlantOverViewGraph extends StatelessWidget {
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.refresh, size: 20, color: Color(0xFF666666)),
+                    icon: const Icon(Icons.refresh,
+                        size: 20, color: Color(0xFF666666)),
                     onPressed: () {
                       context.read<PlantGraphCubit>().init();
                     },
@@ -70,8 +72,11 @@ class PlantOverViewGraph extends StatelessWidget {
               TimePeriodTabs(
                 selectedTimePeriod: selectedTimePeriod,
                 onTimePeriodChanged: (timePeriod, date) {
-                  AppLogger.info('Time period changed: $timePeriod, date: $date');
-                  context.read<PlantGraphCubit>().updateTimePeriod(timePeriod, date);
+                  AppLogger.info(
+                      'Time period changed: $timePeriod, date: $date');
+                  context
+                      .read<PlantGraphCubit>()
+                      .updateTimePeriod(timePeriod, date);
                 },
               ),
               const SizedBox(height: 20),
@@ -83,7 +88,8 @@ class PlantOverViewGraph extends StatelessWidget {
                 const SizedBox.shrink(),
               const SizedBox(height: 20),
               if (state is PlantOverviewLoaded)
-                _ZoomableChart(data: state.data, timePeriod: state.selectedTimePeriod)
+                _ZoomableChart(
+                    data: state.data, timePeriod: state.selectedTimePeriod)
               else
                 _ZoomableChart(data: [], timePeriod: selectedTimePeriod),
               const SizedBox(height: 16),
@@ -112,15 +118,18 @@ class PlantOverViewGraph extends StatelessWidget {
 
     return Row(
       children: List.generate(tabs.length, (index) {
-        final isSelected = timePeriods[index] == selectedTimePeriod.toLowerCase();
-        AppLogger.info('Tab $index: ${tabs[index]}, isSelected: $isSelected, selectedTimePeriod: $selectedTimePeriod');
+        final isSelected =
+            timePeriods[index] == selectedTimePeriod.toLowerCase();
+        AppLogger.info(
+            'Tab $index: ${tabs[index]}, isSelected: $isSelected, selectedTimePeriod: $selectedTimePeriod');
         return GestureDetector(
           onTap: () {
             updateSelectedTab(index);
             String date;
             String timePeriod = timePeriods[index];
             if (timePeriod == StringKeys.day) {
-              date = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+              date =
+                  "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
             } else if (timePeriod == StringKeys.monthText) {
               date = "${now.year}-${now.month.toString().padLeft(2, '0')}";
             } else {
@@ -291,11 +300,31 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
   @override
   Widget build(BuildContext context) {
     final types = [
-      {'type': 'EPDay', 'name': StringKeys.pvText, 'color': const Color(0xFFFF9500)},
-      {'type': 'ETDay', 'name': StringKeys.gridText, 'color': const Color(0xFF2196F3)},
-      {'type': 'EFDay', 'name': StringKeys.load, 'color': const Color(0xFFE53935)},
-      {'type': 'ELDay', 'name': StringKeys.generation, 'color': const Color(0xFF4CAF50)},
-      {'type': 'EPDayper', 'name': StringKeys.battery, 'color': const Color(0xFF9C27B0)},
+      {
+        'type': 'EPDay',
+        'name': StringKeys.pvText,
+        'color': const Color(0xFFFF9500)
+      },
+      {
+        'type': 'ETDay',
+        'name': StringKeys.gridText,
+        'color': const Color(0xFF2196F3)
+      },
+      {
+        'type': 'EFDay',
+        'name': StringKeys.load,
+        'color': const Color(0xFFE53935)
+      },
+      {
+        'type': 'ELDay',
+        'name': StringKeys.generation,
+        'color': const Color(0xFF4CAF50)
+      },
+      {
+        'type': 'EPDayper',
+        'name': StringKeys.battery,
+        'color': const Color(0xFF9C27B0)
+      },
     ];
 
     List<CartesianSeries<PlantOverviewGraphDate, String>> series = [];
@@ -306,8 +335,9 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
           orElse: () => PlantOverviewGraphModel(date: []),
         );
 
-        final validDates = (overview.date ?? []).where((item) =>
-            item.inDate != null && item.inDate!.isNotEmpty).toList();
+        final validDates = (overview.date ?? [])
+            .where((item) => item.inDate != null && item.inDate!.isNotEmpty)
+            .toList();
 
         return LineSeries<PlantOverviewGraphDate, String>(
           dataSource: validDates,
@@ -335,7 +365,8 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
             final parsedDate = DateTime.parse(date);
             return DateFormat('MM/dd HH:mm').format(parsedDate);
           } catch (e) {
-            AppLogger.info('Error parsing date in day formatter: $date, error: $e');
+            AppLogger.info(
+                'Error parsing date in day formatter: $date, error: $e');
             return date;
           }
         };
@@ -347,7 +378,8 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
             final parsedDate = DateTime.parse('$date-01');
             return DateFormat('MMM d').format(parsedDate);
           } catch (e) {
-            AppLogger.info('Error parsing date in month formatter: $date, error: $e');
+            AppLogger.info(
+                'Error parsing date in month formatter: $date, error: $e');
             return date;
           }
         };
@@ -359,7 +391,8 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
             final parsedDate = DateTime.parse('$date-01-01');
             return DateFormat('yyyy').format(parsedDate);
           } catch (e) {
-            AppLogger.info('Error parsing date in year formatter: $date, error: $e');
+            AppLogger.info(
+                'Error parsing date in year formatter: $date, error: $e');
             return date;
           }
         };
@@ -436,7 +469,8 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
               primaryXAxis: CategoryAxis(
                 axisLine: const AxisLine(width: 0),
                 majorTickLines: const MajorTickLines(size: 0),
-                labelStyle: const TextStyle(fontSize: 10, color: Color(0xFF666666)),
+                labelStyle:
+                    const TextStyle(fontSize: 10, color: Color(0xFF666666)),
                 labelRotation: 45,
                 labelIntersectAction: AxisLabelIntersectAction.rotate45,
                 maximumLabels: 6,
@@ -455,7 +489,8 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
                   color: Colors.grey.withOpacity(0.2),
                   dashArray: const <double>[3, 3],
                 ),
-                labelStyle: const TextStyle(fontSize: 10, color: Color(0xFF666666)),
+                labelStyle:
+                    const TextStyle(fontSize: 10, color: Color(0xFF666666)),
               ),
               series: series,
               zoomPanBehavior: _zoomPanBehavior,
@@ -470,110 +505,121 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
 // -----------------------------------------------------------------------
 //  ORIGINAL _buildDateSelector (unchanged)
 // -----------------------------------------------------------------------
-  Widget _buildDateSelector(BuildContext context, PlantGraphState state) {
-    final now = DateTime.now();
-    List<String> items;
-    String selectedItem;
-    String Function(String) labelFormatter;
+Widget _buildDateSelector(BuildContext context, PlantGraphState state) {
+  final now = DateTime.now();
+  List<String> items;
+  String selectedItem;
+  String Function(String) labelFormatter;
 
-    if (state is PlantOverviewLoaded) {
-      if (state.selectedTimePeriod.toLowerCase() == 'day') {
-        items = List.generate(7, (index) {
-          final date = now.subtract(Duration(days: index));
-          return "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
-        });
-        labelFormatter = (String date) {
-          if (date.isEmpty || date.trim().isEmpty) return '';
-          try {
-            final parsedDate = DateTime.parse(date);
-            return DateFormat('MM/dd').format(parsedDate);
-          } catch (e) {
-            AppLogger.info('Error parsing date in date selector (day): $date, error: $e');
-            return date;
-          }
-        };
-        selectedItem = state.selectedDate;
-      } else if (state.selectedTimePeriod.toLowerCase() == 'month') {
-        items = List.generate(12, (index) {
-          final date = DateTime(now.year, now.month - index);
-          return "${date.year}-${date.month.toString().padLeft(2, '0')}";
-        });
-        labelFormatter = (String date) {
-          if (date.isEmpty || date.trim().isEmpty) return '';
-          try {
-            final parsedDate = DateTime.parse('$date-01');
-            return DateFormat('MMM yy').format(parsedDate);
-          } catch (e) {
-            AppLogger.info('Error parsing date in date selector (month): $date, error: $e');
-            return date;
-          }
-        };
-        selectedItem = state.selectedDate;
-      } else {
-        items = List.generate(5, (index) => "${now.year - index}");
-        labelFormatter = (String date) => date;
-        selectedItem = state.selectedDate;
-      }
-    } else {
-      items = ["${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}"];
+  if (state is PlantOverviewLoaded) {
+    if (state.selectedTimePeriod.toLowerCase() == 'day') {
+      items = List.generate(7, (index) {
+        final date = now.subtract(Duration(days: index));
+        return "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
+      });
       labelFormatter = (String date) {
         if (date.isEmpty || date.trim().isEmpty) return '';
         try {
           final parsedDate = DateTime.parse(date);
           return DateFormat('MM/dd').format(parsedDate);
         } catch (e) {
-          AppLogger.info('Error parsing date in date selector (default): $date, error: $e');
+          AppLogger.info(
+              'Error parsing date in date selector (day): $date, error: $e');
           return date;
         }
       };
-      selectedItem = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+      selectedItem = state.selectedDate;
+    } else if (state.selectedTimePeriod.toLowerCase() == 'month') {
+      items = List.generate(12, (index) {
+        final date = DateTime(now.year, now.month - index);
+        return "${date.year}-${date.month.toString().padLeft(2, '0')}";
+      });
+      labelFormatter = (String date) {
+        if (date.isEmpty || date.trim().isEmpty) return '';
+        try {
+          final parsedDate = DateTime.parse('$date-01');
+          return DateFormat('MMM yy').format(parsedDate);
+        } catch (e) {
+          AppLogger.info(
+              'Error parsing date in date selector (month): $date, error: $e');
+          return date;
+        }
+      };
+      selectedItem = state.selectedDate;
+    } else {
+      items = List.generate(5, (index) => "${now.year - index}");
+      labelFormatter = (String date) => date;
+      selectedItem = state.selectedDate;
     }
+  } else {
+    items = [
+      "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}"
+    ];
+    labelFormatter = (String date) {
+      if (date.isEmpty || date.trim().isEmpty) return '';
+      try {
+        final parsedDate = DateTime.parse(date);
+        return DateFormat('MM/dd').format(parsedDate);
+      } catch (e) {
+        AppLogger.info(
+            'Error parsing date in date selector (default): $date, error: $e');
+        return date;
+      }
+    };
+    selectedItem =
+        "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
+  }
 
-    return SizedBox(
-      height: 40,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: List.generate(items.length, (index) {
-            final item = items[index];
-            final isSelected = item == selectedItem;
-            return Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: GestureDetector(
-                onTap: () {
-                  if (state is PlantOverviewLoaded) {
-                    AppLogger.info('Date selected: $item');
-                    context.read<PlantGraphCubit>().updateTimePeriod(
-                          state.selectedTimePeriod,
-                          item,
-                        );
-                  }
-                },
-                child: Container(
-                  width: 60,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: isSelected ? const Color(0xFFFF9500) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: isSelected ? const Color(0xFFFF9500) : const Color(0xFFE0E0E0),
-                    ),
+  return SizedBox(
+    height: 40,
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: List.generate(items.length, (index) {
+          final item = items[index];
+          final isSelected = item == selectedItem;
+          return Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: GestureDetector(
+              onTap: () {
+                if (state is PlantOverviewLoaded) {
+                  AppLogger.info('Date selected: $item');
+                  context.read<PlantGraphCubit>().updateTimePeriod(
+                        state.selectedTimePeriod,
+                        item,
+                      );
+                }
+              },
+              child: Container(
+                width: 60,
+                height: 32,
+                decoration: BoxDecoration(
+                  color:
+                      isSelected ? const Color(0xFFFF9500) : Colors.transparent,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: isSelected
+                        ? const Color(0xFFFF9500)
+                        : const Color(0xFFE0E0E0),
                   ),
-                  child: Center(
-                    child: Text(
-                      labelFormatter(item),
-                      style: AppStyles.body(
-                        fontSize: 12,
-                        color: isSelected ? Colors.white : const Color(0xFF666666),
-                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                      ),
+                ),
+                child: Center(
+                  child: Text(
+                    labelFormatter(item),
+                    style: AppStyles.body(
+                      fontSize: 12,
+                      color:
+                          isSelected ? Colors.white : const Color(0xFF666666),
+                      fontWeight:
+                          isSelected ? FontWeight.w600 : FontWeight.normal,
                     ),
                   ),
                 ),
               ),
-            );
-          }),
-        ),
+            ),
+          );
+        }),
       ),
-    );
-  }
+    ),
+  );
+}

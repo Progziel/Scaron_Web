@@ -1,12 +1,12 @@
 import 'package:elios_app/core/styles/app_images.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
+import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
 import 'package:elios_app/core/widgets/elios_common_card.dart';
 import 'package:elios_app/core/widgets/table_title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
-import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_table.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_row.dart';
 import 'package:elios_app/core/widgets/listing_table/listing_cell.dart';
@@ -69,22 +69,21 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => UserOverviewCubit(userId: widget.userId),
-      child: BlocBuilder<UserOverviewCubit, UserOverviewState>(
-        builder: (context, state) {
-          return EliosResponsiveness(
-            desktop: Column(
+    return Scaffold(
+      body: BlocProvider(
+        create: (_) => UserOverviewCubit(userId: widget.userId),
+        child: BlocBuilder<UserOverviewCubit, UserOverviewState>(
+          builder: (context, state) {
+            return Column(
               children: [
                 const SizedBox(height: 4),
                 _buildKpiSection(state),
                 const SizedBox(height: 12),
                 Expanded(child: _buildBody(state)),
               ],
-            ),
-            mobile: SingleChildScrollView(child: _buildBody(state)),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -96,48 +95,88 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
         children: [
           Text(StringKeys.overView, style: AppStyles.heading2()),
           SpaceH20(),
-          Row(
-            spacing: 40,
-            children: [
-              Expanded(
-                child: UserOverviewKpiBox(
-                  title: 'Users',
-                  value: state.users.length.toString(),
-                  color: const Color(0xFF5C6BC0),
-                  selected: section == UserOverviewTab.users,
-                  icon: AppImages.avatar,
-                  scale: 1.5,
-                  onTap: () => setState(() => section = UserOverviewTab.users),
+          context.isMobile
+              ? Column(
+                  children: [
+                    UserOverviewKpiBox(
+                      title: 'Users',
+                      value: state.users.length.toString(),
+                      color: const Color(0xFF5C6BC0),
+                      selected: section == UserOverviewTab.users,
+                      icon: AppImages.avatar,
+                      scale: 1.5,
+                      onTap: () =>
+                          setState(() => section = UserOverviewTab.users),
+                    ),
+                    const SizedBox(height: 12),
+                    UserOverviewKpiBox(
+                      title: 'Plants',
+                      value: state.plants.totalCount.toString(),
+                      color: AppColors.primary,
+                      selected: section == UserOverviewTab.plants,
+                      icon: AppImages.plantIcon,
+                      scale: 1.5,
+                      onTap: () => setState(() {
+                        section = UserOverviewTab.plants;
+                        plantStatus = PlantStatus.all;
+                      }),
+                    ),
+                    const SizedBox(height: 12),
+                    UserOverviewKpiBox(
+                      title: 'Devices',
+                      value: state.devices.length.toString(),
+                      color: const Color(0xFFFFB74D),
+                      selected: section == UserOverviewTab.devices,
+                      icon: AppImages.battery,
+                      scale: 1.5,
+                      onTap: () =>
+                          setState(() => section = UserOverviewTab.devices),
+                    ),
+                  ],
+                )
+              : Row(
+                  spacing: 40,
+                  children: [
+                    Expanded(
+                      child: UserOverviewKpiBox(
+                        title: 'Users',
+                        value: state.users.length.toString(),
+                        color: const Color(0xFF5C6BC0),
+                        selected: section == UserOverviewTab.users,
+                        icon: AppImages.avatar,
+                        scale: 1.5,
+                        onTap: () =>
+                            setState(() => section = UserOverviewTab.users),
+                      ),
+                    ),
+                    Expanded(
+                      child: UserOverviewKpiBox(
+                        title: 'Plants',
+                        value: state.plants.totalCount.toString(),
+                        color: AppColors.primary,
+                        selected: section == UserOverviewTab.plants,
+                        icon: AppImages.plantIcon,
+                        scale: 1.5,
+                        onTap: () => setState(() {
+                          section = UserOverviewTab.plants;
+                          plantStatus = PlantStatus.all;
+                        }),
+                      ),
+                    ),
+                    Expanded(
+                      child: UserOverviewKpiBox(
+                        title: 'Devices',
+                        value: state.devices.length.toString(),
+                        color: const Color(0xFFFFB74D),
+                        selected: section == UserOverviewTab.devices,
+                        icon: AppImages.battery,
+                        scale: 1.5,
+                        onTap: () =>
+                            setState(() => section = UserOverviewTab.devices),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              Expanded(
-                child: UserOverviewKpiBox(
-                  title: 'Plants',
-                  value: state.plants.totalCount.toString(),
-                  color: AppColors.primary,
-                  selected: section == UserOverviewTab.plants,
-                  icon: AppImages.plantIcon,
-                  scale: 1.5,
-                  onTap: () => setState(() {
-                    section = UserOverviewTab.plants;
-                    plantStatus = PlantStatus.all;
-                  }),
-                ),
-              ),
-              Expanded(
-                child: UserOverviewKpiBox(
-                  title: 'Devices',
-                  value: state.devices.length.toString(),
-                  color: const Color(0xFFFFB74D),
-                  selected: section == UserOverviewTab.devices,
-                  icon: AppImages.battery,
-                  scale: 1.5,
-                  onTap: () =>
-                      setState(() => section = UserOverviewTab.devices),
-                ),
-              ),
-            ],
-          ),
         ],
       ),
     );

@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../../../core/styles/app_images.dart';
 import '../../../../../../initializer.dart';
 

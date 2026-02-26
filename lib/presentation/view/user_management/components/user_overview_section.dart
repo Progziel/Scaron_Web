@@ -114,19 +114,31 @@ class _UserOverviewSectionState extends State<UserOverviewSection> {
                 Text(StringKeys.userRoleOverview,
                     style: AppStyles.subHeading()),
                 const SizedBox(height: 12),
-                Column(
-                  children: cardData.map((item) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6.0),
-                      child: _UserRoleCard(
-                        image: item['image'] as String,
-                        label: item['label'] as String,
-                        count: item['count'] as int,
-                        totalUsers: totalUsers,
+                if (cardData.isEmpty)
+                  Container(
+                    height: 100,
+                    alignment: Alignment.center,
+                    child: Text(
+                      'No user roles available',
+                      style: AppStyles.body().copyWith(
+                        color: Colors.grey,
                       ),
-                    );
-                  }).toList(),
-                ),
+                    ),
+                  )
+                else
+                  Column(
+                    children: cardData.map((item) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6.0),
+                        child: _UserRoleCard(
+                          image: item['image'] as String,
+                          label: item['label'] as String,
+                          count: item['count'] as int,
+                          totalUsers: totalUsers,
+                        ),
+                      );
+                    }).toList(),
+                  ),
               ],
             ),
             desktop: Column(
@@ -135,23 +147,35 @@ class _UserOverviewSectionState extends State<UserOverviewSection> {
                 Text(StringKeys.userRoleOverview,
                     style: AppStyles.subHeading()),
                 const SizedBox(height: 24),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: cardData
-                      .map((item) => Expanded(
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 4.0),
-                              child: _UserRoleCard(
-                                image: item['image'] as String,
-                                label: item['label'] as String,
-                                count: item['count'] as int,
-                                totalUsers: totalUsers,
+                if (cardData.isEmpty)
+                  Container(
+                    height: 100,
+                    alignment: Alignment.center,
+                    child: Text(
+                      'No user roles available',
+                      style: AppStyles.body().copyWith(
+                        color: Colors.grey,
+                      ),
+                    ),
+                  )
+                else
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: cardData
+                        .map((item) => Expanded(
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 4.0),
+                                child: _UserRoleCard(
+                                  image: item['image'] as String,
+                                  label: item['label'] as String,
+                                  count: item['count'] as int,
+                                  totalUsers: totalUsers,
+                                ),
                               ),
-                            ),
-                          ))
-                      .toList(),
-                ),
+                            ))
+                        .toList(),
+                  ),
               ],
             ),
           ),

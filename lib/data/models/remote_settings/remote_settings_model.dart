@@ -15,16 +15,17 @@ class RemoteSettingsModel {
     // Handle both API response formats
     if (json.containsKey('data')) {
       final data = json['data'];
-      
+
       // Check if it's from Get Values API (has serial and nested data)
       if (data is Map && data.containsKey('data') && data['data'] is Map) {
         final String? serial = data['serial']?.toString();
         final sectionsData = data['data'] as Map<String, dynamic>;
-        
+
         sectionsData.forEach((sectionName, sectionFields) {
           if (sectionFields is Map) {
             final List<RegisterFieldModel> fields = [];
-            (sectionFields as Map<String, dynamic>).forEach((fieldName, fieldData) {
+            (sectionFields as Map<String, dynamic>)
+                .forEach((fieldName, fieldData) {
               if (fieldData is Map) {
                 fields.add(RegisterFieldModel.fromValueJson(
                   fieldName,
@@ -41,15 +42,16 @@ class RemoteSettingsModel {
           sections: parsedSections,
         );
       }
-      
+
       // Check if it's from Read Fields API (has sections with arrays)
       if (data is Map && data.containsKey('sections')) {
         final sectionsData = data['sections'] as Map<String, dynamic>;
-        
+
         sectionsData.forEach((sectionName, fieldsList) {
           if (fieldsList is List) {
             final fields = fieldsList
-                .map((field) => RegisterFieldModel.fromJson(field as Map<String, dynamic>))
+                .map((field) =>
+                    RegisterFieldModel.fromJson(field as Map<String, dynamic>))
                 .toList();
             parsedSections[sectionName] = fields;
           }
@@ -70,7 +72,7 @@ class RemoteSettingsModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> sectionsJson = {};
-    
+
     sections.forEach((sectionName, fields) {
       sectionsJson[sectionName] = fields.map((f) => f.toJson()).toList();
     });
@@ -99,4 +101,3 @@ class RemoteSettingsModel {
     return sections.values.fold(0, (sum, fields) => sum + fields.length);
   }
 }
-

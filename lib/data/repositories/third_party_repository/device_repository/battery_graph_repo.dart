@@ -6,6 +6,9 @@ import '../../../../initializer.dart';
 import '../../../models/device_model/device_battery_graph_model.dart';
 
 class BatteryThirdPartyRepository {
+
+
+  
   Future<Either<String, List<DeviceBatteryGraphModel>>> getBatterGraph({
     required String sn,
     required String date,

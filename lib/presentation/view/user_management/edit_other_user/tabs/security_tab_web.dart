@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/utils/spaces_util.dart';
+import '../../../../logic/edit_user_management/edit_user_cubit.dart';
+import '../../../../logic/edit_user_management/edit_user_state.dart';
 
 class SecurityTabWeb extends StatelessWidget {
   final String userId;
@@ -23,93 +25,99 @@ class SecurityTabWeb extends StatelessWidget {
       ],
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        child: BlocBuilder<OtherUserSecurityCubit, OtherUserSecurityState>(
-            builder: (context, state) {
-          final cubit = context.read<OtherUserSecurityCubit>();
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 30),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    StringKeys.twoFacAuth,
-                    style: AppStyles.subHeading2(),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        StringKeys.enableText,
-                        style: AppStyles.subHeading2(),
-                      ),
-                      Builder(builder: (context) {
-                        return EliosSwitch(
-                          value: state.tfaPendingValue,
-                          onChanged: state.isLoading2
-                              ? null
-                              : (value) {
-                                  cubit.toggleTFA(context, value);
-                                },
-                        );
-                      }),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(StringKeys.twoFacHintOtherUser,
-                      style: AppStyles.body1()),
-                ],
-              ),
-              SpaceH20(),
-              Divider(color: AppColors.dividerColor),
-              SpaceH20(),
-              SizedBox(
-                width: 600,
-                child: Column(
-                  spacing: 10,
+        child: BlocBuilder<UpdateUserCubit, UpdateUserState>(
+            builder: (context, updateState) {
+          final updateCubit = context.read<UpdateUserCubit>();
+
+          return BlocBuilder<OtherUserSecurityCubit, OtherUserSecurityState>(
+              builder: (context, securityState) {
+            final securityCubit = context.read<OtherUserSecurityCubit>();
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 30),
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(StringKeys.changePasswordText,
-                        style: AppStyles.subHeading()),
-                    AuthTextField(
-                      controller: cubit.passwordController,
-                      labelText: StringKeys.passwordNew,
-                      hintText: StringKeys.newPasswordHint,
-                      prefixIcon: const Icon(
-                        Icons.lock_outline,
-                        color: Color(0xffC0C0C0),
-                        size: 18,
-                      ),
-                      isPasswordField: true,
-                      onChanged: (value) => cubit.updateNewPassword(value),
+                    Text(
+                      StringKeys.twoFacAuth,
+                      style: AppStyles.subHeading2(),
                     ),
-                    AuthTextField(
-                      controller: cubit.confirmPasswordController,
-                      labelText: StringKeys.confirmPassword,
-                      hintText: StringKeys.confirmPasswordHint,
-                      prefixIcon: const Icon(
-                        Icons.lock_outline,
-                        color: Color(0xffC0C0C0),
-                        size: 18,
-                      ),
-                      isPasswordField: true,
-                      onChanged: (value) => cubit.updateConfirmPassword(value),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          StringKeys.enableText,
+                          style: AppStyles.subHeading2(),
+                        ),
+                        EliosSwitch(
+                          value: updateState.user?.tfaEnabled ?? false,
+                          onChanged: updateState.isUpdateLoading
+                              ? null
+                              : (value) {
+                                  updateCubit.toggleTFA(context, value);
+                                },
+                        ),
+                      ],
                     ),
-                    const SpaceH20(),
-                    EliosButton(
-                      title: StringKeys.updateText,
-                      backgroundColor: AppColors.primary,
-                      isLoading: state.isLoading,
-                      onTap: state.isLoading
-                          ? null
-                          : () => cubit.changePassword(context),
-                    ),
+                    const SizedBox(height: 8),
+                    Text(StringKeys.twoFacHintOtherUser,
+                        style: AppStyles.body1()),
                   ],
                 ),
-              )
-            ],
-          );
+                SpaceH20(),
+                Divider(color: AppColors.dividerColor),
+                SpaceH20(),
+                SizedBox(
+                  width: 600,
+                  child: Column(
+                    spacing: 10,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(StringKeys.changePasswordText,
+                          style: AppStyles.subHeading()),
+                      AuthTextField(
+                        controller: securityCubit.passwordController,
+                        labelText: StringKeys.passwordNew,
+                        hintText: StringKeys.newPasswordHint,
+                        prefixIcon: const Icon(
+                          Icons.lock_outline,
+                          color: Color(0xffC0C0C0),
+                          size: 18,
+                        ),
+                        isPasswordField: true,
+                        onChanged: (value) =>
+                            securityCubit.updateNewPassword(value),
+                      ),
+                      AuthTextField(
+                        controller: securityCubit.confirmPasswordController,
+                        labelText: StringKeys.confirmPassword,
+                        hintText: StringKeys.confirmPasswordHint,
+                        prefixIcon: const Icon(
+                          Icons.lock_outline,
+                          color: Color(0xffC0C0C0),
+                          size: 18,
+                        ),
+                        isPasswordField: true,
+                        onChanged: (value) =>
+                            securityCubit.updateConfirmPassword(value),
+                      ),
+                      const SpaceH20(),
+                      EliosButton(
+                        title: StringKeys.updateText,
+                        backgroundColor: AppColors.primary,
+                        isLoading: securityState.isLoading,
+                        onTap: securityState.isLoading
+                            ? null
+                            : () => securityCubit.changePassword(context),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            );
+          });
         }),
       ),
     );

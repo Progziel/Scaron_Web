@@ -1,7 +1,6 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/widgets/media_widgets/show_image_widget.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../../../../core/styles/app_styles.dart';
 import '../../../../../../../core/styles/theme/app_color.dart';
 
