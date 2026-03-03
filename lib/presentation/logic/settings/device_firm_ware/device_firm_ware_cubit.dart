@@ -1,6 +1,4 @@
-// logic/settings/device_firm_ware/device_firm_ware_cubit.dart
 import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/utils/utils.dart';
@@ -9,7 +7,6 @@ import '../../../../data/repositories/firm_ware_repository/firm_ware_repository.
 import 'device_firm_ware_state.dart';
 
 class FirmwareUpgradeCubit extends Cubit<FirmwareUpgradeState> {
-  
   final FileUploadRepository _repo = FileUploadRepository();
   final FirmWareRepository firmWareRepo = FirmWareRepository();
 
@@ -60,7 +57,8 @@ class FirmwareUpgradeCubit extends Cubit<FirmwareUpgradeState> {
     _repo.progressStream.listen((p) => emit(state.copyWith(uploadProgress: p)));
 
     try {
-      final urls = await _repo.uploadFiles(files: [bytes], fileNames: [fileName]);
+      final urls =
+          await _repo.uploadFiles(files: [bytes], fileNames: [fileName]);
       final url = urls.isNotEmpty ? urls.first : null;
 
       emit(state.copyWith(
@@ -94,18 +92,21 @@ class FirmwareUpgradeCubit extends Cubit<FirmwareUpgradeState> {
   Future<void> submit(BuildContext context) async {
     final err = _validate();
     if (err != null) {
-      showCustomSnackbar(context: context, message: err, type: SnackbarType.error);
+      showCustomSnackbar(
+          context: context, message: err, type: SnackbarType.error);
       return;
     }
 
     emit(state.copyWith(isSubmitting: true, errorMessage: null));
 
     try {
-      final result = await firmWareRepo.uploadFirmware(firmWareModel: state.firmWareModel);
+      final result =
+          await firmWareRepo.uploadFirmware(firmWareModel: state.firmWareModel);
       result.fold(
         (failure) {
           emit(state.copyWith(isSubmitting: false, errorMessage: failure));
-          showCustomSnackbar(context: context, message: failure, type: SnackbarType.error);
+          showCustomSnackbar(
+              context: context, message: failure, type: SnackbarType.error);
         },
         (_) {
           showCustomSnackbar(
@@ -117,16 +118,21 @@ class FirmwareUpgradeCubit extends Cubit<FirmwareUpgradeState> {
         },
       );
     } catch (e) {
-      emit(state.copyWith(isSubmitting: false, errorMessage: 'Failed to submit: $e'));
+      emit(state.copyWith(
+          isSubmitting: false, errorMessage: 'Failed to submit: $e'));
     }
   }
 
   String? _validate() {
-    if (state.firmWareModel.type?.isEmpty ?? true) return 'Please select device type';
-    if (state.firmWareModel.title?.isEmpty ?? true) return 'Please enter firmware title';
-    if (state.firmWareModel.version?.isEmpty ?? true) return 'Please enter firmware version';
+    if (state.firmWareModel.type?.isEmpty ?? true)
+      return 'Please select device type';
+    if (state.firmWareModel.title?.isEmpty ?? true)
+      return 'Please enter firmware title';
+    if (state.firmWareModel.version?.isEmpty ?? true)
+      return 'Please enter firmware version';
     if (state.firmWareModel.file == null) return 'Please upload a file';
-    if (state.firmWareModel.releaseNotes?.isEmpty ?? true) return 'Please enter release notes';
+    if (state.firmWareModel.releaseNotes?.isEmpty ?? true)
+      return 'Please enter release notes';
     return null;
   }
 

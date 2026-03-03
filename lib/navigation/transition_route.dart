@@ -29,8 +29,8 @@ class TransitionRoute {
                 defaultValue: screenWidth, // ✅ CRITICAL: Added defaultValue
                 conditionalValues: [
                   Condition.equals(name: MOBILE, value: screenWidth),
-                  Condition.between(start: 0, end: 450, value: screenWidth),
-                  Condition.between(start: 451, end: 800, value: screenWidth),
+                  Condition.between(start: 0, end: 450, value: screenWidth), 
+                  Condition.between(start: 451, end: 800, value: screenWidth),  
                   Condition.between(start: 801, end: 1920, value: screenWidth),
                 ],
               ).value,

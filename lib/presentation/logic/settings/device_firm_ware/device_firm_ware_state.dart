@@ -1,4 +1,3 @@
-// logic/settings/device_firm_ware/device_firm_ware_state.dart
 import 'dart:typed_data';
 import '../../../../data/models/firm_ware_model.dart/firm_ware_model.dart';
 
