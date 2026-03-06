@@ -111,7 +111,9 @@ class AppNavigation {
   static void pop<T>([T? result]) {
     final ctx = _maybeContext;
     if (ctx == null) return;
-    Navigator.of(ctx).pop(result);
+    if (Navigator.of(ctx).canPop()) {
+      Navigator.of(ctx).pop(result);
+    }
     buildSidePanel();
   }
 
@@ -154,17 +156,17 @@ class AppNavigation {
 
     // Check routes in order of side panel items
     if (currentPath.startsWith('/dashboard')) return 0;
-    
+
     if (currentPath.startsWith('/users') ||
         currentPath.startsWith('/user-overview') ||
         currentPath.startsWith('/adduserpage') ||
         currentPath.startsWith('/userEditTabView')) return 1;
-    
+
     if (currentPath.startsWith('/plantManagement') ||
         currentPath.startsWith('/plantDetail') ||
         currentPath.startsWith('/addplant') ||
         currentPath.startsWith('/updatePlant')) return 2;
-    
+
     if (currentPath.startsWith('/devicemanagement') ||
         currentPath.startsWith('/deviceOverview') ||
         currentPath.startsWith('/adddevice') ||
@@ -172,15 +174,15 @@ class AppNavigation {
         currentPath.startsWith('/assigndeviceplant') ||
         currentPath.startsWith('/devicecontentdata') ||
         currentPath.startsWith('/generator-info')) return 3;
-    
+
     if (currentPath.startsWith('/alerts') ||
         currentPath.startsWith('/alert-detail')) return 4;
-    
+
     if (currentPath.startsWith('/reportings') ||
         currentPath.startsWith('/exportScreen')) return 5;
-    
+
     if (currentPath.startsWith('/activity-logs')) return 6;
-    
+
     if (currentPath.startsWith('/settings') ||
         currentPath.startsWith('/settingsTwoFaScreen') ||
         currentPath.startsWith('/changePassword') ||

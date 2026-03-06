@@ -103,13 +103,13 @@ class DeviceRepository {
     int page = 1,
     int pageSize = 10,
     Map<String, dynamic>? extraQuery,
-    required String userId,
+    String? userId,
     String? type, // Updated to accept device type
   }) async {
     final queryParams = {
       'page': page.toString(),
       'pageSize': pageSize.toString(),
-      'userId': userId,
+      if (userId != null && userId.isNotEmpty) 'userId': userId,
       // Backend expects 'type' (e.g., INVERTER | BATTERY)
       if (type != null) 'deviceType': type,
       if (status != null) 'status': status,
@@ -226,9 +226,14 @@ class DeviceRepository {
   }
 
   // Get device overview data
-  Future<Either<String, DeviceOverviewModel>> getDeviceOverview() async {
+  Future<Either<String, DeviceOverviewModel>> getDeviceOverview({
+    String? userId,
+  }) async {
     final response = await networkRepository.get(
       url: AppUrls.deviceOverview,
+      extraQuery: {
+        if (userId != null && userId.isNotEmpty) 'userId': userId,
+      },
     );
 
     if (!response.failed && response.data['status'] == 'success') {
@@ -241,9 +246,14 @@ class DeviceRepository {
   }
 
   // Get device monthly chart data
-  Future<Either<String, DeviceChartModel>> getDeviceMonthlyChart() async {
+  Future<Either<String, DeviceChartModel>> getDeviceMonthlyChart({
+    String? userId,
+  }) async {
     final response = await networkRepository.get(
       url: AppUrls.deviceMonthlyGraph,
+      extraQuery: {
+        if (userId != null && userId.isNotEmpty) 'userId': userId,
+      },
     );
 
     if (!response.failed && response.data['status'] == 'success') {

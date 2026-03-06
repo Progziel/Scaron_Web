@@ -7,6 +7,7 @@ import 'user_overview_state.dart';
 import 'package:elios_app/presentation/logic/reporting/device_repository.dart/device_repo.dart';
 
 class UserOverviewCubit extends Cubit<UserOverviewState> {
+  
   final _plantRepo = sl<PlantRepository>();
   final _userRepo = sl<UserRepository>();
   final _deviceRepo = DeviceRepository();

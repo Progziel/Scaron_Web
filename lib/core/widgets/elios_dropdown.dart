@@ -301,16 +301,13 @@ class _EliosDropdownState<T> extends State<EliosDropdown<T>> {
                               for (var item in filtered) {
                                 menuItems.add(DropdownMenuItem<T>(
                                   value: item,
-                                  child: SizedBox(
-                                    width: 150,
-                                    child: Text(
-                                      widget.getLabel(item),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        color: Colors.black87,
-                                      ),
+                                  child: Text(
+                                    widget.getLabel(item),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.black87,
                                     ),
                                   ),
                                 ));

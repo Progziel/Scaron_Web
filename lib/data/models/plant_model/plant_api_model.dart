@@ -49,20 +49,29 @@ class PlantApiModel {
     this.imageFile,
   });
 
-  factory PlantApiModel.fromJson(Map<String, dynamic> json) => PlantApiModel(
-        id: json["id"],
-        plantProfile: json["plantProfile"],
-        name: json["name"],
-        todayYield: json["todayYield"],
-        totalYield: json["totalYield"],
-        capacity: json["capacity"],
-        address: json["address"],
-        currentPower: json["currentPower"],
-        status: json["status"],
-        autoID: json["AutoID"],
-        customerEmail: json["CustomerEmail"],
-        customerName: json["customerName"],
-      );
+  factory PlantApiModel.fromJson(Map<String, dynamic> json) {
+    num? _toNum(dynamic val) {
+      if (val == null) return null;
+      if (val is num) return val;
+      if (val is String) return num.tryParse(val);
+      return null;
+    }
+
+    return PlantApiModel(
+      id: json["id"],
+      plantProfile: json["plantProfile"],
+      name: json["name"],
+      todayYield: _toNum(json["todayYield"]),
+      totalYield: _toNum(json["totalYield"]),
+      capacity: _toNum(json["capacity"]),
+      address: json["address"],
+      currentPower: _toNum(json["currentPower"]),
+      status: json["status"],
+      autoID: json["AutoID"],
+      customerEmail: json["CustomerEmail"],
+      customerName: json["customerName"],
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "id": id,

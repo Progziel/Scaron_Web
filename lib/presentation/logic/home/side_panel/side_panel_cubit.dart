@@ -19,7 +19,7 @@ class SidePanelCubit extends Cubit<SidePanelState> {
     setAppBarTitle(title: "Welcome");
     setRouteIndex();
   }
-final authRepository  = sl<AuthRepository>();
+  final authRepository = sl<AuthRepository>();
   void setSelectedIndex(
     int index,
     BuildContext context,
@@ -65,7 +65,7 @@ final authRepository  = sl<AuthRepository>();
 
   void setRouteIndex() {
     final index = AppNavigation.getSidePanelIndexFromRoute();
-  
+
     emit(state.copyWith(selectedIndex: index));
   }
 
@@ -106,10 +106,10 @@ final authRepository  = sl<AuthRepository>();
 //       ));
 //     }
 //   }
- void onLogOut(BuildContext context,) {
-    authRepository
-        .logOut()
-        .then(
+  void onLogOut(
+    BuildContext context,
+  ) {
+    authRepository.logOut().then(
           (response) => response.fold(
             (error) {
               showCustomSnackbar(
@@ -124,15 +124,11 @@ final authRepository  = sl<AuthRepository>();
                 message: StringKeys.userLogOutSuccess,
                 type: SnackbarType.success,
               );
-            localStorage.clear();
-           setSelectedIndex(0, context, RouteName.login);
+              localStorage.clear();
+              setSelectedIndex(0, context, RouteName.login);
               // emit(state.copyWith());
-             
             },
           ),
         );
   }
-
-
-
 }

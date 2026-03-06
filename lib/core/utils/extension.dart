@@ -8,10 +8,17 @@ extension ResponsivenessExtension on BuildContext {
   double get height => MediaQuery.of(this).size.height;
 
   // device types
-  bool get isDesktop => ResponsiveBreakpoints.of(this).isDesktop;
+  bool get isDesktop =>
+      ResponsiveBreakpoints.of(this).isDesktop ||
+      ResponsiveBreakpoints.of(this).equals('LAPTOP') ||
+      ResponsiveBreakpoints.of(this).equals('4K');
   bool get isTablet => ResponsiveBreakpoints.of(this).isTablet;
-  bool get isMobile => ResponsiveBreakpoints.of(this).isMobile;
-  bool get isPhone => ResponsiveBreakpoints.of(this).isPhone;
+  bool get isMobile =>
+      ResponsiveBreakpoints.of(this).isMobile ||
+      ResponsiveBreakpoints.of(this).equals(MOBILE);
+  bool get isPhone =>
+      ResponsiveBreakpoints.of(this).isPhone ||
+      ResponsiveBreakpoints.of(this).equals(PHONE);
 
   // largeThans
   bool get isLargerThanMobile =>

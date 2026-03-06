@@ -18,6 +18,8 @@ class DevicemanagementScreen extends StatefulWidget {
 }
 
 class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
+
+  
   DeviceType selectedDeviceType = DeviceType.total;
   String _mapDeviceTypeToString(DeviceType type) {
     switch (type) {

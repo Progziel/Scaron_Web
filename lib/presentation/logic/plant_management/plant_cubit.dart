@@ -134,7 +134,7 @@ class PlantListCubit extends Cubit<PlantListState> {
       page: currentPage,
       pageSize: pageSize,
       extraQuery: extraQuery,
-      userId: localStorage.getUser()?.id ?? '',
+      userId: localStorage.getUser()?.id,
     );
 
     response.fold(
@@ -172,7 +172,7 @@ class PlantListCubit extends Cubit<PlantListState> {
   Future<void> fetchDashboardCounts() async {
     if (isClosed) return;
     final response = await plantRepository.getDashboardCount(
-      userId: localStorage.getUser()?.id ?? '',
+      userId: localStorage.getUser()?.id,
     );
 
     response.fold(
@@ -197,7 +197,9 @@ class PlantListCubit extends Cubit<PlantListState> {
 
     emit(state.copyWith(isLoadingAnalytics: true));
 
-    final response = await plantRepository.getAnalyticsCount();
+    final response = await plantRepository.getAnalyticsCount(
+      userId: localStorage.getUser()?.id,
+    );
 
     response.fold(
       (error) {

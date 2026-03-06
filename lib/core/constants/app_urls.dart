@@ -58,7 +58,7 @@ class AppUrls {
   static const exportReport = '/deviceReport/export';
   //third party
   static const signatureUrl = '/OpenAPI/v1/Openapi/getSign';
-  static const plantOverViewGraphUrl = '/api/redirection/getV1000Line';
+  static const plantOverViewGraphUrl = '/redirection/getV1000Line';
   static const deviceGraphUrl = '/redirection/getHybridLine';
   static const batteryGraphUrl = '/redirection/getBatteryDeviceData';
   static const getAlertPlantUrl = '/redirection/getLogInfo';

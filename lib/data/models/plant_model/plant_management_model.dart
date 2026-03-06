@@ -80,7 +80,7 @@ class PlantManagementModel {
       gridConnectionType: asSafeString(json['gridConnectionType']),
       gridConnectionDate: asSafeString(json['gridConnectionDate']),
       notes: asSafeString(json['notes']),
-      autoID: asSafeString(json['AutoID']),
+      autoID: asSafeString(json['AutoID'] ?? json['AutoId']),
       customerEmail: asSafeString(json['CustomerEmail']),
       imagesNotes: asSafeString(json['imagesNotes']),
       plantProfile: asSafeString(json['plantProfile']),
@@ -149,8 +149,8 @@ class PlantManagementModel {
       // 'customerId': customerId,
       // 'installerId': installerId,
       // 'notifyCustomer': notifyCustomer,
-      'AutoID': autoID,
-      'CustomerEmail': customerEmail,
+      'AutoID': autoID?.toString() ?? "",
+      // 'CustomerEmail': customerEmail,
       // 'tariffType': tariffType,
     };
   }

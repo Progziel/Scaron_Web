@@ -96,7 +96,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
     final response = await userRepository.getAllUserList(
       page: currentPage,
       extraQuery: extraQuery,
-      userId: localStorage.getUser()?.id ?? '',
+      userId: localStorage.getUser()?.id,
     );
 
     response.fold(

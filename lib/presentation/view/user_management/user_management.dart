@@ -93,31 +93,27 @@ class _UserManagementState extends State<UserManagement> {
   }
 
   Widget _buildMobile() {
-    return Column(
-      children: [
-        if (localStorage.getUser()?.role != UserRole.endUser) ...[
-          SizedBox(
-            height: 300,
-            child: UserOverviewSection(),
-          ),
-          Gap(10),
-          BlocBuilder<UserManagementCubit, UserManagementState>(
-            builder: (context, state) {
-              return SizedBox(
-                width: context.width,
-                height: 300,
-                child: AccountOverviewSection(
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          if (localStorage.getUser()?.role != UserRole.endUser) ...[
+            UserOverviewSection(),
+            Gap(10),
+            BlocBuilder<UserManagementCubit, UserManagementState>(
+              builder: (context, state) {
+                return AccountOverviewSection(
                     active: state.activeUserCount,
-                    inactive: state.inactiveUserCount),
-              );
-            },
+                    inactive: state.inactiveUserCount);
+              },
+            ),
+            Gap(20),
+          ],
+          SizedBox(
+            height: context.height * 0.7,
+            child: UserList(),
           ),
-          Gap(20),
         ],
-        Expanded(
-          child: UserList(),
-        ),
-      ],
+      ),
     );
   }
 
@@ -125,29 +121,26 @@ class _UserManagementState extends State<UserManagement> {
     return Column(
       children: [
         if (localStorage.getUser()?.role != UserRole.endUser)
-          Row(
-            spacing: 10,
-            children: [
-              Expanded(
-                flex: 2,
-                child: SizedBox(
-                  height: 300,
+          IntrinsicHeight(
+            child: Row(
+              spacing: 10,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  flex: 2,
                   child: UserOverviewSection(),
                 ),
-              ),
-              Expanded(
-                child: BlocBuilder<UserManagementCubit, UserManagementState>(
-                  builder: (context, state) {
-                    return SizedBox(
-                      height: 300,
-                      child: AccountOverviewSection(
+                Expanded(
+                  child: BlocBuilder<UserManagementCubit, UserManagementState>(
+                    builder: (context, state) {
+                      return AccountOverviewSection(
                           active: state.activeUserCount,
-                          inactive: state.inactiveUserCount),
-                    );
-                  },
+                          inactive: state.inactiveUserCount);
+                    },
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         Gap(20),
         Expanded(

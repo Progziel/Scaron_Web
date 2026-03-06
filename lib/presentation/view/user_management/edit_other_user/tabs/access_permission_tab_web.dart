@@ -1,5 +1,4 @@
 import 'package:elios_app/core/styles/app_styles.dart';
-
 import '../../../../../core/styles/theme/app_color.dart';
 import '../../../../../core/translation/string_keys.dart';
 import '../../../../../core/widgets/elios_switch.dart';

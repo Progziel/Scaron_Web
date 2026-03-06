@@ -1,4 +1,3 @@
-
 import 'package:elios_app/data/models/device_model/device_list_model.dart';
 import 'package:elios_app/data/models/device_model/device_overview_model.dart';
 import 'package:elios_app/data/models/device_model/device_chart_model.dart';

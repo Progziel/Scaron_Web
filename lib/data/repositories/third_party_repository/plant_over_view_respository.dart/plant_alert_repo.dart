@@ -6,6 +6,7 @@ import '../../../../initializer.dart';
 import '../../../models/alerts_model/alert_model.dart';
 
 class PlantAlertRepository {
+  
   Future<Either<String, List<AlertModel>>> getAlertPlant({
     required String memberId,
     required String autoGroupId,
@@ -18,7 +19,7 @@ class PlantAlertRepository {
         isThirdParty: true,
         useFormUrlEncoded: true,
         data: {
-          "MemberID": memberId,
+          "MemberID": "ServiceVolts",
           "GoodsID": autoGroupId,
           "selectType": selectType,
         },

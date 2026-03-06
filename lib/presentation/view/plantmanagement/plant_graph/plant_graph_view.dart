@@ -130,7 +130,7 @@ class PlantOverViewGraph extends StatelessWidget {
             if (timePeriod == StringKeys.day) {
               date =
                   "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
-            } else if (timePeriod == StringKeys.monthText) {
+            } else if (timePeriod == StringKeys.monthly) {
               date = "${now.year}-${now.month.toString().padLeft(2, '0')}";
             } else {
               date = "${now.year}";
@@ -331,7 +331,16 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
     if (widget.data.isNotEmpty) {
       series = types.map((typeInfo) {
         final overview = widget.data.firstWhere(
-          (item) => item.type == typeInfo['type'],
+          (item) {
+            final expectedType = typeInfo['type'] as String;
+            final responseType = item.type ?? '';
+            if (expectedType.contains('per')) {
+              return responseType.startsWith('EP') &&
+                  responseType.contains('per');
+            }
+            return responseType.startsWith(expectedType.substring(0, 2)) &&
+                !responseType.contains('per');
+          },
           orElse: () => PlantOverviewGraphModel(date: []),
         );
 
@@ -372,10 +381,13 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
         };
         break;
       case 'month':
+      case 'monthly':
         labelFormatter = (String date) {
           if (date.isEmpty || date.trim().isEmpty) return '';
           try {
-            final parsedDate = DateTime.parse('$date-01');
+            final parsedDate = DateTime.tryParse(date) ??
+                DateTime.tryParse('${DateTime.now().year}-$date-01') ??
+                DateTime.parse('$date-01');
             return DateFormat('MMM d').format(parsedDate);
           } catch (e) {
             AppLogger.info(
@@ -385,10 +397,13 @@ class _ZoomableChartState extends State<_ZoomableChartStateful> {
         };
         break;
       case 'year':
+      case 'annual':
         labelFormatter = (String date) {
           if (date.isEmpty || date.trim().isEmpty) return '';
           try {
-            final parsedDate = DateTime.parse('$date-01-01');
+            final parsedDate = DateTime.tryParse(date) ??
+                DateTime.tryParse('$date-01-01') ??
+                DateTime.now();
             return DateFormat('yyyy').format(parsedDate);
           } catch (e) {
             AppLogger.info(
@@ -529,7 +544,8 @@ Widget _buildDateSelector(BuildContext context, PlantGraphState state) {
         }
       };
       selectedItem = state.selectedDate;
-    } else if (state.selectedTimePeriod.toLowerCase() == 'month') {
+    } else if (state.selectedTimePeriod.toLowerCase() == 'month' ||
+        state.selectedTimePeriod.toLowerCase() == 'monthly') {
       items = List.generate(12, (index) {
         final date = DateTime(now.year, now.month - index);
         return "${date.year}-${date.month.toString().padLeft(2, '0')}";
@@ -537,7 +553,9 @@ Widget _buildDateSelector(BuildContext context, PlantGraphState state) {
       labelFormatter = (String date) {
         if (date.isEmpty || date.trim().isEmpty) return '';
         try {
-          final parsedDate = DateTime.parse('$date-01');
+          final parsedDate = DateTime.tryParse(date) ??
+              DateTime.tryParse('$date-01') ??
+              DateTime.now();
           return DateFormat('MMM yy').format(parsedDate);
         } catch (e) {
           AppLogger.info(

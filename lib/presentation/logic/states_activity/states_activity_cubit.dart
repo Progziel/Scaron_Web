@@ -6,6 +6,7 @@ import 'package:elios_app/initializer.dart';
 import '../../../core/utils/app_logger_util.dart';
 
 class StatesActivityCubit extends Cubit<StatesActivityState> {
+  
   final StatesActivityRepository statesActivityRepository = sl<StatesActivityRepository>();
 
   StatesActivityCubit() : super(StatesActivityState.initial()) {

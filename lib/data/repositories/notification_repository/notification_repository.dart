@@ -7,6 +7,8 @@ import '../../models/notification/notification_pref_model.dart';
 import '../../models/paginate/paginate.dart';
 
 class NotificationRepository {
+
+  
   Future<Either<String, Paginate<NotificationModel>>> getNotifications({
     int page = 1,
     Map<String, dynamic>? extraQuery,

@@ -92,7 +92,7 @@ class StringKeys {
 
   static const alarmCodeText = 'Alarm Code';
   static const alertInfoText = 'Alert Info';
-  static const alertOverviewText = 'Alerts overviews';
+  static const alertOverviewText = 'Plants Alert overviews';
   static const overView = 'Overview';
   static const criticalText = 'Critical';
   static const inActive = 'In-Active';

@@ -15,7 +15,6 @@ class PlantGraphCubit extends Cubit<PlantGraphState> {
   PlantGraphCubit({
     required this.memberId,
     required this.autoGroupId,
-
   }) : super(const PlantOverviewInitial()) {
     init();
   }
@@ -31,7 +30,6 @@ class PlantGraphCubit extends Cubit<PlantGraphState> {
       autoGroupId: autoGroupId,
       timePeriod: 'day',
       date: currentDate,
-
     );
   }
 
@@ -40,7 +38,6 @@ class PlantGraphCubit extends Cubit<PlantGraphState> {
     required String autoGroupId,
     required String timePeriod,
     required String date,
-   
   }) async {
     AppLogger.info(
       'Fetching plant overview: memberId=$memberId, autoGroupId=$autoGroupId, timePeriod=$timePeriod, date=$date',
@@ -53,9 +50,11 @@ class PlantGraphCubit extends Cubit<PlantGraphState> {
         apiType = 'day';
         break;
       case 'month':
+      case 'monthly':
         apiType = 'month';
         break;
       case 'year':
+      case 'annual':
         apiType = 'year';
         break;
       default:
@@ -64,8 +63,6 @@ class PlantGraphCubit extends Cubit<PlantGraphState> {
     AppLogger.info('Mapped timePeriod=$timePeriod to apiType=$apiType');
 
     final result = await plantOverViewRepository.plantOverviewGraph(
-      
-
       memberId: memberId,
       autoGroupId: autoGroupId,
       type: apiType,
@@ -104,14 +101,31 @@ class PlantGraphCubit extends Cubit<PlantGraphState> {
 
     for (var overview in data) {
       final type = overview.type;
-      if (type != null && totals.containsKey(type)) {
-        final pacSum =
-            overview.date?.fold<double>(
-              0.0,
-              (sum, item) => sum + (item.pac?.toDouble() ?? 0.0),
-            ) ??
-            0.0;
-        totals[type] = pacSum;
+      if (type != null) {
+        // Standardize type (EPDay, ETDay, etc.) even if response is EPMonth, EPYear
+        String standardizedType = type;
+        if (type.startsWith('EP') && !type.contains('per')) {
+          standardizedType = 'EPDay';
+        } else if (type.startsWith('ET')) {
+          standardizedType = 'ETDay';
+        } else if (type.startsWith('EF')) {
+          standardizedType = 'EFDay';
+        } else if (type.startsWith('EL')) {
+          standardizedType = 'ELDay';
+        } else if (type.startsWith('EP') && type.contains('per')) {
+          standardizedType = 'EPDayper';
+        } else if (type.startsWith('EL') && type.contains('per')) {
+          standardizedType = 'ELDayper';
+        }
+
+        if (totals.containsKey(standardizedType)) {
+          final pacSum = overview.date?.fold<double>(
+                0.0,
+                (sum, item) => sum + (item.pac?.toDouble() ?? 0.0),
+              ) ??
+              0.0;
+          totals[standardizedType] = (totals[standardizedType] ?? 0.0) + pacSum;
+        }
       }
     }
 
@@ -125,7 +139,6 @@ class PlantGraphCubit extends Cubit<PlantGraphState> {
       autoGroupId: autoGroupId,
       timePeriod: timePeriod,
       date: date,
-    
     );
   }
 }

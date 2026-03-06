@@ -8,6 +8,7 @@ import 'dashboard_alert_state.dart';
 import 'package:elios_app/data/models/alerts_model/alert_model.dart';
 
 class DashboardAlertCubit extends Cubit<DashboardAlertState> {
+  
   final PlantRepository plantRepository = sl<PlantRepository>();
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;

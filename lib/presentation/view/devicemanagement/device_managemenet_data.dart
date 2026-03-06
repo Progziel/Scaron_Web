@@ -6,8 +6,6 @@ import 'package:elios_app/presentation/logic/listing/device_management_cubit.dar
 import 'package:elios_app/presentation/logic/listing/device_management_state.dart';
 import 'package:go_router/go_router.dart' show GoRouterState;
 
-
-
 class DeviceDcontentPage extends StatelessWidget {
   const DeviceDcontentPage({super.key});
 

@@ -29,9 +29,6 @@ import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 import '../../../../core/widgets/overlays/column_selector.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Table Column Model
-// ─────────────────────────────────────────────────────────────────────────────
 class TableColumn {
   final String id;
   final String titleKey;

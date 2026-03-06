@@ -2,9 +2,9 @@ import 'package:elios_app/presentation/logic/dashboard/dashboard_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/core/styles/app_images.dart'; // For avatar placeholder
 import 'package:elios_app/data/repositories/plant_repository.dart/plant_repository.dart';
-import 'package:elios_app/initializer.dart';
 import 'dart:async';
 import 'dart:math';
+import 'package:elios_app/initializer.dart';
 import '../../../services/notification_service.dart';
 
 class DashboardCubit extends Cubit<DashboardState> {
@@ -115,8 +115,8 @@ class DashboardCubit extends Cubit<DashboardState> {
     emit(state.copyWith(isLoadingCount: true, errorMessage: null));
 
     try {
-      final userId = localStorage.getUser()?.id ?? '';
-      final result = await _plantRepository.getDashboardCount(userId: userId);
+      final result = await _plantRepository.getDashboardCount(
+          userId: localStorage.getUser()?.id);
 
       result.fold(
         (error) => emit(state.copyWith(

@@ -11,7 +11,6 @@ import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plan
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/utils/common_util.dart';
-import '../../../../../core/utils/spaces_util.dart';
 import '../../../../../data/app_data/currency_list.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
 
@@ -71,7 +70,7 @@ class BasicInfoForm extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
 
-                  // ────── Row / Column helper ──────
+                  // Row 1: Plant Name & Type
                   _rowOrColumn(rowLayout, [
                     TextFieldWidget(
                       controller: cubit.plantNameController,
@@ -92,30 +91,17 @@ class BasicInfoForm extends StatelessWidget {
                     ),
                   ]),
                   const SizedBox(height: 16),
-                  _rowOrColumn(rowLayout, [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Text(
-                        //   StringKeys.address,
-                        //   style: AppStyles.body(),
-                        // ),
-                        TextFieldWidget(
-                          controller: cubit.addressController,
-                          onChanged: cubit.updateAddress,
-                          labelText: StringKeys.address,
-                          hintText: StringKeys.address,
-                          validator: (v) => v?.isEmpty ?? true
-                              ? 'Please enter address'
-                              : null,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(), // placeholder – you had a SettingsTextField that is not used
-                  ]),
 
-                  SpaceH10(),
+                  // Row 2: Address & Capacity
                   _rowOrColumn(rowLayout, [
+                    TextFieldWidget(
+                      controller: cubit.addressController,
+                      onChanged: cubit.updateAddress,
+                      labelText: StringKeys.address,
+                      hintText: StringKeys.address,
+                      validator: (v) =>
+                          v?.isEmpty ?? true ? 'Please enter address' : null,
+                    ),
                     TextFieldWidget(
                       controller: cubit.capacityController,
                       onChanged: cubit.updateCapacity,
@@ -130,23 +116,23 @@ class BasicInfoForm extends StatelessWidget {
                       },
                       inputFormatters: CommonUtil.decimalNumberFormatter,
                     ),
+                  ]),
+                  const SizedBox(height: 16),
+
+                  // Row 3: Region & Tariff
+                  _rowOrColumn(rowLayout, [
                     TextFieldWidget(
                       controller: cubit.regionController,
                       onChanged: cubit.updateRegion,
                       labelText: StringKeys.region,
                       hintText: StringKeys.region,
-                      // region is now editable manually
                       validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                     ),
-                  ]),
-                  const SizedBox(height: 16),
-
-                  _rowOrColumn(rowLayout, [
                     TextFieldWidget(
                       controller: cubit.traiffController,
                       onChanged: cubit.updateTariff,
-                      labelText: StringKeys.traffic,
-                      hintText: StringKeys.traffic,
+                      labelText: StringKeys.tariff,
+                      hintText: StringKeys.tariff,
                       keyboardType: TextInputType.number,
                       validator: (v) {
                         if (v?.isEmpty ?? true) return 'Required';
@@ -156,17 +142,16 @@ class BasicInfoForm extends StatelessWidget {
                       },
                       inputFormatters: CommonUtil.decimalNumberFormatter,
                     ),
-                    const SizedBox(), // placeholder – you had a SettingsTextField that is not used
                   ]),
                   const SizedBox(height: 16),
 
+                  // Row 4: Time Zone & Installation Date
                   _rowOrColumn(rowLayout, [
                     TextFieldWidget(
                       controller: cubit.timeZoneController,
                       onChanged: cubit.updateTimeZone,
                       labelText: StringKeys.timezone,
                       hintText: StringKeys.timezone,
-                      // timezone is now editable manually
                       validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                     ),
                     EliosDateField(
@@ -174,13 +159,11 @@ class BasicInfoForm extends StatelessWidget {
                       hintText: StringKeys.installationDateHint,
                       labelText: StringKeys.installationDate,
                       allowPast: true,
-                      // validator: (d) => d == null ? 'Required' : null,
                     ),
                   ]),
-                  // const SizedBox(height: 16),a
-
                   const SizedBox(height: 16),
 
+                  // Row 5: Currency
                   _rowOrColumn(rowLayout, [
                     EliosDropdown<String>(
                       labelText: StringKeys.currency,

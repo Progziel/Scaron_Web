@@ -5,6 +5,8 @@ import 'package:elios_app/data/models/activity_model/activity_log_model.dart';
 import 'package:elios_app/initializer.dart';
 
 class ActivityLogRepository {
+
+  
   Future<Either<String, Paginate<ActivityLogModel>>> getActivityLogs({
     int page = 1,
     Map<String, dynamic>? extraQuery,

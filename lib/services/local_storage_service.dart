@@ -4,6 +4,7 @@ import 'package:elios_app/data/models/user_model/user_model.dart';
 import 'package:get_storage/get_storage.dart' show GetStorage;
 
 class LocalStorageService {
+  
   static final instance = LocalStorageService._();
   factory LocalStorageService() => instance;
   LocalStorageService._();

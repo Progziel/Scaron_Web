@@ -7,6 +7,7 @@ import 'package:elios_app/initializer.dart';
 
 class DeviceListCubit extends Cubit<DeviceListState> {
   final DeviceRepository deviceRepository = DeviceRepository();
+
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;
   int totalPages = 1;
@@ -130,7 +131,7 @@ class DeviceListCubit extends Cubit<DeviceListState> {
       page: currentPage,
       pageSize: pageSize,
       extraQuery: extraQuery,
-      userId: localStorage.getUser()?.id ?? '',
+      userId: localStorage.getUser()?.id,
       type: typeFilter,
     );
 
@@ -250,7 +251,9 @@ class DeviceListCubit extends Cubit<DeviceListState> {
 
     emit(state.copyWith(isLoadingOverview: true));
 
-    final response = await deviceRepository.getDeviceOverview();
+    final response = await deviceRepository.getDeviceOverview(
+      userId: localStorage.getUser()?.id,
+    );
 
     if (isClosed) return;
 
@@ -290,7 +293,9 @@ class DeviceListCubit extends Cubit<DeviceListState> {
 
     emit(state.copyWith(isLoadingChart: true));
 
-    final response = await deviceRepository.getDeviceMonthlyChart();
+    final response = await deviceRepository.getDeviceMonthlyChart(
+      userId: localStorage.getUser()?.id,
+    );
 
     if (isClosed) return;
 

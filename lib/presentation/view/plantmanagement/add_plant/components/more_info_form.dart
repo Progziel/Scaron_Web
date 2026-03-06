@@ -12,11 +12,9 @@ import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plan
 import 'package:elios_app/presentation/logic/upload_images/upload_images_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../core/styles/app_styles.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
 import '../../../../logic/upload_images/upload_images_state.dart';
-
 
 class MoreInfoForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
@@ -24,25 +22,20 @@ class MoreInfoForm extends StatelessWidget {
   final VoidCallback onCreate;
   final bool rowLayout;
 
-
   const MoreInfoForm({
     super.key,
     required this.formKey,
     required this.previousTab,
     required this.onCreate,
-    this.rowLayout = false, 
+    this.rowLayout = false,
   });
 
   @override
   Widget build(BuildContext context) {
-
-    
-
-    return Builder(
-      builder: (context) {
-        final cubit = context.read<AddPlantCubit>();
-        final state = context.read<AddPlantCubit>().state;
-        return  Form(
+    return Builder(builder: (context) {
+      final cubit = context.read<AddPlantCubit>();
+      final state = context.read<AddPlantCubit>().state;
+      return Form(
           key: formKey,
           child: Container(
             color: Colors.grey[50],
@@ -60,13 +53,12 @@ class MoreInfoForm extends StatelessWidget {
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
-                    
                   ],
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                     Row(
+                    Row(
                       children: [
                         Container(width: 4, height: 24, color: Colors.orange),
                         const SizedBox(width: 8),
@@ -81,13 +73,13 @@ class MoreInfoForm extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 24),
-        
                     _rowOrColumn(rowLayout, [
                       EliosDropdown<String>(
                         items: state.installerList.map((i) => i.id!).toList(),
                         selectedItem: state.plantModel.installerId,
                         onItemSelected: (id) {
-                          final installer = state.installerList.firstWhere((i) => i.id == id);
+                          final installer =
+                              state.installerList.firstWhere((i) => i.id == id);
                           cubit.updateInstaller(id, installer.fullName ?? '');
                         },
                         getLabel: (id) {
@@ -99,7 +91,8 @@ class MoreInfoForm extends StatelessWidget {
                         },
                         hintText: StringKeys.selectInstaller,
                         labelText: StringKeys.installerName,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Required' : null,
                       ),
                       EliosDropdown<String>(
                         labelText: StringKeys.gridConnectionType,
@@ -108,44 +101,45 @@ class MoreInfoForm extends StatelessWidget {
                         onItemSelected: cubit.updateGridConnectionType,
                         getLabel: (l) => l,
                         hintText: StringKeys.selectType,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Required' : null,
                       ),
                     ]),
                     const SizedBox(height: 16),
-        
                     SizedBox(
                       width: 780,
-          
                       child: EliosDateField(
-                        
-                        onChanged: cubit.updateGridConnectionDate,
-                        labelText: StringKeys.gridConnectionDate,
-                        hintText: StringKeys.selectDate,
-                        allowPast: true
-                        // validator: (d) => d == null ? 'Required' : null,
-                      ),
+                          onChanged: cubit.updateGridConnectionDate,
+                          labelText: StringKeys.gridConnectionDate,
+                          hintText: StringKeys.selectDate,
+                          allowPast: true
+                          // validator: (d) => d == null ? 'Required' : null,
+                          ),
                     ),
                     const SizedBox(height: 16),
-                    Text(StringKeys.plantImage,style: AppStyles.body(),),
+                    Text(
+                      StringKeys.plantImage,
+                      style: AppStyles.body(),
+                    ),
                     SpaceH10(),
                     UploadSingleImageWidget(
-                      
-                      onTap: () => context.read<UploadImageCubit>().showImagePicker(
-                        context: context,
-                        uploadType: UploadType.single,
-                        onImagePicked: () {},
-                      ),
+                      onTap: () =>
+                          context.read<UploadImageCubit>().showImagePicker(
+                                context: context,
+                                uploadType: UploadType.single,
+                                onImagePicked: () {},
+                              ),
                     ),
                     const SizedBox(height: 8),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: MediaPickerGrid(
                         onImagePicked: () {},
-                        onRemovePressed:  context.read<UploadImageCubit>().removeMedia,
+                        onRemovePressed:
+                            context.read<UploadImageCubit>().removeMedia,
                       ),
                     ),
-                  SpaceH10(),
-        
+                    SpaceH10(),
                     TextFieldWidget(
                       controller: cubit.notesController,
                       labelText: StringKeys.notes,
@@ -155,10 +149,12 @@ class MoreInfoForm extends StatelessWidget {
                       validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
                     ),
                     const SizedBox(height: 24),
-        
                     Row(
                       children: [
-                         Text(StringKeys.notifyPlantOwner,style: AppStyles.body(),),
+                        Text(
+                          StringKeys.notifyPlantOwner,
+                          style: AppStyles.body(),
+                        ),
                         const Spacer(),
                         SwitchWidget(
                           value: state.plantModel.notifyCustomer ?? false,
@@ -166,12 +162,11 @@ class MoreInfoForm extends StatelessWidget {
                         ),
                       ],
                     ),
-                     Text(
+                    Text(
                       StringKeys.sendInstallationNotification,
-                    style: AppStyles.body2(),
+                      style: AppStyles.body2(),
                     ),
                     const SizedBox(height: 32),
-        
                     Row(
                       children: [
                         CustomButton(
@@ -201,10 +196,8 @@ class MoreInfoForm extends StatelessWidget {
                 ),
               ),
             ),
-          )
-        );
-      }
-    );
+          ));
+    });
   }
 
   Widget _rowOrColumn(bool row, List<Widget> children) {
@@ -218,9 +211,7 @@ class MoreInfoForm extends StatelessWidget {
       );
     }
     return Column(
-      children: filtered
-          .expand((w) => [w, const SizedBox(height: 16)])
-          .toList()
+      children: filtered.expand((w) => [w, const SizedBox(height: 16)]).toList()
         ..removeLast(),
     );
   }

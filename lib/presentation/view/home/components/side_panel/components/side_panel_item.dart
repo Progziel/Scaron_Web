@@ -23,32 +23,40 @@ class SidePanelItem {
 class SidePanelItemList {
   // ✅ CONVERT TO GETTER SO IT EVALUATES DYNAMICALLY BASED ON CURRENT USER ROLE
   static List<SidePanelItem> get sidePanelItems {
-    final userRole = localStorage.getUser()?.role;
-    
+    final user = localStorage.getUser();
+    final userRole = user?.role;
+    final allowUserCreation = user?.allowUserCreation ?? false;
+    final allowPlantCreation = user?.allowPlantCreation ?? false;
+    final allowDeviceCreation = user?.allowDeviceCreation ?? false;
+
     return [
-         if (userRole != UserRole.endUser)
-      SidePanelItem(
-        title: 'Dashboard',
-        image: AppImages.dashboard,
-        routeName: RouteName.dashboard,
-      ),
-      // ✅ HIDE USER MANAGEMENT TAB WHEN ROLE IS END USER
       if (userRole != UserRole.endUser)
+        SidePanelItem(
+          title: 'Dashboard',
+          image: AppImages.dashboard,
+          routeName: RouteName.dashboard,
+        ),
+      // ✅ HIDE USER MANAGEMENT TAB WHEN ROLE IS END USER OR allowUserCreation IS FALSE
+      if (userRole != UserRole.endUser && allowUserCreation)
         SidePanelItem(
           title: 'User Management',
           image: AppImages.users,
           routeName: RouteName.users,
         ),
-      SidePanelItem(
-        title:userRole != UserRole.endUser ? 'Plant Management' : 'Dashboard',
-        image: AppImages.plant,
-        routeName: RouteName.plantManagement,
-      ),
-      SidePanelItem(
-        title: 'Device Management',
-        image: AppImages.device,
-        routeName: RouteName.devicemanagement,
-      ),
+      // ✅ HIDE PLANT MANAGEMENT TAB WHEN allowPlantCreation IS FALSE
+      if (allowPlantCreation)
+        SidePanelItem(
+          title: 'Plant Management',
+          image: AppImages.plant,
+          routeName: RouteName.plantManagement,
+        ),
+      // ✅ HIDE DEVICE MANAGEMENT TAB WHEN allowDeviceCreation IS FALSE
+      if (allowDeviceCreation)
+        SidePanelItem(
+          title: 'Device Management',
+          image: AppImages.device,
+          routeName: RouteName.devicemanagement,
+        ),
       SidePanelItem(
         title: 'Alerts',
         image: AppImages.bell,
@@ -59,12 +67,12 @@ class SidePanelItemList {
         image: AppImages.reporting,
         routeName: RouteName.reporting,
       ),
-       if (userRole != UserRole.endUser)
-      SidePanelItem(
-        title: 'Activity Logs',
-        image: AppImages.logs,
-        routeName: RouteName.activityLogs,
-      ),
+      if (userRole != UserRole.endUser)
+        SidePanelItem(
+          title: 'Activity Logs',
+          image: AppImages.logs,
+          routeName: RouteName.activityLogs,
+        ),
       SidePanelItem(
         title: 'Settings',
         image: AppImages.settings,

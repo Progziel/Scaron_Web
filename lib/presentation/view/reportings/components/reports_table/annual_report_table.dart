@@ -8,17 +8,12 @@ import '../../../../../core/widgets/listing_table/listing_cell.dart';
 import '../../../../../core/widgets/listing_table/listing_column.dart';
 import '../../../../../core/widgets/listing_table/listing_row.dart';
 import '../../../../../core/widgets/listing_table/listing_table.dart';
-
 import '../../../../../core/widgets/overlays/column_selector.dart';
 import '../../../../logic/reporting/reportingcubit.dart';
 import '../../../../logic/reporting/reportingstate.dart';
-
 import '../../widgets/pagination_loader_widget.dart';
 import '../header_filters.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Table Column Model
-// ─────────────────────────────────────────────────────────────────────────────
 class TableColumn {
   final String id;
   final String titleKey;
@@ -40,10 +35,9 @@ class AnnualReportTable extends StatefulWidget {
 }
 
 class _AnnualReportTableState extends State<AnnualReportTable> {
-  // ───── Column Selector State ─────
   late Set<String> selectedColumnIds;
 
-  // ───── All Table Columns ─────
+
   final List<TableColumn> allColumns = [
     TableColumn(id: 'month', titleKey: 'Month'),
     TableColumn(id: 'production', titleKey: StringKeys.production),
@@ -71,6 +65,7 @@ class _AnnualReportTableState extends State<AnnualReportTable> {
 
   @override
   Widget build(BuildContext context) {
+    
     return BlocBuilder<ReportingCubit, ReportingState>(
       builder: (context, state) {
         final cubit = context.read<ReportingCubit>();
@@ -86,7 +81,7 @@ class _AnnualReportTableState extends State<AnnualReportTable> {
                     child: ReportingHeaderFilters(state: state, cubit: cubit),
                   ),
                   const SizedBox(width: 12),
-                  // ───── COLUMN SELECTOR ─────
+                
                   ColumnSelector(
                     columns: allColumns
                         .map((c) => ColumnItem(id: c.id, title: c.titleKey))

@@ -8,7 +8,6 @@ import 'package:elios_app/presentation/logic/alerts/dashboard_alert_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fl_chart/fl_chart.dart';
-
 import '../../../../core/styles/theme/app_color.dart';
 
 class AlertsOverviewSection extends StatefulWidget {

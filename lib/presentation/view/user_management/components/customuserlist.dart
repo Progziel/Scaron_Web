@@ -146,106 +146,110 @@ class _UserListState extends State<UserList> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.max,
             children: [
-              Row(
-                children: [
-                  Text('Users List', style: AppStyles.subHeading()),
-                  const Spacer(),
-                  // Role Dropdown
-                  SizedBox(
-                    width: 200,
-                    child: EliosDropdown<String>(
-                      items: roleItems,
-                      selectedItem: selectedRoleLabel,
-                      height: 45,
-                      hintText: StringKeys.selectRole,
-                      getLabel: (s) => s,
-                      onItemSelected: (value) {
-                        if (value == null) return;
-                        switch (value) {
-                          case 'All':
-                            userMgmtCubit.filterByStatus(UserFilterRole.all);
-                            break;
-                          case 'Sub Admin':
-                            userMgmtCubit
-                                .filterByStatus(UserFilterRole.subAdmin);
-                            break;
-                          case 'Distributor':
-                            userMgmtCubit
-                                .filterByStatus(UserFilterRole.distributor);
-                            break;
-                          case 'Installer':
-                            userMgmtCubit
-                                .filterByStatus(UserFilterRole.installer);
-                            break;
-                          case 'Customer':
-                            userMgmtCubit
-                                .filterByStatus(UserFilterRole.endUser);
-                            break;
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: EliosSearchField(
-                      controller: searchController,
-                      onChanged: (_) => setState(() {}),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  if ((localStorage.getUser()?.allowUserCreation ?? false) &&
-                      localStorage.getUser()?.role != UserRole.endUser) ...[
-                    CustomButton(
-                      height: 45,
-                      width: 200,
-                      title: StringKeys.addUserText,
-                      backgroundColor: AppColors.primary,
-                      borderRadius: 10,
-                      onTap: () async {
-                        AppNavigation.pushReplacementNamed(
-                            RouteName.adduserpage);
-                      },
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Text('Users List', style: AppStyles.subHeading()),
+                    const SizedBox(width: 20),
+                    // Role Dropdown
+                    SizedBox(
+                      width: 180,
+                      child: EliosDropdown<String>(
+                        items: roleItems,
+                        selectedItem: selectedRoleLabel,
+                        height: 45,
+                        hintText: StringKeys.selectRole,
+                        getLabel: (s) => s,
+                        onItemSelected: (value) {
+                          if (value == null) return;
+                          switch (value) {
+                            case 'All':
+                              userMgmtCubit.filterByStatus(UserFilterRole.all);
+                              break;
+                            case 'Sub Admin':
+                              userMgmtCubit
+                                  .filterByStatus(UserFilterRole.subAdmin);
+                              break;
+                            case 'Distributor':
+                              userMgmtCubit
+                                  .filterByStatus(UserFilterRole.distributor);
+                              break;
+                            case 'Installer':
+                              userMgmtCubit
+                                  .filterByStatus(UserFilterRole.installer);
+                              break;
+                            case 'Customer':
+                              userMgmtCubit
+                                  .filterByStatus(UserFilterRole.endUser);
+                              break;
+                          }
+                        },
+                      ),
                     ),
                     const SizedBox(width: 12),
+                    SizedBox(
+                      width: 250,
+                      child: EliosSearchField(
+                        controller: searchController,
+                        onChanged: (_) => setState(() {}),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    if ((localStorage.getUser()?.allowUserCreation ?? false) &&
+                        localStorage.getUser()?.role != UserRole.endUser) ...[
+                      CustomButton(
+                        height: 45,
+                        width: 160,
+                        title: StringKeys.addUserText,
+                        backgroundColor: AppColors.primary,
+                        borderRadius: 10,
+                        onTap: () async {
+                          AppNavigation.pushReplacementNamed(
+                              RouteName.adduserpage);
+                        },
+                      ),
+                      const SizedBox(width: 12),
+                    ],
+                    // Filter Icon
+                    ImageShellComponent(
+                      onTap: () {
+                        showFilterDialog(
+                          context: context,
+                          filterType: FilterType.user,
+                          onApply: (filters) {
+                            context
+                                .read<UserManagementCubit>()
+                                .applyUserFilters(filters);
+                          },
+                          onReset: () {
+                            context
+                                .read<UserManagementCubit>()
+                                .resetUserFilters();
+                          },
+                        );
+                      },
+                      image: AppImages.filter,
+                    ),
+                    const SizedBox(width: 12),
+                    // ───── COLUMN SELECTOR ─────
+                    ColumnSelector(
+                      columns: allColumns
+                          .map((c) => ColumnItem(id: c.id, title: c.titleKey))
+                          .toList(),
+                      selectedIds: selectedColumnIds,
+                      onToggle: (value) {
+                        setState(() {
+                          if (selectedColumnIds.contains(value)) {
+                            selectedColumnIds.remove(value);
+                          } else {
+                            selectedColumnIds.add(value);
+                          }
+                        });
+                      },
+                    ),
                   ],
-                  // Filter Icon
-                  ImageShellComponent(
-                    onTap: () {
-                      showFilterDialog(
-                        context: context,
-                        filterType: FilterType.user,
-                        onApply: (filters) {
-                          context
-                              .read<UserManagementCubit>()
-                              .applyUserFilters(filters);
-                        },
-                        onReset: () {
-                          context
-                              .read<UserManagementCubit>()
-                              .resetUserFilters();
-                        },
-                      );
-                    },
-                    image: AppImages.filter,
-                  ),
-                  const SizedBox(width: 12),
-                  // ───── COLUMN SELECTOR ─────
-                  ColumnSelector(
-                    columns: allColumns
-                        .map((c) => ColumnItem(id: c.id, title: c.titleKey))
-                        .toList(),
-                    selectedIds: selectedColumnIds,
-                    onToggle: (value) {
-                      setState(() {
-                        if (selectedColumnIds.contains(value)) {
-                          selectedColumnIds.remove(value);
-                        } else {
-                          selectedColumnIds.add(value);
-                        }
-                      });
-                    },
-                  ),
-                ],
+                ),
               ),
               const SizedBox(height: 12),
               const Divider(

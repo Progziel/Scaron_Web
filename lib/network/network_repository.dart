@@ -6,7 +6,6 @@ import 'network_monitor.dart';
 import 'network_response.dart';
 
 class NetworkRepository {
-  
   final DioClient dioClient = DioClient();
   final NetworkMonitor networkMonitor = NetworkMonitor();
 

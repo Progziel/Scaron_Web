@@ -18,6 +18,8 @@ import 'package:elios_app/presentation/logic/alerts/dashboard_alert_cubit.dart';
 import 'package:elios_app/core/widgets/shimmer/table_shimmer.dart';
 
 class Dashboard extends StatelessWidget {
+
+  
   const Dashboard({super.key});
 
   @override

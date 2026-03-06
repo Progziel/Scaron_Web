@@ -8,6 +8,7 @@ import '../../../initializer.dart';
 import 'notification_state.dart';
 
 class NotificationCubit extends Cubit<NotificationState> {
+  
   final notificationRepository = sl<NotificationRepository>();
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;

@@ -18,16 +18,20 @@ String userRoleToString(UserRole role) {
 }
 
 UserRole stringToUserRole(String role) {
-  switch (role) {
+  final normalizedRole = role.toUpperCase().trim();
+  switch (normalizedRole) {
     case "ADMIN":
       return UserRole.admin;
     case "SUB_ADMIN":
+    case "SUBADMIN":
       return UserRole.subAdmin;
     case "INSTALLER":
       return UserRole.installer;
     case "DISTRIBUTOR":
       return UserRole.distributor;
     case "CUSTOMER":
+    case "ENDUSER":
+    case "END_USER":
       return UserRole.endUser;
     default:
       return UserRole.endUser;
@@ -75,7 +79,7 @@ class UserModel {
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: json['id']?.toString(),
+      id: (json['id'] ?? json['userId'])?.toString(),
       name: json['fullName'] as String? ?? '',
       email: json['email'] as String? ?? '',
       profileImage: json['imageUrl'] as String?,

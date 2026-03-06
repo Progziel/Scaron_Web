@@ -8,9 +8,6 @@ import '../../models/user_model/user_model.dart';
 import '../../models/user_model/user_list_model.dart';
 
 class UserRepository {
-  
-  
-  
   Future<Either<String, UserModel>> getUserById({
     required String userId,
   }) async {
@@ -48,12 +45,12 @@ class UserRepository {
   Future<Either<String, (int, List<UserListModel>, int, int)>> getAllUserList({
     int page = 1,
     Map<String, dynamic>? extraQuery,
-    required String userId,
+    String? userId,
   }) async {
     final queryParams = {
       'page': page.toString(),
       'pageSize': 10,
-      'userId': userId,
+      if (userId != null && userId.isNotEmpty) 'userId': userId,
       if (extraQuery != null) ...extraQuery,
     };
 

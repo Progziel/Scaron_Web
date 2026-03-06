@@ -19,7 +19,8 @@ class UploadImageCubit extends Cubit<UploadImageState> {
     required UploadType uploadType,
     required VoidCallback onImagePicked,
   }) async {
-    await _handleImagePick(ImageSource.gallery, context, uploadType, onImagePicked);
+    await _handleImagePick(
+        ImageSource.gallery, context, uploadType, onImagePicked);
   }
 
   Future<void> _handleImagePick(
@@ -83,7 +84,10 @@ class UploadImageCubit extends Cubit<UploadImageState> {
           ));
         } else {
           emit(state.copyWith(
-            mediaFiles: [...state.mediaFiles, ...filePaths.map((path) => MediaFileModel(path: path))],
+            mediaFiles: [
+              ...state.mediaFiles,
+              ...filePaths.map((path) => MediaFileModel(path: path))
+            ],
             mediaFileBytes: [...(state.mediaFileBytes ?? []), ...fileBytesList],
             isMediaLoading: true,
             mediaProgress: '0',
@@ -142,8 +146,12 @@ class UploadImageCubit extends Cubit<UploadImageState> {
             ));
           } else {
             emit(state.copyWith(
-              mediaFiles: state.mediaFiles.where((f) => !filePaths.contains(f.path)).toList(),
-              mediaFileBytes: state.mediaFileBytes?.where((b) => !fileBytesList.contains(b)).toList(),
+              mediaFiles: state.mediaFiles
+                  .where((f) => !filePaths.contains(f.path))
+                  .toList(),
+              mediaFileBytes: state.mediaFileBytes
+                  ?.where((b) => !fileBytesList.contains(b))
+                  .toList(),
               isMediaLoading: false,
               mediaError: 'Upload failed.',
             ));
@@ -151,19 +159,29 @@ class UploadImageCubit extends Cubit<UploadImageState> {
         }
       } else {
         emit(state.copyWith(
-          profileError: uploadType == UploadType.profile ? 'No image selected.' : null,
-          singleImageError: uploadType == UploadType.single ? 'No image selected.' : null,
-          mediaError: uploadType == UploadType.multi ? 'No image selected.' : null,
+          profileError:
+              uploadType == UploadType.profile ? 'No image selected.' : null,
+          singleImageError:
+              uploadType == UploadType.single ? 'No image selected.' : null,
+          mediaError:
+              uploadType == UploadType.multi ? 'No image selected.' : null,
         ));
       }
     } catch (e) {
       emit(state.copyWith(
-        isProfileLoading: uploadType == UploadType.profile ? false : state.isProfileLoading,
-        isSingleImageLoading: uploadType == UploadType.single ? false : state.isSingleImageLoading,
-        isMediaLoading: uploadType == UploadType.multi ? false : state.isMediaLoading,
-        profileError: uploadType == UploadType.profile ? 'Error picking image: $e' : null,
-        singleImageError: uploadType == UploadType.single ? 'Error picking image: $e' : null,
-        mediaError: uploadType == UploadType.multi ? 'Error picking image: $e' : null,
+        isProfileLoading:
+            uploadType == UploadType.profile ? false : state.isProfileLoading,
+        isSingleImageLoading: uploadType == UploadType.single
+            ? false
+            : state.isSingleImageLoading,
+        isMediaLoading:
+            uploadType == UploadType.multi ? false : state.isMediaLoading,
+        profileError:
+            uploadType == UploadType.profile ? 'Error picking image: $e' : null,
+        singleImageError:
+            uploadType == UploadType.single ? 'Error picking image: $e' : null,
+        mediaError:
+            uploadType == UploadType.multi ? 'Error picking image: $e' : null,
       ));
     }
   }
@@ -197,15 +215,21 @@ class UploadImageCubit extends Cubit<UploadImageState> {
 
   void removeMedia(int index) {
     emit(state.copyWith(
-      mediaFiles: state.mediaFiles.asMap().entries
+      mediaFiles: state.mediaFiles
+          .asMap()
+          .entries
           .where((entry) => entry.key != index)
           .map((entry) => entry.value)
           .toList(),
-      mediaFilesUrls: state.mediaFilesUrls.asMap().entries
+      mediaFilesUrls: state.mediaFilesUrls
+          .asMap()
+          .entries
           .where((entry) => entry.key != index)
           .map((entry) => entry.value)
           .toList(),
-      mediaFileBytes: state.mediaFileBytes?.asMap().entries
+      mediaFileBytes: state.mediaFileBytes
+          ?.asMap()
+          .entries
           .where((entry) => entry.key != index)
           .map((entry) => entry.value)
           .toList(),
@@ -244,12 +268,14 @@ class UploadImageCubit extends Cubit<UploadImageState> {
     emit(UploadImageState.initial());
   }
 
-  void setInitialImages({String? singleImageUrl, List<String>? mediaFilesUrls}) {
+  void setInitialImages(
+      {String? singleImageUrl, List<String>? mediaFilesUrls}) {
     emit(state.copyWith(
       singleImageUrl: singleImageUrl,
       mediaFilesUrls: mediaFilesUrls ?? [],
       profileImageUrl: singleImageUrl,
     ));
-    AppLogger.info('Set initial images: single=$singleImageUrl, media=$mediaFilesUrls');
+    AppLogger.info(
+        'Set initial images: single=$singleImageUrl, media=$mediaFilesUrls');
   }
 }

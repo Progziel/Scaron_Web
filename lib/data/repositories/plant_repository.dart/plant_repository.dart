@@ -20,12 +20,12 @@ class PlantRepository {
     int page = 1,
     int pageSize = 10,
     Map<String, dynamic>? extraQuery,
-    required String userId,
+    String? userId,
   }) async {
     final queryParams = {
       'page': page.toString(),
       'pageSize': pageSize.toString(),
-      'userId': userId,
+      if (userId != null && userId.isNotEmpty) 'userId': userId,
       if (extraQuery != null) ...extraQuery,
     };
 
@@ -48,10 +48,13 @@ class PlantRepository {
 
   // Add this new method for fetching dashboard counts
   Future<Either<String, DashboardCountModel>> getDashboardCount({
-    required String userId,
+    String? userId,
   }) async {
     final response = await networkRepository.get(
       url: AppUrls.getDashboardCount,
+      extraQuery: {
+        if (userId != null && userId.isNotEmpty) 'userId': userId,
+      },
     );
 
     if (!response.failed && response.data['status'] == 'success') {
@@ -65,9 +68,14 @@ class PlantRepository {
   }
 
   // Add method for fetching analytics count
-  Future<Either<String, AnalyticsCountModel>> getAnalyticsCount() async {
+  Future<Either<String, AnalyticsCountModel>> getAnalyticsCount({
+    String? userId,
+  }) async {
     final response = await networkRepository.get(
       url: AppUrls.getAnalyticsCount,
+      extraQuery: {
+        if (userId != null && userId.isNotEmpty) 'userId': userId,
+      },
     );
 
     // Print the raw response for debugging
@@ -108,12 +116,12 @@ class PlantRepository {
     int page = 1,
     int pageSize = 10,
     Map<String, dynamic>? extraQuery,
-    required String userId,
+    String? userId,
   }) async {
     final queryParams = {
       'page': page.toString(),
       'pageSize': pageSize.toString(),
-      'userId': userId,
+      if (userId != null && userId.isNotEmpty) 'userId': userId,
       if (extraQuery != null) ...extraQuery,
     };
 
@@ -137,12 +145,10 @@ class PlantRepository {
             dataMap['total_error_num'] ?? paginateData.totalCount;
 
         // Store totalResolvedNum for active alerts count
-        paginateData.activeCount =
-            dataMap['totalResolvedNum'] ?? 0;
+        paginateData.activeCount = dataMap['totalResolvedNum'] ?? 0;
 
         // Store totalCriticalNum for inactive alerts count
-        paginateData.inactiveCount =
-            dataMap['totalCriticalNum'] ?? 0;
+        paginateData.inactiveCount = dataMap['totalCriticalNum'] ?? 0;
       }
 
       return right(paginateData);

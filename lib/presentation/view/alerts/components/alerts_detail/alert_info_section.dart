@@ -56,6 +56,8 @@ class AlertInfoSection extends StatelessWidget {
 
 // Function to show Add Device Dialog (from previous code)
 void showAddDeviceDialog(BuildContext context) {
+
+
   showDialog(
     context: context,
     barrierDismissible: false,
@@ -63,4 +65,6 @@ void showAddDeviceDialog(BuildContext context) {
       parentContext: context, // Pass parent context for refreshing lists
     ),
   );
+
+  
 }
