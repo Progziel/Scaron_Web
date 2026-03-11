@@ -16,7 +16,10 @@ class AlertDataModel {
       totalErrorNum: json['total_error_num'] as int? ?? 0,
       totalResolvedNum: json['totalResolvedNum'] as int? ?? 0,
       totalCriticalNum: json['totalCriticalNum'] as int? ?? 0,
-      infoerror: (json['infoerror'] as List<dynamic>?)?.map((item) => AlertModel.fromJson(item as Map<String, dynamic>)).toList() ?? [],
+      infoerror: (json['infoerror'] as List<dynamic>?)
+              ?.map((item) => AlertModel.fromJson(item as Map<String, dynamic>))
+              .toList() ??
+          [],
     );
   }
 

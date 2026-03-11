@@ -1,5 +1,4 @@
 import 'dart:ui' as ui;
-
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:flutter/material.dart';
 

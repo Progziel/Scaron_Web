@@ -141,7 +141,7 @@ class AppRouter {
           // Not logged in, show new password page
           return null;
         },
-        pageBuilder: (context, state) => const NewPas  sword(),
+        pageBuilder: (context, state) => const NewPassword(),
       ),
       ShellRoute(
         builder: (context, state, child) {
