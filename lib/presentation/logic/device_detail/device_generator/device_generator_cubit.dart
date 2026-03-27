@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:bloc/bloc.dart';
 import '../../../../core/translation/string_keys.dart';
 import '../../../../core/utils/app_logger_util.dart';
@@ -11,6 +12,7 @@ class DeviceGeneratorCubit extends Cubit<DeviceGeneratorState> {
 
   final String goodsId;
   final String email;
+
   DeviceGeneratorCubit({required this.goodsId, required this.email})
       : super(DeviceGeneratorState.empty()) {
     getDeviceDetailByGoodsId();
@@ -76,5 +78,10 @@ class DeviceGeneratorCubit extends Cubit<DeviceGeneratorState> {
         getDeviceDetailByGoodsId();
       },
     );
+  }
+
+  @override
+  Future<void> close() {
+    return super.close();
   }
 }

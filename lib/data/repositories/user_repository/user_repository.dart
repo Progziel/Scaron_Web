@@ -8,6 +8,7 @@ import '../../models/user_model/user_model.dart';
 import '../../models/user_model/user_list_model.dart';
 
 class UserRepository {
+  
   Future<Either<String, UserModel>> getUserById({
     required String userId,
   }) async {

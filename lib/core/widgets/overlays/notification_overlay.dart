@@ -113,61 +113,90 @@ class _NotificationOverlayState extends State<NotificationOverlay>
 
               // List
               Expanded(
-                child: notifications.isEmpty && state.isLoading
+                child: state.isLoading
                     ? const Center(child: AppIndicator())
-                    : ListView.separated(
-                        controller:
-                            context.read<NotificationCubit>().scrollController,
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        itemCount: notifications.length +
-                            (state.isPaginationLoading ? 1 : 0),
-                        separatorBuilder: (_, __) =>
-                            const Divider(height: 1, color: Color(0xffD9D9D9)),
-                        itemBuilder: (context, index) {
-                          if (index >= notifications.length) {
-                            return const Padding(
-                              padding: EdgeInsets.all(16),
-                              child: Center(
-                                  child: CircularProgressIndicator(
-                                      strokeWidth: 2)),
-                            );
-                          }
-
-                          final item = notifications[index];
-                          return ListTile(
-                            leading: CustomCircularImage(
-                              isBorder: true,
-                              path: item.imageUrl,
-                            ),
-                            title: Text(
-                              item.title ?? '',
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
+                    : state.errorMessage != null
+                        ? Center(
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 16),
+                              child: Text(
+                                state.errorMessage!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
                                   fontSize: 14,
-                                  color: Color(0xff4A4A68)),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  item.message ?? '',
-                                  style: const TextStyle(
-                                      fontSize: 13, color: Color(0xffA4A4A4)),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
+                                  color: Color(0xffA4A4A4),
                                 ),
-                                Text(
-                                  _formatDate(item.createdAt ?? DateTime.now()),
-                                  style: const TextStyle(
-                                      fontSize: 12, color: Color(0xffA4A4A4)),
-                                ),
-                              ],
+                              ),
                             ),
-                          );
-                        },
-                      ),
+                          )
+                        : notifications.isEmpty
+                            ? const Center(
+                                child: Text(
+                                  'No notifications found',
+                                  style: TextStyle(
+                                      fontSize: 14, color: Color(0xffA4A4A4)),
+                                ),
+                              )
+                            : ListView.separated(
+                                controller: context
+                                    .read<NotificationCubit>()
+                                    .scrollController,
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 8),
+                                itemCount: notifications.length +
+                                    (state.isPaginationLoading ? 1 : 0),
+                                separatorBuilder: (_, __) => const Divider(
+                                    height: 1, color: Color(0xffD9D9D9)),
+                                itemBuilder: (context, index) {
+                                  if (index >= notifications.length) {
+                                    return const Padding(
+                                      padding: EdgeInsets.all(16),
+                                      child: Center(
+                                          child: CircularProgressIndicator(
+                                              strokeWidth: 2)),
+                                    );
+                                  }
+
+                                  final item = notifications[index];
+                                  return ListTile(
+                                    leading: CustomCircularImage(
+                                      isBorder: true,
+                                      path: item.imageUrl,
+                                    ),
+                                    title: Text(
+                                      item.title ?? '',
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 14,
+                                          color: Color(0xff4A4A68)),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    subtitle: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          item.message ?? '',
+                                          style: const TextStyle(
+                                              fontSize: 13,
+                                              color: Color(0xffA4A4A4)),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        Text(
+                                          _formatDate(
+                                              item.createdAt ?? DateTime.now()),
+                                          style: const TextStyle(
+                                              fontSize: 12,
+                                              color: Color(0xffA4A4A4)),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
               ),
             ],
           );

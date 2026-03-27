@@ -13,9 +13,6 @@ import '../../../../navigation/route_name.dart';
 
 class SidePanelCubit extends Cubit<SidePanelState> {
   SidePanelCubit() : super(SidePanelState.initial()) {
-    // appSocket = SocketService();
-    // final user = localStorage.getUser();
-    // emit(state.copyWith(appUser: user));
     setAppBarTitle(title: "Welcome");
     setRouteIndex();
   }

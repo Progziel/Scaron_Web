@@ -7,7 +7,8 @@ import 'package:elios_app/initializer.dart';
 import 'package:elios_app/data/models/user_model/user_model.dart';
 
 class PlantDetailTabBar extends StatelessWidget {
-  const PlantDetailTabBar({super.key, required this.tabController, this.plantId});
+  const PlantDetailTabBar(
+      {super.key, required this.tabController, this.plantId});
   final TabController tabController;
   final String? plantId;
 
@@ -15,9 +16,9 @@ class PlantDetailTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     // ✅ CHECK PERMISSION FROM LOCALSTORAGE
     final user = localStorage.getUser();
-    final bool allowDeviceCreation = (user?.allowDeviceCreation ?? false) && 
-                                     (user?.role != UserRole.endUser);
-    
+    final bool allowDeviceCreation = (user?.allowDeviceCreation ?? false) &&
+        (user?.role != UserRole.endUser);
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:elios_app/core/styles/app_styles.dart';
 import 'package:elios_app/core/styles/theme/app_color.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
@@ -9,7 +10,7 @@ import 'package:elios_app/navigation/route_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class DeviceDetailOverviewScreen extends StatelessWidget {
+class DeviceDetailOverviewScreen extends StatefulWidget {
   final String goodsId;
   final String email;
   final String? status;
@@ -22,10 +23,39 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
   });
 
   @override
+  State<DeviceDetailOverviewScreen> createState() => _DeviceDetailOverviewScreenState();
+}
+
+class _DeviceDetailOverviewScreenState extends State<DeviceDetailOverviewScreen> {
+  late DeviceDetailCubit _cubit;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit = DeviceDetailCubit(goodsId: widget.goodsId, email: widget.email)..getDeviceDetailByGoodsId();
+    
+    _timer = Timer.periodic(const Duration(minutes: 5), (_) {
+      if (mounted) {
+        final bool isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
+        if (isCurrent) {
+          _cubit.getDeviceDetailByGoodsId(isRefresh: true);
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _cubit.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => DeviceDetailCubit(goodsId: goodsId, email: email)
-        ..getDeviceDetailByGoodsId(),
+    return BlocProvider<DeviceDetailCubit>.value(
+      value: _cubit,
       child: Builder(
         builder: (context) {
           return Scaffold(
@@ -42,7 +72,7 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                   builder: (context, state) {
                     final deviceType = state.deviceDetail?.deviceType ?? '';
                     // Show remote settings only when we have an email and device is not a BATTERY
-                    if (email.isNotEmpty &&
+                    if (widget.email.isNotEmpty &&
                         deviceType.toUpperCase() != 'BATTERY') {
                       return Padding(
                         padding: const EdgeInsets.only(right: 16.0),
@@ -51,8 +81,8 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                             AppNavigation.pushNamed(
                               RouteName.remotesetting,
                               queryParameters: {
-                                'serialNumber': goodsId,
-                                'memberId': email,
+                                'serialNumber': widget.goodsId,
+                                'memberId': widget.email,
                               },
                             );
                           },
@@ -88,10 +118,10 @@ class DeviceDetailOverviewScreen extends StatelessWidget {
                 ),
               ],
             ),
-            body: DeviceDetailOverview(
-              goodsId: goodsId,
-              email: email,
-              status: status,
+            body:  DeviceDetailOverview(
+              goodsId: widget.goodsId,
+              email: widget.email,
+              status: widget.status,
             ),
           );
         },

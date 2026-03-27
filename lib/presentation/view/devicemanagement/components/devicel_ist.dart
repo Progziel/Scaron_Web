@@ -284,11 +284,21 @@ class _DeviceListState extends State<DeviceList> {
                                           ));
                                           break;
                                         case StringKeys.capacity:
+                                          String capacityText =
+                                              ConversionUtils.formatPower(
+                                                  device.capacity);
+                                          final type = (device.deviceType ?? '')
+                                              .toUpperCase();
+                                          if (type == 'INVERTER') {
+                                            capacityText = '-';
+                                          } else if (type == 'BATTERY') {
+                                            capacityText =
+                                                '${device.capacity ?? "0"} W';
+                                          }
+
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                                subTitle:
-                                                    ConversionUtils.formatPower(
-                                                        device.capacity)),
+                                                subTitle: capacityText),
                                           ));
                                           break;
                                         case StringKeys.location:

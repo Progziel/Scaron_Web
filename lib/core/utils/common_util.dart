@@ -9,10 +9,9 @@ class CommonUtil {
     ];
   }
 
-static List<TextInputFormatter> get phoneFormatter {
+  static List<TextInputFormatter> get phoneFormatter {
     return [
       FilteringTextInputFormatter.allow(RegExp(r'^\+?\d*$')),
     ];
   }
-  
 }

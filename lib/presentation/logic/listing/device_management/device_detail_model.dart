@@ -22,6 +22,9 @@ class DeviceDetailModel {
   String? totalYield;
   String? generationTime;
   String? currentDate;
+  Map<String, dynamic>? detail;
+  Map<String, dynamic>? hybridInfo;
+  Map<String, dynamic>? hybridDetailInfo;
   DeviceOverviewData? deviceOverview;
 
   DeviceDetailModel({
@@ -48,6 +51,9 @@ class DeviceDetailModel {
     this.totalYield,
     this.generationTime,
     this.currentDate,
+    this.detail,
+    this.hybridInfo,
+    this.hybridDetailInfo,
     this.deviceOverview,
   });
 
@@ -76,6 +82,9 @@ class DeviceDetailModel {
         totalYield: json["totalYield"]?.toString(),
         generationTime: json["generationTime"]?.toString(),
         currentDate: json["currentDate"]?.toString(),
+        detail: json["detail"] as Map<String, dynamic>?,
+        hybridInfo: json["hybridInfo"] as Map<String, dynamic>?,
+        hybridDetailInfo: json["hybridDetailInfo"] as Map<String, dynamic>?,
         deviceOverview: json["deviceOverview"] != null
             ? DeviceOverviewData.fromJson(json["deviceOverview"])
             : null,
@@ -114,6 +123,9 @@ class DeviceDetailModel {
         "totalYield": totalYield,
         "generationTime": generationTime,
         "currentDate": currentDate,
+        "detail": detail,
+        "hybridInfo": hybridInfo,
+        "hybridDetailInfo": hybridDetailInfo,
         "deviceOverview": deviceOverview?.toJson(),
       };
 
@@ -141,6 +153,9 @@ class DeviceDetailModel {
     String? totalYield,
     String? generationTime,
     String? currentDate,
+    Map<String, dynamic>? detail,
+    Map<String, dynamic>? hybridInfo,
+    Map<String, dynamic>? hybridDetailInfo,
     DeviceOverviewData? deviceOverview,
   }) {
     return DeviceDetailModel(
@@ -167,6 +182,9 @@ class DeviceDetailModel {
       totalYield: totalYield ?? this.totalYield,
       generationTime: generationTime ?? this.generationTime,
       currentDate: currentDate ?? this.currentDate,
+      detail: detail ?? this.detail,
+      hybridInfo: hybridInfo ?? this.hybridInfo,
+      hybridDetailInfo: hybridDetailInfo ?? this.hybridDetailInfo,
       deviceOverview: deviceOverview ?? this.deviceOverview,
     );
   }
@@ -209,6 +227,7 @@ class DeviceOverviewData {
   String? lastUpdate;
   PlantInfo? plant;
   WeatherInfo? weather;
+  int? soc;
 
   DeviceOverviewData({
     this.deviceId,
@@ -223,6 +242,7 @@ class DeviceOverviewData {
     this.lastUpdate,
     this.plant,
     this.weather,
+    this.soc,
   });
 
   factory DeviceOverviewData.fromJson(Map<String, dynamic> json) =>
@@ -241,6 +261,7 @@ class DeviceOverviewData {
         weather: json["weather"] != null
             ? WeatherInfo.fromJson(json["weather"])
             : null,
+        soc: (json["soc"] as num?)?.toInt(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -256,6 +277,7 @@ class DeviceOverviewData {
         "lastUpdate": lastUpdate,
         "plant": plant?.toJson(),
         "weather": weather?.toJson(),
+        "soc": soc,
       };
 }
 
@@ -288,7 +310,7 @@ class WeatherInfo {
   int? windDirection;
   double? precipitation;
   int? cloudCover;
-  int? uvIndex;
+  double? uvIndex;
 
   WeatherInfo({
     this.temperature,
@@ -311,7 +333,7 @@ class WeatherInfo {
         windDirection: (json["windDirection"] as num?)?.toInt(),
         precipitation: (json["precipitation"] as num?)?.toDouble(),
         cloudCover: (json["cloudCover"] as num?)?.toInt(),
-        uvIndex: (json["uvIndex"] as num?)?.toInt(),
+        uvIndex: (json["uvIndex"] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {

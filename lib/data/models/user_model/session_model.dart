@@ -17,7 +17,9 @@ class SessionModel {
 
   factory SessionModel.fromJson(Map<String, dynamic> json) {
     // Check if the JSON contains the nested 'data' object with 'sessions'
-    if (json.containsKey('data') && json['data'] is Map && json['data']['sessions'] is List) {
+    if (json.containsKey('data') &&
+        json['data'] is Map &&
+        json['data']['sessions'] is List) {
       return SessionModel(
         sessions: (json['data']['sessions'] as List<dynamic>)
             .map((item) => SessionModel.fromJson(item as Map<String, dynamic>))

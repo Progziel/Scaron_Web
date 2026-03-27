@@ -10,65 +10,60 @@ import '../../../../../../../core/widgets/elios_png_asset.dart';
 import '../../../../../../logic/plant_management/plant_detail/plant_detail_state.dart';
 
 class WeatherComponent extends StatelessWidget {
-  
   const WeatherComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PlantDetailCubit, PlantDetailState>(
-      builder: (context,state) {
-        final cubit = context.read<PlantDetailCubit>();
-        return Expanded(
-          child: EliosContainerLayout(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                       StringKeys.weatherTodayText,
-                        style: AppStyles.subHeading2()
-                      ),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          const Icon(Icons.calendar_today,
-                              size: 15, color: Colors.orange),
-                          const SizedBox(width: 6),
-                          Text(
-                           DateHelpers.formatDateICU(DateTime.now()),
-                            style: AppStyles.body2()
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
+        builder: (context, state) {
+      final cubit = context.read<PlantDetailCubit>();
+      return Expanded(
+        child: EliosContainerLayout(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(StringKeys.weatherTodayText,
+                        style: AppStyles.subHeading2()),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        const Icon(Icons.calendar_today,
+                            size: 15, color: Colors.orange),
+                        const SizedBox(width: 6),
+                        Text(DateHelpers.formatDateICU(DateTime.now()),
+                            style: AppStyles.body2()),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
                         "${cubit.state.plantOverView?.weather?.temperature ?? 0}°C",
-                        style: AppStyles.heading()
+                        style: AppStyles.heading()),
+                    const SizedBox(height: 4),
+                    const Text(
+                      StringKeys.midRainText,
+                      style: TextStyle(
+                        color: Color(0xffADADB4),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
                       ),
-                      const SizedBox(height: 4),
-                      const Text(
-                       StringKeys.midRainText,
-                        style: TextStyle(
-                          color: Color(0xffADADB4),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                  EliosPngAsset(image: AppImages.weather,scale: 1.5,),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+                EliosPngAsset(
+                  image: AppImages.weather,
+                  scale: 1.5,
+                ),
+              ],
             ),
           ),
-        );
-      }
-    );
-    
+        ),
+      );
+    });
   }
 }

@@ -48,6 +48,6 @@ class ActivityLogState {
         logsPaginate: Paginate<ActivityLogModel>.empty(),
         searchQuery: '',
         dateFilter: '',
-       logsFilters: null,
+        logsFilters: null,
       );
 }

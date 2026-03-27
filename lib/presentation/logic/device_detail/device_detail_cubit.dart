@@ -2,6 +2,7 @@ import 'dart:developer' as developer show log;
 import 'package:bloc/bloc.dart';
 import 'package:elios_app/presentation/logic/reporting/device_repository.dart/device_repo.dart';
 import 'package:elios_app/initializer.dart' show sl;
+import 'dart:async';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 
 class DeviceDetailCubit extends Cubit<DeviceDetailState> {
@@ -13,7 +14,7 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
       : super(DeviceDetailState.empty());
 
   // Get device detail by GoodsID
-  Future<void> getDeviceDetailByGoodsId() async {
+  Future<void> getDeviceDetailByGoodsId({bool isRefresh = false}) async {
     if (goodsId.isEmpty) {
       developer.log('goodsId is empty, skipping API call',
           name: 'DeviceDetailCubit');
@@ -27,7 +28,9 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
 
     developer.log('Fetching device detail for GoodsID: $goodsId',
         name: 'DeviceDetailCubit');
-    emit(state.copyWith(isLoading: true, errorMessage: null));
+    if (!isRefresh) {
+      emit(state.copyWith(isLoading: true, errorMessage: null));
+    }
     final response =
         await deviceRepository.getDeviceDetailByGoodsId(goodsId: goodsId);
     response.fold(
@@ -71,5 +74,10 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
         emit(state.copyWith(deviceFlow: deviceFlow));
       },
     );
+  }
+
+  @override
+  Future<void> close() {
+    return super.close();
   }
 }

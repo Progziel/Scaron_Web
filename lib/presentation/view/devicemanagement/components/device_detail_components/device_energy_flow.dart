@@ -11,8 +11,8 @@ import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.d
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:graphite/graphite.dart';
 import '../../../../../core/styles/theme/app_color.dart';
+import '../../../../../core/widgets/spider_view/animated_flow_path.dart';
 import '../../../../../core/widgets/spider_view/no_data_flow_diagram.dart';
 import 'device_generator_detail_dialog.dart';
 
@@ -221,14 +221,11 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
 
   Widget _buildFlowDiagram(DeviceFlowModel deviceFlow,
       {required String goodIds, required String email}) {
-    // Build NodeInput list for DirectGraph
-    final nodeInputs = _buildGraphiteNodes(deviceFlow);
-
     // Auto-scale on first render
-    if (!_hasAutoScaled && nodeInputs.isNotEmpty) {
+    if (!_hasAutoScaled) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          _autoScale(nodeInputs.length);
+          _autoScale(deviceFlow.children.length + 1);
         }
       });
     }
@@ -389,20 +386,12 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                     },
                     child: Container(
                       alignment: Alignment.center,
-                      child: DirectGraph(
-                        list: nodeInputs,
-                        centered: true,
-                        defaultCellSize: const Size(130.0, 130.0),
-                        cellPadding: const EdgeInsets.all(35),
-                        orientation: MatrixOrientation.Vertical,
-                        nodeBuilder: (context, node) {
-                          final deviceNode = _findNode(deviceFlow, node.id);
-                          if (deviceNode == null)
-                            return const SizedBox.shrink();
-
-                          final isCenter = node.id == deviceFlow.id;
-                          return _buildEnergyNodeWidget(deviceNode, isCenter,
-                              () {
+                      width: 1000,
+                      height: 800,
+                      child: _CustomSpiderLayout(
+                        deviceFlow: deviceFlow,
+                        buildNode: (node, isCenter) {
+                          return _buildEnergyNodeWidget(node, isCenter, () {
                             showDialog(
                               context: context,
                               builder: (_) => GeneratorQuickDetailDialog(
@@ -439,11 +428,11 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
 
     double newScale;
     if (totalNodeCount > 10) {
-      newScale = 0.75;
+      newScale = 0.5;
     } else if (totalNodeCount > 5) {
-      newScale = 0.9;
+      newScale = 0.65;
     } else {
-      newScale = 1.0;
+      newScale = 0.8;
     }
 
     Future.delayed(const Duration(milliseconds: 100), () {
@@ -452,60 +441,6 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
         _hasAutoScaled = true;
       }
     });
-  }
-
-  List<NodeInput> _buildGraphiteNodes(DeviceFlowModel deviceFlow) {
-    final Map<String, List<String>> edges = <String, List<String>>{};
-    final Set<String> allIds = <String>{};
-
-    // Add center node (INVERTER)
-    allIds.add(deviceFlow.id);
-
-    // Add all children and create edges
-    for (var child in deviceFlow.children) {
-      allIds.add(child.id);
-      edges.putIfAbsent(deviceFlow.id, () => []).add(child.id);
-    }
-
-    final List<NodeInput> result = <NodeInput>[];
-    for (final id in allIds) {
-      final List<String> nextIds = edges[id] ?? <String>[];
-      result.add(
-        NodeInput(
-          id: id,
-          next: nextIds
-              .map(
-                (outcome) =>
-                    EdgeInput(type: EdgeArrowType.one, outcome: outcome),
-              )
-              .toList(),
-        ),
-      );
-    }
-
-    return result;
-  }
-
-  DeviceFlowNode? _findNode(DeviceFlowModel deviceFlow, String id) {
-    if (deviceFlow.id == id) {
-      return DeviceFlowNode(
-        id: deviceFlow.id,
-        deviceType: deviceFlow.deviceType,
-        value: null, // Center node doesn't have a value
-      );
-    }
-
-    for (var child in deviceFlow.children) {
-      if (child.id == id) {
-        return DeviceFlowNode(
-          id: child.id,
-          deviceType: child.deviceType,
-          value: child.value,
-        );
-      }
-    }
-
-    return null;
   }
 
   Color _getColorForType(String deviceType) {
@@ -518,6 +453,10 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
         return Colors.green;
       case 'GENERATOR':
         return Colors.purple;
+      case 'EPS':
+        return Colors.brown;
+      case 'INVERTER':
+        return Colors.teal;
       case 'LOADCONSUMED':
       case 'LOAD':
         return Colors.red;
@@ -528,7 +467,17 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
 
   Widget _buildEnergyNodeWidget(
       DeviceFlowNode node, bool isCentral, Function() onTap) {
-    final Color nodeColor = _getColorForType(node.deviceType);
+    // Determine if backend returned 'null' for value parameters dynamically
+    bool isNullValue = false;
+    if (!isCentral && node.value != null) {
+      String firstPart = node.value!.split('-').first.trim().toLowerCase();
+      if (firstPart == 'null') {
+        isNullValue = true;
+      }
+    }
+
+    final Color nodeColor =
+        isNullValue ? Colors.grey : _getColorForType(node.deviceType);
     final IconData nodeIcon = _getIconForType(node.deviceType);
 
     final double size = isCentral ? 130.0 : 110.0;
@@ -568,16 +517,39 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            if (!isCentral && node.value != null) ...[
+            if (!isCentral &&
+                node.value != null &&
+                node.value!.isNotEmpty &&
+                !isNullValue) ...[
               const SizedBox(height: 2),
-              Text(
-                '${node.value!.toStringAsFixed(1)} kW',
-                style: TextStyle(
-                  fontSize: fontSize - 2,
-                  fontWeight: FontWeight.bold,
-                  color: nodeColor,
-                ),
-              ),
+              ...node.value!.split('-').map((part) {
+                String trimmed = part.trim();
+                if (trimmed.isEmpty) return const SizedBox.shrink();
+
+                String displayText = trimmed;
+                if (!trimmed.contains('%') &&
+                    !trimmed.toUpperCase().contains('W')) {
+                  double? parsed = double.tryParse(trimmed);
+                  if (parsed != null) {
+                    if (parsed == parsed.roundToDouble()) {
+                      displayText = '${parsed.toInt()} W';
+                    } else {
+                      displayText = '${parsed.toStringAsFixed(1)} W';
+                    }
+                  } else {
+                    displayText = '$trimmed W';
+                  }
+                }
+
+                return Text(
+                  displayText,
+                  style: TextStyle(
+                    fontSize: fontSize - 2,
+                    fontWeight: FontWeight.bold,
+                    color: nodeColor,
+                  ),
+                );
+              }),
             ],
           ],
         ),
@@ -595,6 +567,10 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
         return Icons.battery_charging_full;
       case 'GENERATOR':
         return Icons.settings_input_component;
+      case 'EPS':
+        return Icons.offline_bolt_outlined;
+      case 'INVERTER':
+        return Icons.bolt;
       case 'LOADCONSUMED':
       case 'LOAD':
         return Icons.home;
@@ -604,15 +580,138 @@ class _DeviceEnergyFlowState extends State<DeviceEnergyFlow> {
   }
 }
 
-// Helper class to represent a device flow node
 class DeviceFlowNode {
   final String id;
   final String deviceType;
-  final double? value;
+  final String? value;
 
   DeviceFlowNode({
     required this.id,
     required this.deviceType,
     this.value,
   });
+}
+
+class _CustomSpiderLayout extends StatelessWidget {
+  final DeviceFlowModel deviceFlow;
+  final Widget Function(DeviceFlowNode node, bool isCentral) buildNode;
+
+  const _CustomSpiderLayout({
+    required this.deviceFlow,
+    required this.buildNode,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final Map<String, DeviceFlowNode> nodes = {};
+    for (var child in deviceFlow.children) {
+      nodes[child.deviceType.toUpperCase()] = DeviceFlowNode(
+        id: child.id,
+        deviceType: child.deviceType,
+        value: child.value,
+      );
+    }
+
+    final inverterNode =
+        DeviceFlowNode(id: deviceFlow.id, deviceType: deviceFlow.deviceType);
+
+    final double width = 1000;
+    final double height = 800;
+    final Offset invPos = Offset(width / 2, height * 0.35);
+
+    final Map<String, Offset> positions = {
+      'PV': Offset(width * 0.15, height * 0.35),
+      'GRID': Offset(width * 0.85, height * 0.35),
+      'BATTERY': Offset(width / 2, height * 0.8),
+      'LOAD': Offset(width * 0.8, height * 0.8),
+      'LOADCONSUMED': Offset(width * 0.8, height * 0.8),
+      'EPS': Offset(width * 0.2, height * 0.8),
+      'GENERATOR': Offset(width * 0.2, height * 0.8),
+      'INVERTER': Offset(
+          width * 0.5, height * 0.6), // Just in case an Inverter child exists
+    };
+
+    String batteryDir =
+        (deviceFlow.meta?['batteryDirection']?.toString() ?? 'charge')
+            .toLowerCase();
+    String gridDir = (deviceFlow.meta?['gridDirection']?.toString() ?? 'import')
+        .toLowerCase();
+
+    List<Widget> children = [];
+
+    // Draw animated lines
+    nodes.forEach((key, node) {
+      final pos = positions[key] ??
+          Offset(width * 0.5 + (nodes.keys.toList().indexOf(key)) * 100,
+              height * 0.5);
+
+      Offset startPos = invPos;
+      Offset endPos = pos;
+
+      // Logic to reverse animation dots based on directional definitions
+      if (key == 'GRID' && gridDir == 'import') {
+        startPos = pos;
+        endPos = invPos;
+      } else if (key == 'BATTERY' && batteryDir == 'discharge') {
+        startPos = pos;
+        endPos = invPos;
+      } else if (key == 'PV') {
+        startPos = pos;
+        endPos = invPos;
+      }
+
+      bool isActive = false;
+      if (node.value != null && node.value!.trim().isNotEmpty) {
+        String firstPart = node.value!.split('-').first.trim().toLowerCase();
+        double? val = double.tryParse(firstPart);
+        if (val != null && val > 0.0) {
+          isActive = true;
+        }
+      }
+
+      Color lineColor = isActive ? Colors.green : Colors.grey;
+
+      children.add(
+        Positioned.fill(
+          child: AnimatedFlowLinePainter(
+            start: startPos,
+            end: endPos,
+            color: lineColor,
+            strokeWidth: 2.5,
+            duration: const Duration(milliseconds: 2500),
+            isAnimating: isActive,
+          ),
+        ),
+      );
+    });
+
+    Widget buildPositionedNode(
+        Offset pos, DeviceFlowNode node, bool isCentral) {
+      final double size = isCentral ? 130.0 : 110.0;
+      return Positioned(
+        left: pos.dx - size / 2,
+        top: pos.dy - size / 2,
+        child: buildNode(node, isCentral),
+      );
+    }
+
+    // Attach positioned widget circles over the lines
+    nodes.forEach((key, node) {
+      final pos = positions[key] ??
+          Offset(width * 0.5 + (nodes.keys.toList().indexOf(key)) * 100,
+              height * 0.5);
+      children.add(buildPositionedNode(pos, node, false));
+    });
+
+    children.add(buildPositionedNode(invPos, inverterNode, true));
+
+    return SizedBox(
+      width: width,
+      height: height,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: children,
+      ),
+    );
+  }
 }

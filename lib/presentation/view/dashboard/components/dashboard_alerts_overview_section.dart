@@ -37,8 +37,10 @@ class _DashboardAlertsOverviewSectionState
         }
 
         // Get counts from API data
-        final int activeCount = state.alertsPaginate.activeCount; // totalResolvedNum
-        final int inactiveCount = state.alertsPaginate.inactiveCount; // total_error_num
+        final int activeCount =
+            state.alertsPaginate.activeCount; // totalResolvedNum
+        final int inactiveCount =
+            state.alertsPaginate.inactiveCount; // total_error_num
         final int total = state.alertsPaginate.totalCount;
 
         return EliosCommonCard(

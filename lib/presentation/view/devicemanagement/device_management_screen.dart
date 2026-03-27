@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:elios_app/core/utils/extension.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_chart_custom.dart';
 import 'package:elios_app/presentation/view/devicemanagement/components/device_overview_section.dart';
@@ -18,8 +19,33 @@ class DevicemanagementScreen extends StatefulWidget {
 }
 
 class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
+  late DeviceListCubit _cubit;
+  Timer? _timer;
 
-  
+  @override
+  void initState() {
+    super.initState();
+    _cubit = DeviceListCubit();
+    _timer = Timer.periodic(const Duration(minutes: 5), (_) {
+      if (mounted) {
+        // Only run fetch if the screen is currently visible top-most
+        final bool isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
+        if (isCurrent) {
+          _cubit.refresh();
+          _cubit.refreshOverview();
+          _cubit.refreshChart();
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _cubit.close();
+    super.dispose();
+  }
+
   DeviceType selectedDeviceType = DeviceType.total;
   String _mapDeviceTypeToString(DeviceType type) {
     switch (type) {
@@ -34,12 +60,8 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<DeviceListCubit>(
-          create: (context) => DeviceListCubit(),
-        ),
-      ],
+    return BlocProvider<DeviceListCubit>.value(
+      value: _cubit,
       child: Builder(builder: (context) {
         return BlocBuilder<DeviceListCubit, DeviceListState>(
           builder: (context, state) {

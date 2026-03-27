@@ -8,7 +8,9 @@ class PlantAlertsCubit extends Cubit<PlantAlertsState> {
   final repository = PlantAlertRepository();
 
   PlantAlertsCubit() : super(const PlantAlertsState());
+
   final searchController = TextEditingController();
+  
   Future<void> fetchAlerts({
     required String memberId,
     required String autoGroupId,

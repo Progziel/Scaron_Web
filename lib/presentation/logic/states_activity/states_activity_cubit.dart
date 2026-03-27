@@ -2,12 +2,11 @@ import 'package:elios_app/data/repositories/states_activity/states_activity_repo
 import 'package:elios_app/presentation/logic/states_activity/states_activity_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/initializer.dart';
-
 import '../../../core/utils/app_logger_util.dart';
 
 class StatesActivityCubit extends Cubit<StatesActivityState> {
-  
-  final StatesActivityRepository statesActivityRepository = sl<StatesActivityRepository>();
+  final StatesActivityRepository statesActivityRepository =
+      sl<StatesActivityRepository>();
 
   StatesActivityCubit() : super(StatesActivityState.initial()) {
     AppLogger.info('StatesActivityCubit constructor called');
@@ -21,7 +20,7 @@ class StatesActivityCubit extends Cubit<StatesActivityState> {
     }
 
     AppLogger.info('Fetching states activity data');
-    
+
     final response = await statesActivityRepository.getStatesActivity();
 
     response.fold(

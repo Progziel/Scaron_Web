@@ -1,5 +1,3 @@
-
-
 import '../../../../data/models/plant_model/device_flow_detail.dart';
 
 class DeviceFlowDetailState {
@@ -13,7 +11,7 @@ class DeviceFlowDetailState {
     this.details,
   });
 
-  factory DeviceFlowDetailState.initial() =>  DeviceFlowDetailState();
+  factory DeviceFlowDetailState.initial() => DeviceFlowDetailState();
 
   DeviceFlowDetailState copyWith({
     bool? isLoading,

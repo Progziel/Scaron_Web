@@ -1,5 +1,4 @@
 import 'package:elios_app/data/models/plant_model/plant_over_view_model.dart';
-
 import '../../../../data/models/plant_model/plant_management_model.dart';
 
 class PlantDetailState {

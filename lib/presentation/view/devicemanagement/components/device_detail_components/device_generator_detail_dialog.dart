@@ -11,7 +11,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/translation/string_keys.dart';
 
-
 class GeneratorQuickDetailDialog extends StatelessWidget {
   final String goodsId;
   final String email;
@@ -51,26 +50,26 @@ class _DialogBody extends StatelessWidget {
       color: AppColors.white,
       padding: EdgeInsets.all(10),
       child: Column(
-    
         children: [
-        
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                 Text(
-                  StringKeys.generatorDetails,
-                  style: AppStyles.subHeading(color: AppColors.textPrimary)
-                ),
+                Text(StringKeys.generatorDetails,
+                    style: AppStyles.subHeading(color: AppColors.textPrimary)),
                 IconButton(
-                  icon: const Icon(Icons.close,),
+                  icon: const Icon(
+                    Icons.close,
+                  ),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             ),
           ),
-          Divider(color: AppColors.lightGrey,),
+          Divider(
+            color: AppColors.lightGrey,
+          ),
           Flexible(
             child: BlocBuilder<DeviceGeneratorCubit, DeviceGeneratorState>(
               builder: (context, state) {
@@ -78,25 +77,27 @@ class _DialogBody extends StatelessWidget {
                 if (state.isLoading) {
                   return const Center(child: AppIndicator());
                 }
-            
+
                 // ----- No Data -----
                 if (state.generatorDetail == null) {
-                  return NoDataWidget(showRefresh: false,);
+                  return NoDataWidget(
+                    showRefresh: false,
+                  );
                 }
-            
+
                 final detail = state.generatorDetail!;
                 final basic = detail.basicInfo;
                 final genForce = detail.genForce;
-            
+
                 // Status color / text
                 final statusText = genForce?.description ?? 'Unknown';
                 final statusColor = switch (genForce?.value) {
-                  0 => Colors.grey,   // Auto
-                  1 => Colors.green,  // On
-                  2 => Colors.red,    // Off
+                  0 => Colors.grey, // Auto
+                  1 => Colors.green, // On
+                  2 => Colors.red, // Off
                   _ => Colors.grey,
                 };
-            
+
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10.0),
                   child: Column(
@@ -105,7 +106,8 @@ class _DialogBody extends StatelessWidget {
                       SpaceH20(),
                       Row(
                         children: [
-                           Text(StringKeys.generatorStatus, style: AppStyles.body()),
+                          Text(StringKeys.generatorStatus,
+                              style: AppStyles.body()),
                           const Spacer(),
                           Icon(Icons.circle, color: statusColor, size: 20),
                           const SizedBox(width: 6),
@@ -114,35 +116,41 @@ class _DialogBody extends StatelessWidget {
                       ),
                       SpaceH10(),
                       // Data rows
-                      _row(StringKeys.powerOutput, ConversionUtils.formatPower(basic?.powerOutput ?? 0)),
-                      _row(StringKeys.voltageOutput, '${basic?.voltageOutput ?? 0} V'),
-                         
-                      _row(StringKeys.capacity, ConversionUtils.formatPower(basic?.capacity ?? 0)),
+                      _row(StringKeys.powerOutput,
+                          ConversionUtils.formatPower(basic?.powerOutput ?? 0)),
+                      _row(StringKeys.voltageOutput,
+                          '${basic?.voltageOutput ?? 0} V'),
+
+                      _row(StringKeys.capacity,
+                          ConversionUtils.formatPower(basic?.capacity ?? 0)),
                       _row(StringKeys.frequency, '${basic?.frequency ?? 0} Hz'),
-                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                      Text(StringKeys.generatorInfo,style: AppStyles.body2(),),
-                       TextButton(
-                          onPressed: () {
-                            Navigator.of(context).pop(); // close dialog
-                            onViewFull();
-                          },
-                        
-                          child:  Text(
-                          StringKeys.viewAll,
-                            style: AppStyles.body2(color: AppColors.primary ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            StringKeys.generatorInfo,
+                            style: AppStyles.body2(),
                           ),
-                          style: TextButton.styleFrom(
-                            backgroundColor: AppColors.primary.withOpacity(0.1),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context).pop(); // close dialog
+                              onViewFull();
+                            },
+                            child: Text(
+                              StringKeys.viewAll,
+                              style: AppStyles.body2(color: AppColors.primary),
+                            ),
+                            style: TextButton.styleFrom(
+                              backgroundColor:
+                                  AppColors.primary.withOpacity(0.1),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8)),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 8),
+                            ),
                           ),
-                        ),
-                     ],)
-                    
-                              
-                      
+                        ],
+                      )
                     ],
                   ),
                 );

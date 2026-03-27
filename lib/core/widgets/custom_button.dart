@@ -38,7 +38,9 @@ class CustomButton extends StatelessWidget {
       child: Container(
         width: width,
         height: height ?? 60,
-        padding:  EdgeInsets.symmetric(horizontal:isPadding == true ? 20 : 0, vertical:isPadding == true ? 10.0 : 0.0),
+        padding: EdgeInsets.symmetric(
+            horizontal: isPadding == true ? 20 : 0,
+            vertical: isPadding == true ? 10.0 : 0.0),
         decoration: BoxDecoration(
           color: backgroundColor ?? Colors.transparent,
           border: Border.all(
@@ -49,7 +51,9 @@ class CustomButton extends StatelessWidget {
         ),
         child: Center(
             child: isLoading
-                ?  AppIndicator( isPrimary: isPrimaryLoader  ,)
+                ? AppIndicator(
+                    isPrimary: isPrimaryLoader,
+                  )
                 : trailing != null
                     ? Row(
                         mainAxisSize: MainAxisSize.min,

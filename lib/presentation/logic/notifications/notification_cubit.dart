@@ -8,7 +8,6 @@ import '../../../initializer.dart';
 import 'notification_state.dart';
 
 class NotificationCubit extends Cubit<NotificationState> {
-  
   final notificationRepository = sl<NotificationRepository>();
   final ScrollController scrollController = ScrollController();
   int currentPage = 1;
@@ -18,8 +17,8 @@ class NotificationCubit extends Cubit<NotificationState> {
   String date = '';
 
   NotificationCubit() : super(NotificationState.initial()) {
-    (showLoading: true);
     setupScrollListener();
+    fetchNotifications(showLoading: true);
   }
 
   void setupScrollListener() {
@@ -53,10 +52,14 @@ class NotificationCubit extends Cubit<NotificationState> {
       if (date.isNotEmpty) 'date': date,
     };
 
+    final userId = localStorage.getUser()?.id ?? '';
+    AppLogger.info(
+        'Fetching notifications for user: $userId, page: $currentPage, query: $extraQuery');
+
     final response = await notificationRepository.getNotifications(
       page: currentPage,
       extraQuery: extraQuery,
-      userId: localStorage.getUser()?.id ?? '',
+      userId: userId,
     );
 
     response.fold(

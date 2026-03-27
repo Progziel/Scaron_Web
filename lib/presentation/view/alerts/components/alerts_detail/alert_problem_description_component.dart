@@ -19,7 +19,7 @@ class AlertProblemDescriptionComponent extends StatelessWidget {
           const Text(
             StringKeys.problemdescriptionText,
             style: TextStyle(
-              fontSize: 20,
+               fontSize: 20,
               fontWeight: FontWeight.w600,
               color: Color(0xff4A4A68),
             ),

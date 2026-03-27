@@ -304,6 +304,18 @@ class _DeviceInformationState extends State<DeviceInformation> {
                         ],
                       );
                     }),
+                    if (device?.detail != null && device!.detail!.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      _buildDynamicSection('Detail', device.detail!),
+                    ],
+                    if (device?.hybridInfo != null && device!.hybridInfo!.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      _buildDynamicSection('Hybrid Info', device.hybridInfo!),
+                    ],
+                    if (device?.hybridDetailInfo != null && device!.hybridDetailInfo!.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      _buildDynamicSection('Hybrid Detail Info', device.hybridDetailInfo!),
+                    ],
                   ],
                 ),
             ],
@@ -311,6 +323,68 @@ class _DeviceInformationState extends State<DeviceInformation> {
         );
       },
     );
+  }
+
+  Widget _buildDynamicSection(String title, Map<String, dynamic> data) {
+    if (data.isEmpty) return const SizedBox.shrink();
+
+    return _buildSection(
+      title,
+      _buildDynamicFields(data),
+    );
+  }
+
+  List<Widget> _buildDynamicFields(Map<String, dynamic> data, {int depth = 0}) {
+    List<Widget> children = [];
+    data.forEach((key, value) {
+      if (value is Map) {
+        children.add(
+          Padding(
+            padding: EdgeInsets.only(left: depth * 16.0, top: 8.0, bottom: 4.0),
+            child: Text(
+              key,
+              style: AppStyles.body1().copyWith(fontWeight: FontWeight.bold),
+            ),
+          ),
+        );
+        children.addAll(_buildDynamicFields(Map<String, dynamic>.from(value), depth: depth + 1));
+      } else {
+        String displayValue;
+        if (value is List) {
+          displayValue = value.join(', ');
+        } else {
+          displayValue = value?.toString() ?? 'N/A';
+        }
+
+        children.add(
+          Padding(
+            padding: EdgeInsets.only(left: depth * 16.0, top: 5.0, bottom: 5.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: Text(key, style: AppStyles.body1().copyWith(
+                    fontWeight: depth == 0 ? FontWeight.w500 : FontWeight.normal,
+                  )),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 4,
+                  child: Text(
+                    displayValue,
+                    textAlign: TextAlign.right,
+                    style: AppStyles.body1(color: AppColors.textBlack),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+    });
+    return children;
   }
 
   Widget _buildSection(String title, List<Widget> children) {

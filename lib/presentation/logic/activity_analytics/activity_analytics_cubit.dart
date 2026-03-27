@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/initializer.dart';
 import '../../../core/utils/app_logger_util.dart';
 
-class ActivityAnalyticsCubit extends Cubit<ActivityAnalyticsState> {
+class   ActivityAnalyticsCubit extends Cubit<ActivityAnalyticsState> {
   final ActivityAnalyticsRepository activityAnalyticsRepository =
       sl<ActivityAnalyticsRepository>();
 

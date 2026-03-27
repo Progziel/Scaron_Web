@@ -7,7 +7,7 @@ import '../../../../data/models/device_model/device_view_model.dart';
 import '../../reporting/device_repository.dart/device_repo.dart';
 import 'plant_device_state.dart';
 
-class PlantDeviceCubit extends Cubit<PlantDeviceState> {
+class    PlantDeviceCubit extends Cubit<PlantDeviceState> {
   final DeviceRepository deviceRepository = sl<DeviceRepository>();
   final String autoId;
   final String email;

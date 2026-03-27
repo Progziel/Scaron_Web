@@ -4,6 +4,7 @@ import 'package:elios_app/core/utils/utils.dart';
 import 'package:elios_app/data/repositories/user_repository/user_repository.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:flutter/material.dart';
+import 'dart:async';
 import 'dart:developer' as developer;
 import '../../../data/enums/user_enums.dart';
 import 'user_management_state.dart';
@@ -14,14 +15,23 @@ import 'package:elios_app/data/models/user_model/user_model.dart';
 class UserManagementCubit extends Cubit<UserManagementState> {
   final UserRepository userRepository = sl<UserRepository>();
   final ScrollController scrollController = ScrollController();
+  Timer? _refreshTimer;
 
   UserManagementCubit() : super(UserManagementState.initial()) {
     if (localStorage.getBearerToken().isNotEmpty) {
       fetchUsers(showLoading: true);
     }
     setupScrollListener();
+    _startAutoRefresh();
     developer.log('UserManagementCubit initialized, instance: ${hashCode}',
         name: 'UserManagementCubit');
+  }
+
+  void _startAutoRefresh() {
+    _refreshTimer?.cancel();
+    _refreshTimer = Timer.periodic(const Duration(minutes: 5), (_) {
+      fetchUsers(showLoading: false);
+    });
   }
 
   void setupScrollListener() {
@@ -342,6 +352,7 @@ class UserManagementCubit extends Cubit<UserManagementState> {
 
   @override
   Future<void> close() {
+    _refreshTimer?.cancel();
     scrollController.dispose();
     return super.close();
   }

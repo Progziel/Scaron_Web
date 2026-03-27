@@ -7,11 +7,13 @@ class AppLogger {
       log('[$tag] $message');
     }
   }
- static void success(Object? message, {String tag = 'SUCCESS'}) {
+
+  static void success(Object? message, {String tag = 'SUCCESS'}) {
     if (kDebugMode) {
       log('[$tag] ✅ $message');
     }
   }
+
   static void error(Object? message, {String tag = 'ERROR'}) {
     if (kDebugMode) {
       log('[$tag] ❌ $message');

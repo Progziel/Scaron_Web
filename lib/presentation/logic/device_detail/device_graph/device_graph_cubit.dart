@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:bloc/bloc.dart';
 import '../../../../core/utils/app_logger_util.dart';
 
@@ -9,7 +10,6 @@ import 'device_graph_state.dart';
 class DeviceGraphCubit extends Cubit<DeviceGraphState> {
   final deviceThirdRepository = sl<DeviceThirdRepository>();
   final String goodsId;
-
   final String email;
 
   DeviceGraphCubit({required this.goodsId, required this.email})
@@ -21,7 +21,12 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
             'Production',
             'powerGrid',
             'Consumption',
-            'ConsumedDirectly'
+            'ConsumedDirectly',
+            'epsload',
+            'powerBattery',
+            'SOC',
+            'powerToGrid',
+            'powerFromGrid'
           }, // All visible by default
         )) {
     init();
@@ -177,5 +182,10 @@ class DeviceGraphCubit extends Cubit<DeviceGraphState> {
 
   void showOnlySeries(String seriesKey) {
     emit(state.copyWith(visibleSeries: {seriesKey}));
+  }
+
+  @override
+  Future<void> close() {
+    return super.close();
   }
 }

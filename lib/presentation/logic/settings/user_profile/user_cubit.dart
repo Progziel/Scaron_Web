@@ -1,4 +1,3 @@
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/data/repositories/user_repository/user_repository.dart';
 import 'package:elios_app/initializer.dart';
@@ -12,21 +11,21 @@ import 'user_state.dart';
 import 'dart:developer' as developer;
 
 class UserProfileCubit extends Cubit<UserProfileState> {
-  
-  final  userRepository = sl<UserRepository>();
-  final  UploadImageCubit uploadImageCubit;
-  late TextEditingController nameController; 
+  final userRepository = sl<UserRepository>();
+  final UploadImageCubit uploadImageCubit;
+  late TextEditingController nameController;
   late TextEditingController emailController;
   late TextEditingController phoneNumberController;
   late TextEditingController addressController;
 
   UserProfileCubit({required this.uploadImageCubit})
-    : super(UserProfileState.initial()) {
+      : super(UserProfileState.initial()) {
     _initializeControllers();
   }
-void init(){
-   fetchUserById();
-}
+  void init() {
+    fetchUserById();
+  }
+
   void _initializeControllers() {
     nameController = TextEditingController();
     emailController = TextEditingController();
@@ -54,7 +53,8 @@ void init(){
         addressController.text = result.address ?? '';
         // uploadImageCubit.state.profileImageUrl = result.profileImage;
 
-        developer.log('User fetched: ${result.toJson()}', name: 'UserProfileCubit');
+        developer.log('User fetched: ${result.toJson()}',
+            name: 'UserProfileCubit');
 
         emit(
           state.copyWith(isLoading: false, user: result, errorMessage: null),
@@ -101,13 +101,10 @@ void init(){
           message: StringKeys.updatedSuccess,
           type: SnackbarType.success,
         );
-           emit(state.copyWith(isUpdateLoading: false));
-           AppLogger.info('${userImage}');
+        emit(state.copyWith(isUpdateLoading: false));
+        AppLogger.info('${userImage}');
         // await fetchUserById();
-
-       
       },
     );
   }
- 
 }

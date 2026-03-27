@@ -1,6 +1,6 @@
+import 'dart:async';
 import 'package:bloc/bloc.dart';
 import '../../../../core/utils/app_logger_util.dart';
-
 import '../../../../data/repositories/third_party_repository/device_repository/battery_graph_repo.dart';
 import 'battery-graph_state.dart';
 
@@ -66,5 +66,10 @@ class DeviceBatteryGraphCubit extends Cubit<DeviceBatteryGraphState> {
   void updateDate(String date) {
     AppLogger.info('Updating date: date=$date');
     fetchBatteryGraph(date: date);
+  }
+
+  @override
+  Future<void> close() {
+    return super.close();
   }
 }

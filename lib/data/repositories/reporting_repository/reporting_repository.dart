@@ -8,6 +8,8 @@ import 'dart:convert';
 import 'package:elios_app/core/constants/app_constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:universal_html/html.dart' as html;
+import 'package:file_picker/file_picker.dart';
+import 'dart:io' as io;
 
 class ReportingRepository {
   /// Get list of device serial numbers
@@ -146,7 +148,7 @@ class ReportingRepository {
       // Get token from storage
 
       // Build URL with query parameters
-      final url = Uri.parse('${baseUrl}/api' '${AppUrls.exportReport}').replace(
+      final url = Uri.parse('$baseUrl${AppUrls.exportReport}').replace(
         queryParameters: {
           'sn': sn,
           'date': date,
@@ -179,23 +181,38 @@ class ReportingRepository {
         // Convert string to UTF-8 bytes
         final bytes = utf8.encode(csvString);
 
-        // Create blob with proper CSV content type
-        final blob = html.Blob([bytes], 'text/csv;charset=utf-8');
-        final downloadUrl = html.Url.createObjectUrlFromBlob(blob);
+        final fileName = 'report_${sn}_$date.csv';
 
-        final fileName =
-            'report_${sn}_${DateTime.now().millisecondsSinceEpoch}.csv';
-        final anchor = html.AnchorElement(href: downloadUrl)
-          ..setAttribute("download", fileName)
-          ..style.display = 'none';
+        if (kIsWeb) {
+            final blob = html.Blob([bytes], 'text/csv;charset=utf-8');
+            final downloadUrl = html.Url.createObjectUrlFromBlob(blob);
 
-        html.document.body?.append(anchor);
-        anchor.click();
-        anchor.remove();
+            final anchor = html.AnchorElement(href: downloadUrl)
+              ..setAttribute("download", fileName)
+              ..style.display = 'none';
 
-        html.Url.revokeObjectUrl(downloadUrl);
+            html.document.body?.append(anchor);
+            anchor.click();
+            anchor.remove();
 
-        AppLogger.info('✅ Report downloaded successfully: $fileName');
+            html.Url.revokeObjectUrl(downloadUrl);
+            AppLogger.info('✅ Report downloaded successfully on Web: $fileName');
+        } else {
+            String? outputFile = await FilePicker.platform.saveFile(
+                dialogTitle: 'Save Report CSV',
+                fileName: fileName,
+                type: FileType.custom,
+                allowedExtensions: ['csv'],
+            );
+            
+            if (outputFile != null) {
+                final io.File file = io.File(outputFile);
+                await file.writeAsBytes(bytes);
+                AppLogger.info('✅ Report downloaded successfully locally to: $outputFile');
+            } else {
+                AppLogger.info('⚠️ Download cancelled by the user');
+            }
+        }
       } else {
         AppLogger.error(
             '❌ Failed to download report. Status: ${response.statusCode}');

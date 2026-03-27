@@ -115,26 +115,19 @@ class AppImages {
   static const filterEdit = "$baseDir/filter_edit.png";
   static const arrowRight = "$baseDir/arrow_right.png";
 
+  static const placeHolder = 'assets/images/placeHolder.png';
+  static const avatar = 'assets/images/avatar.png';
+  static const support = 'assets/images/support.png';
+  static const uploadImage = 'assets/images/uploadImage.png';
 
-  static const placeHolder  = 'assets/images/placeHolder.png';
-  static const avatar       = 'assets/images/avatar.png';
-  static const support      = 'assets/images/support.png';
-  static const uploadImage  = 'assets/images/uploadImage.png';
+  static const info = '$baseDir/info.png';
+  static const plantIcon = '$baseDir/plantIcon.png';
+  static const batteryIcon = '$baseDir/batteryIcon.png';
+  static const inverterIcon = '$baseDir/inverterIcon.png';
+  static const noDeviceImg = '$baseDir/nodata.png';
+  static const battery = '$baseDir/battery.png';
 
-
-  static const info          = '$baseDir/info.png';
-  static const plantIcon     = '$baseDir/plantIcon.png';
-  static const batteryIcon   = '$baseDir/batteryIcon.png';
-  static const inverterIcon  = '$baseDir/inverterIcon.png';
-     static const noDeviceImg = '$baseDir/nodata.png';
-     static const battery = '$baseDir/battery.png';
-
-
- 
-
-
-
-//icons  
+//icons
 //Plant Detail
   static const sn = '$baseDirIcon/sn.png';
   static const deviceIcon = '$baseDirIcon/device.png';

@@ -9,7 +9,7 @@ import 'package:universal_html/html.dart' as html;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Load environment variables first
   try {
     await dotenv.load(fileName: ".env");
@@ -19,17 +19,16 @@ Future<void> main() async {
     debugPrint('Error: $e');
     // Continue with default values from app_constants.dart
   }
-  
+
   try {
     // Initialize with timeout to prevent hanging
-    await Initializer.initialize()
-        .timeout(
-          const Duration(seconds: 30),
-          onTimeout: () {
-            debugPrint('Initialization timeout - continuing anyway');
-          },
-        );
-    
+    await Initializer.initialize().timeout(
+      const Duration(seconds: 30),
+      onTimeout: () {
+        debugPrint('Initialization timeout - continuing anyway');
+      },
+    );
+
     NotificationService.init();
     final savedThemeMode = await AdaptiveTheme.getThemeMode();
     runApp(EliosApp(savedTheme: savedThemeMode));
@@ -37,7 +36,7 @@ Future<void> main() async {
     // If initialization fails, still try to run the app
     debugPrint('Error during initialization: $e');
     debugPrint('Stack trace: $stackTrace');
-    
+
     // Try to run app anyway
     try {
       final savedThemeMode = await AdaptiveTheme.getThemeMode();

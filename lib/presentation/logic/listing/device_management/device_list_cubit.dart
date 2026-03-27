@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:async';
 import 'dart:developer' as developer;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/presentation/logic/listing/device_management/device_list_state.dart';
@@ -17,7 +18,6 @@ class DeviceListCubit extends Cubit<DeviceListState> {
   String searchQuery = '';
   DeviceListStatus selectedStatus = DeviceListStatus.total;
   String selectedDeviceType = 'ALL'; // New state for device type
-
   DeviceListCubit() : super(DeviceListState.initial()) {
     if (localStorage.getBearerToken().isNotEmpty) {
       fetchDevices(showLoading: true);

@@ -4,8 +4,6 @@ import 'package:elios_app/data/models/states_activity_model.dart';
 import 'package:elios_app/initializer.dart';
 
 class StatesActivityRepository {
-
-
   Future<Either<String, StatesActivityModel>> getStatesActivity() async {
     try {
       final response = await networkRepository.get(
@@ -14,7 +12,7 @@ class StatesActivityRepository {
 
       if (!response.failed) {
         final rawData = response.data['data'];
-        
+
         if (rawData is Map<String, dynamic>) {
           final statesActivity = StatesActivityModel.fromJson(rawData);
           return right(statesActivity);
@@ -22,12 +20,12 @@ class StatesActivityRepository {
           return left('Invalid data format received from server');
         }
       } else {
-        return left(response.message.isNotEmpty ? response.message : 'Failed to fetch states activity data');
+        return left(response.message.isNotEmpty
+            ? response.message
+            : 'Failed to fetch states activity data');
       }
     } catch (e) {
       return left('Network error: ${e.toString()}');
     }
   }
-
-  
 }

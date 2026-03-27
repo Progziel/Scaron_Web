@@ -9,6 +9,9 @@ class ChartContainer extends StatelessWidget {
   final GlobalKey<SfCartesianChartState>? chartKey;
   final Legend? legend;
   final double height;
+  final List<ChartAxis> axes;
+  final EdgeInsets margin;
+  final void Function(TrackballArgs)? onTrackballPositionChanging;
 
   const ChartContainer({
     Key? key,
@@ -19,6 +22,9 @@ class ChartContainer extends StatelessWidget {
     this.chartKey,
     this.legend,
     this.height = 300,
+    this.axes = const <ChartAxis>[],
+    this.margin = const EdgeInsets.all(10),
+    this.onTrackballPositionChanging,
   }) : super(key: key);
 
   @override
@@ -27,8 +33,11 @@ class ChartContainer extends StatelessWidget {
       height: height,
       child: SfCartesianChart(
         key: chartKey,
+        margin: margin,
+        onTrackballPositionChanging: onTrackballPositionChanging,
         primaryXAxis: primaryXAxis,
         primaryYAxis: primaryYAxis,
+        axes: axes,
         series: series,
         zoomPanBehavior: zoomPanBehavior,
         plotAreaBorderWidth: 0,

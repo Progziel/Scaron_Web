@@ -34,8 +34,9 @@ class StatesActivityModel {
       modbusWriteCount: json['modbusWriteCount'] ?? 0,
       percentages: Percentages.fromJson(json['percentages'] ?? {}),
       chartData: (json['chartData'] as List<dynamic>?)
-          ?.map((item) => ChartData.fromJson(item))
-          .toList() ?? [],
+              ?.map((item) => ChartData.fromJson(item))
+              .toList() ??
+          [],
     );
   }
 

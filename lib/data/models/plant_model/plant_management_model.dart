@@ -26,7 +26,6 @@ class PlantManagementModel {
   bool? notifyCustomer;
   String? autoID;
   String? customerEmail;
-  // String? tariffType;
   Customer? customer;
   Installer? installer;
 
