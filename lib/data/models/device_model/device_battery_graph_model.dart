@@ -7,6 +7,7 @@ class DeviceBatteryGraphModel {
   double? power;
   double? soc;
   double? voltage;
+  double? current;
 
   DeviceBatteryGraphModel({
     this.sn,
@@ -17,6 +18,7 @@ class DeviceBatteryGraphModel {
     this.power,
     this.soc,
     this.voltage,
+    this.current,
   });
 
   factory DeviceBatteryGraphModel.fromJson(Map<String, dynamic> json) {
@@ -50,6 +52,7 @@ class DeviceBatteryGraphModel {
       power: _parseDouble(json['power_1']),
       soc: _parseDouble(json['soc_1']),
       voltage: _parseDouble(json['v_TOTAL_1']),
+      current: _parseDouble(json['i_TOTAL_1']) ?? _parseDouble(json['i_1']),
     );
   }
 
@@ -73,6 +76,7 @@ class DeviceBatteryGraphModel {
       'power': power,
       'soc': soc,
       'voltage': voltage,
+      'current': current,
     };
   }
 }

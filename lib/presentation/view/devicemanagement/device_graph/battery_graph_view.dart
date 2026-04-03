@@ -11,7 +11,6 @@ import '../../../../core/utils/app_logger_util.dart';
 import '../../../../core/utils/spaces_util.dart';
 import '../../../../core/widgets/app_indicator.dart';
 import '../../../../core/widgets/no_data_widget.dart';
-import '../../../../core/widgets/text_field_widget.dart';
 import '../../../../data/models/device_model/device_battery_graph_model.dart';
 import '../../../logic/device_detail/device_graph/battery-graph_state.dart';
 import '../../../logic/device_detail/device_graph/battery_graph_cubit.dart';
@@ -48,9 +47,10 @@ class DeviceBatteryGraphCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    StringKeys.operatingData,
+                    'Battery Curve',
                     style: AppStyles.heading(fontSize: 18),
                   ),
                   const Spacer(),
@@ -64,11 +64,9 @@ class DeviceBatteryGraphCard extends StatelessWidget {
                       context.read<DeviceBatteryGraphCubit>().init();
                     },
                   ),
+                  _buildDatePicker(context, state),
                 ],
               ),
-              Align(
-                  alignment: AlignmentGeometry.topLeft,
-                  child: _buildDatePicker(context, state)),
               const SpaceH20(),
               if (state.status == DeviceBatteryGraphStatus.loading)
                 const Center(child: AppIndicator())
@@ -79,13 +77,8 @@ class DeviceBatteryGraphCard extends StatelessWidget {
                         "${DateTime.now().year}-${DateTime.now().month.toString().padLeft(2, '0')}-${DateTime.now().day.toString().padLeft(2, '0')}");
                   },
                 )
-              else if (state.status == DeviceBatteryGraphStatus.loaded &&
-                  state.data.isNotEmpty)
-                _buildDataIndicators(state.data)
               else
-                const SizedBox.shrink(),
-              const SpaceH20(),
-              _buildChart(state),
+                _buildChart(state),
             ],
           ),
         );
@@ -94,135 +87,50 @@ class DeviceBatteryGraphCard extends StatelessWidget {
   }
 
   Widget _buildDatePicker(BuildContext context, DeviceBatteryGraphState state) {
-    return SizedBox(
-      width: 160,
-      child: GestureDetector(
-        onTap: () async {
-          final DateTime? picked = await showDatePicker(
-            context: context,
-            initialDate: DateTime.parse(state.selectedDate),
-            firstDate: DateTime(2000),
-            lastDate: DateTime(3000),
-          );
-          if (picked != null) {
-            final formattedDate = DateFormat('yyyy-MM-dd').format(picked);
-            context.read<DeviceBatteryGraphCubit>().updateDate(formattedDate);
-          }
-        },
-        child: AbsorbPointer(
-            child: TextFieldWidget(
-          labelText: StringKeys.selectDate,
-          initialValue: DateFormat('MMM dd, yyyy')
-              .format(DateTime.parse(state.selectedDate)),
-        )),
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.grey.withOpacity(0.05),
+        borderRadius: BorderRadius.circular(8),
       ),
-    );
-  }
-
-  Widget _buildDataIndicators(List<DeviceBatteryGraphModel> data) {
-    if (data.isEmpty) return const SizedBox.shrink();
-
-    final totalPower =
-        data.fold<double>(0.0, (sum, item) => sum + (item.power ?? 0.0));
-    final totalChg =
-        data.fold<double>(0.0, (sum, item) => sum + (item.batteryChg ?? 0.0));
-    final totalDischg = data.fold<double>(
-        0.0, (sum, item) => sum + (item.batteryDischg ?? 0.0));
-    final avgSoc =
-        data.fold<double>(0.0, (sum, item) => sum + (item.soc ?? 0.0)) /
-            data.length;
-    final avgVoltage =
-        data.fold<double>(0.0, (sum, item) => sum + (item.voltage ?? 0.0)) /
-            data.length;
-    final avgTemp =
-        data.fold<double>(0.0, (sum, item) => sum + (item.avgTemp ?? 0.0)) /
-            data.length;
-
-    return Column(
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: _buildDataIndicator(
-                'Power',
-                '${totalPower.toStringAsFixed(2)}kW',
-                const Color(0xFFFF9500),
-              ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            icon: const Icon(Icons.chevron_left, color: Colors.grey),
+            onPressed: () {
+              final currentDate = DateTime.parse(state.selectedDate);
+              final prevDate = currentDate.subtract(const Duration(days: 1));
+              context.read<DeviceBatteryGraphCubit>().updateDate(DateFormat('yyyy-MM-dd').format(prevDate));
+            },
+          ),
+          GestureDetector(
+            onTap: () async {
+              final DateTime? picked = await showDatePicker(
+                context: context,
+                initialDate: DateTime.parse(state.selectedDate),
+                firstDate: DateTime(2000),
+                lastDate: DateTime(3000),
+              );
+              if (picked != null) {
+                final formattedDate = DateFormat('yyyy-MM-dd').format(picked);
+                context.read<DeviceBatteryGraphCubit>().updateDate(formattedDate);
+              }
+            },
+            child: Text(
+              state.selectedDate,
+              style: AppStyles.body1(color: AppColors.textBlack),
             ),
-            Expanded(
-              child: _buildDataIndicator(
-                'Charge',
-                '${totalChg.toStringAsFixed(2)}kW',
-                const Color(0xFF2196F3),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _buildDataIndicator(
-                'Discharge',
-                '${totalDischg.toStringAsFixed(2)}kW',
-                const Color(0xFFE53935),
-              ),
-            ),
-            Expanded(
-              child: _buildDataIndicator(
-                'Avg SOC',
-                '${avgSoc.toStringAsFixed(2)}%',
-                const Color(0xFF4CAF50),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _buildDataIndicator(
-                'Avg Voltage',
-                '${avgVoltage.toStringAsFixed(2)}V',
-                const Color(0xFF9C27B0),
-              ),
-            ),
-            Expanded(
-              child: _buildDataIndicator(
-                'Avg Temp',
-                '${avgTemp.toStringAsFixed(2)}°C',
-                const Color(0xFF607D8B),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDataIndicator(
-    String label,
-    String value,
-    Color color, {
-    bool isFullWidth = false,
-  }) {
-    return Row(
-      children: [
-        Container(
-          width: 15,
-          height: 15,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          '$label: ',
-          style: AppStyles.body(),
-        ),
-        Text(
-          value,
-          style: AppStyles.body(color: AppColors.textBlack),
-        ),
-      ],
+          ),
+          IconButton(
+            icon: const Icon(Icons.chevron_right, color: Colors.grey),
+            onPressed: () {
+              final currentDate = DateTime.parse(state.selectedDate);
+              final nextDate =  currentDate.add(const Duration(days: 1));
+              context.read<DeviceBatteryGraphCubit>().updateDate(DateFormat('yyyy-MM-dd').format(nextDate));
+            },
+          ),
+        ],
+      ),
     );
   }
 
@@ -235,37 +143,31 @@ class DeviceBatteryGraphCard extends StatelessWidget {
       );
     }
 
-    // Series definition
+    // Series definition matching "Battery Curve"
     final types = <Map<String, dynamic>>[
       {
         'name': 'SOC',
-        'color': const Color(0xFF4CAF50),
+        'color': const Color(0xFF00E676),
+        'yAxisName': 'yAxisLeft',
         'yMapper': (DeviceBatteryGraphModel d) => d.soc ?? 0.0
       },
       {
+        'name': 'Current',
+        'color': const Color(0xFFFFCA28),
+        'yAxisName': 'yAxisLeft',
+        'yMapper': (DeviceBatteryGraphModel d) => d.current ?? 0.0
+      },
+      {
         'name': 'Voltage',
-        'color': const Color(0xFF2196F3),
+        'color': const Color(0xFFB388FF),
+        'yAxisName': 'yAxisRight',
         'yMapper': (DeviceBatteryGraphModel d) => d.voltage ?? 0.0
       },
       {
         'name': 'Power',
-        'color': const Color(0xFFFF9500),
+        'color': const Color(0xFF82B1FF),
+        'yAxisName': 'yAxisRight',
         'yMapper': (DeviceBatteryGraphModel d) => d.power ?? 0.0
-      },
-      {
-        'name': 'Charge',
-        'color': const Color(0xFF4CAF50),
-        'yMapper': (DeviceBatteryGraphModel d) => d.batteryChg ?? 0.0
-      },
-      {
-        'name': 'Discharge',
-        'color': const Color(0xFFE53935),
-        'yMapper': (DeviceBatteryGraphModel d) => d.batteryDischg ?? 0.0
-      },
-      {
-        'name': 'Avg Temp',
-        'color': const Color(0xFF607D8B),
-        'yMapper': (DeviceBatteryGraphModel d) => d.avgTemp ?? 0.0
       },
     ];
 
@@ -275,15 +177,11 @@ class DeviceBatteryGraphCard extends StatelessWidget {
         xValueMapper: (d, _) => d.time ?? '',
         yValueMapper: (d, _) => (typeInfo['yMapper'] as double Function(
             DeviceBatteryGraphModel))(d),
+        yAxisName: typeInfo['yAxisName'] as String?,
         name: typeInfo['name'] as String,
         color: typeInfo['color'] as Color,
-        width: 2,
-        markerSettings: MarkerSettings(
-          isVisible: true,
-          height: 4,
-          width: 4,
-          color: typeInfo['color'] as Color,
-        ),
+        width: 1.5,
+        markerSettings: const MarkerSettings(isVisible: false),
       );
     }).toList();
 
@@ -354,6 +252,12 @@ class DeviceBatteryGraphCard extends StatelessWidget {
           child: _ChartZoomWrapper(
             zoomPanBehavior: zoomPanBehavior,
             child: ChartContainer(
+              legend: const Legend(
+                isVisible: true,
+                position: LegendPosition.bottom,
+                iconHeight: 12,
+                iconWidth: 12,
+              ),
               primaryXAxis: CategoryAxis(
                 axisLine: const AxisLine(width: 0),
                 majorTickLines: const MajorTickLines(size: 0),
@@ -370,6 +274,10 @@ class DeviceBatteryGraphCard extends StatelessWidget {
                 ),
               ),
               primaryYAxis: NumericAxis(
+                name: 'yAxisLeft',
+                title: AxisTitle(
+                    text: '(A) (%)',
+                    textStyle: const TextStyle(fontSize: 12, color: Color(0xFF666666))),
                 axisLine: const AxisLine(width: 0),
                 majorTickLines: const MajorTickLines(size: 0),
                 majorGridLines: MajorGridLines(
@@ -378,12 +286,28 @@ class DeviceBatteryGraphCard extends StatelessWidget {
                   dashArray: const [3, 3],
                 ),
                 labelStyle: const TextStyle(
-                  fontSize: 14,
+                  fontSize: 12,
                   color: Color(0xFF666666),
                 ),
               ),
+              axes: <ChartAxis>[
+                NumericAxis(
+                  name: 'yAxisRight',
+                  opposedPosition: true,
+                  title: AxisTitle(
+                      text: '(V) (W)',
+                      textStyle: const TextStyle(fontSize: 12, color: Color(0xFF666666))),
+                  axisLine: const AxisLine(width: 0),
+                  majorTickLines: const MajorTickLines(size: 0),
+                  majorGridLines: const MajorGridLines(width: 0),
+                  labelStyle: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF666666),
+                  ),
+                )
+              ],
               series: series,
-              zoomPanBehavior: zoomPanBehavior, // ✅ Now properly initialized
+              zoomPanBehavior: zoomPanBehavior,
             ),
           ),
         ),

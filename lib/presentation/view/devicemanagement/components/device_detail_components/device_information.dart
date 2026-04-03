@@ -208,11 +208,29 @@ class _DeviceInformationState extends State<DeviceInformation> {
                     Builder(builder: (context) {
                       final isBattery =
                           (device?.deviceType ?? '').toUpperCase() == 'BATTERY';
-                      // If device is battery, hide the Register Values column and let Customer Information take full width
                       if (isBattery) {
                         return Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            Expanded(
+                              child: _buildSection(
+                                'Battery Information',
+                                [
+                                  _buildInfoRow('SOC', '${device?.soc ?? 'N/A'}%'),
+                                  _buildInfoRow('SOH', '${device?.soh ?? 'N/A'}%'),
+                                  _buildInfoRow('Cycles', '${device?.cycles ?? 'N/A'}'),
+                                  _buildInfoRow('Version', device?.version?.isNotEmpty == true ? device!.version! : 'N/A'),
+                                  _buildInfoRow('Alarm Level', '${device?.highestAlarmLevel ?? 'N/A'}'),
+                                  _buildInfoRow('mStatus', device?.mStatus ?? 'N/A'),
+                                  _buildInfoRow('Fault Status', device?.faultStatus ?? 'N/A'),
+                                  if (device?.cellVoltages != null && device!.cellVoltages!.isNotEmpty)
+                                    _buildInfoRow('Cell Voltages', device.cellVoltages!.join(', ')),
+                                  if (device?.temperatures != null && device!.temperatures!.isNotEmpty)
+                                    _buildInfoRow('Temperatures', device.temperatures!.join(', ')),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 16),
                             Expanded(
                               child: _buildSection(
                                 'Customer Information',

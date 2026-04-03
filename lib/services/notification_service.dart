@@ -5,6 +5,7 @@ import '../data/repositories/auth_repository/auth_repository.dart';
 import '../initializer.dart';
 
 class NotificationService {
+  
   final loginRepository = sl<AuthRepository>();
   static String? fcmTokenText;
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;

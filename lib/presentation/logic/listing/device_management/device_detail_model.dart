@@ -26,6 +26,15 @@ class DeviceDetailModel {
   Map<String, dynamic>? hybridInfo;
   Map<String, dynamic>? hybridDetailInfo;
   DeviceOverviewData? deviceOverview;
+  int? soc;
+  int? soh;
+  int? cycles;
+  int? highestAlarmLevel;
+  String? version;
+  List<dynamic>? cellVoltages;
+  List<dynamic>? temperatures;
+  String? mStatus;
+  String? faultStatus;
 
   DeviceDetailModel({
     this.deviceName,
@@ -55,6 +64,15 @@ class DeviceDetailModel {
     this.hybridInfo,
     this.hybridDetailInfo,
     this.deviceOverview,
+    this.soc,
+    this.soh,
+    this.cycles,
+    this.highestAlarmLevel,
+    this.version,
+    this.cellVoltages,
+    this.temperatures,
+    this.mStatus,
+    this.faultStatus,
   });
 
   factory DeviceDetailModel.fromJson(Map<String, dynamic> json) =>
@@ -88,6 +106,15 @@ class DeviceDetailModel {
         deviceOverview: json["deviceOverview"] != null
             ? DeviceOverviewData.fromJson(json["deviceOverview"])
             : null,
+        soc: json["soc"],
+        soh: json["soh"],
+        cycles: json["cycles"],
+        highestAlarmLevel: json["highestAlarmLevel"],
+        version: json["version"]?.toString(),
+        cellVoltages: json["cellVoltages"] as List<dynamic>?,
+        temperatures: json["temperatures"] as List<dynamic>?,
+        mStatus: json["mStatus"]?.toString(),
+        faultStatus: json["faultStatus"]?.toString(),
       );
 
   // Helper method to safely convert any type to double
@@ -127,6 +154,15 @@ class DeviceDetailModel {
         "hybridInfo": hybridInfo,
         "hybridDetailInfo": hybridDetailInfo,
         "deviceOverview": deviceOverview?.toJson(),
+        "soc": soc,
+        "soh": soh,
+        "cycles": cycles,
+        "highestAlarmLevel": highestAlarmLevel,
+        "version": version,
+        "cellVoltages": cellVoltages,
+        "temperatures": temperatures,
+        "mStatus": mStatus,
+        "faultStatus": faultStatus,
       };
 
   DeviceDetailModel copyWith({
@@ -157,6 +193,15 @@ class DeviceDetailModel {
     Map<String, dynamic>? hybridInfo,
     Map<String, dynamic>? hybridDetailInfo,
     DeviceOverviewData? deviceOverview,
+    int? soc,
+    int? soh,
+    int? cycles,
+    int? highestAlarmLevel,
+    String? version,
+    List<dynamic>? cellVoltages,
+    List<dynamic>? temperatures,
+    String? mStatus,
+    String? faultStatus,
   }) {
     return DeviceDetailModel(
       deviceName: deviceName ?? this.deviceName,
@@ -186,6 +231,15 @@ class DeviceDetailModel {
       hybridInfo: hybridInfo ?? this.hybridInfo,
       hybridDetailInfo: hybridDetailInfo ?? this.hybridDetailInfo,
       deviceOverview: deviceOverview ?? this.deviceOverview,
+      soc: soc ?? this.soc,
+      soh: soh ?? this.soh,
+      cycles: cycles ?? this.cycles,
+      highestAlarmLevel: highestAlarmLevel ?? this.highestAlarmLevel,
+      version: version ?? this.version,
+      cellVoltages: cellVoltages ?? this.cellVoltages,
+      temperatures: temperatures ?? this.temperatures,
+      mStatus: mStatus ?? this.mStatus,
+      faultStatus: faultStatus ?? this.faultStatus,
     );
   }
 
