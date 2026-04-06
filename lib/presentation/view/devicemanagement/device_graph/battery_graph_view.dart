@@ -15,6 +15,8 @@ import '../../../../data/models/device_model/device_battery_graph_model.dart';
 import '../../../logic/device_detail/device_graph/battery-graph_state.dart';
 import '../../../logic/device_detail/device_graph/battery_graph_cubit.dart';
 import 'zoom_button.dart';
+import 'battery_historical_graph_screen.dart';
+import 'battery_module_side_sheet.dart';
 
 class DeviceBatteryGraphCard extends StatelessWidget {
   final String sn;
@@ -54,6 +56,25 @@ class DeviceBatteryGraphCard extends StatelessWidget {
                     style: AppStyles.heading(fontSize: 18),
                   ),
                   const Spacer(),
+                  // Historical Data Button
+                  TextButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => BlocProvider.value(
+                            value: context.read<DeviceBatteryGraphCubit>(),
+                            child: const BatteryHistoricalGraphScreen(),
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.history, size: 18),
+                    label: const Text('Historical Data'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                    ),
+                  ),
                   IconButton(
                     icon: const Icon(
                       Icons.refresh,
@@ -100,7 +121,9 @@ class DeviceBatteryGraphCard extends StatelessWidget {
             onPressed: () {
               final currentDate = DateTime.parse(state.selectedDate);
               final prevDate = currentDate.subtract(const Duration(days: 1));
-              context.read<DeviceBatteryGraphCubit>().updateDate(DateFormat('yyyy-MM-dd').format(prevDate));
+              context
+                  .read<DeviceBatteryGraphCubit>()
+                  .updateDate(DateFormat('yyyy-MM-dd').format(prevDate));
             },
           ),
           GestureDetector(
@@ -113,7 +136,9 @@ class DeviceBatteryGraphCard extends StatelessWidget {
               );
               if (picked != null) {
                 final formattedDate = DateFormat('yyyy-MM-dd').format(picked);
-                context.read<DeviceBatteryGraphCubit>().updateDate(formattedDate);
+                context
+                    .read<DeviceBatteryGraphCubit>()
+                    .updateDate(formattedDate);
               }
             },
             child: Text(
@@ -125,8 +150,10 @@ class DeviceBatteryGraphCard extends StatelessWidget {
             icon: const Icon(Icons.chevron_right, color: Colors.grey),
             onPressed: () {
               final currentDate = DateTime.parse(state.selectedDate);
-              final nextDate =  currentDate.add(const Duration(days: 1));
-              context.read<DeviceBatteryGraphCubit>().updateDate(DateFormat('yyyy-MM-dd').format(nextDate));
+              final nextDate = currentDate.add(const Duration(days: 1));
+              context
+                  .read<DeviceBatteryGraphCubit>()
+                  .updateDate(DateFormat('yyyy-MM-dd').format(nextDate));
             },
           ),
         ],
@@ -208,6 +235,9 @@ class DeviceBatteryGraphCard extends StatelessWidget {
       enableSelectionZooming: true,
     );
 
+    // Calculate initial zoom factor to show ~10 items initially
+    final double initialFactor = data.isNotEmpty ? (10 / data.length).clamp(0.01, 1.0) : 1.0;
+
     return Column(
       children: [
         // ZOOM BUTTONS
@@ -268,6 +298,8 @@ class DeviceBatteryGraphCard extends StatelessWidget {
                 labelRotation: 45,
                 labelIntersectAction: AxisLabelIntersectAction.rotate45,
                 maximumLabels: 10,
+                initialZoomFactor: initialFactor,
+                initialZoomPosition: 1.0,
                 axisLabelFormatter: (details) => ChartAxisLabel(
                   labelFormatter(details.text),
                   details.textStyle,
@@ -277,7 +309,8 @@ class DeviceBatteryGraphCard extends StatelessWidget {
                 name: 'yAxisLeft',
                 title: AxisTitle(
                     text: '(A) (%)',
-                    textStyle: const TextStyle(fontSize: 12, color: Color(0xFF666666))),
+                    textStyle: const TextStyle(
+                        fontSize: 12, color: Color(0xFF666666))),
                 axisLine: const AxisLine(width: 0),
                 majorTickLines: const MajorTickLines(size: 0),
                 majorGridLines: MajorGridLines(
@@ -296,7 +329,8 @@ class DeviceBatteryGraphCard extends StatelessWidget {
                   opposedPosition: true,
                   title: AxisTitle(
                       text: '(V) (W)',
-                      textStyle: const TextStyle(fontSize: 12, color: Color(0xFF666666))),
+                      textStyle: const TextStyle(
+                          fontSize: 12, color: Color(0xFF666666))),
                   axisLine: const AxisLine(width: 0),
                   majorTickLines: const MajorTickLines(size: 0),
                   majorGridLines: const MajorGridLines(width: 0),

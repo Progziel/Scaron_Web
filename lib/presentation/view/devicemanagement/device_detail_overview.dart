@@ -13,6 +13,8 @@ import '../../logic/device_detail/device_graph/device_graph_cubit.dart';
 import '../../logic/device_detail/device_graph/device_graph_state.dart';
 import 'device_graph/battery_graph_view.dart' show DeviceBatteryGraphCard;
 import 'device_graph/device_graph_view.dart';
+import '../../logic/device_detail/device_graph/battery_monthly_graph_cubit.dart';
+import 'device_graph/battery_monthly_graph_view.dart';
 
 class DeviceDetailOverview extends StatefulWidget {
   final String goodsId;
@@ -72,7 +74,13 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
                           : widget.goodsId)),
               BlocProvider(
                   create: (context) => DeviceGeneratorCubit(
-                      goodsId: widget.goodsId, email: widget.email))
+                      goodsId: widget.goodsId, email: widget.email)),
+              BlocProvider(
+                  key: ValueKey('battery_monthly_graph_$effectiveSn'),
+                  create: (context) => DeviceBatteryMonthlyGraphCubit(
+                      sn: effectiveSn.isNotEmpty
+                          ? effectiveSn
+                          : widget.goodsId))
             ],
             child: _buildContent(state, effectiveSn),
           );
@@ -125,7 +133,13 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
             // Operating Data
             state.deviceDetail?.deviceType == 'INVERTER'
                 ? DeviceGraphCard()
-                : DeviceBatteryGraphCard(sn: effectiveSn),
+                : Column(
+                    children: [
+                      DeviceBatteryGraphCard(sn: effectiveSn),
+                      const SizedBox(height: 16),
+                      DeviceBatteryMonthlyGraphCard(sn: effectiveSn),
+                    ],
+                  ),
           ],
         ),
       ),
@@ -164,7 +178,13 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
             // Operating Data
             state.deviceDetail?.deviceType == 'INVERTER'
                 ? DeviceGraphCard()
-                : DeviceBatteryGraphCard(sn: effectiveSn),
+                : Column(
+                    children: [
+                      DeviceBatteryGraphCard(sn: effectiveSn),
+                      const Gap(20),
+                      DeviceBatteryMonthlyGraphCard(sn: effectiveSn),
+                    ],
+                  ),
             const Gap(20),
           ],
         ),

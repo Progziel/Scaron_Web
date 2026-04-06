@@ -61,5 +61,8 @@ class AppUrls {
   static const plantOverViewGraphUrl = '/redirection/getV1000Line';
   static const deviceGraphUrl = '/redirection/getHybridLine';
   static const batteryGraphUrl = '/redirection/getBatteryDeviceData';
+  static const getBatteryDetailUrl = '/getBatteryDetail';
   static const getAlertPlantUrl = '/redirection/getLogInfo';
+  static const batteryHistoricalGraphUrl =
+      '/getBatteryHistoricalGraph';
 }

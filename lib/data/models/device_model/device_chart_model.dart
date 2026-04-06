@@ -73,8 +73,10 @@ class DeviceChartModel {
     return DeviceChartModel(
       year: json['year'] ?? 2025,
       chartData: (json['chartData'] as List<dynamic>?)
-          ?.map((item) => DeviceChartData.fromJson(item as Map<String, dynamic>))
-          .toList() ?? [],
+              ?.map((item) =>
+                  DeviceChartData.fromJson(item as Map<String, dynamic>))
+              .toList() ??
+          [],
       summary: DeviceChartSummary.fromJson(json['summary'] ?? {}),
     );
   }

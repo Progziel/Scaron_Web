@@ -6,6 +6,7 @@ import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.d
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../device_graph/battery_module_side_sheet.dart';
 
 class DeviceInformation extends StatefulWidget {
   final String goodsId;
@@ -228,6 +229,29 @@ class _DeviceInformationState extends State<DeviceInformation> {
                                   if (device?.temperatures != null && device!.temperatures!.isNotEmpty)
                                     _buildInfoRow('Temperatures', device.temperatures!.join(', ')),
                                 ],
+                                trailing: InkWell(
+                                  onTap: () {
+                                    BatteryModuleSideSheet.show(context, widget.goodsId);
+                                  },
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        'More',
+                                        style: TextStyle(
+                                          color: AppColors.primary,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Icon(
+                                        Icons.arrow_forward_ios,
+                                        size: 14,
+                                        color: AppColors.primary,
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
                             const SizedBox(width: 16),
@@ -405,7 +429,7 @@ class _DeviceInformationState extends State<DeviceInformation> {
     return children;
   }
 
-  Widget _buildSection(String title, List<Widget> children) {
+  Widget _buildSection(String title, List<Widget> children, {Widget? trailing}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -416,7 +440,13 @@ class _DeviceInformationState extends State<DeviceInformation> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(title, style: AppStyles.subHeading2()),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(title, style: AppStyles.subHeading2()),
+              if (trailing != null) trailing,
+            ],
+          ),
           const SizedBox(height: 10),
           ...children,
         ],

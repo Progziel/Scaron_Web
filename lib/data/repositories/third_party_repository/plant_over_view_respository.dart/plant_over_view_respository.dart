@@ -8,6 +8,7 @@ import '../../../../initializer.dart';
 import '../../../models/plant_model/plant_over_view_graph_model.dart';
 
 class PlantOverViewRepository {
+  
   Future<Either<String, List<PlantOverviewGraphModel>>> plantOverviewGraph({
     required String memberId,
     required String autoGroupId,

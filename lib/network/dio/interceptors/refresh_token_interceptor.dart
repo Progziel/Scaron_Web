@@ -79,5 +79,4 @@ class TokenRefreshInterceptor extends Interceptor {
       AppNavigation.clearStackAndNavigateTo(RouteName.login);
     }
   }
-  
 }
