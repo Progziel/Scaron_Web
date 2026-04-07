@@ -278,9 +278,14 @@ class _DeviceListState extends State<DeviceList> {
                                           ));
                                           break;
                                         case StringKeys.goodsId:
+                                          final sn =
+                                              (device.goodsId?.isNotEmpty ==
+                                                      true)
+                                                  ? device.goodsId
+                                                  : device.autoId;
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                                subTitle: device.goodsId ?? ''),
+                                                subTitle: sn ?? ''),
                                           ));
                                           break;
                                         case StringKeys.capacity:
@@ -337,14 +342,19 @@ class _DeviceListState extends State<DeviceList> {
                                                   StringKeys.remoteSetting,
                                               editIcon: Icons.wifi_outlined,
                                               onView: () {
-                                                if (device.goodsId != null &&
+                                                final sn = (device.goodsId
+                                                            ?.isNotEmpty ==
+                                                        true)
+                                                    ? device.goodsId
+                                                    : device.autoId;
+                                                if (sn != null &&
+                                                    sn.isNotEmpty &&
                                                     device.customerEmail !=
                                                         null) {
                                                   AppNavigation.pushNamed(
                                                     RouteName.deviceOverview,
                                                     extra: {
-                                                      StringKeys.goodsId:
-                                                          device.goodsId!,
+                                                      StringKeys.goodsId: sn,
                                                       StringKeys.email:
                                                           device.customerEmail!,
                                                       'status': device.status,
@@ -353,14 +363,19 @@ class _DeviceListState extends State<DeviceList> {
                                                 }
                                               },
                                               onEdit: () {
-                                                if (device.goodsId != null &&
+                                                final sn = (device.goodsId
+                                                            ?.isNotEmpty ==
+                                                        true)
+                                                    ? device.goodsId
+                                                    : device.autoId;
+                                                if (sn != null &&
+                                                    sn.isNotEmpty &&
                                                     device.customerEmail !=
                                                         null) {
                                                   AppNavigation.pushNamed(
                                                     RouteName.remotesetting,
                                                     queryParameters: {
-                                                      'serialNumber':
-                                                          device.goodsId ?? '',
+                                                      'serialNumber': sn,
                                                       'memberId': device
                                                               .customerEmail ??
                                                           '',
@@ -387,10 +402,16 @@ class _DeviceListState extends State<DeviceList> {
                                                           .deleteDevicecontext,
                                                       onTap: () {
                                                         Navigator.pop(context);
-                                                        if (device.goodsId !=
-                                                            null) {
-                                                          cubit.deleteDevice(
-                                                              device.goodsId!);
+                                                        final sn = (device
+                                                                    .goodsId
+                                                                    ?.isNotEmpty ==
+                                                                true)
+                                                            ? device.goodsId
+                                                            : device.autoId;
+                                                        if (sn != null &&
+                                                            sn.isNotEmpty) {
+                                                          cubit
+                                                              .deleteDevice(sn);
                                                         }
                                                       },
                                                     );
@@ -406,13 +427,18 @@ class _DeviceListState extends State<DeviceList> {
                                     return ListingRow(
                                         cells: cells,
                                         onTap: () {
-                                          if (device.goodsId != null &&
+                                          final sn =
+                                              (device.goodsId?.isNotEmpty ==
+                                                      true)
+                                                  ? device.goodsId
+                                                  : device.autoId;
+                                          if (sn != null &&
+                                              sn.isNotEmpty &&
                                               device.customerEmail != null) {
                                             AppNavigation.pushNamed(
                                               RouteName.deviceOverview,
                                               extra: {
-                                                StringKeys.goodsId:
-                                                    device.goodsId!,
+                                                StringKeys.goodsId: sn,
                                                 StringKeys.email:
                                                     device.customerEmail!,
                                                 'status': device.status,

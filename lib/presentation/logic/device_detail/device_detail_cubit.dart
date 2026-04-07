@@ -11,7 +11,7 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
   final String goodsId;
   final String email;
   DeviceDetailCubit({required this.goodsId, required this.email})
-      : super(DeviceDetailState.empty());
+      : super(const DeviceDetailState(isLoading: true));
 
   // Get device detail by GoodsID
   Future<void> getDeviceDetailByGoodsId({bool isRefresh = false}) async {
@@ -28,11 +28,11 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
 
     developer.log('Fetching device detail for GoodsID: $goodsId',
         name: 'DeviceDetailCubit');
-    if (!isRefresh) {
+    if (!isRefresh && !state.isLoading) {
       emit(state.copyWith(isLoading: true, errorMessage: null));
     }
-    final response =
-        await deviceRepository.getDeviceDetailByGoodsId(goodsId: goodsId);
+    final response = await deviceRepository.getDeviceDetailByGoodsId(
+        sn: goodsId, email: email);
     response.fold(
       (error) {
         developer.log('Error fetching device detail: $error',
@@ -51,8 +51,10 @@ class DeviceDetailCubit extends Cubit<DeviceDetailState> {
           deviceDetail: deviceDetail,
           errorMessage: null,
         ));
-        // Fetch flow diagram after getting device detail
-        getDeviceFlowDiagram(goodsId);
+        // Fetch flow diagram after getting device detail (SKIP for batteries)
+        if ((deviceDetail.deviceType ?? '').toUpperCase() != 'BATTERY') {
+          getDeviceFlowDiagram(goodsId);
+        }
       },
     );
   }

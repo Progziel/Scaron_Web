@@ -14,54 +14,56 @@ class DeviceRepository {
 
   // Get device detail by GoodsID
   Future<Either<String, DeviceDetailModel>> getDeviceDetailByGoodsId({
-    required String goodsId,
+    required String sn,
+    String? email,
   }) async {
-    developer.log('getDeviceDetailByGoodsId called with goodsId: $goodsId',
+    final trimmedSn = sn.trim();
+    developer.log('getDeviceDetailByGoodsId called with sn: $trimmedSn and email: $email',
         name: 'DeviceRepository');
 
     final response = await networkRepository.get(
       url: AppUrls.getDeviceByGoodsID,
-      extraQuery: {"sn": goodsId},
+      extraQuery: {
+        "sn": trimmedSn,
+        if (email != null && email.isNotEmpty) "email": email,
+      },
     );
 
     developer.log(
         'API Response - failed: ${response.failed}, message: ${response.message}',
         name: 'DeviceRepository');
-    developer.log('API Response data: ${response.data}',
-        name: 'DeviceRepository');
 
     if (!response.failed && response.data != null) {
       try {
+        final Map<String, dynamic> responseMap = 
+            response.data is Map<String, dynamic> ? response.data : {};
+
+        // Explicitly check for error status even with HTTP 200
+        if (responseMap.containsKey('status') && responseMap['status'] != 'success') {
+          final errorMsg = responseMap['message']?.toString() ?? 'Failed to fetch device details (Status Error)';
+          developer.log('API returned error status: $errorMsg', name: 'DeviceRepository');
+          return left(errorMsg);
+        }
+
         Map<String, dynamic>? dataJson;
-
-        // Handle different response structures
-        if (response.data is Map<String, dynamic>) {
-          final responseMap = response.data as Map<String, dynamic>;
-
-          // Check if data is nested under "data" key
-          if (responseMap.containsKey('data')) {
-            dataJson = responseMap['data'] as Map<String, dynamic>?;
-          } else {
-            // If no "data" key, use the entire response
-            dataJson = responseMap;
-          }
-
-          if (dataJson != null && dataJson.isNotEmpty) {
-            final deviceDetailModel = DeviceDetailModel.fromJson(dataJson);
-            developer.log(
-                'DeviceDetailModel parsed successfully: ${deviceDetailModel.deviceName}',
-                name: 'DeviceRepository');
-            return right(deviceDetailModel);
-          } else {
-            developer.log('dataJson is null or empty',
-                name: 'DeviceRepository');
-            return left('No device data found in response');
-          }
+        // Check if data is nested under "data" key
+        if (responseMap.containsKey('data')) {
+          dataJson = responseMap['data'] as Map<String, dynamic>?;
         } else {
+          // If no "data" key and status is not error, use the entire response
+          dataJson = responseMap;
+        }
+
+        if (dataJson != null && dataJson.isNotEmpty) {
+          final deviceDetailModel = DeviceDetailModel.fromJson(dataJson);
           developer.log(
-              'Response data is not a Map: ${response.data.runtimeType}',
+              'DeviceDetailModel parsed successfully: ${deviceDetailModel.deviceName}',
               name: 'DeviceRepository');
-          return left('Invalid response format');
+          return right(deviceDetailModel);
+        } else {
+          developer.log('dataJson is null or empty',
+              name: 'DeviceRepository');
+          return left('No device data found in response');
         }
       } catch (e, stackTrace) {
         developer.log('Error parsing DeviceDetailModel: $e',

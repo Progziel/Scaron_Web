@@ -30,7 +30,6 @@ class _DeviceInformationState extends State<DeviceInformation> {
   RemoteSettingsModel? _registerData;
   bool _isLoadingRegisters = false;
 
-  // Specific registers to fetch
   final List<String> _targetRegisters = ['0003', '000F', '0011', '001B'];
 
   @override
@@ -81,13 +80,10 @@ class _DeviceInformationState extends State<DeviceInformation> {
   }
 
   String _normalizeRegister(String register) {
-    // Normalize register to uppercase and ensure 4 digits with leading zeros
     String normalized = register.toUpperCase().trim();
-    // Remove any prefix like "0x" if present
     if (normalized.startsWith('0X')) {
       normalized = normalized.substring(2);
     }
-    // Pad with leading zeros to make it 4 characters
     while (normalized.length < 4) {
       normalized = '0$normalized';
     }
@@ -101,18 +97,16 @@ class _DeviceInformationState extends State<DeviceInformation> {
     final normalizedTargetRegisters =
         _targetRegisters.map((r) => _normalizeRegister(r)).toList();
 
-    // Extract register values from all sections
     _registerData!.sections.forEach((sectionName, fields) {
       for (var field in fields) {
         final normalizedRegister = _normalizeRegister(field.register);
         if (normalizedTargetRegisters.contains(normalizedRegister)) {
-          // Use the original target register as key for consistency
           final targetKey = _targetRegisters.firstWhere(
             (r) => _normalizeRegister(r) == normalizedRegister,
             orElse: () => normalizedRegister,
           );
           registerMap[targetKey] = {
-            'value': field.value != null ? field.value : (field.raw ?? 'N/A'),
+            'value': field.value != null ? field.value : (field.raw ?? '--'),
             'unit': field.unit,
             'field': field.field,
           };
@@ -154,7 +148,7 @@ class _DeviceInformationState extends State<DeviceInformation> {
                       Text('Device Information', style: AppStyles.subHeading()),
                     ],
                   ),
-                  _buildStatusBadge(widget.status ?? device?.status ?? 'N/A'),
+                  _buildStatusBadge(widget.status ?? device?.status ?? '--'),
                 ],
               ),
               const SizedBox(height: 24),
@@ -163,11 +157,15 @@ class _DeviceInformationState extends State<DeviceInformation> {
                   height: 200,
                   child: Center(child: CircularProgressIndicator()),
                 )
+              else if (device == null)
+                const SizedBox(
+                  height: 100,
+                  child: Center(child: Text('No device data available')),
+                )
               else
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Row 1: Device Details and Plant Information
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -176,13 +174,16 @@ class _DeviceInformationState extends State<DeviceInformation> {
                             'Device Details',
                             [
                               _buildInfoRow(
-                                  'Device Name', device?.deviceName ?? 'N/A'),
+                                  'Device Name',
+                                  (device.deviceName?.isNotEmpty == true)
+                                      ? device.deviceName!
+                                      : '--'),
                               _buildInfoRow(
-                                  'Serial Number', device?.sn ?? 'N/A'),
+                                  'Serial Number', device.sn ?? '--'),
                               _buildInfoRow(
-                                  'Device Type', device?.deviceType ?? 'N/A'),
+                                  'Device Type', device.deviceType ?? '--'),
                               _buildInfoRow('Status',
-                                  widget.status ?? device?.status ?? 'N/A'),
+                                  widget.status ?? device.status ?? '--'),
                             ],
                           ),
                         ),
@@ -192,23 +193,22 @@ class _DeviceInformationState extends State<DeviceInformation> {
                             'Plant Information',
                             [
                               _buildInfoRow(
-                                  'Plant Name', device?.plantName ?? 'N/A'),
+                                  'Plant Name', device.plantName ?? '--'),
                               _buildInfoRow(
-                                  'Plant Type', device?.plantType ?? 'N/A'),
+                                  'Plant Type', device.plantType ?? '--'),
                               _buildInfoRow(
-                                  'Plant Region', device?.plantRegion ?? 'N/A'),
+                                  'Plant Region', device.plantRegion ?? '--'),
                               _buildInfoRow('Location',
-                                  '${device?.plantLat ?? 'N/A'}, ${device?.plantLong ?? 'N/A'}'),
+                                  '${device.plantLat ?? '--'}, ${device.plantLong ?? '--'}'),
                             ],
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 16),
-                    // Row 2: Register Values (hidden for BATTERY) and Customer Information
                     Builder(builder: (context) {
                       final isBattery =
-                          (device?.deviceType ?? '').toUpperCase() == 'BATTERY';
+                          (device.deviceType ?? '').toUpperCase() == 'BATTERY';
                       if (isBattery) {
                         return Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,21 +217,40 @@ class _DeviceInformationState extends State<DeviceInformation> {
                               child: _buildSection(
                                 'Battery Information',
                                 [
-                                  _buildInfoRow('SOC', '${device?.soc ?? 'N/A'}%'),
-                                  _buildInfoRow('SOH', '${device?.soh ?? 'N/A'}%'),
-                                  _buildInfoRow('Cycles', '${device?.cycles ?? 'N/A'}'),
-                                  _buildInfoRow('Version', device?.version?.isNotEmpty == true ? device!.version! : 'N/A'),
-                                  _buildInfoRow('Alarm Level', '${device?.highestAlarmLevel ?? 'N/A'}'),
-                                  _buildInfoRow('mStatus', device?.mStatus ?? 'N/A'),
-                                  _buildInfoRow('Fault Status', device?.faultStatus ?? 'N/A'),
-                                  if (device?.cellVoltages != null && device!.cellVoltages!.isNotEmpty)
-                                    _buildInfoRow('Cell Voltages', device.cellVoltages!.join(', ')),
-                                  if (device?.temperatures != null && device!.temperatures!.isNotEmpty)
-                                    _buildInfoRow('Temperatures', device.temperatures!.join(', ')),
+                                  _buildInfoRow(
+                                      'SOC', '${device.soc ?? '--'}%'),
+                                  _buildInfoRow(
+                                      'SOH', '${device.soh ?? '--'}%'),
+                                  _buildInfoRow(
+                                      'Cycles', '${device.cycles ?? '--'}'),
+                                  _buildInfoRow(
+                                      'Version',
+                                      device.version?.isNotEmpty == true
+                                          ? device.version!
+                                          : '--'),
+                                  _buildInfoRow('Alarm Level',
+                                      '${device.highestAlarmLevel ?? '--'}'),
+                                  _buildInfoRow(
+                                      'mStatus', device.mStatus ?? '--'),
+                                  _buildInfoRow('Fault Status',
+                                      device.faultStatus ?? '--'),
+                                  _buildInfoRow(
+                                      'Cell Voltages',
+                                      (device.cellVoltages != null &&
+                                              device.cellVoltages!.isNotEmpty)
+                                          ? device.cellVoltages!.join(', ')
+                                          : '--'),
+                                  _buildInfoRow(
+                                      'Temperatures',
+                                      (device.temperatures != null &&
+                                              device.temperatures!.isNotEmpty)
+                                          ? device.temperatures!.join(', ')
+                                          : '--'),
                                 ],
                                 trailing: InkWell(
                                   onTap: () {
-                                    BatteryModuleSideSheet.show(context, widget.goodsId);
+                                    BatteryModuleSideSheet.show(
+                                        context, widget.goodsId);
                                   },
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -260,11 +279,11 @@ class _DeviceInformationState extends State<DeviceInformation> {
                                 'Customer Information',
                                 [
                                   _buildInfoRow('Customer Name',
-                                      device?.customerName ?? 'N/A'),
+                                      device.customerName ?? '--'),
                                   _buildInfoRow(
-                                      'Email', device?.customerEmail ?? 'N/A'),
+                                      'Email', device.customerEmail ?? '--'),
                                   _buildInfoRow(
-                                      'Phone', device?.customerPhone ?? 'N/A'),
+                                      'Phone', device.customerPhone ?? '--'),
                                 ],
                               ),
                             ),
@@ -272,7 +291,6 @@ class _DeviceInformationState extends State<DeviceInformation> {
                         );
                       }
 
-                      // Non-battery devices: show both Register Values and Customer Information
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -287,10 +305,10 @@ class _DeviceInformationState extends State<DeviceInformation> {
                                               registerValues[
                                                   register.toUpperCase()];
                                       if (registerData == null) {
-                                        return _buildInfoRow(register, 'N/A');
+                                        return _buildInfoRow(register, '--');
                                       }
                                       final value =
-                                          registerData['value'] ?? 'N/A';
+                                          registerData['value'] ?? '--';
                                       final unit =
                                           registerData['unit'] as String? ?? '';
                                       final fieldName =
@@ -325,7 +343,7 @@ class _DeviceInformationState extends State<DeviceInformation> {
                                     : _buildSection(
                                         'Register Values',
                                         [
-                                          _buildInfoRow('No Data', 'N/A'),
+                                          _buildInfoRow('No Data', '--'),
                                         ],
                                       ),
                           ),
@@ -335,28 +353,31 @@ class _DeviceInformationState extends State<DeviceInformation> {
                               'Customer Information',
                               [
                                 _buildInfoRow('Customer Name',
-                                    device?.customerName ?? 'N/A'),
+                                    device.customerName ?? '--'),
                                 _buildInfoRow(
-                                    'Email', device?.customerEmail ?? 'N/A'),
+                                    'Email', device.customerEmail ?? '--'),
                                 _buildInfoRow(
-                                    'Phone', device?.customerPhone ?? 'N/A'),
+                                    'Phone', device.customerPhone ?? '--'),
                               ],
                             ),
                           ),
                         ],
                       );
                     }),
-                    if (device?.detail != null && device!.detail!.isNotEmpty) ...[
+                    if (device.detail != null && device.detail!.isNotEmpty) ...[
                       const SizedBox(height: 16),
                       _buildDynamicSection('Detail', device.detail!),
                     ],
-                    if (device?.hybridInfo != null && device!.hybridInfo!.isNotEmpty) ...[
+                    if (device.hybridInfo != null &&
+                        device.hybridInfo!.isNotEmpty) ...[
                       const SizedBox(height: 16),
                       _buildDynamicSection('Hybrid Info', device.hybridInfo!),
                     ],
-                    if (device?.hybridDetailInfo != null && device!.hybridDetailInfo!.isNotEmpty) ...[
+                    if (device.hybridDetailInfo != null &&
+                        device.hybridDetailInfo!.isNotEmpty) ...[
                       const SizedBox(height: 16),
-                      _buildDynamicSection('Hybrid Detail Info', device.hybridDetailInfo!),
+                      _buildDynamicSection(
+                          'Hybrid Detail Info', device.hybridDetailInfo!),
                     ],
                   ],
                 ),
@@ -369,7 +390,6 @@ class _DeviceInformationState extends State<DeviceInformation> {
 
   Widget _buildDynamicSection(String title, Map<String, dynamic> data) {
     if (data.isEmpty) return const SizedBox.shrink();
-
     return _buildSection(
       title,
       _buildDynamicFields(data),
@@ -389,13 +409,14 @@ class _DeviceInformationState extends State<DeviceInformation> {
             ),
           ),
         );
-        children.addAll(_buildDynamicFields(Map<String, dynamic>.from(value), depth: depth + 1));
+        children.addAll(_buildDynamicFields(Map<String, dynamic>.from(value),
+            depth: depth + 1));
       } else {
         String displayValue;
         if (value is List) {
           displayValue = value.join(', ');
         } else {
-          displayValue = value?.toString() ?? 'N/A';
+          displayValue = (value?.toString().isNotEmpty == true) ? value!.toString() : '--';
         }
 
         children.add(
@@ -407,9 +428,11 @@ class _DeviceInformationState extends State<DeviceInformation> {
               children: [
                 Expanded(
                   flex: 3,
-                  child: Text(key, style: AppStyles.body1().copyWith(
-                    fontWeight: depth == 0 ? FontWeight.w500 : FontWeight.normal,
-                  )),
+                  child: Text(key,
+                      style: AppStyles.body1().copyWith(
+                        fontWeight:
+                            depth == 0 ? FontWeight.w500 : FontWeight.normal,
+                      )),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -429,7 +452,8 @@ class _DeviceInformationState extends State<DeviceInformation> {
     return children;
   }
 
-  Widget _buildSection(String title, List<Widget> children, {Widget? trailing}) {
+  Widget _buildSection(String title, List<Widget> children,
+      {Widget? trailing}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(

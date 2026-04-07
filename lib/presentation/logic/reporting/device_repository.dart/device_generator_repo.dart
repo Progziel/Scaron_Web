@@ -11,17 +11,30 @@ class DeviceGeneratorRepository {
     required String goodsId,
     required String email,
   }) async {
+    final trimmedGoodsId = goodsId.trim();
+    final trimmedEmail = email.trim();
     final response = await networkRepository.get(
-      url: '${AppUrls.getDeviceGenerator}/$goodsId/$email/status',
+      url: '${AppUrls.getDeviceGenerator}/$trimmedGoodsId/$trimmedEmail/status',
     );
 
-    if (!response.failed) {
+    if (!response.failed && response.data != null) {
+      final responseMap = response.data as Map<String, dynamic>;
+
+      // Check for status failure
+      if (responseMap.containsKey('status') &&
+          responseMap['status'] != 'success') {
+        return left(responseMap['message']?.toString() ??
+            'Failed to fetch generator details');
+      }
+
       final dataJson =
-          response.data["data"] as Map<String, dynamic>? ?? response.data;
+          responseMap["data"] as Map<String, dynamic>? ?? responseMap;
       final deviceGeneratorModel = DeviceGeneratorModel.fromJson(dataJson);
       return right(deviceGeneratorModel);
     }
-    return left(response.message);
+    return left(response.message.isNotEmpty
+        ? response.message
+        : 'Failed to fetch generator details');
   }
 
   // Inside DeviceGeneratorRepository class
@@ -30,36 +43,26 @@ class DeviceGeneratorRepository {
     required String email,
     required int mode,
   }) async {
+    final trimmedGoodsId = goodsId.trim();
+    final trimmedEmail = email.trim();
     final response = await networkRepository.post(
-      url: '${AppUrls.getDeviceGenerator}/$goodsId/$email/control',
+      url: '${AppUrls.getDeviceGenerator}/$trimmedGoodsId/$trimmedEmail/control',
       data: {
         "mode": mode,
       },
     );
 
-    if (!response.failed) {
+    if (!response.failed && response.data != null) {
+      final responseMap = response.data as Map<String, dynamic>;
+      if (responseMap.containsKey('status') &&
+          responseMap['status'] != 'success') {
+        return left(responseMap['message']?.toString() ??
+            'Failed to update generator status');
+      }
       return right(true);
     }
-    return left(response.message);
-    // try {
-    //   final response = await dio.post(
-    //     '/your-update-endpoint-here', // Replace with actual endpoint
-    //     data: {
-    //       "mode": mode,
-    //     },
-    //     queryParameters: {
-    //       'goodsId': goodsId,
-    //       'email': email,
-    //     },
-    //   );
-
-    //   if (response.statusCode == 200 || response.statusCode == 201) {
-    //     return right(true);
-    //   } else {
-    //     return left('Failed to update generator mode');
-    //   }
-    // } catch (e) {
-    //   return left(e.toString());
-    // }
+    return left(response.message.isNotEmpty
+        ? response.message
+        : 'Failed to update generator status');
   }
 }

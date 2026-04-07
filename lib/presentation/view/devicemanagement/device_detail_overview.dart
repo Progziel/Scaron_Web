@@ -39,26 +39,57 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      // Absorb scale gestures (pinch zoom) only when NOT interacting with diagram/graph
-      // This prevents page-level pinch zoom while allowing diagram zoom
       onScaleStart: (_) {
-        // Only block if not interacting with diagram or graph
-        if (!_isFlowDiagramInteracting && !_isGraphInteracting) {
-          // Absorb the gesture to prevent page zoom
-        }
+        if (!_isFlowDiagramInteracting && !_isGraphInteracting) {}
       },
       onScaleUpdate: (_) {
-        // Prevent page zoom during scale update
-        if (!_isFlowDiagramInteracting && !_isGraphInteracting) {
-          // Absorb to prevent page zoom
-        }
+        if (!_isFlowDiagramInteracting && !_isGraphInteracting) {}
       },
       onScaleEnd: (_) {},
-      behavior: HitTestBehavior
-          .translucent, // Don't block all touches, just intercept scale
+      behavior: HitTestBehavior.translucent,
       child: BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
         builder: (context, state) {
-          // Use sn from deviceDetail if available, otherwise fallback to goodsId
+          if (state.isLoading) {
+            return EliosResponsiveness(
+              mobile: const DeviceDetailMobileShimmer(),
+              desktop: const DeviceDetailShimmer(),
+            );
+          }
+
+          if (state.errorMessage != null && state.deviceDetail == null) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.error_outline,
+                        color: Colors.red, size: 48),
+                    const Gap(16),
+                    Text(
+                      'Failed to load device details',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const Gap(8),
+                    Text(
+                      state.errorMessage!,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const Gap(24),
+                    ElevatedButton(
+                      onPressed: () {
+                        context.read<DeviceDetailCubit>().getDeviceDetailByGoodsId();
+                      },
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+
+          // Move MultiBlocProvider here so sub-cubits are only created once data is ready
           final effectiveSn = state.deviceDetail?.sn ?? widget.goodsId;
 
           return MultiBlocProvider(
@@ -90,13 +121,6 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
   }
 
   Widget _buildContent(DeviceDetailState state, String effectiveSn) {
-    if (state.isLoading) {
-      return EliosResponsiveness(
-        mobile: const DeviceDetailMobileShimmer(),
-        desktop: const DeviceDetailShimmer(),
-      );
-    }
-
     return EliosResponsiveness(
       mobile: SingleChildScrollView(
         physics: (_isFlowDiagramInteracting || _isGraphInteracting)
@@ -105,32 +129,29 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // Device Information
             DeviceInformation(
                 goodsId: widget.goodsId,
                 email: widget.email,
                 status: widget.status),
             const SizedBox(height: 16),
-            // Energy Flow Diagram
-            if ((state.deviceDetail?.deviceType ?? '').toUpperCase() == 'INVERTER') ...[
+            if ((state.deviceDetail?.deviceType ?? '').toUpperCase() ==
+                'INVERTER') ...[
               BlocBuilder<DeviceGraphCubit, DeviceGraphState>(
-                builder: (context, graphState) {
-                  return DeviceEnergyFlow(
-                    isMobile: true,
-                    goodIds: widget.goodsId,
-                    email: widget.email,
-                    selectedDate: graphState.selectedDate,
-                    onInteractionChanged: (isInteracting) {
-                      setState(() {
-                        _isFlowDiagramInteracting = isInteracting;
-                      });
-                    },
-                  );
-                }
-              ),
+                  builder: (context, graphState) {
+                return DeviceEnergyFlow(
+                  isMobile: true,
+                  goodIds: widget.goodsId,
+                  email: widget.email,
+                  selectedDate: graphState.selectedDate,
+                  onInteractionChanged: (isInteracting) {
+                    setState(() {
+                      _isFlowDiagramInteracting = isInteracting;
+                    });
+                  },
+                );
+              }),
               const SizedBox(height: 16),
             ],
-            // Operating Data
             state.deviceDetail?.deviceType == 'INVERTER'
                 ? DeviceGraphCard()
                 : Column(
@@ -150,32 +171,29 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            // Device Information - Full Width
             DeviceInformation(
                 goodsId: widget.goodsId,
                 email: widget.email,
                 status: widget.status),
             const Gap(20),
-            // Energy Flow - Full Width
-            if ((state.deviceDetail?.deviceType ?? '').toUpperCase() == 'INVERTER') ...[
+            if ((state.deviceDetail?.deviceType ?? '').toUpperCase() ==
+                'INVERTER') ...[
               BlocBuilder<DeviceGraphCubit, DeviceGraphState>(
-                builder: (context, graphState) {
-                  return DeviceEnergyFlow(
-                    isMobile: false,
-                    goodIds: widget.goodsId,
-                    email: widget.email,
-                    selectedDate: graphState.selectedDate,
-                    onInteractionChanged: (isInteracting) {
-                      setState(() {
-                        _isFlowDiagramInteracting = isInteracting;
-                      });
-                    },
-                  );
-                }
-              ),
+                  builder: (context, graphState) {
+                return DeviceEnergyFlow(
+                  isMobile: false,
+                  goodIds: widget.goodsId,
+                  email: widget.email,
+                  selectedDate: graphState.selectedDate,
+                  onInteractionChanged: (isInteracting) {
+                    setState(() {
+                      _isFlowDiagramInteracting = isInteracting;
+                    });
+                  },
+                );
+              }),
               const Gap(20),
             ],
-            // Operating Data
             state.deviceDetail?.deviceType == 'INVERTER'
                 ? DeviceGraphCard()
                 : Column(

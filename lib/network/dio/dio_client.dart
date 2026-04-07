@@ -37,10 +37,9 @@ class DioClient {
             if (error.response?.statusCode == 401) {
               Initializer.logOut();
               return false;
-            } else if (error.requestOptions.method == "GET") {
-              return false;
             } else if (error.type == DioExceptionType.connectionError ||
                 error.type == DioExceptionType.connectionTimeout ||
+                error.type == DioExceptionType.receiveTimeout ||
                 (error.response?.statusCode != null &&
                     error.response!.statusCode! >= 500)) {
               return true;
