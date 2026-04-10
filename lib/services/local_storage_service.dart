@@ -26,6 +26,10 @@ class LocalStorageService {
   }
 
   void clear() {
+    // Explicitly target keys for immediate synchronous removal from memory
+    remove('accessToken');
+    remove('refreshToken');
+    remove('user');
     storage.erase();
   }
 

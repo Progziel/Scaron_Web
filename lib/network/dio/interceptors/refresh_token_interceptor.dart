@@ -14,6 +14,13 @@ class TokenRefreshInterceptor extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
+    // 1. Prevent infinite loop: If the failing request is the refresh token API itself,
+    // we must NOT try to refresh again. Just log out and bail.
+    if (err.requestOptions.path.contains(AppUrls.refreshToken)) {
+      await _logoutAndNavigateToLogin();
+      return handler.next(err);
+    }
+
     // Check if the error is 401 Unauthorized
     if (err.response?.statusCode == 401) {
       final refreshToken = await localStorage.getRefreshToken();
@@ -25,8 +32,9 @@ class TokenRefreshInterceptor extends Interceptor {
       }
 
       try {
-        // Call refresh token API
-        final response = await dio.post(
+        // Call refresh token API using a separate Dio instance to avoid re-entering interceptors
+        final dioRefresh = Dio();
+        final response = await dioRefresh.post(
           '$apiUrl${AppUrls.refreshToken}',
           data: {'refreshToken': refreshToken},
           options: Options(headers: {'Content-Type': 'application/json'}),
@@ -73,10 +81,6 @@ class TokenRefreshInterceptor extends Interceptor {
   }
 
   Future<void> _logoutAndNavigateToLogin() async {
-    await localStorage.clearAllData();
-    // Ensure navigator is available before navigating
-    if (AppNavigation.navigatorKey.currentState != null) {
-      AppNavigation.clearStackAndNavigateTo(RouteName.login);
-    }
+    Initializer.logOut();
   }
 }

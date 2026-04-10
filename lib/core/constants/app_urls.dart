@@ -63,6 +63,5 @@ class AppUrls {
   static const batteryGraphUrl = '/redirection/getBatteryDeviceData';
   static const getBatteryDetailUrl = '/getBatteryDetail';
   static const getAlertPlantUrl = '/redirection/getLogInfo';
-  static const batteryHistoricalGraphUrl =
-      '/getBatteryHistoricalGraph';
+  static const batteryHistoricalGraphUrl = '/getBatteryHistoricalGraph';
 }

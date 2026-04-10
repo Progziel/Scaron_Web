@@ -3,6 +3,7 @@ import 'package:elios_app/core/translation/app_translation.dart';
 import 'package:elios_app/di/app_service_locator.dart' show AppServiceLocator;
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
+import 'package:elios_app/navigation/route_generator.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -85,9 +86,21 @@ class Initializer {
     AppServiceLocator.dispose();
   }
 
+  static bool _isLoggingOut = false;
   static void logOut() {
+    if (_isLoggingOut) return;
+    _isLoggingOut = true;
+
+    debugPrint("Global LogOut Triggered");
     dispose();
-    AppNavigation.popUntil(RouteName.login);
+
+    // Use go('/') which will trigger the root redirect to /login
+    AppRouter.router.go('/');
+
+    // Re-enable after a delay to handle future session expires
+    Future.delayed(const Duration(seconds: 3), () {
+      _isLoggingOut = false;
+    });
   }
 }
 

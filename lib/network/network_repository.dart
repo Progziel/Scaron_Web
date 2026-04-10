@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'dio/dio_client.dart';
 import 'network_monitor.dart';
 import 'network_response.dart';
+import '../initializer.dart';
 
 class NetworkRepository {
   final DioClient dioClient = DioClient();
@@ -169,6 +170,20 @@ class NetworkRepository {
 
   NetworkResponse _handleResponse(Response response) {
     final body = response.data;
+
+    // Intercept token expired inside 200 OK responses
+    if (body is Map<String, dynamic> &&
+        (body['status'] == 401 || body['code'] == 401)) {
+      final message = body['message']?.toString() ?? "";
+      // Exclude OTP required (handled in Auth)
+      if (!message.contains("OTP")) {
+        Initializer.logOut();
+      }
+      throw NetworkResponse(
+        failed: true,
+        message: message.isNotEmpty ? message : "Session expired",
+      );
+    }
 
     if (response.statusCode == 200 || response.statusCode == 201) {
       return NetworkResponse(

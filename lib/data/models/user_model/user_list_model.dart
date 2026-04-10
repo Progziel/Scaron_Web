@@ -1,4 +1,3 @@
-
 class UserListModel {
   final String? id;
   final String? email;
@@ -7,8 +6,8 @@ class UserListModel {
   final String? imageUrl;
   final bool? isActive;
   final ParentModel? parent;
-  final int? active;     // maps from "Active"
-  final int? inactive;   // maps from "InActive"
+  final int? active; // maps from "Active"
+  final int? inactive; // maps from "InActive"
 
   UserListModel({
     this.id,

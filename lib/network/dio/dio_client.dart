@@ -113,13 +113,24 @@ class DioClient {
     bool success = false;
     if (error.response?.data != null) {
       final responseData = error.response!.data;
-      if (responseData is Map<String, dynamic>) {
-        message = responseData["message"] ?? "Unknown error occurred";
+      if (responseData is Map) {
+        message =
+            responseData["message"]?.toString() ?? "Unknown error occurred";
         data = responseData["data"] ?? "";
         success = responseData["success"] ?? false;
+
+        // Extra check for 401 in error body
+        if (error.response?.statusCode == 401 ||
+            responseData["status"] == 401 ||
+            responseData["code"] == 401) {
+          Initializer.logOut();
+        }
       } else {
         data = responseData;
         message = "Unexpected response format";
+        if (error.response?.statusCode == 401) {
+          Initializer.logOut();
+        }
       }
     } else {
       switch (error.type) {
