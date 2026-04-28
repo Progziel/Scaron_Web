@@ -136,10 +136,13 @@ class CustomSucessDialog extends StatelessWidget {
                 onPressed: () {
                   AppNavigation.pop();
                   if (isPlantSuccess) {
-                    AppNavigation.pushNamed(
+                    AppNavigation.goNamed(
                       RouteName.plantDetail,
                       pathParameters: {
-                        'id': plantId ?? '',
+                        'plantId': plantId ?? '',
+                      },
+                      queryParameters: {
+                        'plantName': plantName ?? '',
                       },
                     );
                   } else if (isDeviceSuccess) {

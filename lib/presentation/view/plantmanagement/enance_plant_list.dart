@@ -375,12 +375,12 @@ class _PlantListState extends State<PlantList> {
                                                           ?.role !=
                                                       UserRole.endUser),
                                               onView: () async {
-                                                AppNavigation.pushNamed(
+                                                AppNavigation.goNamed(
                                                   RouteName.plantDetail,
                                                   pathParameters: {
                                                     'plantId': plant.id ?? ''
                                                   },
-                                                  extra: {
+                                                  queryParameters: {
                                                     'autoId':
                                                         plant.autoID ?? '',
                                                     'email':
@@ -439,12 +439,12 @@ class _PlantListState extends State<PlantList> {
                                     return ListingRow(
                                         cells: cells,
                                         onTap: () async {
-                                          AppNavigation.pushNamed(
+                                          AppNavigation.goNamed(
                                             RouteName.plantDetail,
                                             pathParameters: {
                                               'plantId': plant.id ?? ''
                                             },
-                                            extra: {
+                                            queryParameters: {
                                               'autoId': plant.autoID ?? '',
                                               'email':
                                                   plant.customerEmail ?? '',

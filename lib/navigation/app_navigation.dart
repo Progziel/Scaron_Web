@@ -39,6 +39,21 @@ class AppNavigation {
     buildSidePanel();
   }
 
+  static void goNamed(
+    String routeName, {
+    dynamic extra,
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+  }) {
+    final ctx = _maybeContext;
+    if (ctx == null) return;
+    ctx.goNamed(routeName,
+        extra: extra,
+        pathParameters: pathParameters ?? {},
+        queryParameters: queryParameters ?? {});
+    buildSidePanel();
+  }
+
   static Future<T?> pushNamedWithResult<T>(
     String routeName, {
     dynamic extra,

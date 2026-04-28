@@ -386,16 +386,16 @@ class _UserOverviewScreenState extends State<UserOverviewScreen> {
                   return ListingRow(
                       cells: cells,
                       onTap: () async {
-                        AppNavigation.pushNamed(
-                          RouteName.plantDetail,
-                          pathParameters: {'plantId': plant.id ?? ''},
-                          extra: {
-                            'autoId': plant.autoID ?? '',
-                            'email': plant.customerEmail ?? '',
-                            'plantName': plant.name ?? '',
-                            'sign': '',
-                          },
-                        );
+                          AppNavigation.goNamed(
+                            RouteName.plantDetail,
+                            pathParameters: {'plantId': plant.id ?? ''},
+                            queryParameters: {
+                              'autoId': plant.autoID ?? '',
+                              'email': plant.customerEmail ?? '',
+                              'plantName': plant.name ?? '',
+                              'sign': '',
+                            },
+                          );
                       });
                 }).toList(),
               ),

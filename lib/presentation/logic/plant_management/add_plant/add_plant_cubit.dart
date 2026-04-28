@@ -214,10 +214,10 @@ class AddPlantCubit extends Cubit<AddPlantState> {
           builder: (dialogContext) => DynamicPopup(
             onButtonPressed: () async {
               Navigator.of(dialogContext).pop();
-              AppNavigation.pushNamed(
+              AppNavigation.goNamed(
                 RouteName.plantDetail,
                 pathParameters: {'plantId': createdPlant.id ?? ''},
-                extra: {
+                queryParameters: {
                   'autoId': createdPlant.autoID ?? '',
                   'email': createdPlant.customerEmail ?? '',
                   'plantName': createdPlant.name ?? '',

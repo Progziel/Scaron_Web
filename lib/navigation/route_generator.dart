@@ -270,16 +270,16 @@ class AppRouter {
                 final plantId = state.pathParameters['plantId'] ?? '';
 
                 final extra = state.extra;
-                String plantName = '';
-                String autoId = '';
-                String email = '';
-                String sign = '';
+                String plantName = state.uri.queryParameters['plantName'] ?? '';
+                String autoId = state.uri.queryParameters['autoId'] ?? '';
+                String email = state.uri.queryParameters['email'] ?? '';
+                String sign = state.uri.queryParameters['sign'] ?? '';
 
                 if (extra is Map) {
-                  plantName = extra['plantName']?.toString() ?? '';
-                  autoId = extra['autoId']?.toString() ?? '';
-                  email = extra['email']?.toString() ?? '';
-                  sign = extra['sign']?.toString() ?? '';
+                  if (plantName.isEmpty) plantName = extra['plantName']?.toString() ?? '';
+                  if (autoId.isEmpty) autoId = extra['autoId']?.toString() ?? '';
+                  if (email.isEmpty) email = extra['email']?.toString() ?? '';
+                  if (sign.isEmpty) sign = extra['sign']?.toString() ?? '';
                 }
 
                 return PlantDetailsScreen(
@@ -351,17 +351,19 @@ class AppRouter {
             path: '/deviceOverview',
             name: RouteName.deviceOverview,
             pageBuilder: (context, state) {
-              final params = state.extra as Map<String, dynamic>;
+              final params = state.extra as Map<String, dynamic>? ?? {};
               // Handle both key formats: 'Goods ID' (from StringKeys.goodsId) and 'goodsId'
-              final goodsId = params['Goods ID']?.toString() ??
+              final goodsId = state.uri.queryParameters['goodsId'] ??
+                  params['Goods ID']?.toString() ??
                   params['goodsId']?.toString() ??
                   '';
               // Handle both key formats: 'Email' (from StringKeys.email) and 'email'
-              final email = params['Email']?.toString() ??
+              final email = state.uri.queryParameters['email'] ??
+                  params['Email']?.toString() ??
                   params['email']?.toString() ??
                   '';
               // Extract status from params
-              final status = params['status']?.toString();
+              final status = state.uri.queryParameters['status'] ?? params['status']?.toString();
 
               return DeviceDetailOverviewScreen(
                 goodsId: goodsId,

@@ -435,15 +435,23 @@ class _DeviceListState extends State<DeviceList> {
                                           if (sn != null &&
                                               sn.isNotEmpty &&
                                               device.customerEmail != null) {
-                                            AppNavigation.pushNamed(
+                                            AppNavigation.goNamed(
                                               RouteName.deviceOverview,
-                                              extra: {
-                                                StringKeys.goodsId: sn,
-                                                StringKeys.email:
-                                                    device.customerEmail!,
-                                                'status': device.status,
+                                              queryParameters: {
+                                                'goodsId': device.goodsId!,
+                                                'email': device.customerEmail!,
+                                                'status': device.status ?? '',
                                               },
                                             );
+                                            // AppNavigation.pushNamed(
+                                            //   RouteName.deviceOverview,
+                                            //   extra: {
+                                            //     StringKeys.goodsId: sn,
+                                            //     StringKeys.email:
+                                            //         device.customerEmail!,
+                                            //     'status': device.status,
+                                            //   },
+                                            // );
                                           }
                                         });
                                   }).toList(),

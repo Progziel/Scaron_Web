@@ -83,12 +83,12 @@ class PlantDetailDevicesInverterTabView extends StatelessWidget {
                   onTap: () {
                     if (device.goodsId != null &&
                         device.customerEmail != null) {
-                      AppNavigation.pushNamed(
+                      AppNavigation.goNamed(
                         RouteName.deviceOverview,
-                        extra: {
+                        queryParameters: {
                           'goodsId': device.goodsId!,
                           'email': device.customerEmail!,
-                          'status': device.status,
+                          'status': device.status ?? '',
                         },
                       );
                     }
