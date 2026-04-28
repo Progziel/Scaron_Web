@@ -110,4 +110,8 @@ class AuthCubit extends Cubit<AuthState> {
     //   },
     // ));
   }
+  void reset() {
+    otp = <String>['', '', '', '', '', ''];
+    emit(AuthState.initial());
+  }
 }

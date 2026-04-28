@@ -121,9 +121,7 @@ class SidePanelCubit extends Cubit<SidePanelState> {
                 message: StringKeys.userLogOutSuccess,
                 type: SnackbarType.success,
               );
-              localStorage.clear();
-              setSelectedIndex(0, context, RouteName.login);
-              // emit(state.copyWith());
+              Initializer.logOut();
             },
           ),
         );

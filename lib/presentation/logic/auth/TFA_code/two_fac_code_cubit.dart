@@ -6,6 +6,7 @@ import '../../../../core/utils/conversion_utils.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/utils/validation_util.dart';
 import '../../../../data/repositories/auth_repository/auth_repository.dart';
+import '../../../../di/app_service_locator.dart';
 import '../../../../initializer.dart';
 import '../../../../navigation/app_navigation.dart';
 import '../../../../navigation/route_name.dart';
@@ -92,6 +93,8 @@ class TwoFacCodeCubit extends Cubit<TwoFacCodeState> {
                   type: SnackbarType.success,
                 );
                 AppNavigation.popUntil(RouteName.dashboard);
+                AppServiceLocator.dispose();
+                Initializer.refreshSession();
               },
             ),
           );

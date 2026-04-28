@@ -179,7 +179,7 @@ class _DashboardAlertsOverviewSectionState
                                       color: AppColors.textBlack),
                                 ),
                                 Text(
-                                  StringKeys.totalAlerts,
+                                  StringKeys.totalPlants,
                                   style: AppStyles.body2(
                                     color: Color(0xff9E9E9E),
                                   ),

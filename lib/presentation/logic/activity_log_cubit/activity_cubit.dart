@@ -244,4 +244,10 @@ class ActivityLogCubit extends Cubit<ActivityLogState> {
       AppLogger.info('Mock data emitted successfully');
     }
   }
+  void reset() {
+    if (isClosed) return;
+    currentPage = 1;
+    totalPages = 1;
+    emit(ActivityLogState.initial());
+  }
 }

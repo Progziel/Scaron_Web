@@ -59,12 +59,17 @@ class Initializer {
     }
   }
 
+  static final sessionKey = ValueNotifier<int>(0);
+  static void refreshSession() {
+    sessionKey.value++;
+  }
+
   static final blocProviders = [
     BlocProvider<AuthCubit>(
-      create: (BuildContext context) => AuthCubit(),
+      create: (BuildContext context) => sl<AuthCubit>(),
     ),
     BlocProvider<ActivityLogCubit>(
-      create: (BuildContext context) => ActivityLogCubit(),
+      create: (BuildContext context) => sl<ActivityLogCubit>(),
     ),
   ];
 
@@ -92,10 +97,23 @@ class Initializer {
     _isLoggingOut = true;
 
     debugPrint("Global LogOut Triggered");
+
+    // 1. Dispose everything (storage, service locator)
     dispose();
 
-    // Use go('/') which will trigger the root redirect to /login
-    AppRouter.router.go('/');
+    // 2. Reset global cubit state if it's in the service locator
+    if (sl.isRegistered<ActivityLogCubit>()) {
+      sl<ActivityLogCubit>().reset();
+    }
+    if (sl.isRegistered<AuthCubit>()) {
+      sl<AuthCubit>().reset();
+    }
+
+    // 3. Navigate to login
+    AppRouter.router.go('/login');
+
+    // 4. Force UI refresh
+    refreshSession();
 
     // Re-enable after a delay to handle future session expires
     Future.delayed(const Duration(seconds: 3), () {

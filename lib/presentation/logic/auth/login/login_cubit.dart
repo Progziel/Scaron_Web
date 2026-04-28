@@ -1,5 +1,6 @@
 import 'package:elios_app/core/translation/string_keys.dart';
 import 'package:elios_app/core/utils/utils.dart';
+import 'package:elios_app/di/app_service_locator.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:elios_app/navigation/app_navigation.dart';
 import 'package:elios_app/navigation/route_name.dart';
@@ -110,6 +111,8 @@ class LoginCubit extends Cubit<LoginState> {
                 );
 
                 AppNavigation.pushReplacementNamed(RouteName.dashboard);
+                AppServiceLocator.dispose();
+                Initializer.refreshSession();
               }
             },
           ),

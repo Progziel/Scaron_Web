@@ -49,7 +49,7 @@ class PlantList extends StatefulWidget {
 }
 
 class _PlantListState extends State<PlantList> {
-  PlantStatus selectedStatus = PlantStatus.all; 
+  PlantStatus selectedStatus = PlantStatus.all;
   TextEditingController searchController = TextEditingController();
 
   // Column selector state
@@ -375,20 +375,22 @@ class _PlantListState extends State<PlantList> {
                                                           ?.role !=
                                                       UserRole.endUser),
                                               onView: () async {
-                                                   AppNavigation.pushNamed(
-                                            RouteName.plantDetail,
-                                            pathParameters: {
-                                              'plantId': plant.id ?? ''
-                                            },
-                                            extra: {
-                                              'autoId': plant.autoID ?? '',
-                                              'email':
-                                                  plant.customerEmail ?? '',
-                                              'plantName': plant.name ?? '',
-                                              'sign':
-                                                  '',
-                                            },
-                                          );
+                                                AppNavigation.pushNamed(
+                                                  RouteName.plantDetail,
+                                                  pathParameters: {
+                                                    'plantId': plant.id ?? ''
+                                                  },
+                                                  extra: {
+                                                    'autoId':
+                                                        plant.autoID ?? '',
+                                                    'email':
+                                                        plant.customerEmail ??
+                                                            '',
+                                                    'plantName':
+                                                        plant.name ?? '',
+                                                    'sign': '',
+                                                  },
+                                                );
                                               },
                                               onEdit: () {
                                                 AppNavigation.pushNamed(
@@ -447,8 +449,7 @@ class _PlantListState extends State<PlantList> {
                                               'email':
                                                   plant.customerEmail ?? '',
                                               'plantName': plant.name ?? '',
-                                              'sign':
-                                                  '',
+                                              'sign': '',
                                             },
                                           );
                                         });

@@ -18,6 +18,7 @@ import '../presentation/logic/reporting/device_repository.dart/device_repo.dart'
 import '../presentation/logic/states_activity/states_activity_cubit.dart';
 import '../presentation/logic/alerts/dashboard_alert_cubit.dart';
 import '../data/repositories/user_repository/other_user_repository.dart';
+import '../presentation/logic/auth/auth_cubit.dart';
 
 class AppServiceLocator {
   static void initializeAppSl() {
@@ -39,13 +40,14 @@ class AppServiceLocator {
     sl.registerSingleton<OtherUserRepository>(OtherUserRepository());
     sl.registerSingleton<ReportingRepository>(ReportingRepository());
     sl.registerSingleton<DeviceRepository>(DeviceRepository());
-    sl.registerSingleton<DeviceGeneratorRepository>(DeviceGeneratorRepository());
+    sl.registerSingleton<DeviceGeneratorRepository>(
+        DeviceGeneratorRepository());
     sl.registerSingleton<DeviceThirdRepository>(DeviceThirdRepository());
-
+    sl.registerLazySingleton<AuthCubit>(() => AuthCubit());
   }
 
   static Future<void> dispose() async {
-    // await sl.reset(dispose: true);
-    // initializeAppSl();
+    await sl.reset(dispose: true);
+    initializeAppSl();
   }
 }

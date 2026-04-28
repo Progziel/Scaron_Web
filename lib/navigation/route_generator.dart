@@ -129,18 +129,6 @@ class AppRouter {
         path: '/new-password',
         shouldRedirect: false,
         name: RouteName.newPassword,
-        redirect: (context, state) {
-          // If already logged in, redirect to dashboard
-          final accessToken = localStorage.getBearerToken();
-          final user = localStorage.getUser();
-
-          if (accessToken.isNotEmpty && user != null) {
-            return '/dashboard';
-          }
-
-          // Not logged in, show new password page
-          return null;
-        },
         pageBuilder: (context, state) => const NewPassword(),
       ),
       ShellRoute(

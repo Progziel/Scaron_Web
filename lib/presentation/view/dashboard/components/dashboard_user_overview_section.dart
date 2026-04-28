@@ -7,6 +7,8 @@ import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import '../../../../core/styles/app_images.dart';
 import '../../../../core/styles/theme/app_color.dart';
 import '../../../../core/widgets/elios_png_asset.dart';
+import '../../../../data/models/user_model/user_model.dart';
+import 'package:elios_app/initializer.dart';
 import '../../../../navigation/route_name.dart';
 import '../../../logic/home/side_panel/side_panel_cubit.dart';
 import '../../../logic/dashboard/dashboard_cubit.dart';
@@ -64,7 +66,17 @@ class _DashboardUserOverviewSectionState
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: List.generate(
-                      4,
+                      localStorage.getUser()?.role == UserRole.admin
+                          ? 4
+                          : localStorage.getUser()?.role == UserRole.subAdmin
+                              ? 3
+                              : localStorage.getUser()?.role ==
+                                      UserRole.distributor
+                                  ? 2
+                                  : localStorage.getUser()?.role ==
+                                          UserRole.installer
+                                      ? 1
+                                      : 0,
                       (index) => Expanded(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4.0),
@@ -92,28 +104,75 @@ class _DashboardUserOverviewSectionState
 
         // Show data or fallback
         final dashboardCount = state.dashboardCount;
-        final cardData = [
-          {
-            'image': AppImages.subAdmin,
-            'label': StringKeys.subAdmin,
-            'count': dashboardCount?.subAdminCount ?? 0,
-          },
-          {
-            'image': AppImages.distributors,
-            'label': StringKeys.distributors,
-            'count': dashboardCount?.distributorCount ?? 0,
-          },
-          {
-            'image': AppImages.installers,
-            'label': StringKeys.installers,
-            'count': dashboardCount?.installerCount ?? 0,
-          },
-          {
-            'image': AppImages.endUsers,
-            'label': StringKeys.endUsers,
-            'count': dashboardCount?.customerCount ?? 0,
-          },
-        ];
+        final userRole = localStorage.getUser()?.role;
+
+        final cardData = userRole == UserRole.admin
+            ? [
+                {
+                  'image': AppImages.subAdmin,
+                  'label': StringKeys.subAdmin,
+                  'count': dashboardCount?.subAdminCount ?? 0,
+                },
+                {
+                  'image': AppImages.distributors,
+                  'label': StringKeys.distributors,
+                  'count': dashboardCount?.distributorCount ?? 0,
+                },
+                {
+                  'image': AppImages.installers,
+                  'label': StringKeys.installers,
+                  'count': dashboardCount?.installerCount ?? 0,
+                },
+                {
+                  'image': AppImages.endUsers,
+                  'label': StringKeys.endUsers,
+                  'count': dashboardCount?.customerCount ?? 0,
+                },
+              ]
+            : userRole == UserRole.subAdmin
+                ? [
+                    {
+                      'image': AppImages.distributors,
+                      'label': StringKeys.distributors,
+                      'count': dashboardCount?.distributorCount ?? 0,
+                    },
+                    {
+                      'image': AppImages.installers,
+                      'label': StringKeys.installers,
+                      'count': dashboardCount?.installerCount ?? 0,
+                    },
+                    {
+                      'image': AppImages.endUsers,
+                      'label': StringKeys.endUsers,
+                      'count': dashboardCount?.customerCount ?? 0,
+                    },
+                  ]
+                : userRole == UserRole.distributor
+                    ? [
+                        {
+                          'image': AppImages.installers,
+                          'label': StringKeys.installers,
+                          'count': dashboardCount?.installerCount ?? 0,
+                        },
+                        {
+                          'image': AppImages.endUsers,
+                          'label': StringKeys.endUsers,
+                          'count': dashboardCount?.customerCount ?? 0,
+                        },
+                      ]
+                    : userRole == UserRole.installer
+                        ? [
+                            {
+                              'image': AppImages.endUsers,
+                              'label': StringKeys.endUsers,
+                              'count': dashboardCount?.customerCount ?? 0,
+                            },
+                          ]
+                        : [];
+
+        if (cardData.isEmpty) {
+          return const SizedBox.shrink();
+        }
 
         // Calculate total for progress bar
         final totalUsers =

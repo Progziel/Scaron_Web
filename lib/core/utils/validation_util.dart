@@ -42,10 +42,10 @@ class Validators {
       );
     }
 
-    if (password.length < 8) {
+    if (password.length < 6) {
       return PasswordValidationResult(
         isValid: false,
-        errorMessage: 'Password must be at least 8 characters',
+        errorMessage: 'Password must be at least 6 characters',
       );
     }
 

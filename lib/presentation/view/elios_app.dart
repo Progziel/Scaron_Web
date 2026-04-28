@@ -30,21 +30,26 @@ class _EliosAppState extends State<EliosApp> {
         dark: theme(dark: true),
         initial: widget.savedTheme ?? AdaptiveThemeMode.light,
         builder: (theme, darkTheme) {
-          return MultiBlocProvider(
-            providers: Initializer.blocProviders,
-            child: MaterialApp.router(
-              scrollBehavior: MyCustomScrollBehavior(),
-              routerConfig: AppRouter.router,
-              theme: theme,
-              darkTheme: darkTheme,
-              title: 'Elios',
-              builder: (context, widget) {
-                return Initializer.responsiveWrapper(context, widget!);
-              },
-              supportedLocales: localization.supportedLocales,
-              localizationsDelegates: localization.localizationsDelegates,
-            ),
-          );
+          return ValueListenableBuilder<int>(
+              valueListenable: Initializer.sessionKey,
+              builder: (context, value, child) {
+                return MultiBlocProvider(
+                  key: ValueKey(value),
+                  providers: Initializer.blocProviders,
+                  child: MaterialApp.router(
+                    scrollBehavior: MyCustomScrollBehavior(),
+                    routerConfig: AppRouter.router,
+                    theme: theme,
+                    darkTheme: darkTheme,
+                    title: 'Elios',
+                    builder: (context, widget) {
+                      return Initializer.responsiveWrapper(context, widget!);
+                    },
+                    supportedLocales: localization.supportedLocales,
+                    localizationsDelegates: localization.localizationsDelegates,
+                  ),
+                );
+              });
         });
   }
 }

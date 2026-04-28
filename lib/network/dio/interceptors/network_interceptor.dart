@@ -67,8 +67,8 @@ class NetworkInterceptor extends Interceptor {
         final path = options.path;
         if (!path.contains('/login') &&
             !path.contains('/register') &&
-            !path.contains('/forgotPassword') &&
-            !path.contains('/verifyOtp')) {
+            !path.contains('/forgot-password') &&
+            !path.contains('/verify-otp')) {
           Initializer.logOut();
           return handler.reject(
             DioException(

@@ -60,8 +60,8 @@ class UpdateUserState {
 
     return UpdateUserState(
       user: updatedUser ?? this.user,
-      isLoading: this.isLoading,
-      isUpdateLoading: this.isUpdateLoading,
+      isLoading: false,
+      isUpdateLoading: false,
       showErrors: this.showErrors,
       errorMessage: this.errorMessage,
     );
@@ -77,8 +77,8 @@ class UpdateUserState {
 
     return UpdateUserState(
       user: updatedUser ?? this.user,
-      isLoading: this.isLoading,
-      isUpdateLoading: this.isUpdateLoading,
+      isLoading: false,
+      isUpdateLoading: false,
       showErrors: this.showErrors,
       errorMessage: this.errorMessage,
     );
