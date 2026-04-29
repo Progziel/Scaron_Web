@@ -33,6 +33,7 @@ class RemoteSettingsScreen extends StatelessWidget {
           return Scaffold(
             backgroundColor: Colors.white,
             appBar: AppBar(
+              automaticallyImplyLeading: false,
               title: Text(
                 'Remote Settings - SN: $serialNumber',
                 style: AppStyles.body(
@@ -42,10 +43,6 @@ class RemoteSettingsScreen extends StatelessWidget {
               ),
               backgroundColor: Colors.white,
               elevation: 0,
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.black),
-                onPressed: () => Navigator.pop(context),
-              ),
               actions: [
                 IconButton(
                   icon: const Icon(Icons.refresh, color: Colors.black),

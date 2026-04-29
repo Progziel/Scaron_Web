@@ -371,21 +371,21 @@ class _UserListState extends State<UserList> {
                                                 UserRole.endUser),
                                         onView: () {
                                           final id = user.id ?? '';
-                                          AppNavigation.pushNamed(
+                                          AppNavigation.goNamed(
                                             RouteName.userOverview,
-                                            extra: {
+                                            queryParameters: {
                                               'userId': id,
-                                              'userRole': user.role
+                                              'userRole': user.role ?? ''
                                             },
                                           );
                                         },
                                         onEdit: () {
                                           final id = user.id ?? '';
-                                          AppNavigation.pushNamed(
+                                          AppNavigation.goNamed(
                                             RouteName.userEditTabView,
-                                            extra: {
+                                            queryParameters: {
                                               'userId': id,
-                                              'userRole': user.role
+                                              'userRole': user.role ?? ''
                                             },
                                           );
                                         },
@@ -420,11 +420,11 @@ class _UserListState extends State<UserList> {
                                   cells: cells,
                                   onTap: () {
                                     final id = user.id ?? '';
-                                    AppNavigation.pushNamed(
+                                    AppNavigation.goNamed(
                                       RouteName.userOverview,
-                                      extra: {
+                                      queryParameters: {
                                         'userId': id,
-                                        'userRole': user.role
+                                        'userRole': user.role ?? ''
                                       },
                                     );
                                   });

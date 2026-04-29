@@ -81,12 +81,16 @@ class PlantDetailDevicesInverterTabView extends StatelessWidget {
                   borderColor: AppColors.primary,
                   title: StringKeys.viewDetail,
                   onTap: () {
-                    if (device.goodsId != null &&
+                    final sn = (device.goodsId?.isNotEmpty == true)
+                        ? device.goodsId
+                        : device.autoId;
+                    if (sn != null &&
+                        sn.isNotEmpty &&
                         device.customerEmail != null) {
                       AppNavigation.goNamed(
                         RouteName.deviceOverview,
                         queryParameters: {
-                          'goodsId': device.goodsId!,
+                          'goodsId': sn,
                           'email': device.customerEmail!,
                           'status': device.status ?? '',
                         },

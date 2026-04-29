@@ -23,18 +23,21 @@ class DeviceDetailOverviewScreen extends StatefulWidget {
   });
 
   @override
-  State<DeviceDetailOverviewScreen> createState() => _DeviceDetailOverviewScreenState();
+  State<DeviceDetailOverviewScreen> createState() =>
+      _DeviceDetailOverviewScreenState();
 }
 
-class _DeviceDetailOverviewScreenState extends State<DeviceDetailOverviewScreen> {
+class _DeviceDetailOverviewScreenState
+    extends State<DeviceDetailOverviewScreen> {
   late DeviceDetailCubit _cubit;
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _cubit = DeviceDetailCubit(goodsId: widget.goodsId, email: widget.email)..getDeviceDetailByGoodsId();
-    
+    _cubit = DeviceDetailCubit(goodsId: widget.goodsId, email: widget.email)
+      ..getDeviceDetailByGoodsId();
+
     _timer = Timer.periodic(const Duration(minutes: 5), (_) {
       if (mounted) {
         final bool isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
@@ -61,12 +64,9 @@ class _DeviceDetailOverviewScreenState extends State<DeviceDetailOverviewScreen>
           return Scaffold(
             backgroundColor: Colors.white,
             appBar: AppBar(
+              automaticallyImplyLeading: false,
               backgroundColor: Colors.white,
               elevation: 0,
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.black),
-                onPressed: () => Navigator.pop(context),
-              ),
               actions: [
                 BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
                   builder: (context, state) {
@@ -78,7 +78,7 @@ class _DeviceDetailOverviewScreenState extends State<DeviceDetailOverviewScreen>
                         padding: const EdgeInsets.only(right: 16.0),
                         child: InkWell(
                           onTap: () {
-                            AppNavigation.pushNamed(
+                            AppNavigation.goNamed(
                               RouteName.remotesetting,
                               queryParameters: {
                                 'serialNumber': widget.goodsId,
@@ -118,7 +118,7 @@ class _DeviceDetailOverviewScreenState extends State<DeviceDetailOverviewScreen>
                 ),
               ],
             ),
-            body:  DeviceDetailOverview(
+            body: DeviceDetailOverview(
               goodsId: widget.goodsId,
               email: widget.email,
               status: widget.status,

@@ -154,9 +154,13 @@ class AppRouter {
             shouldRedirect: false,
             name: RouteName.remotesetting,
             pageBuilder: (context, state) {
-              final serialNumber =
-                  state.uri.queryParameters['serialNumber'] ?? '';
-              final memberId = state.uri.queryParameters['memberId'] ?? '';
+              final extra = state.extra;
+              final serialNumber = state.uri.queryParameters['serialNumber'] ??
+                  (extra is Map ? extra['serialNumber']?.toString() : null) ??
+                  '';
+              final memberId = state.uri.queryParameters['memberId'] ??
+                  (extra is Map ? extra['memberId']?.toString() : null) ??
+                  '';
               if (serialNumber.isEmpty || memberId.isEmpty) {
                 return Scaffold(
                   body: Center(
@@ -197,16 +201,17 @@ class AppRouter {
             path: '/user-overview',
             name: RouteName.userOverview,
             pageBuilder: (context, state) {
-              final userId = state.extra is String
-                  ? state.extra as String
-                  : (state.extra is Map
-                      ? (state.extra as Map)["userId"] as String
-                      : '');
-              final userRole = state.extra is String
-                  ? state.extra as String
-                  : (state.extra is Map
-                      ? (state.extra as Map)["userRole"] as String
-                      : '');
+              final extra = state.extra;
+              final userId = state.uri.queryParameters['userId'] ??
+                  (extra is String
+                      ? extra
+                      : (extra is Map ? extra["userId"]?.toString() : '')) ??
+                  '';
+              final userRole = state.uri.queryParameters['userRole'] ??
+                  (extra is String
+                      ? extra
+                      : (extra is Map ? extra["userRole"]?.toString() : '')) ??
+                  '';
               return UserOverviewScreen(
                 userId: userId,
                 userRole: userRole,
@@ -310,11 +315,11 @@ class AppRouter {
             path: '/userEditTabView',
             name: RouteName.userEditTabView,
             pageBuilder: (context, state) {
-              // Extract userId and userRole from state.extra
-              String userId = '';
-              String userRole = '';
+              // Extract userId and userRole from queryParameters or state.extra
+              String userId = state.uri.queryParameters['userId'] ?? '';
+              String userRole = state.uri.queryParameters['userRole'] ?? '';
 
-              if (state.extra is Map) {
+              if (userId.isEmpty && userRole.isEmpty && state.extra is Map) {
                 final extraMap = state.extra as Map;
                 userId = extraMap['userId'] as String? ?? '';
                 userRole = extraMap['userRole'] as String? ?? '';

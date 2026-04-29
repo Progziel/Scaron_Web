@@ -81,14 +81,18 @@ class PlantDetailDevicesBatteryTabView extends StatelessWidget {
                     borderColor: AppColors.primary,
                     title: StringKeys.viewDetail,
                     onTap: () {
-                      if (device.goodsId != null &&
+                      final sn = (device.goodsId?.isNotEmpty == true)
+                          ? device.goodsId
+                          : device.autoId;
+                      if (sn != null &&
+                          sn.isNotEmpty &&
                           device.customerEmail != null) {
-                        AppNavigation.pushNamed(
+                        AppNavigation.goNamed(
                           RouteName.deviceOverview,
-                          extra: {
-                            'goodsId': device.goodsId!,
+                          queryParameters: {
+                            'goodsId': sn,
                             'email': device.customerEmail!,
-                            'status': device.status,
+                            'status': device.status ?? '',
                           },
                         );
                       }

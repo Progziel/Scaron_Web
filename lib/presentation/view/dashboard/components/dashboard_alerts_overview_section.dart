@@ -59,28 +59,28 @@ class _DashboardAlertsOverviewSectionState
                             fontSize: 20,
                           ),
                     ),
-                    const Spacer(),
-                    TextButton(
-                      onPressed: () {
-                        context.read<SidePanelCubit>().setSelectedIndex(
-                              4,
-                              context,
-                              RouteName.alerts,
-                            );
-                      },
-                      child: Row(
-                        children: [
-                          const Text(
-                            StringKeys.viewAll,
-                            style: TextStyle(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          EliosPngAsset(image: AppImages.arrowTo),
-                        ],
-                      ),
-                    ),
+                    // const Spacer(),
+                    // TextButton(
+                    //   onPressed: () {
+                    //     context.read<SidePanelCubit>().setSelectedIndex(
+                    //           4,
+                    //           context,
+                    //           RouteName.alerts,
+                    //         );
+                    //   },
+                    //   child: Row(
+                    //     children: [
+                    //       const Text(
+                    //         StringKeys.viewAll,
+                    //         style: TextStyle(
+                    //           color: AppColors.primary,
+                    //           fontWeight: FontWeight.bold,
+                    //         ),
+                    //       ),
+                    //       EliosPngAsset(image: AppImages.arrowTo),
+                    //     ],
+                    //   ),
+                    // ),
                   ],
                 ),
                 const SizedBox(height: 16),

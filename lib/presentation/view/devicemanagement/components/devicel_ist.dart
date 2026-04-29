@@ -351,13 +351,12 @@ class _DeviceListState extends State<DeviceList> {
                                                     sn.isNotEmpty &&
                                                     device.customerEmail !=
                                                         null) {
-                                                  AppNavigation.pushNamed(
+                                                  AppNavigation.goNamed(
                                                     RouteName.deviceOverview,
-                                                    extra: {
-                                                      StringKeys.goodsId: sn,
-                                                      StringKeys.email:
-                                                          device.customerEmail!,
-                                                      'status': device.status,
+                                                    queryParameters: {
+                                                      'goodsId': sn,
+                                                      'email': device.customerEmail!,
+                                                      'status': device.status ?? '',
                                                     },
                                                   );
                                                 }
@@ -372,7 +371,7 @@ class _DeviceListState extends State<DeviceList> {
                                                     sn.isNotEmpty &&
                                                     device.customerEmail !=
                                                         null) {
-                                                  AppNavigation.pushNamed(
+                                                  AppNavigation.goNamed(
                                                     RouteName.remotesetting,
                                                     queryParameters: {
                                                       'serialNumber': sn,
@@ -438,20 +437,11 @@ class _DeviceListState extends State<DeviceList> {
                                             AppNavigation.goNamed(
                                               RouteName.deviceOverview,
                                               queryParameters: {
-                                                'goodsId': device.goodsId!,
+                                                'goodsId': sn,
                                                 'email': device.customerEmail!,
                                                 'status': device.status ?? '',
                                               },
                                             );
-                                            // AppNavigation.pushNamed(
-                                            //   RouteName.deviceOverview,
-                                            //   extra: {
-                                            //     StringKeys.goodsId: sn,
-                                            //     StringKeys.email:
-                                            //         device.customerEmail!,
-                                            //     'status': device.status,
-                                            //   },
-                                            // );
                                           }
                                         });
                                   }).toList(),
