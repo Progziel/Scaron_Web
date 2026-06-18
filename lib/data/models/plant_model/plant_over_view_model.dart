@@ -1,8 +1,8 @@
 class PlantOverViewModel {
-  double? powerGeneration;
+  String? powerGeneration;
   double? revenue;
-  double? todayGeneration;
-  double? kwp;
+  String? todayGeneration;
+  String? kwp;
   String? unit;
   String? installationDate;
   Weather? weather;
@@ -20,12 +20,12 @@ class PlantOverViewModel {
   factory PlantOverViewModel.fromJson(Map<String, dynamic>? json) {
     if (json == null) return PlantOverViewModel();
     return PlantOverViewModel(
-      powerGeneration: (json['powerGeneration'] as num?)?.toDouble(),
+      powerGeneration: json['powerGeneration'] as String,
       revenue: (json['revenue'] as num?)?.toDouble(),
-      todayGeneration: (json['todayGeneration'] as num?)?.toDouble(),
-      kwp: (json['kwp'] as num?)?.toDouble(),
-      unit: json['unit'] as String?,
-      installationDate: json['installationDate'] as String?,
+      todayGeneration: json['todayGeneration'] as String,
+      kwp: json['kwp'] as String,
+      unit: json['unit'] as String,
+      installationDate: json['installationDate'] as String,
       weather:
           json['weather'] != null ? Weather.fromJson(json['weather']) : null,
     );

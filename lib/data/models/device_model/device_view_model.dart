@@ -5,14 +5,14 @@ class DeviceViewModel {
   String? goodsId;
   String? modelName;
   String? goodsName;
-  int? todayYield;
-  int? totalYield;
+  String? todayYield;
+  String? totalYield;
   String? generationTime;
   String? dataTime;
-  int? capacity;
-  String? deviceType; 
-  String? customerEmail;  
-  String? sn;  
+  String? capacity;
+  String? deviceType;
+  String? customerEmail;
+  String? sn;
 
   DeviceViewModel({
     this.currentPower,
@@ -39,11 +39,11 @@ class DeviceViewModel {
       goodsId: json["GoodsID"]?.toString(),
       modelName: json["ModelName"]?.toString(),
       goodsName: json["GoodsName"]?.toString(),
-      todayYield: _parseToInt(json["todayYield"]),
-      totalYield: _parseToInt(json["totalYield"]),
+      todayYield: json["todayYield"],
+      totalYield: json["totalYield"],
       generationTime: json["generationTime"]?.toString(),
       dataTime: json["DataTime"]?.toString(),
-      capacity: _parseToInt(json["capacity"]),
+      capacity: json["capacity"],
       deviceType: json["deviceType"]?.toString(),
       customerEmail: json["customerEmail"]?.toString(),
       sn: json["sn"]?.toString(),
@@ -67,22 +67,23 @@ class DeviceViewModel {
   }
 
   Map<String, dynamic> toJson() => {
-    "currentPower": currentPower,
-    "AutoID": autoId,
-    "status": status,
-    "GoodsID": goodsId,
-    "ModelName": modelName,
-    "GoodsName": goodsName,
-    "todayYield": todayYield,
-    "totalYield": totalYield,
-    "generationTime": generationTime,
-    "DataTime": dataTime,
-    "capacity": capacity,
-    "deviceType": deviceType,
-  };
+        "currentPower": currentPower,
+        "AutoID": autoId,
+        "status": status,
+        "GoodsID": goodsId,
+        "ModelName": modelName,
+        "GoodsName": goodsName,
+        "todayYield": todayYield,
+        "totalYield": totalYield,
+        "generationTime": generationTime,
+        "DataTime": dataTime,
+        "capacity": capacity,
+        "deviceType": deviceType,
+      };
 
   /// Helper method to get device display name
-  String get displayName => goodsName ?? modelName ?? autoId ?? 'Unknown Device';
+  String get displayName =>
+      goodsName ?? modelName ?? autoId ?? 'Unknown Device';
 
   /// Helper method to check if device is online
   bool get isOnline => status?.toLowerCase() == 'online';
@@ -96,9 +97,9 @@ class DeviceViewModel {
   /// Get current power in kW
   double get currentPowerKW => (currentPower ?? 0) / 1000.0;
 
-  /// Get today yield in kWh
-  double get todayYieldKWh => (todayYield ?? 0) / 1000.0;
+  // /// Get today yield in kWh
+  // double get todayYieldKWh => (todayYield ?? 0) / 1000.0;
 
-  /// Get total yield in kWh
-  double get totalYieldKWh => (totalYield ?? 0) / 1000.0;
+  // /// Get total yield in kWh
+  // double get totalYieldKWh => (totalYield ?? 0) / 1000.0;
 }

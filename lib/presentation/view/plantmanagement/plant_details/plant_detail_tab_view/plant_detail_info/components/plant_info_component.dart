@@ -37,35 +37,42 @@ class PlantInfoComponent extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(  
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                 Text(
+                Text(
                   StringKeys.plantInfo,
                   style: AppStyles.subHeading(color: AppColors.themeTextDark2),
                 ),
-                
               ],
             ),
             const SizedBox(height: 24),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomCircularImage(isBorder: false,radius: 10,height: 250,width: 300,path: plantImage,),
+                CustomCircularImage(
+                  isBorder: false,
+                  radius: 10,
+                  height: 250,
+                  width: 300,
+                  path: plantImage,
+                ),
                 const SizedBox(width: 24),
 
                 // Plant Details
                 Expanded(
                   child: Column(
                     children: [
-                      _buildInfoRow('${StringKeys.plantName}:', plantName, Colors.orange),
+                      _buildInfoRow(
+                          '${StringKeys.plantName}:', plantName, Colors.orange),
                       const SizedBox(height: 16),
                       // _buildInfoRow('Datalogger:', datalogger, Colors.orange),
                       // const SizedBox(height: 16),
-                      _buildInfoRow('${StringKeys.gridConnectionDate}:', gridConnectionDate,
-                          Colors.orange),
+                      _buildInfoRow('${StringKeys.gridConnectionDate}:',
+                          gridConnectionDate, Colors.orange),
                       const SizedBox(height: 16),
-                      _buildInfoRow('${StringKeys.plantType}:', plantType, Colors.orange),
+                      _buildInfoRow(
+                          '${StringKeys.plantType}:', plantType, Colors.orange),
                       const SizedBox(height: 16),
                       _buildInfoRow('${StringKeys.capacity}:', capacityPerBlock,
                           Colors.orange),
@@ -73,14 +80,14 @@ class PlantInfoComponent extends StatelessWidget {
                   ),
                 ),
 
-                Column(
-                  children: [
-                    _buildTariffCard(
-                        StringKeys.tariffType, tariffType, Icons.energy_savings_leaf),
-                    const SizedBox(height: 16),
-                    _buildTariffCard(StringKeys.tariff, tariffRate, Icons.attach_money),
-                  ],
-                ),
+                // Column(
+                //   children: [
+                //     _buildTariffCard(
+                //         StringKeys.tariffType, tariffType, Icons.energy_savings_leaf),
+                //     const SizedBox(height: 16),
+                //     _buildTariffCard(StringKeys.tariff, tariffRate, Icons.attach_money),
+                //   ],
+                // ),
               ],
             ),
           ],
@@ -95,17 +102,13 @@ class PlantInfoComponent extends StatelessWidget {
       children: [
         Expanded(
           flex: 2,
-          child: Text(
-            label,
-            style:AppStyles.body(color: AppColors.themeTextDark2)
-          ),
+          child: Text(label,
+              style: AppStyles.body(color: AppColors.themeTextDark2)),
         ),
         Expanded(
           flex: 3,
-          child: Text(
-            value,
-            style:AppStyles.body(color: AppColors.textPrimary)
-          ),
+          child:
+              Text(value, style: AppStyles.body(color: AppColors.textPrimary)),
         ),
       ],
     );

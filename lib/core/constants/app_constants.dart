@@ -13,9 +13,9 @@ String get localApiUrl => "https://sacron-backend.devstagearea.com/api";
 // String get apiUrl => "http://192.168.18.40:5000/api";
 // String get localApiUrl => "http://192.168.18.40:5000/api";
 
-// String get baseUrl => "https://fm0b1ggt-5000.asse.devtunnels.ms/api";
-// String get apiUrl => "https://fm0b1ggt-5000.asse.devtunnels.ms/api";
-// String get localApiUrl => "https://fm0b1ggt-5000.asse.devtunnels.ms/api";
+// String get baseUrl => "https://q2lqbcf4-5000.asse.devtunnels.ms/api";
+// String get apiUrl => "https://q2lqbcf4-5000.asse.devtunnels.ms/api";
+// String get localApiUrl => "https://q2lqbcf4-5000.asse.devtunnels.ms/api";
 
 // Third-party endpoints (hardcoded for simplicity)
 String get thirdPartyBaseUrl =>

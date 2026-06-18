@@ -19,124 +19,117 @@ class PlantmanagmentScreeen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [
-        BlocProvider(create:(context) => PlantListCubit(), ),
-        BlocProvider(create:(context) => PlantAnalyticsCubit(), )
-      ],
-    
-      child: BlocBuilder<PlantAnalyticsCubit, PlantAnalyticsState>(
-          builder: (context, state) {
-            final cubit = context.read<PlantAnalyticsCubit>();
-            return EliosResponsiveness(
-              mobile: SingleChildScrollView(
-                child: Column(
-                  spacing: 10,
+        providers: [
+          BlocProvider(
+            create: (context) => PlantListCubit(),
+          ),
+          BlocProvider(
+            create: (context) => PlantAnalyticsCubit(),
+          )
+        ],
+        child: BlocBuilder<PlantAnalyticsCubit, PlantAnalyticsState>(
+            builder: (context, state) {
+          final cubit = context.read<PlantAnalyticsCubit>();
+          return EliosResponsiveness(
+            mobile: SingleChildScrollView(
+              child: Column(
+                spacing: 10,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildValueBoxOrShimmer(
+                      isLoading: state.isLoadingAnalytics,
+                      image: AppImages.currentPower,
+                      title: StringKeys.currentPowerText,
+                      value: cubit.state.analyticsCount?.currentPower ?? ''),
+                  _buildValueBoxOrShimmer(
+                      isLoading: state.isLoadingAnalytics,
+                      image: AppImages.todayYield,
+                      title: StringKeys.todayYield,
+                      value: cubit.state.analyticsCount?.todayGeneration ?? ''),
+                  _buildValueBoxOrShimmer(
+                      isLoading: state.isLoadingAnalytics,
+                      image: AppImages.totalYield,
+                      title: StringKeys.totalYield,
+                      value: cubit.state.analyticsCount?.totalGeneration ?? ''),
+                  _buildValueBoxOrShimmer(
+                      isLoading: state.isLoadingAnalytics,
+                      image: AppImages.totalCapacityIcon,
+                      title: StringKeys.totalYieldsText,
+                      value: cubit.state.analyticsCount?.totalKwp ?? ''),
+                  SizedBox(
+                    height: context.height * 0.8,
+                    child: PlantList(),
+                  ),
+                ],
+              ),
+            ),
+            desktop: LayoutBuilder(
+              builder: (context, constraints) {
+                const double spacing = 20;
+                final double availableWidth =
+                    constraints.maxWidth - (spacing * 3);
+                final double cardWidth = (availableWidth / 4).clamp(220, 360);
+
+                return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildValueBoxOrShimmer(
-                          isLoading: state.isLoadingAnalytics,
-                          image: AppImages.currentPower,
-                          title: StringKeys.currentPowerText,
-                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.currentPower),
+                    Wrap(
+                      spacing: spacing,
+                      runSpacing: spacing,
+                      children: [
+                        SizedBox(
+                          width: cardWidth,
+                          child: _buildValueBoxOrShimmer(
+                            isLoading: state.isLoadingAnalytics,
+                            image: AppImages.currentPower,
+                            title: StringKeys.currentPowerText,
+                            value:
+                                cubit.state.analyticsCount?.currentPower ?? '',
+                          ),
                         ),
-                   _buildValueBoxOrShimmer(
-                          isLoading: state.isLoadingAnalytics,
-                          image: AppImages.todayYield,
-                          title: StringKeys.todayYield,
-                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.todayGeneration),
+                        SizedBox(
+                          width: cardWidth,
+                          child: _buildValueBoxOrShimmer(
+                            isLoading: state.isLoadingAnalytics,
+                            image: AppImages.todayYield,
+                            title: StringKeys.todayYield,
+                            value:
+                                cubit.state.analyticsCount?.todayGeneration ??
+                                    '',
+                          ),
                         ),
-                    _buildValueBoxOrShimmer(
-                          isLoading: state.isLoadingAnalytics,
-                          image: AppImages.totalYield,
-                          title: StringKeys.totalYield,
-                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.totalGeneration),
+                        SizedBox(
+                          width: cardWidth,
+                          child: _buildValueBoxOrShimmer(
+                            isLoading: state.isLoadingAnalytics,
+                            image: AppImages.totalYield,
+                            title: StringKeys.totalYield,
+                            value:
+                                cubit.state.analyticsCount?.totalGeneration ??
+                                    '',
+                          ),
                         ),
-                    _buildValueBoxOrShimmer(
-                          isLoading: state.isLoadingAnalytics,
-                          image: AppImages.totalCapacityIcon,
-                          title: StringKeys.totalYieldsText,
-                          value:  ConversionUtils.formatPower(cubit.state.analyticsCount?.totalKwp),
+                        SizedBox(
+                          width: cardWidth,
+                          child: _buildValueBoxOrShimmer(
+                            isLoading: state.isLoadingAnalytics,
+                            image: AppImages.totalCapacityIcon,
+                            title: StringKeys.totalYieldsText,
+                            value: cubit.state.analyticsCount?.totalKwp ?? '',
+                          ),
                         ),
-                    SizedBox(
-                      height: context.height * 0.8,
+                      ],
+                    ),
+                    const Gap(16),
+                    Expanded(
                       child: PlantList(),
                     ),
                   ],
-                ),
-              ),
-              desktop: LayoutBuilder(
-                builder: (context, constraints) {
-                  const double spacing = 20;
-                  final double availableWidth = constraints.maxWidth - (spacing * 3);
-                  final double cardWidth = (availableWidth / 4).clamp(220, 360);
-
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(
-                
-                        spacing: spacing,
-                        runSpacing: spacing,
-                        children: [
-                          SizedBox(
-                            width: cardWidth,
-                            child: _buildValueBoxOrShimmer(
-                              isLoading: state.isLoadingAnalytics,
-                              image: AppImages.currentPower,
-                              title: StringKeys.currentPowerText,
-                              value: ConversionUtils.formatPower(
-                                cubit.state.analyticsCount?.currentPower,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: _buildValueBoxOrShimmer(
-                              isLoading: state.isLoadingAnalytics,
-                              image: AppImages.todayYield,
-                              title: StringKeys.todayYield,
-                              value: ConversionUtils.formatPower(
-                                cubit.state.analyticsCount?.todayGeneration,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: _buildValueBoxOrShimmer(
-                              isLoading: state.isLoadingAnalytics,
-                              image: AppImages.totalYield,
-                              title: StringKeys.totalYield,
-                              value: ConversionUtils.formatPower(
-                                cubit.state.analyticsCount?.totalGeneration,
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: _buildValueBoxOrShimmer(
-                              isLoading: state.isLoadingAnalytics,
-                              image: AppImages.totalCapacityIcon,
-                              title: StringKeys.totalYieldsText,
-                              value: ConversionUtils.formatPower(
-                                cubit.state.analyticsCount?.totalKwp,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const Gap(16),
-                      Expanded(
-                        child: PlantList(),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            );
-
-        
-      }
-    ));
+                );
+              },
+            ),
+          );
+        }));
   }
 
   Widget _buildValueBoxOrShimmer({
@@ -155,4 +148,3 @@ class PlantmanagmentScreeen extends StatelessWidget {
     );
   }
 }
-   

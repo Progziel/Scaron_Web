@@ -46,8 +46,8 @@ class BasicInfoComponent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Basic Information Header
-             Text(
-             StringKeys.basicInfo,
+            Text(
+              StringKeys.basicInfo,
               style: AppStyles.subHeading(color: AppColors.themeTextDark2),
             ),
             const SizedBox(height: 24),
@@ -60,12 +60,13 @@ class BasicInfoComponent extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child:
-                      _buildLocationDetail(StringKeys.longitude, longitude.toString()),
+                  child: _buildLocationDetail(
+                      StringKeys.longitude, longitude.toString()),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
-                  child: _buildLocationDetail(StringKeys.latitude, latitude.toString()),
+                  child: _buildLocationDetail(
+                      StringKeys.latitude, latitude.toString()),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -76,10 +77,7 @@ class BasicInfoComponent extends StatelessWidget {
             const SizedBox(height: 20),
 
             // Location Section
-             Text(
-              '${StringKeys.location}:',
-              style: AppStyles.body()
-            ),
+            Text('${StringKeys.location}:', style: AppStyles.body()),
             const SizedBox(height: 12),
 
             // Map Container
@@ -125,15 +123,13 @@ class BasicInfoComponent extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-              _buildContactInfo(StringKeys.timeZone, timeZone),
-           
+            _buildContactInfo(StringKeys.timeZone, timeZone),
+
             const SizedBox(height: 24),
 
             // Link Account Section
-             Text(
-              StringKeys.linkAccount,
-              style: AppStyles.subHeading(color: AppColors.themeTextDark2)
-            ),
+            Text(StringKeys.linkAccount,
+                style: AppStyles.subHeading(color: AppColors.themeTextDark2)),
             const SizedBox(height: 20),
 
             // Contact Information
@@ -148,18 +144,21 @@ class BasicInfoComponent extends StatelessWidget {
                       _buildContactInfo(
                           StringKeys.installerNumber, installerPhone),
                       const SizedBox(height: 16),
-                      _buildContactInfo(StringKeys.installerDate, installerDate),
+                      _buildContactInfo(
+                          StringKeys.installerDate, installerDate),
                     ],
                   ),
                 ),
                 const SizedBox(width: 24),
                 Expanded(
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildContactInfo(StringKeys.customerPhone, customerPhone),
+                      _buildContactInfo(
+                          StringKeys.customerPhone, customerPhone),
                       const SizedBox(height: 16),
                       _buildContactInfo(
-                         StringKeys.installerEmail, installerEmail),
+                          StringKeys.installerEmail, installerEmail),
                     ],
                   ),
                 ),
@@ -170,34 +169,31 @@ class BasicInfoComponent extends StatelessWidget {
             if (installationImages != null &&
                 installationImages!.isNotEmpty) ...[
               const SizedBox(height: 32),
-               Text(
-                StringKeys.installationImagesNote,
-                style: AppStyles.subHeading(color: AppColors.themeTextDark2)
-              ),
-           
+              Text(StringKeys.installationImagesNote,
+                  style: AppStyles.subHeading(color: AppColors.themeTextDark2)),
 
               const SizedBox(height: 16),
 
               // Installation Images Row
               SizedBox(
-            
                 height: 200,
                 child: ListView.builder(
-                  shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                itemCount: installationImages?.length,
-                itemBuilder: (context,index){
-                return  Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: CustomCircularImage(
-                      radius: 10,
-                       isBorder: false,height: 200,width: 200,path:  installationImages?[index],),
-                );
-                
-                }),
+                    shrinkWrap: true,
+                    scrollDirection: Axis.horizontal,
+                    itemCount: installationImages?.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: CustomCircularImage(
+                          radius: 10,
+                          isBorder: false,
+                          height: 200,
+                          width: 200,
+                          path: installationImages?[index],
+                        ),
+                      );
+                    }),
               )
-        
-              
             ],
           ],
         ),
@@ -209,15 +205,9 @@ class BasicInfoComponent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          '$label:',
-          style: AppStyles.body(color: AppColors.themeTextDark2)
-        ),
+        Text('$label:', style: AppStyles.body(color: AppColors.themeTextDark2)),
         const SizedBox(height: 4),
-        Text(
-          value,
-          style: AppStyles.body()
-        ),
+        Text(value, style: AppStyles.body()),
       ],
     );
   }
@@ -226,15 +216,9 @@ class BasicInfoComponent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          '$label:',
-          style: AppStyles.body(color: AppColors.themeTextDark2)
-        ),
+        Text('$label:', style: AppStyles.body(color: AppColors.themeTextDark2)),
         const SizedBox(height: 4),
-        Text(
-          value,
-          style: AppStyles.body()
-        ),
+        Text(value, style: AppStyles.body()),
       ],
     );
   }

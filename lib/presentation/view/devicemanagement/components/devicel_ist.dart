@@ -60,7 +60,7 @@ class _DeviceListState extends State<DeviceList> {
     TableColumn(id: StringKeys.owner, titleKey: StringKeys.deviceOwnerText),
     TableColumn(id: StringKeys.type, titleKey: StringKeys.deviceTypeText),
     TableColumn(id: StringKeys.goodsId, titleKey: StringKeys.sntext),
-    TableColumn(id: StringKeys.capacity, titleKey: StringKeys.capacityText),
+    // TableColumn(id: StringKeys.capacity, titleKey: StringKeys.capacityText),
     TableColumn(id: StringKeys.location, titleKey: StringKeys.locationText),
     TableColumn(id: StringKeys.actions, titleKey: StringKeys.actionsText),
   ];
@@ -288,24 +288,26 @@ class _DeviceListState extends State<DeviceList> {
                                                 subTitle: sn ?? ''),
                                           ));
                                           break;
-                                        case StringKeys.capacity:
-                                          String capacityText =
-                                              ConversionUtils.formatPower(
-                                                  device.capacity);
-                                          final type = (device.deviceType ?? '')
-                                              .toUpperCase();
-                                          if (type == 'INVERTER') {
-                                            capacityText = '-';
-                                          } else if (type == 'BATTERY') {
-                                            capacityText =
-                                                '${device.capacity ?? "0"} W';
-                                          }
+                                        // case StringKeys.capacity:
+                                        //   String capacityText =
+                                        //       ConversionUtils.formatPower(
+                                        //           device.capacity);
+                                        //   final type = (device.deviceType ?? '')
+                                        //       .toUpperCase();
+                                        //   if (type == 'INVERTER') {
+                                        //     capacityText = '-';
+                                        //   } else if (type == 'BATTERY') {
+                                        //     capacityText =
+                                        //         '${device.capacity ?? "0"} W';
+                                        //   }
 
-                                          cells.add(ListingCell(
-                                            child: TableSubTitleWidget(
-                                                subTitle: capacityText),
-                                          ));
-                                          break;
+                                        //   cells.add(ListingCell(
+                                        //     child: TableSubTitleWidget(
+                                        //         // subTitle: capacityText,
+                                        //         subTitle:
+                                        //             device.capacity ?? ''),
+                                        //   ));
+                                        //   break;
                                         case StringKeys.location:
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
@@ -355,8 +357,10 @@ class _DeviceListState extends State<DeviceList> {
                                                     RouteName.deviceOverview,
                                                     queryParameters: {
                                                       'goodsId': sn,
-                                                      'email': device.customerEmail!,
-                                                      'status': device.status ?? '',
+                                                      'email':
+                                                          device.customerEmail!,
+                                                      'status':
+                                                          device.status ?? '',
                                                     },
                                                   );
                                                 }

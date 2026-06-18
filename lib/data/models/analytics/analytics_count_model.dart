@@ -1,8 +1,8 @@
 class AnalyticsCountModel {
-  final double currentPower;
-  final double totalGeneration;
-  final double todayGeneration;
-  final double totalKwp;
+  final String currentPower;
+  final String totalGeneration;
+  final String todayGeneration;
+  final String totalKwp;
 
   AnalyticsCountModel({
     required this.currentPower,
@@ -12,10 +12,10 @@ class AnalyticsCountModel {
   });
 
   factory AnalyticsCountModel.fromJson(Map<String, dynamic> json) {
-    final currentPower = (json['currentPower'] ?? 0).toDouble();
-    final totalGeneration = (json['totalGeneration'] ?? 0).toDouble();
-    final todayGeneration = (json['todayGeneration'] ?? 0).toDouble();
-    final totalKwp = (json['totalKwp'] ?? 0).toDouble();
+    final currentPower = json['currentPower'] ?? '';
+    final totalGeneration = json['totalGeneration'] ?? '';
+    final todayGeneration = json['todayGeneration'] ?? '';
+    final totalKwp = json['totalKwp'] ?? '';
 
     return AnalyticsCountModel(
       currentPower: currentPower,

@@ -69,7 +69,7 @@
     },
     {
       "name": "characters",
-      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/characters-1.4.0",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/characters-1.4.1",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
@@ -275,7 +275,7 @@
       "name": "flutter",
       "rootUri": "file:///C:/src/flutter_windows_3.35.5-stable/flutter/packages/flutter",
       "packageUri": "lib/",
-      "languageVersion": "3.8"
+      "languageVersion": "3.10"
     },
     {
       "name": "flutter_bloc",
@@ -407,7 +407,7 @@
       "name": "flutter_localizations",
       "rootUri": "file:///C:/src/flutter_windows_3.35.5-stable/flutter/packages/flutter_localizations",
       "packageUri": "lib/",
-      "languageVersion": "3.8"
+      "languageVersion": "3.10"
     },
     {
       "name": "flutter_plugin_android_lifecycle",
@@ -437,7 +437,7 @@
       "name": "flutter_test",
       "rootUri": "file:///C:/src/flutter_windows_3.35.5-stable/flutter/packages/flutter_test",
       "packageUri": "lib/",
-      "languageVersion": "3.8"
+      "languageVersion": "3.10"
     },
     {
       "name": "flutter_typeahead",
@@ -449,7 +449,7 @@
       "name": "flutter_web_plugins",
       "rootUri": "file:///C:/src/flutter_windows_3.35.5-stable/flutter/packages/flutter_web_plugins",
       "packageUri": "lib/",
-      "languageVersion": "3.8"
+      "languageVersion": "3.10"
     },
     {
       "name": "gap",
@@ -627,21 +627,21 @@
     },
     {
       "name": "matcher",
-      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/matcher-0.12.17",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/matcher-0.12.19",
       "packageUri": "lib/",
-      "languageVersion": "3.4"
+      "languageVersion": "3.7"
     },
     {
       "name": "material_color_utilities",
-      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/material_color_utilities-0.11.1",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/material_color_utilities-0.13.0",
       "packageUri": "lib/",
-      "languageVersion": "2.17"
+      "languageVersion": "3.5"
     },
     {
       "name": "meta",
-      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/meta-1.16.0",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/meta-1.18.0",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.5"
     },
     {
       "name": "mime",
@@ -857,7 +857,7 @@
       "name": "sky_engine",
       "rootUri": "file:///C:/src/flutter_windows_3.35.5-stable/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
-      "languageVersion": "3.8"
+      "languageVersion": "3.10"
     },
     {
       "name": "socket_io_client",
@@ -975,9 +975,9 @@
     },
     {
       "name": "test_api",
-      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/test_api-0.7.6",
+      "rootUri": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache/hosted/pub.dev/test_api-0.7.11",
       "packageUri": "lib/",
-      "languageVersion": "3.5"
+      "languageVersion": "3.7"
     },
     {
       "name": "timezone",
@@ -1083,8 +1083,8 @@
     }
   ],
   "generator": "pub",
-  "generatorVersion": "3.9.2",
+  "generatorVersion": "3.12.2",
   "flutterRoot": "file:///C:/src/flutter_windows_3.35.5-stable/flutter",
-  "flutterVersion": "3.35.5",
+  "flutterVersion": "3.44.2",
   "pubCache": "file:///C:/Users/Progziel/AppData/Local/Pub/Cache"
 }

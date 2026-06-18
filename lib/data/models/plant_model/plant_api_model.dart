@@ -22,9 +22,9 @@ class PlantApiModel {
   String? id;
   String? plantProfile;
   String? name;
-  num? todayYield;
-  num? totalYield;
-  num? capacity;
+  String? todayYield;
+  String? totalYield;
+  String? capacity;
   String? address;
   num? currentPower;
   String? status;
@@ -61,9 +61,12 @@ class PlantApiModel {
       id: json["id"],
       plantProfile: json["plantProfile"],
       name: json["name"],
-      todayYield: _toNum(json["todayYield"]),
-      totalYield: _toNum(json["totalYield"]),
-      capacity: _toNum(json["capacity"]),
+      // todayYield: _toNum(json["todayYield"]),
+      // totalYield: _toNum(json["totalYield"]),
+      // capacity: _toNum(json["capacity"]),
+      todayYield: json["todayYield"],
+      totalYield: json["totalYield"],
+      capacity: json["capacity"],
       address: json["address"],
       currentPower: _toNum(json["currentPower"]),
       status: json["status"],

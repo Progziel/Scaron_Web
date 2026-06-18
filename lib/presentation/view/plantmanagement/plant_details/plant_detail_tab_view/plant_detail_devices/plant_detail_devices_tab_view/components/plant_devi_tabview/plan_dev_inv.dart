@@ -20,89 +20,100 @@ class PlantDetailDevicesInverterTabView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PlantDeviceCubit, PlantDeviceState>(
-        builder: (context, state) {
-      final devices = state.devices ?? [];
-      if (state.isLoading) {
-        return Center(
+      builder: (context, state) {
+        final devices = state.devices ?? [];
+        if (state.isLoading) {
+          return Center(
             child: CircularProgressIndicator(
-          color: AppColors.primary,
-        ));
-      }
-
-      if (devices.isEmpty && !state.isLoading) {
-        return NoDataWidget(
-          showRefresh: false,
-
-          // onTap: () {
-          //   context.read<PlantDeviceCubit>().loadDevices();
-          // },
-        );
-      }
-      return ListingTable(
-        headerColor: Color(0xffF9F9F9),
-        columns: [
-          ListingColumn(
-              title: TableTitleWidget(title: StringKeys.deviceIdText)),
-          ListingColumn(
-              title: TableTitleWidget(title: StringKeys.deviceNameText)),
-          ListingColumn(
-              title: TableTitleWidget(title: StringKeys.deviceTypeText)),
-          ListingColumn(title: TableTitleWidget(title: StringKeys.power)),
-          ListingColumn(title: TableTitleWidget(title: StringKeys.capacity)),
-          ListingColumn(title: TableTitleWidget(title: StringKeys.actions)),
-        ],
-        rows: List.generate(devices.length, (index) {
-          final device = devices[index];
-          return ListingRow(
-            cells: [
-              ListingCell(
-                child: TableSubTitleWidget(subTitle: device.autoId ?? ''),
-              ),
-              ListingCell(
-                child: TableSubTitleWidget(subTitle: device.displayName),
-              ),
-              ListingCell(
-                child: TableSubTitleWidget(subTitle: device.deviceType ?? ''),
-              ),
-              ListingCell(
-                child: TableSubTitleWidget(
-                    subTitle: device.currentPower.toString()),
-              ),
-              ListingCell(
-                child:
-                    TableSubTitleWidget(subTitle: device.capacity.toString()),
-              ),
-              ListingCell(
-                  child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20.0, vertical: 4),
-                child: EliosButton(
-                  textSize: 12,
-                  borderColor: AppColors.primary,
-                  title: StringKeys.viewDetail,
-                  onTap: () {
-                    final sn = (device.goodsId?.isNotEmpty == true)
-                        ? device.goodsId
-                        : device.autoId;
-                    if (sn != null &&
-                        sn.isNotEmpty &&
-                        device.customerEmail != null) {
-                      AppNavigation.goNamed(
-                        RouteName.deviceOverview,
-                        queryParameters: {
-                          'goodsId': sn,
-                          'email': device.customerEmail!,
-                          'status': device.status ?? '',
-                        },
-                      );
-                    }
-                  },
-                ),
-              ))
-            ],
+              color: AppColors.primary,
+            ),
           );
-        }),
-      );
-    });
+        }
+
+        if (devices.isEmpty && !state.isLoading) {
+          return const NoDataWidget(showRefresh: false);
+        }
+
+        return ListingTable(
+          headerColor: const Color(0xffF9F9F9),
+          columns: [
+            ListingColumn(
+                title: TableTitleWidget(title: StringKeys.deviceIdText)),
+            // ListingColumn(
+            //     title: TableTitleWidget(title: StringKeys.deviceNameText)),
+            ListingColumn(
+                title: TableTitleWidget(title: StringKeys.deviceTypeText)),
+            ListingColumn(title: TableTitleWidget(title: StringKeys.power)),
+            ListingColumn(title: TableTitleWidget(title: StringKeys.capacity)),
+            ListingColumn(title: TableTitleWidget(title: StringKeys.actions)),
+          ],
+          rows: List.generate(devices.length, (index) {
+            final device = devices[index];
+
+            // 1. Extract the navigation logic into a reusable closure
+            void navigateToDetails() {
+              final sn = (device.goodsId?.isNotEmpty == true)
+                  ? device.goodsId
+                  : device.autoId;
+              if (sn != null && sn.isNotEmpty && device.customerEmail != null) {
+                AppNavigation.goNamed(
+                  RouteName.deviceOverview,
+                  queryParameters: {
+                    'goodsId': sn,
+                    'email': device.customerEmail!,
+                    'status': device.status ?? '',
+                  },
+                );
+              }
+            }
+
+            // 2. Wrap cell contents in an InkWell so tapping anywhere on the text triggers it
+            Widget buildClickableCell(Widget child) {
+              return InkWell(
+                onTap: navigateToDetails,
+                child: child,
+              );
+            }
+
+            return ListingRow(
+              cells: [
+                ListingCell(
+                  child: buildClickableCell(
+                      TableSubTitleWidget(subTitle: device.autoId ?? '')),
+                ),
+                // ListingCell(
+                //   child: buildClickableCell(
+                //       TableSubTitleWidget(subTitle: device.displayName)),
+                // ),
+                ListingCell(
+                  child: buildClickableCell(
+                      TableSubTitleWidget(subTitle: device.deviceType ?? '')),
+                ),
+                ListingCell(
+                  child: buildClickableCell(
+                      TableSubTitleWidget(subTitle: device.totalYield ?? '')),
+                ),
+                ListingCell(
+                  child: buildClickableCell(
+                      TableSubTitleWidget(subTitle: device.capacity ?? '')),
+                ),
+                ListingCell(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20.0, vertical: 4),
+                    child: EliosButton(
+                      textSize: 12,
+                      borderColor: AppColors.primary,
+                      title: StringKeys.viewDetail,
+                      onTap: navigateToDetails, // Reuses the exact same logic
+                    ),
+                  ),
+                )
+              ],
+            );
+          }),
+        );
+      },
+    );
   }
 }

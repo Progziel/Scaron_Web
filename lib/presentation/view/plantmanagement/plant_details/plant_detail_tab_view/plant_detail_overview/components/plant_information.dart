@@ -101,8 +101,7 @@ class PlantInformation extends StatelessWidget {
                           child: _singleInfoRow(
                               icon: AppImages.capacity,
                               title: StringKeys.capacity,
-                              value: ConversionUtils.formatPower(
-                                  state.plantInfo?.capacity ?? 0)),
+                              value: '${state.plantInfo?.capacity ?? 0.0} kWp'),
                         ),
                         _infoCard(
                           child: _singleInfoRow(

@@ -249,9 +249,7 @@ class _DashboardPlantListState extends State<DashboardPlantList> {
                                         case 'capacity':
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                              subTitle:
-                                                  ConversionUtils.formatPower(
-                                                      plant.capacity),
+                                              subTitle: plant.capacity ?? '',
                                             ),
                                           ));
                                           break;

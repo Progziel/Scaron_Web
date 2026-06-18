@@ -78,9 +78,7 @@ class PowerGenOverview extends StatelessWidget {
                         ],
                       ),
                       const Gap(20),
-                      Text(
-                          ConversionUtils.formatPower(
-                              cubit.state.plantOverView?.powerGeneration ?? 0),
+                      Text(cubit.state.plantOverView?.powerGeneration ?? '',
                           style: AppStyles.subHeading(
                               color: AppColors.textPrimary)),
                     ],
@@ -94,63 +92,63 @@ class PowerGenOverview extends StatelessWidget {
                 ),
 
                 /// DIVIDER
-                Container(
-                  width: 1,
-                  height: 100,
-                  margin: const EdgeInsets.symmetric(horizontal: 24),
-                  color: Colors.grey.shade300,
-                ),
+                // Container(
+                //   width: 1,
+                //   height: 100,
+                //   margin: const EdgeInsets.symmetric(horizontal: 24),
+                //   color: Colors.grey.shade300,
+                // ),
 
                 /// RIGHT SECTION - Revenue
-                Expanded(
-                  child: Row(
-                    children: [
-                      /// Left part of revenue
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              StringKeys.revenue,
-                              style: const TextStyle(
-                                color: Color(0xff4A4A68),
-                                fontSize: 22,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            const Gap(10),
-                            Row(
-                              children: [
-                                EliosPngAsset(
-                                  image: AppImages.energy,
-                                  width: 18,
-                                  height: 18,
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  StringKeys.daysThirty,
-                                  style: const TextStyle(color: Colors.grey),
-                                ),
-                              ],
-                            ),
-                            const Gap(16),
-                            // EliosPngAsset(
-                            //   image: AppImages.dollarDash,
-                            // ),
-                            Text(
-                                '${cubit.state.plantOverView?.unit ?? '\$'} ${cubit.state.plantOverView?.revenue ?? 0.0}',
-                                style: AppStyles.subHeading(
-                                    color: AppColors.textPrimary)),
-                          ],
-                        ),
-                      ),
+                // Expanded(
+                //   child: Row(
+                //     children: [
+                //       /// Left part of revenue
+                //       Expanded(
+                //         child: Column(
+                //           crossAxisAlignment: CrossAxisAlignment.start,
+                //           children: [
+                //             Text(
+                //               StringKeys.revenue,
+                //               style: const TextStyle(
+                //                 color: Color(0xff4A4A68),
+                //                 fontSize: 22,
+                //                 fontWeight: FontWeight.w600,
+                //               ),
+                //             ),
+                //             const Gap(10),
+                //             Row(
+                //               children: [
+                //                 EliosPngAsset(
+                //                   image: AppImages.energy,
+                //                   width: 18,
+                //                   height: 18,
+                //                 ),
+                //                 const SizedBox(width: 6),
+                //                 Text(
+                //                   StringKeys.daysThirty,
+                //                   style: const TextStyle(color: Colors.grey),
+                //                 ),
+                //               ],
+                //             ),
+                //             const Gap(16),
+                //             // EliosPngAsset(
+                //             //   image: AppImages.dollarDash,
+                //             // ),
+                //             Text(
+                //                 '${cubit.state.plantOverView?.unit ?? '\$'} ${cubit.state.plantOverView?.revenue ?? 0.0}',
+                //                 style: AppStyles.subHeading(
+                //                     color: AppColors.textPrimary)),
+                //           ],
+                //         ),
+                //       ),
 
-                      EliosPngAsset(
-                        image: AppImages.revenueHand,
-                      ),
-                    ],
-                  ),
-                ),
+                //       EliosPngAsset(
+                //         image: AppImages.revenueHand,
+                //       ),
+                //     ],
+                //   ),
+                // ),
               ],
             ),
           ),

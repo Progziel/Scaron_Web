@@ -49,7 +49,7 @@ class ConversionUtils {
   }
 
   static String formatPower(num? value) {
-    if (value == null) return "-";   
+    if (value == null) return "-";
 
     if (value >= 1e9) {
       return "${(value / 1e9).toStringAsFixed(2)} GW";

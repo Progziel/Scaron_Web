@@ -82,8 +82,8 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                             );
                       },
                     ),
-                    if (selectedDeviceType == DeviceType.total)
-                      DeviceChartCustom(),
+                    // if (selectedDeviceType == DeviceType.total)
+                    //   DeviceChartCustom(),
                     SizedBox(
                       height: context.height * 1.2,
                       child: DeviceList(),
@@ -107,8 +107,8 @@ class _DevicemanagementScreenState extends State<DevicemanagementScreen> {
                             );
                       },
                     ),
-                    if (selectedDeviceType == DeviceType.total)
-                      DeviceChartCustom(),
+                    // if (selectedDeviceType == DeviceType.total)
+                    //   DeviceChartCustom(),
                     SizedBox(
                       height: context.height * 1.2,
                       child: DeviceList(),

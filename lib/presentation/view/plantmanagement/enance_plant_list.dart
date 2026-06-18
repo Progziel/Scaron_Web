@@ -330,28 +330,25 @@ class _PlantListState extends State<PlantList> {
                                         case 'todayYield':
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                              subTitle:
-                                                  ConversionUtils.formatPower(
-                                                      plant.todayYield),
-                                            ),
+                                                subTitle: plant.todayYield
+                                                        ?.toString() ??
+                                                    ''),
                                           ));
                                           break;
                                         case 'totalYield':
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                              subTitle:
-                                                  ConversionUtils.formatPower(
-                                                      plant.totalYield),
-                                            ),
+                                                subTitle: plant.totalYield
+                                                        ?.toString() ??
+                                                    ''),
                                           ));
                                           break;
                                         case 'capacity':
                                           cells.add(ListingCell(
                                             child: TableSubTitleWidget(
-                                              subTitle:
-                                                  ConversionUtils.formatPower(
-                                                      plant.capacity),
-                                            ),
+                                                subTitle: plant.capacity
+                                                        ?.toString() ??
+                                                    ''),
                                           ));
                                           break;
 

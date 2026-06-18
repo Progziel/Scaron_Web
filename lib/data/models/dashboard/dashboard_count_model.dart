@@ -1,6 +1,6 @@
 class DashboardCountModel {
   final int userCount;
-  final double totalCapacity;
+  final String totalCapacity;
   final int totalDevice;
   final int totalPlant;
   final int subAdminCount;
@@ -22,7 +22,7 @@ class DashboardCountModel {
   factory DashboardCountModel.fromJson(Map<String, dynamic> json) {
     return DashboardCountModel(
       userCount: json['usersCount'] ?? 0,
-      totalCapacity: (json['totalCapacity'] ?? 0).toDouble(),
+      totalCapacity: (json['totalCapacity'] ?? ''),
       totalDevice: json['totalDevice'] ?? 0,
       totalPlant: json['totalPlant'] ?? 0,
       subAdminCount: json['subAdminCount'] ?? 0,

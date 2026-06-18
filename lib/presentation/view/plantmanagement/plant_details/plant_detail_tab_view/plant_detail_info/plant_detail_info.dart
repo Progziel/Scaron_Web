@@ -14,40 +14,40 @@ class PlantDetailInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PlantDetailCubit, PlantDetailState>(
-      builder: (context,state) {
-        final cubit = context.read<PlantDetailCubit>();
-        final state = cubit.state.plantInfo;
-        return SingleChildScrollView(
-          child: Column(
-            children: [
-              PlantInfoComponent(
+        builder: (context, state) {
+      final cubit = context.read<PlantDetailCubit>();
+      final state = cubit.state.plantInfo;
+      return SingleChildScrollView(
+        child: Column(
+          children: [
+            PlantInfoComponent(
                 plantImage: state?.plantProfile ?? '',
                 plantName: state?.name ?? '',
                 datalogger: '',
-                gridConnectionDate: DateHelpers.formatDateString(state?.gridConnectionDate ?? ''),
+                gridConnectionDate: DateHelpers.formatDateString(
+                    state?.gridConnectionDate ?? ''),
                 plantType: state?.plantType ?? '',
-                capacityPerBlock: state?.capacity?.toStringAsFixed(3) ?? '',
+                capacityPerBlock: '${state?.capacity ?? 0.0} kWp',
                 tariffType: state?.currency ?? '',
-                tariffRate: ConversionUtils.formatPower(state?.tariff)
-              ),
-              BasicInfoComponent(
-                longitude: state?.longitude ?? 0.0,
-                latitude: state?.latitude ?? 0.0,
-                plantAddress: state?.address ??' ',
-                region: state?.region ?? '',
-                timeZone: state?.timeZone ?? '',
-                installerDate: DateHelpers.formatDateString(state?.installationDate ?? ''),
-                installerEmail: state?.installer?.email ?? '',
-                installerPhone:state?.installer?.phoneNumber ?? '',
-                installationImages:state?.plantImage ?? [],
-                ownerEmail: state?.customer?.email ?? '',
-                mapAssetPath: AppImages.mapimage,
-                customerPhone:state?.customer?.phoneNumber ?? '',
-              ),
-            ],
-          ),
-        );
-      }
-    );
+                tariffRate: ConversionUtils.formatPower(state?.tariff)),
+            BasicInfoComponent(
+              longitude: state?.longitude ?? 0.0,
+              latitude: state?.latitude ?? 0.0,
+              plantAddress: state?.address ?? ' ',
+              region: state?.region ?? '',
+              timeZone: state?.timeZone ?? '',
+              installerDate:
+                  DateHelpers.formatDateString(state?.installationDate ?? ''),
+              installerEmail: state?.installer?.email ?? '',
+              installerPhone: state?.installer?.phoneNumber ?? '',
+              installationImages: state?.plantImage ?? [],
+              ownerEmail: state?.customer?.email ?? '',
+              mapAssetPath: AppImages.mapimage,
+              customerPhone: state?.customer?.phoneNumber ?? '',
+            ),
+          ],
+        ),
+      );
+    });
   }
 }

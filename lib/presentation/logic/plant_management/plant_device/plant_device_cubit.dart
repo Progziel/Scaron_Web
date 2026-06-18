@@ -1,4 +1,3 @@
-
 import 'package:elios_app/initializer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:developer' as developer;
@@ -7,13 +6,13 @@ import '../../../../data/models/device_model/device_view_model.dart';
 import '../../reporting/device_repository.dart/device_repo.dart';
 import 'plant_device_state.dart';
 
-class    PlantDeviceCubit extends Cubit<PlantDeviceState> {
+class PlantDeviceCubit extends Cubit<PlantDeviceState> {
   final DeviceRepository deviceRepository = sl<DeviceRepository>();
   final String autoId;
   final String email;
 
   PlantDeviceCubit({required this.autoId, required this.email})
-    : super(PlantDeviceState.empty()) {
+      : super(PlantDeviceState.empty()) {
     _initialize();
   }
   void _initialize() {
@@ -35,13 +34,15 @@ class    PlantDeviceCubit extends Cubit<PlantDeviceState> {
     );
     response.fold(
       (error) {
-        developer.log('Error fetching devices: $error', name: 'PlantDeviceCubit');
+        developer.log('Error fetching devices: $error',
+            name: 'PlantDeviceCubit');
         emit(
           state.copyWith(isLoading: false, devices: [], errorMessage: error),
         );
       },
       (devices) {
-        developer.log('Fetched ${devices.length} devices', name: 'PlantDeviceCubit');
+        developer.log('Fetched ${devices.length} devices',
+            name: 'PlantDeviceCubit');
         emit(
           state.copyWith(
             isLoading: false,
@@ -166,8 +167,8 @@ class    PlantDeviceCubit extends Cubit<PlantDeviceState> {
       final chartData = _generateChartData();
       final operatingData = {
         'currentPower': (device.currentPower ?? 0) / 1000.0, // Convert to kW
-        'todayYield': (device.todayYield ?? 0) / 1000.0,
-        'totalYield': (device.totalYield ?? 0) / 1000.0,
+        'todayYield': (device.todayYield ?? ''),
+        'totalYield': (device.totalYield ?? ''),
         'chartData': chartData,
       };
       emit(

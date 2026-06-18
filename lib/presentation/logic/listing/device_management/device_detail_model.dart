@@ -26,8 +26,8 @@ class DeviceDetailModel {
   Map<String, dynamic>? hybridInfo;
   Map<String, dynamic>? hybridDetailInfo;
   DeviceOverviewData? deviceOverview;
-  int? soc;
-  int? soh;
+  num? soc;
+  num? soh;
   int? cycles;
   int? highestAlarmLevel;
   String? version;

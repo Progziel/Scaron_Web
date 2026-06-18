@@ -605,11 +605,13 @@ class _CustomSpiderLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final Map<String, DeviceFlowNode> nodes = {};
     for (var child in deviceFlow.children) {
-      nodes[child.deviceType.toUpperCase()] = DeviceFlowNode(
-        id: child.id,
-        deviceType: child.deviceType,
-        value: child.value,
-      );
+      if (child.deviceType.toUpperCase() != 'INVERTER') {
+        nodes[child.deviceType.toUpperCase()] = DeviceFlowNode(
+          id: child.id,
+          deviceType: child.deviceType,
+          value: child.value,
+        );
+      }
     }
 
     final inverterNode =
