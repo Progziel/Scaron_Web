@@ -129,13 +129,17 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            state.deviceDetail?.deviceType == 'INVERTER'
+                ? DeviceGraphCard()
+                : DeviceBatteryGraphCard(sn: effectiveSn),
+            const SizedBox(height: 16),
             DeviceInformation(
                 goodsId: widget.goodsId,
                 email: widget.email,
                 status: widget.status),
-            const SizedBox(height: 16),
             if ((state.deviceDetail?.deviceType ?? '').toUpperCase() ==
                 'INVERTER') ...[
+              const SizedBox(height: 16),
               BlocBuilder<DeviceGraphCubit, DeviceGraphState>(
                   builder: (context, graphState) {
                 return DeviceEnergyFlow(
@@ -150,17 +154,11 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
                   },
                 );
               }),
+            ] else if ((state.deviceDetail?.deviceType ?? '').toUpperCase() !=
+                'INVERTER') ...[
               const SizedBox(height: 16),
+              DeviceBatteryMonthlyGraphCard(sn: effectiveSn),
             ],
-            state.deviceDetail?.deviceType == 'INVERTER'
-                ? DeviceGraphCard()
-                : Column(
-                    children: [
-                      DeviceBatteryGraphCard(sn: effectiveSn),
-                      const SizedBox(height: 16),
-                      DeviceBatteryMonthlyGraphCard(sn: effectiveSn),
-                    ],
-                  ),
           ],
         ),
       ),
@@ -171,13 +169,17 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
+            state.deviceDetail?.deviceType == 'INVERTER'
+                ? DeviceGraphCard()
+                : DeviceBatteryGraphCard(sn: effectiveSn),
+            const Gap(20),
             DeviceInformation(
                 goodsId: widget.goodsId,
                 email: widget.email,
                 status: widget.status),
-            const Gap(20),
             if ((state.deviceDetail?.deviceType ?? '').toUpperCase() ==
                 'INVERTER') ...[
+              const Gap(20),
               BlocBuilder<DeviceGraphCubit, DeviceGraphState>(
                   builder: (context, graphState) {
                 return DeviceEnergyFlow(
@@ -192,18 +194,11 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
                   },
                 );
               }),
+            ] else if ((state.deviceDetail?.deviceType ?? '').toUpperCase() !=
+                'INVERTER') ...[
               const Gap(20),
+              DeviceBatteryMonthlyGraphCard(sn: effectiveSn),
             ],
-            state.deviceDetail?.deviceType == 'INVERTER'
-                ? DeviceGraphCard()
-                : Column(
-                    children: [
-                      DeviceBatteryGraphCard(sn: effectiveSn),
-                      const Gap(20),
-                      DeviceBatteryMonthlyGraphCard(sn: effectiveSn),
-                    ],
-                  ),
-            const Gap(20),
           ],
         ),
       ),
