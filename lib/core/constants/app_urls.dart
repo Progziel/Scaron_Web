@@ -40,7 +40,8 @@ class AppUrls {
   static const getPlantOverView = '/plantOverview';
   // Remote Settings
   static const getRegisterMap = '/modbus/register-map';
-  static const getRemoteSettingsValues = '/modbus/sn'; // append /:memberId/read
+  // static const getRemoteSettingsValues = '/modbus/sn'; // append /:memberId/read
+  // static const getRemoteSettingsValues = '/modbus/register-map'; // append /:memberId/read
   static const setRemoteSettings = '/modbus/sn'; // append /:memberId/write
   static const deviceList = '/getAllDeviceList';
   static const allUserList = '/getAllUsers';

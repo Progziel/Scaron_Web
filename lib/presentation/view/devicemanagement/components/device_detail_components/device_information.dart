@@ -25,104 +25,104 @@ class DeviceInformation extends StatefulWidget {
 }
 
 class _DeviceInformationState extends State<DeviceInformation> {
-  final RemoteSettingsRepository _remoteSettingsRepo =
-      RemoteSettingsRepository();
-  RemoteSettingsModel? _registerData;
-  bool _isLoadingRegisters = false;
+  // final RemoteSettingsRepository _remoteSettingsRepo =
+  //     RemoteSettingsRepository();
+  // RemoteSettingsModel? _registerData;
+  // bool _isLoadingRegisters = false;
 
-  final List<String> _targetRegisters = ['0003', '000F', '0011', '001B'];
+  // final List<String> _targetRegisters = ['0003', '000F', '0011', '001B'];
 
-  @override
-  void initState() {
-    super.initState();
-    _fetchRegisters();
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _fetchRegisters();
+  // }
 
-  Future<void> _fetchRegisters() async {
-    if (widget.email == null || widget.email!.isEmpty) return;
+  // Future<void> _fetchRegisters() async {
+  //   if (widget.email == null || widget.email!.isEmpty) return;
 
-    setState(() {
-      _isLoadingRegisters = true;
-    });
+  //   setState(() {
+  //     _isLoadingRegisters = true;
+  //   });
 
-    try {
-      final registersParam = _targetRegisters.join(',');
-      final response = await _remoteSettingsRepo.getRemoteSettingsValues(
-        serialNumber: widget.goodsId,
-        memberId: widget.email!,
-        registers: registersParam,
-      );
+  //   try {
+  //     final registersParam = _targetRegisters.join(',');
+  //     final response = await _remoteSettingsRepo.getRemoteSettingsValues(
+  //       serialNumber: widget.goodsId,
+  //       memberId: widget.email!,
+  //       registers: registersParam,
+  //     );
 
-      response.fold(
-        (error) {
-          if (mounted) {
-            setState(() {
-              _isLoadingRegisters = false;
-            });
-          }
-        },
-        (data) {
-          if (mounted) {
-            setState(() {
-              _registerData = data;
-              _isLoadingRegisters = false;
-            });
-          }
-        },
-      );
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _isLoadingRegisters = false;
-        });
-      }
-    }
-  }
+  //     response.fold(
+  //       (error) {
+  //         if (mounted) {
+  //           setState(() {
+  //             _isLoadingRegisters = false;
+  //           });
+  //         }
+  //       },
+  //       (data) {
+  //         if (mounted) {
+  //           setState(() {
+  //             _registerData = data;
+  //             _isLoadingRegisters = false;
+  //           });
+  //         }
+  //       },
+  //     );
+  //   } catch (e) {
+  //     if (mounted) {
+  //       setState(() {
+  //         _isLoadingRegisters = false;
+  //       });
+  //     }
+  //   }
+  // }
 
-  String _normalizeRegister(String register) {
-    String normalized = register.toUpperCase().trim();
-    if (normalized.startsWith('0X')) {
-      normalized = normalized.substring(2);
-    }
-    while (normalized.length < 4) {
-      normalized = '0$normalized';
-    }
-    return normalized;
-  }
+  // String _normalizeRegister(String register) {
+  //   String normalized = register.toUpperCase().trim();
+  //   if (normalized.startsWith('0X')) {
+  //     normalized = normalized.substring(2);
+  //   }
+  //   while (normalized.length < 4) {
+  //     normalized = '0$normalized';
+  //   }
+  //   return normalized;
+  // }
 
-  Map<String, Map<String, dynamic>>? _getRegisterValues() {
-    if (_registerData == null) return null;
+  // Map<String, Map<String, dynamic>>? _getRegisterValues() {
+  //   if (_registerData == null) return null;
 
-    final Map<String, Map<String, dynamic>> registerMap = {};
-    final normalizedTargetRegisters =
-        _targetRegisters.map((r) => _normalizeRegister(r)).toList();
+  //   final Map<String, Map<String, dynamic>> registerMap = {};
+  //   final normalizedTargetRegisters =
+  //       _targetRegisters.map((r) => _normalizeRegister(r)).toList();
 
-    _registerData!.sections.forEach((sectionName, fields) {
-      for (var field in fields) {
-        final normalizedRegister = _normalizeRegister(field.register);
-        if (normalizedTargetRegisters.contains(normalizedRegister)) {
-          final targetKey = _targetRegisters.firstWhere(
-            (r) => _normalizeRegister(r) == normalizedRegister,
-            orElse: () => normalizedRegister,
-          );
-          registerMap[targetKey] = {
-            'value': field.value != null ? field.value : (field.raw ?? '--'),
-            'unit': field.unit,
-            'field': field.field,
-          };
-        }
-      }
-    });
+  //   _registerData!.sections.forEach((sectionName, fields) {
+  //     for (var field in fields) {
+  //       final normalizedRegister = _normalizeRegister(field.register);
+  //       if (normalizedTargetRegisters.contains(normalizedRegister)) {
+  //         final targetKey = _targetRegisters.firstWhere(
+  //           (r) => _normalizeRegister(r) == normalizedRegister,
+  //           orElse: () => normalizedRegister,
+  //         );
+  //         registerMap[targetKey] = {
+  //           'value': field.value != null ? field.value : (field.raw ?? '--'),
+  //           'unit': field.unit,
+  //           'field': field.field,
+  //         };
+  //       }
+  //     }
+  //   });
 
-    return registerMap.isEmpty ? null : registerMap;
-  }
+  //   return registerMap.isEmpty ? null : registerMap;
+  // }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DeviceDetailCubit, DeviceDetailState>(
       builder: (context, state) {
         final device = state.deviceDetail;
-        final registerValues = _getRegisterValues();
+        // final registerValues = _getRegisterValues();
 
         return Container(
           padding: const EdgeInsets.all(20),
@@ -178,8 +178,7 @@ class _DeviceInformationState extends State<DeviceInformation> {
                                   (device.deviceName?.isNotEmpty == true)
                                       ? device.deviceName!
                                       : '--'),
-                              _buildInfoRow(
-                                  'Serial Number', device.sn ?? '--'),
+                              _buildInfoRow('Serial Number', device.sn ?? '--'),
                               _buildInfoRow(
                                   'Device Type', device.deviceType ?? '--'),
                               _buildInfoRow('Status',
@@ -294,59 +293,59 @@ class _DeviceInformationState extends State<DeviceInformation> {
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: registerValues != null &&
-                                    registerValues.isNotEmpty
-                                ? _buildSection(
-                                    'Register Values',
-                                    _targetRegisters.map((register) {
-                                      final registerData =
-                                          registerValues[register] ??
-                                              registerValues[
-                                                  register.toUpperCase()];
-                                      if (registerData == null) {
-                                        return _buildInfoRow(register, '--');
-                                      }
-                                      final value =
-                                          registerData['value'] ?? '--';
-                                      final unit =
-                                          registerData['unit'] as String? ?? '';
-                                      final fieldName =
-                                          registerData['field'] as String? ??
-                                              register;
-                                      final displayValue = unit.isNotEmpty
-                                          ? '$value $unit'
-                                          : value.toString();
-                                      return _buildInfoRow(
-                                          fieldName, displayValue);
-                                    }).toList(),
-                                  )
-                                : _isLoadingRegisters
-                                    ? _buildSection(
-                                        'Register Values',
-                                        [
-                                          const Padding(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 20),
-                                            child: Center(
-                                              child: SizedBox(
-                                                width: 20,
-                                                height: 20,
-                                                child:
-                                                    CircularProgressIndicator(
-                                                        strokeWidth: 2),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      )
-                                    : _buildSection(
-                                        'Register Values',
-                                        [
-                                          _buildInfoRow('No Data', '--'),
-                                        ],
-                                      ),
-                          ),
+                          // Expanded(
+                          //   child: registerValues != null &&
+                          //           registerValues.isNotEmpty
+                          //       ? _buildSection(
+                          //           'Register Values',
+                          //           _targetRegisters.map((register) {
+                          //             final registerData =
+                          //                 registerValues[register] ??
+                          //                     registerValues[
+                          //                         register.toUpperCase()];
+                          //             if (registerData == null) {
+                          //               return _buildInfoRow(register, '--');
+                          //             }
+                          //             final value =
+                          //                 registerData['value'] ?? '--';
+                          //             final unit =
+                          //                 registerData['unit'] as String? ?? '';
+                          //             final fieldName =
+                          //                 registerData['field'] as String? ??
+                          //                     register;
+                          //             final displayValue = unit.isNotEmpty
+                          //                 ? '$value $unit'
+                          //                 : value.toString();
+                          //             return _buildInfoRow(
+                          //                 fieldName, displayValue);
+                          //           }).toList(),
+                          //         )
+                          //       : _isLoadingRegisters
+                          //           ? _buildSection(
+                          //               'Register Values',
+                          //               [
+                          //                 const Padding(
+                          //                   padding: EdgeInsets.symmetric(
+                          //                       vertical: 20),
+                          //                   child: Center(
+                          //                     child: SizedBox(
+                          //                       width: 20,
+                          //                       height: 20,
+                          //                       child:
+                          //                           CircularProgressIndicator(
+                          //                               strokeWidth: 2),
+                          //                     ),
+                          //                   ),
+                          //                 ),
+                          //               ],
+                          //             )
+                          //           : _buildSection(
+                          //               'Register Values',
+                          //               [
+                          //                 _buildInfoRow('No Data', '--'),
+                          //               ],
+                          //             ),
+                          // ),
                           const SizedBox(width: 16),
                           Expanded(
                             child: _buildSection(
@@ -416,7 +415,8 @@ class _DeviceInformationState extends State<DeviceInformation> {
         if (value is List) {
           displayValue = value.join(', ');
         } else {
-          displayValue = (value?.toString().isNotEmpty == true) ? value!.toString() : '--';
+          displayValue =
+              (value?.toString().isNotEmpty == true) ? value!.toString() : '--';
         }
 
         children.add(

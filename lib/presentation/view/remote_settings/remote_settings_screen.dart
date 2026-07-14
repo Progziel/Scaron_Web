@@ -65,12 +65,12 @@ class RemoteSettingsScreen extends StatelessWidget {
                       context: context,
                       message: state.successMessage ?? '',
                       type: SnackbarType.success);
-                  // ScaffoldMessenger.of(context).showSnackBar(
-                  //   SnackBar(
-                  //     content: Text(state.successMessage!),
-                  //     backgroundColor: Colors.green,
-                  //   ),
-                  // );
+                }
+                if (state.errorMessage != null) {
+                  showCustomSnackbar(
+                      context: context,
+                      message: state.errorMessage ?? '',
+                      type: SnackbarType.error);
                 }
               },
               builder: (context, state) {
@@ -184,9 +184,17 @@ class RemoteSettingsScreen extends StatelessWidget {
               isLoadingRead: state.isLoadingValues,
               isLoadingSet: state.isUpdating,
               onRead: () {
+                final currentFields = state.currentValues
+                        ?.getFieldsForSection(state.selectedSection) ??
+                    [];
+                final registerStrs = currentFields
+                    .map((f) => f.register)
+                    .where((r) => r.isNotEmpty)
+                    .join(',');
                 context.read<RemoteSettingsCubit>().fetchRemoteSettingsValues(
                       serialNumber: serialNumber,
                       memberId: memberId,
+                      registers: registerStrs.isNotEmpty ? registerStrs : null,
                     );
               },
               onUpdate: (registers) {
@@ -230,9 +238,17 @@ class RemoteSettingsScreen extends StatelessWidget {
               isLoadingRead: state.isLoadingValues,
               isLoadingSet: state.isUpdating,
               onRead: () {
+                final currentFields = state.currentValues
+                        ?.getFieldsForSection(state.selectedSection) ??
+                    [];
+                final registerStrs = currentFields
+                    .map((f) => f.register)
+                    .where((r) => r.isNotEmpty)
+                    .join(',');
                 context.read<RemoteSettingsCubit>().fetchRemoteSettingsValues(
                       serialNumber: serialNumber,
                       memberId: memberId,
+                      registers: registerStrs.isNotEmpty ? registerStrs : null,
                     );
               },
               onUpdate: (registers) {

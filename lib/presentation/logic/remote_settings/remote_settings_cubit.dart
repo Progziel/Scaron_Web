@@ -3,6 +3,9 @@ import 'package:elios_app/data/repositories/remote_settings_repository/remote_se
 import 'package:elios_app/presentation/logic/remote_settings/remote_settings_state.dart';
 import 'package:elios_app/core/utils/app_logger_util.dart';
 
+import '../../../data/models/remote_settings/register_field_model.dart';
+import '../../../data/models/remote_settings/remote_settings_model.dart';
+
 class RemoteSettingsCubit extends Cubit<RemoteSettingsState> {
   final RemoteSettingsRepository repository = RemoteSettingsRepository();
 
@@ -70,8 +73,42 @@ class RemoteSettingsCubit extends Cubit<RemoteSettingsState> {
       },
       (data) {
         AppLogger.info('Remote settings fetched: ${data.totalFields} fields');
+
+        RemoteSettingsModel? newValues = data;
+
+        if (registers != null &&
+            registers.isNotEmpty &&
+            state.currentValues != null) {
+          final Map<String, List<RegisterFieldModel>> mergedSections =
+              Map.from(state.currentValues!.sections);
+
+          data.sections.forEach((sectionName, fields) {
+            if (mergedSections.containsKey(sectionName)) {
+              final existingFields =
+                  List<RegisterFieldModel>.from(mergedSections[sectionName]!);
+              for (var newField in fields) {
+                final index = existingFields
+                    .indexWhere((f) => f.register == newField.register);
+                if (index != -1) {
+                  existingFields[index] = newField;
+                } else {
+                  existingFields.add(newField);
+                }
+              }
+              mergedSections[sectionName] = existingFields;
+            } else {
+              mergedSections[sectionName] = fields;
+            }
+          });
+
+          newValues = RemoteSettingsModel(
+            serial: data.serial ?? state.currentValues!.serial,
+            sections: mergedSections,
+          );
+        }
+
         emit(state.copyWith(
-          currentValues: data,
+          currentValues: newValues,
           isLoadingValues: false,
           errorMessage: null,
         ));

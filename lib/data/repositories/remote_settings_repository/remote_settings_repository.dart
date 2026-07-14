@@ -50,8 +50,12 @@ class RemoteSettingsRepository {
     String? registers, // Optional: specific registers to read
   }) async {
     try {
-      // Fixed: Use serialNumber in URL instead of hardcoded 'sn'
-      final url = '/modbus/$serialNumber/$memberId/read';
+      String url;
+      if (registers != null && registers.isNotEmpty) {
+        url = '/modbus/$serialNumber/read';
+      } else {
+        url = '/modbus/register-map';
+      }
 
       final queryParams = <String, dynamic>{};
       if (registers != null && registers.isNotEmpty) {
@@ -106,7 +110,8 @@ class RemoteSettingsRepository {
   }) async {
     try {
       // Fixed: Use serialNumber in URL instead of hardcoded 'sn'
-      final url = '/modbus/$serialNumber/$memberId/write';
+      // final url = '/modbus/$serialNumber/$memberId/write';
+      final url = '/modbus/$serialNumber/write';
 
       // Ensure keys are strings and values are integers
       final Map<String, int> formattedRegisters = {};
@@ -152,6 +157,16 @@ class RemoteSettingsRepository {
         final status = response.data['status'] ?? response.data['success'];
 
         if (status == 'success' || status == true) {
+          // Check for nested error in the 'data' object (e.g. Modbus rejected)
+          if (response.data['data'] != null && response.data['data'] is Map) {
+            final innerData = response.data['data'] as Map<String, dynamic>;
+            if (innerData['status'] == false) {
+              final innerMessage = innerData['message']?.toString() ?? 'Modbus command rejected';
+              AppLogger.info('❌ Modbus Error: $innerMessage');
+              return left(innerMessage);
+            }
+          }
+          
           AppLogger.info('✅ Remote Settings Updated Successfully');
           return right(true);
         }
