@@ -166,7 +166,7 @@ class DeviceBatteryGraphCard extends StatelessWidget {
     if (data.isEmpty) {
       return const SizedBox(
         height: 300,
-        child: Center(child: Text(StringKeys.noChartsDataAvailable)),
+        child: Center(child: Text(StringKeys.noRecordAvailable)),
       );
     }
 
@@ -236,7 +236,8 @@ class DeviceBatteryGraphCard extends StatelessWidget {
     );
 
     // Calculate initial zoom factor to show ~10 items initially
-    final double initialFactor = data.isNotEmpty ? (10 / data.length).clamp(0.01, 1.0) : 1.0;
+    final double initialFactor =
+        data.isNotEmpty ? (10 / data.length).clamp(0.01, 1.0) : 1.0;
 
     return Column(
       children: [

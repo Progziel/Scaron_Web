@@ -79,7 +79,9 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
                     const Gap(24),
                     ElevatedButton(
                       onPressed: () {
-                        context.read<DeviceDetailCubit>().getDeviceDetailByGoodsId();
+                        context
+                            .read<DeviceDetailCubit>()
+                            .getDeviceDetailByGoodsId();
                       },
                       child: const Text('Retry'),
                     ),

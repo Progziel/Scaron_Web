@@ -53,7 +53,7 @@ class BatteryHistoricalGraphScreen extends StatelessWidget {
   Widget _buildChart(BuildContext context, DeviceBatteryGraphState state) {
     final data = state.data;
     if (data.isEmpty) {
-      return const Center(child: Text(StringKeys.noChartsDataAvailable));
+      return const Center(child: Text(StringKeys.noRecordAvailable));
     }
 
     final types = <Map<String, dynamic>>[
@@ -87,7 +87,8 @@ class BatteryHistoricalGraphScreen extends StatelessWidget {
       return LineSeries<DeviceBatteryGraphModel, String>(
         dataSource: data,
         xValueMapper: (d, _) => d.time ?? '',
-        yValueMapper: (d, _) => (typeInfo['yMapper'] as double Function(DeviceBatteryGraphModel))(d),
+        yValueMapper: (d, _) => (typeInfo['yMapper'] as double Function(
+            DeviceBatteryGraphModel))(d),
         yAxisName: typeInfo['yAxisName'] as String?,
         name: typeInfo['name'] as String,
         color: typeInfo['color'] as Color,
@@ -175,7 +176,8 @@ class BatteryHistoricalGraphScreen extends StatelessWidget {
                 name: 'yAxisLeft',
                 title: AxisTitle(
                     text: '(A) (%)',
-                    textStyle: const TextStyle(fontSize: 12, color: Color(0xFF666666))),
+                    textStyle: const TextStyle(
+                        fontSize: 12, color: Color(0xFF666666))),
                 axisLine: const AxisLine(width: 0),
                 majorTickLines: const MajorTickLines(size: 0),
                 majorGridLines: MajorGridLines(
@@ -194,7 +196,8 @@ class BatteryHistoricalGraphScreen extends StatelessWidget {
                   opposedPosition: true,
                   title: AxisTitle(
                       text: '(V) (W)',
-                      textStyle: const TextStyle(fontSize: 12, color: Color(0xFF666666))),
+                      textStyle: const TextStyle(
+                          fontSize: 12, color: Color(0xFF666666))),
                   axisLine: const AxisLine(width: 0),
                   majorTickLines: const MajorTickLines(size: 0),
                   majorGridLines: const MajorGridLines(width: 0),

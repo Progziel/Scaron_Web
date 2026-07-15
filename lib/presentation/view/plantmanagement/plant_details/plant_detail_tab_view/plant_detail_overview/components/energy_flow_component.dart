@@ -20,40 +20,38 @@ class EnergyFlowComponent extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
     return EliosContainerLayout(
         child: Column(
-        
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                Text(StringKeys.energyFlowText,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xff4A4A68),
-                    )),
-                Spacer(),
-                EliosPngAsset(image: AppImages.clock),
-              BlocBuilder<PlantFlowCubit, PlantFlowState>(
-                builder: (context, state) {
-                  String time = '';
-                  if (state is PlantFlowLoaded) { 
-          
-                    time = DateHelpers.formatTime(state.rootNode.lastCallTime ??' ');
-                  }
-                  return Text(
-                    time,
-                    style: AppStyles.subHeading(color: AppColors.themeTextDark2),
-                  );
-                },
-              ),
-            ],
-          ),
-             
-            Divider(),
-            SizedBox(
-             height: height * 0.65,
-              child:     SpiderView(plantId: plantId),
+            Text(StringKeys.energyFlowText,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xff4A4A68),
+                )),
+            Spacer(),
+            EliosPngAsset(image: AppImages.clock),
+            BlocBuilder<PlantFlowCubit, PlantFlowState>(
+              builder: (context, state) {
+                String time = '';
+                if (state is PlantFlowLoaded) {
+                  time = DateHelpers.formatTime(
+                      state.rootNode.lastCallTime ?? ' ');
+                }
+                return Text(
+                  time,
+                  style: AppStyles.subHeading(color: AppColors.themeTextDark2),
+                );
+              },
             ),
           ],
-        ));
+        ),
+        Divider(),
+        SizedBox(
+          height: height * 0.65,
+          child: SpiderView(plantId: plantId),
+        ),
+      ],
+    ));
   }
 }

@@ -798,6 +798,7 @@ class StringKeys {
   static const errorCode = "Error Code";
   static const modelName = "Model Name";
   static const noChartsDataAvailable = "No chart data available";
+  static const noRecordAvailable = "No record available";
   static const exportError = "No device selected for export";
   static const loadingReport = "Loading more reports...";
   static const allReportLoaded = "All reports loaded";

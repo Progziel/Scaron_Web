@@ -26,7 +26,7 @@ class BatteryModuleSideSheet extends StatelessWidget {
           child: Material(
             elevation: 8,
             child: SizedBox(
-              width: MediaQuery.of(context).size.width * 0.8,
+              width: MediaQuery.of(context).size.width * 0.44,
               height: double.infinity,
               child: BlocProvider(
                 create: (_) => BatteryDetailCubit(
@@ -68,7 +68,8 @@ class BatteryModuleSideSheet extends StatelessWidget {
       ),
       body: BlocBuilder<BatteryDetailCubit, BatteryDetailState>(
         builder: (context, state) {
-          if (state.status == BatteryDetailStatus.loading || state.status == BatteryDetailStatus.initial) {
+          if (state.status == BatteryDetailStatus.loading ||
+              state.status == BatteryDetailStatus.initial) {
             return const Center(child: AppIndicator());
           } else if (state.status == BatteryDetailStatus.error) {
             return NoDataWidget(
@@ -86,13 +87,27 @@ class BatteryModuleSideSheet extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(16.0),
             children: [
-              _buildSectionCard("Cell Voltage", _buildCellVoltageGrid(data)),
+              _buildSectionCard(
+                  "Basic Information", _buildBasicInfoSection(data)),
               const SizedBox(height: 16),
-              _buildSectionCard("Temp.", _buildTempGrid(data)),
+              _buildSectionCard(
+                  "Battery Status", _buildBatteryStatusSection(data)),
               const SizedBox(height: 16),
-              _buildSectionCard("Current", _buildCurrentSection(data)),
+              _buildSectionCard("Cell", _buildCellVoltageGrid(data)),
               const SizedBox(height: 16),
-              _buildSectionCard("Battery Protection", _buildProtectionSection(data)),
+              _buildSectionCard("Temperature", _buildTempGrid(data)),
+
+              const SizedBox(height: 16),
+              _buildSectionCard(
+                  "Energy & Power", _buildEnergyPowerSection(data)),
+              // const SizedBox(height: 16),
+              // _buildSectionCard("Fault Status", _buildFaultSection(data)),
+              const SizedBox(height: 16),
+              _buildSectionCard(
+                  "Main Battery Info", _buildMainBatterySection(data)),
+              const SizedBox(height: 16),
+              _buildSectionCard(
+                  "System Information", _buildSystemInfoSection(data)),
             ],
           );
         },
@@ -116,7 +131,8 @@ class BatteryModuleSideSheet extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 title,
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
             ],
           ),
@@ -129,94 +145,188 @@ class BatteryModuleSideSheet extends StatelessWidget {
 
   Widget _buildCellVoltageGrid(DeviceBatteryDetailModel data) {
     if (data.cellVoltages.isEmpty) return const Text("N/A");
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        int crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
-        return GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            childAspectRatio: 3,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-          ),
-          itemCount: data.cellVoltages.length,
-          itemBuilder: (context, index) {
-            return _buildItemValue(
-               data.cellVoltages[index].contains('V') ? data.cellVoltages[index] : '${data.cellVoltages[index]}V',
-               'Cell ${index + 1}'
-            );
-          },
-        );
-      }
-    );
+    return LayoutBuilder(builder: (context, constraints) {
+      int crossAxisCount = constraints.maxWidth > 600 ? 2 : 1;
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: crossAxisCount,
+          childAspectRatio: 4,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
+        itemCount: data.cellVoltages.length,
+        itemBuilder: (context, index) {
+          String voltage = data.cellVoltages[index].contains('V')
+              ? data.cellVoltages[index]
+              : '${data.cellVoltages[index]}V';
+          String state = index < data.voltageStates.length
+              ? data.voltageStates[index]
+              : 'N/A';
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Cell ${index + 1}',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 14)),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  _buildItemValue(voltage, 'Voltage(V)'),
+                  const SizedBox(width: 16),
+                  _buildItemValue(state, 'State'),
+                ],
+              ),
+            ],
+          );
+        },
+      );
+    });
   }
 
   Widget _buildTempGrid(DeviceBatteryDetailModel data) {
     if (data.temperatures.isEmpty) return const Text("N/A");
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        int crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
-        return GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            childAspectRatio: 3,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-          ),
-          itemCount: data.temperatures.length,
-          itemBuilder: (context, index) {
-            String label = 'Temp ${index + 1}';
-            if (index == data.temperatures.length - 1 && data.temperatures.length > 5) {
-               label = 'Ambient Temp';
-            }
-            return _buildItemValue(
-               data.temperatures[index].contains('°C') ? data.temperatures[index] : '${data.temperatures[index]}°C',
-               label
-            );
-          },
-        );
-      }
-    );
+    return LayoutBuilder(builder: (context, constraints) {
+      int crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: crossAxisCount,
+          childAspectRatio: 3,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
+        itemCount: data.temperatures.length,
+        itemBuilder: (context, index) {
+          String label = 'Temp ${index + 1}(°C)';
+          return _buildItemValue(
+              data.temperatures[index].contains('°C')
+                  ? data.temperatures[index]
+                  : '${data.temperatures[index]}°C',
+              label);
+        },
+      );
+    });
   }
 
-  Widget _buildCurrentSection(DeviceBatteryDetailModel data) {
-    return _buildItemValue(
-       data.current != null ? (data.current!.contains('A') ? data.current! : '${data.current}A') : 'N/A',
-       'Current'
-    );
-  }
-
-  Widget _buildProtectionSection(DeviceBatteryDetailModel data) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget _buildBasicInfoSection(DeviceBatteryDetailModel data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: _buildItemValue(
-           data.batteryCurrentLimit != null ? (data.batteryCurrentLimit!.contains('A') ? data.batteryCurrentLimit! : '${data.batteryCurrentLimit}A') : 'N/A',
-           'Battery Current Limit'
-        )),
-        Expanded(child: _buildItemValue(
-           data.chargeTempLimit != null ? (data.chargeTempLimit!.contains('°C') ? data.chargeTempLimit! : '${data.chargeTempLimit}°C') : 'N/A',
-           'Charge Temp Limit'
-        )),
-        Expanded(child: _buildItemValue(
-           data.dischargeTempLimit != null ? (data.dischargeTempLimit!.contains('°C') ? data.dischargeTempLimit! : '${data.dischargeTempLimit}°C') : 'N/A',
-           'Discharge Temp Limit'
-        )),
+        _buildItemValue(data.sn ?? 'N/A', 'Serial Number'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.batterySn ?? 'N/A', 'Battery SN'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.id ?? 'N/A', 'ID'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.time ?? 'N/A', 'Time'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.createdAt ?? 'N/A', 'Created At'),
+      ],
+    );
+  }
+
+  Widget _buildBatteryStatusSection(DeviceBatteryDetailModel data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildItemValue(data.soc ?? 'N/A', 'SOC(%)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.soh ?? 'N/A', 'SOH(%)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.totalVoltage ?? 'N/A', 'Total Voltage(V)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.capacity ?? 'N/A', 'Rated Capacity(Ah)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.cycle ?? 'N/A', 'Cycle Count'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.maxDOD ?? 'N/A', 'Max DOD(%)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.protectionStatus ?? 'N/A', 'Protection Status'),
+      ],
+    );
+  }
+
+  Widget _buildEnergyPowerSection(DeviceBatteryDetailModel data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildItemValue(data.current ?? 'N/A', 'Current(A)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.power ?? 'N/A', 'Power(W)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.chargeToday ?? 'N/A', 'Charge Today(kWh)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.dischargeToday ?? 'N/A', 'Discharge Today(kWh)'),
+      ],
+    );
+  }
+
+  Widget _buildFaultSection(DeviceBatteryDetailModel data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildItemValue(data.fault1 ?? 'N/A', 'Fault 1'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.fault2 ?? 'N/A', 'Fault 2'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.fault3 ?? 'N/A', 'Fault 3'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.fault4 ?? 'N/A', 'Fault 4'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.fault5 ?? 'N/A', 'Fault 5'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.fault6 ?? 'N/A', 'Fault 6'),
+      ],
+    );
+  }
+
+  Widget _buildMainBatterySection(DeviceBatteryDetailModel data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildItemValue(data.mainATotal ?? 'N/A', 'Main A Total(A)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.mainPower ?? 'N/A', 'Main Power(W)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.mainSoc ?? 'N/A', 'Main SOC(%)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.mainStatus ?? 'N/A', 'Main Status'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.mainVTotal ?? 'N/A', 'Main V Total(V)'),
+      ],
+    );
+  }
+
+  Widget _buildSystemInfoSection(DeviceBatteryDetailModel data) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildItemValue(
+            data.batteryCurrentLimit ?? 'N/A', 'Battery Current Limit(A)'),
+        const SizedBox(height: 12),
+        _buildItemValue(
+            data.chargeTempLimit ?? 'N/A', 'Charge Temperature Limit(°C)'),
+        const SizedBox(height: 12),
+        _buildItemValue(data.dischargeTempLimit ?? 'N/A',
+            'Discharge Temperature Limit(°C)'),
       ],
     );
   }
 
   Widget _buildItemValue(String value, String label) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
       children: [
-        Text(value, style: const TextStyle(fontSize: 14, color: Colors.black87)),
-        const SizedBox(height: 4),
-        Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+        Text('$label: ',
+            style: AppStyles.body2(
+              color: AppColors.textBlack,
+            )),
+        Text(
+          value,
+          style: AppStyles.body2(color: AppColors.textBlack),
+        ),
       ],
     );
   }
