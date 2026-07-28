@@ -146,6 +146,31 @@ class _DeviceInformationState extends State<DeviceInformation> {
                       ),
                       const SizedBox(width: 8),
                       Text('Device Information', style: AppStyles.subHeading()),
+                      const SizedBox(width: 10),
+                      InkWell(
+                        onTap: () {
+                          BatteryModuleSideSheet.show(context, widget.goodsId);
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'More',
+                              style: TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 18,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Icon(
+                              Icons.arrow_forward_ios,
+                              size: 18,
+                              color: AppColors.primary,
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                   _buildStatusBadge(widget.status ?? device?.status ?? '--'),
@@ -164,7 +189,7 @@ class _DeviceInformationState extends State<DeviceInformation> {
                 )
               else
                 Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,68 +235,69 @@ class _DeviceInformationState extends State<DeviceInformation> {
                           (device.deviceType ?? '').toUpperCase() == 'BATTERY';
                       if (isBattery) {
                         return Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(
-                              child: _buildSection(
-                                'Battery Information',
-                                [
-                                  _buildInfoRow(
-                                      'SOC', '${device.soc ?? '--'}%'),
-                                  _buildInfoRow(
-                                      'SOH', '${device.soh ?? '--'}%'),
-                                  _buildInfoRow(
-                                      'Cycles', '${device.cycles ?? '--'}'),
-                                  _buildInfoRow(
-                                      'Version',
-                                      device.version?.isNotEmpty == true
-                                          ? device.version!
-                                          : '--'),
-                                  _buildInfoRow('Alarm Level',
-                                      '${device.highestAlarmLevel ?? '--'}'),
-                                  _buildInfoRow(
-                                      'mStatus', device.mStatus ?? '--'),
-                                  _buildInfoRow('Fault Status',
-                                      device.faultStatus ?? '--'),
-                                  _buildInfoRow(
-                                      'Cell Voltages',
-                                      (device.cellVoltages != null &&
-                                              device.cellVoltages!.isNotEmpty)
-                                          ? device.cellVoltages!.join(', ')
-                                          : '--'),
-                                  _buildInfoRow(
-                                      'Temperatures',
-                                      (device.temperatures != null &&
-                                              device.temperatures!.isNotEmpty)
-                                          ? device.temperatures!.join(', ')
-                                          : '--'),
-                                ],
-                                trailing: InkWell(
-                                  onTap: () {
-                                    BatteryModuleSideSheet.show(
-                                        context, widget.goodsId);
-                                  },
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        'More',
-                                        style: TextStyle(
-                                          color: AppColors.primary,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Icon(
-                                        Icons.arrow_forward_ios,
-                                        size: 14,
-                                        color: AppColors.primary,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
+                            // Expanded(
+                            //   child: _buildSection(
+                            //     'Battery Information',
+                            //     [
+                            //       _buildInfoRow(
+                            //           'SOC', '${device.soc ?? '--'}%'),
+                            //       _buildInfoRow(
+                            //           'SOH', '${device.soh ?? '--'}%'),
+                            //       _buildInfoRow(
+                            //           'Cycles', '${device.cycles ?? '--'}'),
+                            //       _buildInfoRow(
+                            //           'Version',
+                            //           device.version?.isNotEmpty == true
+                            //               ? device.version!
+                            //               : '--'),
+                            //       _buildInfoRow('Alarm Level',
+                            //           '${device.highestAlarmLevel ?? '--'}'),
+                            //       _buildInfoRow(
+                            //           'mStatus', device.mStatus ?? '--'),
+                            //       _buildInfoRow('Fault Status',
+                            //           device.faultStatus ?? '--'),
+                            //       _buildInfoRow(
+                            //           'Cell Voltages',
+                            //           (device.cellVoltages != null &&
+                            //                   device.cellVoltages!.isNotEmpty)
+                            //               ? device.cellVoltages!.join(', ')
+                            //               : '--'),
+                            //       _buildInfoRow(
+                            //           'Temperatures',
+                            //           (device.temperatures != null &&
+                            //                   device.temperatures!.isNotEmpty)
+                            //               ? device.temperatures!.join(', ')
+                            //               : '--'),
+                            //     ],
+                            //     trailing: InkWell(
+                            //       onTap: () {
+                            //         BatteryModuleSideSheet.show(
+                            //             context, widget.goodsId);
+                            //       },
+                            //       child: Row(
+                            //         mainAxisSize: MainAxisSize.min,
+                            //         children: [
+                            //           Text(
+                            //             'More',
+                            //             style: TextStyle(
+                            //               color: AppColors.primary,
+                            //               fontWeight: FontWeight.w500,
+                            //             ),
+                            //           ),
+                            //           const SizedBox(width: 4),
+                            //           Icon(
+                            //             Icons.arrow_forward_ios,
+                            //             size: 14,
+                            //             color: AppColors.primary,
+                            //           ),
+                            //         ],
+                            //       ),
+                            //     ),
+                            //   ),
+                            // ),
                             const SizedBox(width: 16),
                             Expanded(
                               child: _buildSection(

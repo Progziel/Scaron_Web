@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:elios_app/core/widgets/elios_responsiveness.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_cubit.dart';
 import 'package:elios_app/presentation/logic/device_detail/device_detail_state.dart';
@@ -35,6 +37,58 @@ class DeviceDetailOverview extends StatefulWidget {
 class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
   bool _isFlowDiagramInteracting = false;
   bool _isGraphInteracting = false;
+  Timer? _refreshTimer;
+  BuildContext? _providersContext;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshTimer = Timer.periodic(const Duration(minutes: 5), (_) {
+      _refreshAllGraphs();
+    });
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
+
+  void _refreshAllGraphs() {
+    final context = _providersContext;
+    if (!mounted || context == null) return;
+    final bool isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
+    if (!isCurrent) return;
+
+    try {
+      final graphCubit = context.read<DeviceGraphCubit>();
+      graphCubit.fetchDeviceGraph(
+        timePeriod: graphCubit.state.selectedTimePeriod,
+        date: graphCubit.state.selectedDate,
+      );
+    } catch (_) {}
+
+    try {
+      final batteryGraphCubit = context.read<DeviceBatteryGraphCubit>();
+      batteryGraphCubit.fetchBatteryGraph(
+        date: batteryGraphCubit.state.selectedDate,
+      );
+    } catch (_) {}
+
+    try {
+      final generatorCubit = context.read<DeviceGeneratorCubit>();
+      generatorCubit.getDeviceDetailByGoodsId();
+    } catch (_) {}
+
+    try {
+      final batteryMonthlyGraphCubit =
+          context.read<DeviceBatteryMonthlyGraphCubit>();
+      batteryMonthlyGraphCubit.fetchBatteryGraph(
+        date: batteryMonthlyGraphCubit.state.selectedDate,
+        period: batteryMonthlyGraphCubit.state.period,
+      );
+    } catch (_) {}
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +169,12 @@ class _DeviceDetailOverviewState extends State<DeviceDetailOverview> {
                           ? effectiveSn
                           : widget.goodsId))
             ],
-            child: _buildContent(state, effectiveSn),
+            child: Builder(
+              builder: (providersContext) {
+                _providersContext = providersContext;
+                return _buildContent(state, effectiveSn);
+              },
+            ),
           );
         },
       ),
