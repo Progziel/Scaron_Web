@@ -130,6 +130,14 @@ class _GooglePlacesSearchFieldWebState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+         Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text(
+                widget.labelText,
+                style: AppStyles.body(),
+              ),
+            ),
+            const SizedBox(height: 5),
         // Text Field
         TextFormField(
           controller: widget.controller,

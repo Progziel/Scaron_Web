@@ -11,6 +11,8 @@ import 'package:elios_app/presentation/logic/plant_management/add_plant/add_plan
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/utils/common_util.dart';
+import '../../../../../core/widgets/google_map_places/places_cubit.dart';
+import '../../../../../core/widgets/google_map_places/places_text_field.dart';
 import '../../../../../data/app_data/currency_list.dart';
 import '../../../../../data/app_data/plant_data_list.dart';
 
@@ -94,13 +96,29 @@ class BasicInfoForm extends StatelessWidget {
 
                   // Row 2: Address & Capacity
                   _rowOrColumn(rowLayout, [
-                    TextFieldWidget(
-                      controller: cubit.addressController,
-                      onChanged: cubit.updateAddress,
-                      labelText: StringKeys.address,
-                      hintText: StringKeys.address,
-                      validator: (v) =>
-                          v?.isEmpty ?? true ? 'Please enter address' : null,
+                    BlocProvider<GooglePlacesCubit>(
+                      create: (_) => GooglePlacesCubit(),
+                      child: GooglePlacesSearchFieldWeb(
+                        labelText: StringKeys.address,
+                        hintText: StringKeys.address,
+                        controller: cubit.addressController,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Please enter address' : null,
+                        onPlaceSelected:
+                            (address, lat, lng, timezone, region) {
+                          cubit.addressController.text = address;
+                          cubit.regionController.text = region;
+                          cubit.timeZoneController.text = timezone;
+                          cubit.latController.text = lat.toString();
+                          cubit.longController.text = lng.toString();
+
+                          cubit.updateAddress(address);
+                          cubit.updateRegion(region);
+                          cubit.updateTimeZone(timezone);
+                          cubit.updateLatitude(lat.toString());
+                          cubit.updateLongitude(lng.toString());
+                        },
+                      ),
                     ),
                     TextFieldWidget(
                       controller: cubit.capacityController,
