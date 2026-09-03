@@ -154,7 +154,7 @@ class AuthLayout extends StatelessWidget {
                   ),
                         const SizedBox(height: 30),
                         Text(
-                          "Having trouble? Contact our support team at support@elios.com",
+                          "Having trouble? Contact our support team at support@eliosconnect.ca",
                           style:
                               TextStyle(color: Color(0xff969696), fontSize: 12),
                           textAlign: TextAlign.center,

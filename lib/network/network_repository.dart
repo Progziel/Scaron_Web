@@ -18,6 +18,7 @@ class NetworkRepository {
     Map<String, dynamic>? queryParameters,
     bool isThirdParty = false,
     bool useFormUrlEncoded = false, // New flag for x-www-form-urlencoded
+    bool suppressAuthRedirect = false,
   }) async {
     if (!await networkMonitor.checkConnection()) {
       log("No internet connection");
@@ -55,11 +56,13 @@ class NetworkRepository {
         data: data,
         queryParameters: queryParameters,
         useFormUrlEncoded: useFormUrlEncoded,
+        suppressAuthRedirect: suppressAuthRedirect,
       );
 
       networkResponse = isThirdParty
           ? NetworkResponse.fromThirdParty(data: response.data)
-          : _handleResponse(response);
+            : _handleResponse(response,
+              suppressAuthRedirect: suppressAuthRedirect);
       completer.complete(networkResponse);
     } on DioException catch (e) {
       log("Caught in DIO CATCH!");
@@ -118,6 +121,7 @@ class NetworkRepository {
     Object? data,
     bool isThirdParty = false,
     bool useFormUrlEncoded = false, // Pass the flag
+    bool suppressAuthRedirect = false,
   }) =>
       request(
         method: 'POST',
@@ -126,6 +130,7 @@ class NetworkRepository {
         data: data,
         isThirdParty: isThirdParty,
         useFormUrlEncoded: useFormUrlEncoded,
+        suppressAuthRedirect: suppressAuthRedirect,
       );
 
   Future<NetworkResponse> patch({
@@ -160,15 +165,18 @@ class NetworkRepository {
     required String url,
     String? baseUrl,
     bool isThirdParty = false,
+    bool suppressAuthRedirect = false,
   }) =>
       request(
         method: 'DELETE',
         url: url,
         baseUrl: baseUrl,
         isThirdParty: isThirdParty,
+        suppressAuthRedirect: suppressAuthRedirect,
       );
 
-  NetworkResponse _handleResponse(Response response) {
+  NetworkResponse _handleResponse(Response response,
+      {bool suppressAuthRedirect = false}) {
     final body = response.data;
 
     // Intercept token expired inside 200 OK responses
@@ -176,7 +184,7 @@ class NetworkRepository {
         (body['status'] == 401 || body['code'] == 401)) {
       final message = body['message']?.toString() ?? "";
       // Exclude OTP required (handled in Auth)
-      if (!message.contains("OTP")) {
+      if (!suppressAuthRedirect && !message.contains("OTP")) {
         Initializer.logOut();
       }
       throw NetworkResponse(

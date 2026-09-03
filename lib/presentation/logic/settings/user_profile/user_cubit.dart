@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elios_app/data/repositories/user_repository/user_repository.dart';
+import 'package:elios_app/data/repositories/auth_repository/auth_repository.dart';
 import 'package:elios_app/initializer.dart';
 import 'package:flutter/material.dart';
 import 'package:elios_app/core/translation/string_keys.dart';
@@ -12,6 +13,7 @@ import 'dart:developer' as developer;
 
 class UserProfileCubit extends Cubit<UserProfileState> {
   final userRepository = sl<UserRepository>();
+  final authRepository = sl<AuthRepository>();
   final UploadImageCubit uploadImageCubit;
   late TextEditingController nameController;
   late TextEditingController emailController;
@@ -102,8 +104,32 @@ class UserProfileCubit extends Cubit<UserProfileState> {
           type: SnackbarType.success,
         );
         emit(state.copyWith(isUpdateLoading: false));
-        AppLogger.info('${userImage}');
+        AppLogger.info('$userImage');
         // await fetchUserById();
+      },
+    );
+  }
+
+  Future<void> deleteAccount(BuildContext context) async {
+    emit(state.copyWith(isDeleteLoading: true));
+
+    final response = await authRepository.deleteAccount();
+    response.fold(
+      (error) {
+        showCustomSnackbar(
+          context: context,
+          message: error,
+          type: SnackbarType.error,
+        );
+        emit(state.copyWith(isDeleteLoading: false));
+      },
+      (success) {
+        showCustomSnackbar(
+          context: context,
+          message: StringKeys.deleteAccountSuccess,
+          type: SnackbarType.success,
+        );
+        Initializer.logOut();
       },
     );
   }

@@ -122,11 +122,52 @@ class AuthRepository {
   }
 
   Future<Either<String, bool>> deleteAccount() async {
-    final response = await networkRepository.patch(url: AppUrls.deleteAccount);
+    final response = await networkRepository.delete(url: AppUrls.deleteAccount);
     if (!response.failed) {
       return right(true);
     }
     return left(response.message);
+  }
+
+  Future<Either<String, bool>> loginAndDeleteAccount({
+    required String email,
+    required String password,
+  }) async {
+    final loginResponse = await networkRepository.post(
+      url: AppUrls.login,
+      suppressAuthRedirect: true,
+      data: {
+        'email': email.trim(),
+        'password': password.trim(),
+      },
+    );
+
+    if (loginResponse.failed) {
+      return left(loginResponse.message);
+    }
+
+    final data = loginResponse.data['data'];
+    if (data is! Map || data['status'] == 401) {
+      return left(data is Map ? (data['message']?.toString() ?? 'Unable to verify credentials') : 'Unable to verify credentials');
+    }
+
+    final accessToken = data['accessToken']?.toString() ?? '';
+    if (accessToken.isEmpty) {
+      return left('Unable to verify credentials');
+    }
+
+    await localStorage.setBearerToken(accessToken);
+    try {
+      return await networkRepository.delete(
+        url: AppUrls.deleteAccount,
+        suppressAuthRedirect: true,
+      ).then((response) => response.failed
+          ? left(response.message)
+          : right(true));
+    } finally {
+      localStorage.remove('accessToken');
+      localStorage.remove('refreshToken');
+    }
   }
 
   Future<Either<String, bool>> logOut() async {

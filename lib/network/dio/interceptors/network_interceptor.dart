@@ -34,7 +34,8 @@ class NetworkInterceptor extends Interceptor {
             bodyData['message']?.toString() ?? body['message']?.toString();
       }
 
-      if (isUnauthorized) {
+        if (isUnauthorized &&
+          response.requestOptions.extra['suppressAuthRedirect'] != true) {
         // Exclude OTP required cases which are handled during the auth flow
         if (message == null ||
             (!message.contains("OTP") && !message.contains("two-factor"))) {

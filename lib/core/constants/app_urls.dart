@@ -6,7 +6,7 @@ class AppUrls {
   static const resetPassword = '/reset-password';
   static const forgotPassword = '/forgot-password';
   static const verifyOtp = '/verify-otp';
-  static const deleteAccount = '/auth/delete-account';
+  static const deleteAccount = '/deleteUser';
   static const getUserDetailById = '/getUserById';
   static const deletePlant = '/deletePlant';
   static const String deleteUser = '/deleteUserById';

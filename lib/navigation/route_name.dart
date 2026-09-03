@@ -1,6 +1,7 @@
 class RouteName {
   static const appOrchestrator = 'app-orchestrator';
   static const login = 'login';
+  static const deleteAccount = 'delete-account';
   static const forgetPassword = 'forget-password';
   static const newPassword = 'new-password';
   static const verifyOtp = 'verify-otp';

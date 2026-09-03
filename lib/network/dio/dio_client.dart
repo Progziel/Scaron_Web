@@ -70,8 +70,13 @@ class DioClient {
     Map<String, dynamic>? queryParameters,
     Options? options,
     bool useFormUrlEncoded = false, // New flag for x-www-form-urlencoded
+    bool suppressAuthRedirect = false,
   }) async {
     final requestOptions = options ?? Options(method: method);
+    requestOptions.extra = {
+      ...requestOptions.extra ?? {},
+      'suppressAuthRedirect': suppressAuthRedirect,
+    };
 
     // Handle x-www-form-urlencoded for POST requests
     if (useFormUrlEncoded && data is Map<String, dynamic>) {
@@ -120,9 +125,10 @@ class DioClient {
         success = responseData["success"] ?? false;
 
         // Extra check for 401 in error body
-        if (error.response?.statusCode == 401 ||
+        if (!error.requestOptions.extra['suppressAuthRedirect'] &&
+          (error.response?.statusCode == 401 ||
             responseData["status"] == 401 ||
-            responseData["code"] == 401) {
+            responseData["code"] == 401)) {
           Initializer.logOut();
         }
       } else {

@@ -60,6 +60,11 @@ class StringKeys {
   static const dateTimeFormat = 'MMM dd, yyyy';
   static const unKnown = 'unKnown';
   static const logout = 'logout';
+  static const deleteAccount = 'Delete account';
+  static const deleteAccountTitle = 'Delete your account?';
+  static const deleteAccountMessage =
+      'This action is permanent and all of your account data will be removed.';
+  static const deleteAccountSuccess = 'Account deleted successfully';
   static const deviceSuccess = 'deviceSuccess';
 
   static const plantSuccess = 'plantSuccess';
@@ -633,7 +638,7 @@ class StringKeys {
       "Password has been changed successfully";
   static const oTpResendSuccess = "OTP re-sent successfully";
   static const userLogOutSuccess = "User Log-out Successfully";
-  static const forgotPassword = "Forget Password";
+  static const forgotPassword = "Forgot Password";
   static const enterYourEmailToReset =
       "Enter your Email to reset your password";
 

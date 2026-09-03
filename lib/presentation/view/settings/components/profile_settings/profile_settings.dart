@@ -6,6 +6,7 @@ import '../../../../../core/translation/string_keys.dart';
 import '../../../../../core/utils/common_util.dart';
 import '../../../../../core/utils/validation_util.dart';
 import '../../../../../core/widgets/custom_button.dart';
+import '../../../../../core/widgets/confirmation_dialog.dart';
 import '../../../../../core/widgets/media_widgets/upload_profile_widget.dart';
 import '../../../../../core/widgets/text_field_widget.dart';
 import '../../../../logic/settings/user_profile/user_state.dart';
@@ -159,6 +160,36 @@ class ProfileSettings extends StatelessWidget {
                                     cubit.onUpdateUser(context);
                                   }
                                 }),
+                            const SizedBox(height: 16),
+                            CustomButton(
+                              width: 300,
+                              title: StringKeys.deleteAccount,
+                              backgroundColor: Colors.white,
+                              borderColor: Colors.red.shade700,
+                              textColor: Colors.red.shade700,
+                              isLoading: state.isDeleteLoading,
+                              isPrimaryLoader: false,
+                              onTap: state.isDeleteLoading
+                                  ? null
+                                  : () {
+                                      showDialog<void>(
+                                        
+                                        context: context,
+                                        builder: (dialogContext) {
+                                          return ConfirmationDialog(
+                                            
+                                            title:
+                                                StringKeys.deleteAccountTitle,
+                                            message: StringKeys
+                                                .deleteAccountMessage,
+                                            onYesPressed: () {
+                                              cubit.deleteAccount(context);
+                                            },
+                                          );
+                                        },
+                                      );
+                                    },
+                            ),
                           ],
                         ),
                       ),
