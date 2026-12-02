@@ -37,14 +37,15 @@ class _DateInputFieldState extends State<EliosDateField> {
     // Determine firstDate based on allowPast
     final DateTime effectiveFirstDate = widget.firstDate ??
         (widget.allowPast
-            ? today.subtract(const Duration(days: 365 * 5)) // 5 years back
+            ? DateTime(2014)
             : today.add(const Duration(days: 1))); // tomorrow
 
     final effectiveLastDate = widget.lastDate ??
         today.add(const Duration(days: 365 * 10)); // 10 years ahead
 
     // Clamp initial date
-    final initialDate = _selectedDate ?? (widget.allowPast ? today : effectiveFirstDate);
+    final initialDate =
+        _selectedDate ?? (widget.allowPast ? today : effectiveFirstDate);
     final clampedInitialDate = initialDate.isBefore(effectiveFirstDate)
         ? effectiveFirstDate
         : initialDate.isAfter(effectiveLastDate)

@@ -69,7 +69,8 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         labelText: StringKeys.plantName,
                         hintText: StringKeys.plantName,
                         maxLength: 25,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Required' : null,
                       ),
                       EliosDropdown<String>(
                         labelText: StringKeys.selectType,
@@ -78,7 +79,8 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         items: plantTypeList,
                         onItemSelected: cubit.updatePlantType,
                         getLabel: (l) => l,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Required' : null,
                       ),
                     ]),
                     const SizedBox(height: 16),
@@ -96,14 +98,17 @@ class UpdateBasicInfoForm extends StatelessWidget {
                                 labelText: StringKeys.address,
                                 hintText: StringKeys.address,
                                 controller: cubit.addressController,
-                                validator: (v) => v?.isEmpty ?? true ? 'Please enter address' : null,
-                                onPlaceSelected: (address, lat, lng, timezone, region) {
+                                validator: (v) => v?.isEmpty ?? true
+                                    ? 'Please enter address'
+                                    : null,
+                                onPlaceSelected:
+                                    (address, lat, lng, timezone, region) {
                                   // UI
-                                  cubit.addressController.text   = address;
-                                  cubit.regionController.text    = region;
-                                  cubit.timeZoneController.text  = timezone;
-                                  cubit.latController.text      = lat.toString();
-                                  cubit.longController.text     = lng.toString();
+                                  cubit.addressController.text = address;
+                                  cubit.regionController.text = region;
+                                  cubit.timeZoneController.text = timezone;
+                                  cubit.latController.text = lat.toString();
+                                  cubit.longController.text = lng.toString();
 
                                   // Model
                                   cubit.updateAddress(address);
@@ -131,7 +136,8 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         inputFormatters: CommonUtil.decimalNumberFormatter,
                         validator: (v) {
                           if (v?.isEmpty ?? true) return 'Required';
-                          if (!Validators.isValidNumber(v!)) return 'Invalid number';
+                          if (!Validators.isValidNumber(v!))
+                            return 'Invalid number';
                           return null;
                         },
                       ),
@@ -140,7 +146,8 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         onChanged: cubit.updateRegion,
                         labelText: StringKeys.region,
                         readOnly: true,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Required' : null,
                       ),
                     ]),
                     const SizedBox(height: 16),
@@ -155,7 +162,8 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         inputFormatters: CommonUtil.decimalNumberFormatter,
                         validator: (v) {
                           if (v?.isEmpty ?? true) return 'Required';
-                          if (!Validators.isValidNumber(v!)) return 'Invalid number';
+                          if (!Validators.isValidNumber(v!))
+                            return 'Invalid number';
                           return null;
                         },
                       ),
@@ -170,16 +178,21 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         onChanged: cubit.updateTimeZone,
                         labelText: StringKeys.timezone,
                         readOnly: true,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Required' : null,
                       ),
                       EliosDateField(
                         labelText: StringKeys.installationDate,
                         hintText: StringKeys.installationDateHint,
-                        preFilledDate: state.plantModel.installationDate != null &&
-                                DateTime.tryParse(state.plantModel.installationDate!) != null
+                        preFilledDate: state.plantModel.installationDate !=
+                                    null &&
+                                DateTime.tryParse(
+                                        state.plantModel.installationDate!) !=
+                                    null
                             ? DateTime.parse(state.plantModel.installationDate!)
                             : null,
-                        firstDate: DateTime(2000),
+                        firstDate: DateTime(2014),
+                        allowPast: true,
                         onChanged: cubit.updateInstallationDate,
                       ),
                     ]),
@@ -194,7 +207,8 @@ class UpdateBasicInfoForm extends StatelessWidget {
                         onItemSelected: cubit.updateCurrency,
                         getLabel: (l) => l,
                         hintText: StringKeys.selectCurrency,
-                        validator: (v) => v?.isEmpty ?? true ? 'Required' : null,
+                        validator: (v) =>
+                            v?.isEmpty ?? true ? 'Required' : null,
                       ),
                       const SizedBox(),
                     ]),
@@ -242,7 +256,8 @@ class UpdateBasicInfoForm extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.orange),
+          style: const TextStyle(
+              fontSize: 20, fontWeight: FontWeight.bold, color: Colors.orange),
         ),
       ],
     );
@@ -259,9 +274,7 @@ class UpdateBasicInfoForm extends StatelessWidget {
       );
     }
     return Column(
-      children: filtered
-          .expand((w) => [w, const SizedBox(height: 16)])
-          .toList()
+      children: filtered.expand((w) => [w, const SizedBox(height: 16)]).toList()
         ..removeLast(),
     );
   }

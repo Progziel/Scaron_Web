@@ -85,6 +85,8 @@ class UpdateMoreInfoForm extends StatelessWidget {
                       EliosDateField(
                         labelText: StringKeys.gridConnectionDate,
                         hintText: StringKeys.selectDate,
+                        firstDate: DateTime(2014),
+                        allowPast: true,
                         preFilledDate: state.plantModel.gridConnectionDate !=
                                     null &&
                                 DateTime.tryParse(

@@ -112,6 +112,7 @@ class MoreInfoForm extends StatelessWidget {
                           onChanged: cubit.updateGridConnectionDate,
                           labelText: StringKeys.gridConnectionDate,
                           hintText: StringKeys.selectDate,
+                          firstDate: DateTime(2014),
                           allowPast: true
                           // validator: (d) => d == null ? 'Required' : null,
                           ),

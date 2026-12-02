@@ -104,8 +104,7 @@ class BasicInfoForm extends StatelessWidget {
                         controller: cubit.addressController,
                         validator: (v) =>
                             v?.isEmpty ?? true ? 'Please enter address' : null,
-                        onPlaceSelected:
-                            (address, lat, lng, timezone, region) {
+                        onPlaceSelected: (address, lat, lng, timezone, region) {
                           cubit.addressController.text = address;
                           cubit.regionController.text = region;
                           cubit.timeZoneController.text = timezone;
@@ -176,6 +175,7 @@ class BasicInfoForm extends StatelessWidget {
                       onChanged: cubit.updateInstallationDate,
                       hintText: StringKeys.installationDateHint,
                       labelText: StringKeys.installationDate,
+                      firstDate: DateTime(2014),
                       allowPast: true,
                     ),
                   ]),
