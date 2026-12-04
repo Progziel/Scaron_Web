@@ -13,9 +13,9 @@ import '../styles/app_images.dart';
 // String get apiUrl => "http://3.23.252.33:5000/api";
 // String get localApiUrl => "http://3.23.252.33:5000/api";
 
-String get baseUrl => "http://api.eliosconnect.ca/api";
-String get apiUrl => "http://api.eliosconnect.ca/api";
-String get localApiUrl => "http://api.eliosconnect.ca/api";
+String get baseUrl => "https://api.eliosconnect.ca/api";
+String get apiUrl => "https://api.eliosconnect.ca/api";
+String get localApiUrl => "https://api.eliosconnect.ca/api";
 
 // Third-party endpoints (hardcoded for simplicity)
 String get thirdPartyBaseUrl =>
